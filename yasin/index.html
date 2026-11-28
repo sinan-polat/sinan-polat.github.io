@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sūrat Yā-Sīn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16382b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yā-Sīn">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: værdig og stille – siden støtter taleren og konkurrerer ikke med ham.
+   IDEA: en åben mushaf-side på en grøn, mønstret bogbind-flade – samme verden som seriens grøn/guld-slides.
+   PICTURE: pergamentsiden med āyāt i to lige store spalter; nederst en sti af ottetakkede stjerner gennem hele suraen.
+   COLOUR and TYPE: bindegrøn #16382b med mønster, pergament #f1e7cf, blæk #1d2b24, guld #b48a2c; Amiri (arabisk) + Alegreya (dansk).
+   LAYOUT: siden fylder midten; dansk venstre, tal i midten, arabisk højre, én række pr. āyah; de lærde foldes ind nederst på siden med L. */
+:root{--bind:#16382b;--paper:#f1e7cf;--paper2:#e8dcbd;--ink:#1d2b24;--soft:#5f6a5f;--gold:#b48a2c;--goldl:#e2c77e;--cream:#efe6cf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bind) url(bg.jpg) center/cover;color:var(--ink);font:18px/1.45 Alegreya,Georgia,serif;overflow:hidden;user-select:none}
+.ar{font-family:"Scheherazade New",Amiri,"Traditional Arabic",serif;direction:rtl}
+.title .ar{font-family:Amiri,"Scheherazade New",serif}
+#page{position:fixed;left:4.5vw;right:4.5vw;top:3.5vh;bottom:15vh;background:var(--paper);
+background-image:radial-gradient(ellipse at 50% 40%,#f7efdb 0,transparent 70%);border-radius:3px;
+box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 10px var(--paper),inset 0 0 0 11px var(--gold),inset 0 0 0 15px var(--paper),inset 0 0 0 16px var(--gold)}
+#page::before,#page::after{content:"";position:absolute;width:30px;height:30px;top:6px;background:var(--gold);
+clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%)}
+#page::before{left:6px}#page::after{right:6px}
+#in{position:absolute;inset:34px 4vw 28px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:in .45s ease-out both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.head{margin:0;text-align:center;color:var(--bind);font-size:clamp(16px,1.15vw,24px)}
+.head span{display:block;color:var(--gold);font-size:.8em}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) 2.6em minmax(0,1fr);column-gap:2.4vw}
+.rows>div{padding:.42em 0;border-bottom:1px dotted #cdbd93;display:flex;align-items:center}
+.rows>div:nth-last-child(-n+3){border-bottom:0}
+.rows .da{justify-content:flex-start;line-height:1.35}
+.rows .no{justify-content:center;color:var(--gold);font-size:.75em}
+.rows .ar{justify-content:flex-start;line-height:1.95;font-size:1.32em}
+.rows .ar,.rows .da{flex-wrap:wrap;align-content:center;column-gap:.24em}
+.w{border-radius:.15em;padding:0 .04em;transition:background .2s,color .2s}
+.hl .w{cursor:pointer}.hl .w:hover{outline:1px dashed var(--gold)}
+.w.s1{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.09em;text-underline-offset:.28em}
+.w.s2{background:rgba(214,170,60,.38)}
+.w.s3{color:#a3271a}
+#tools{position:fixed;top:1.2vh;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;background:var(--bind);color:var(--cream);border:1px solid var(--gold);border-radius:999px;padding:6px 10px;font-size:15px;z-index:5}
+.hl #tools{display:flex}
+#tools button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px}
+#tools button[aria-pressed=true]{background:var(--gold);color:var(--bind)}
+#tools .x{opacity:.8}
+.rows .ar .m{color:var(--gold);font-size:.62em;margin:0 .2em}
+.rows .no{cursor:pointer}
+.ro{position:relative;display:grid;place-items:center;width:2.2em;height:2.2em;font-size:.82em;color:var(--bind);font-family:Alegreya,serif}
+.ro::before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%)}
+.ro::after{content:"";position:absolute;inset:21%;background:var(--paper);border-radius:50%}
+.ro span{position:relative;z-index:1}
+.rows>div{animation:rise .55s ease-out backwards;animation-delay:calc(var(--r,0)*90ms);transition:opacity .45s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.still .rows>div{animation:none}
+.rows>div.dim{opacity:.16}
+.thread .pg{position:absolute;top:-6px;width:1px;height:12px;background:rgba(239,230,207,.28)}
+.rec .head span{letter-spacing:.02em}
+.rec .rows .ar{font-size:1.25em}
+.pz{align-items:center;text-align:center;gap:2vh}
+.pz .ar{font:400 clamp(40px,4.4vw,90px)/1.4 Amiri,serif;color:var(--bind);margin:0}
+.pz .clock{font:400 clamp(90px,11vw,230px)/1 Alegreya,serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
+.pz .bar{width:min(36vw,640px);height:2px;background:rgba(180,138,44,.22);border-radius:2px;overflow:hidden}
+.pz .bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transition:transform .3s linear}
+.pz .msg{margin:0;color:var(--soft);font-size:clamp(16px,1.3vw,26px)}
+.lrd{animation:lift .5s ease-out both}
+@keyframes lift{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cart{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:.05em 1.6em .15em;font:400 clamp(18px,1.4vw,28px)/1.5 Amiri,serif;color:var(--bind);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(180,138,44,.5);z-index:2}
+.lrd{background:var(--paper2);border-radius:2px;padding:.8em 1.2em .4em}
+.lrd h2{margin:0 0 .2em;text-align:center;font:500 .7em Alegreya,serif;color:var(--gold)}
+.lrd .rows>div{border-bottom-color:#c9b98c}
+.lrd .da{font-style:italic}
+.lrd .who{grid-column:1/-1;justify-content:center;font-size:.6em;color:var(--soft);padding:0 0 .5em;border-bottom:1px dotted #c9b98c}
+.lrd .rows>.who:last-child{border-bottom:0}
+.lrd-img{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6vw;align-items:center}
+.lrd-img img{height:22vh;border-radius:2px}
+.title{align-items:center;text-align:center;gap:1.6vh}
+.title .ar{font-size:clamp(64px,9vw,180px);color:var(--bind);line-height:1.3;margin:0}
+.title h1{margin:0;font-weight:400;font-size:clamp(28px,3vw,60px)}
+.title p{margin:0;color:var(--soft);font-size:clamp(16px,1.3vw,26px)}
+.title .gold{color:var(--gold)}
+.pick{display:flex;gap:5vw;margin-top:1vh}
+.pick button{all:unset;cursor:pointer;font-size:clamp(20px,1.7vw,34px);border-bottom:2px solid var(--gold);padding:.15em 0}
+.pick button:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.help{color:var(--soft);font-size:clamp(14px,.95vw,18px)}
+/* stien gennem suraen */
+#path{position:fixed;left:4.5vw;right:4.5vw;bottom:2vh;height:11.5vh;color:var(--cream)}
+#path.off{display:none}
+.acts{position:absolute;left:0;right:0;top:0;height:1.6em;font-size:clamp(11px,.75vw,15px)}
+.act{position:absolute;top:0;border-top:1px solid rgba(239,230,207,.22);padding-top:.25em;text-align:center;color:rgba(239,230,207,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .6s}
+.act.on{color:var(--goldl);border-top-color:rgba(226,199,126,.6)}
+.thread{position:absolute;left:0;right:0;top:44%;height:1px;background:rgba(239,230,207,.2)}
+.thread .past{position:absolute;left:0;top:0;height:1px;background:var(--goldl);opacity:.7;transition:width .9s cubic-bezier(.6,0,.2,1)}
+.thread .seg{position:absolute;top:-2px;height:5px;border-radius:3px;background:var(--goldl);transition:left .9s cubic-bezier(.6,0,.2,1),width .9s cubic-bezier(.6,0,.2,1)}
+.thread .star{position:absolute;top:0;width:11px;height:11px;transform:translate(-50%,-50%);background:rgba(239,230,207,.35);
+clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%);transition:background .6s,width .6s,height .6s}
+.thread .star.done{background:var(--goldl)}
+.thread .star.cur{width:22px;height:22px;background:var(--goldl)}
+.thread .light{position:absolute;top:0;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:#fff6d8;box-shadow:0 0 10px 3px rgba(255,230,160,.55);transition:left .9s cubic-bezier(.6,0,.2,1)}
+.tags{position:absolute;left:0;right:0;top:58%;height:3em}
+.grp{position:absolute;top:0;display:flex;gap:3.2em;align-items:flex-end;transition:left .9s cubic-bezier(.6,0,.2,1)}
+.tag{text-align:center;white-space:nowrap;font-size:clamp(13px,.95vw,19px);line-height:1.2;opacity:.6}
+.tag small{display:block;font-size:.72em;opacity:.85}
+.tag.cur{opacity:1;color:var(--goldl)}
+.tag.pv{text-align:right}
+.tag.nx{text-align:left}
+.remote #page,.remote #path,.remote #tools{display:none!important}
+#rc{display:none}.remote #rc{display:flex}
+#rc{position:fixed;inset:0;flex-direction:column;background:var(--bind) url(bg.jpg) center/cover;color:var(--cream);font:17px/1.4 Alegreya,serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+:where(#rc) button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+:where(#rc) button:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
+
+:where(#rc) button:disabled{opacity:.35}
+.rh{flex:none;padding:max(12px,env(safe-area-inset-top)) 16px 10px;background:rgba(10,30,22,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(226,199,126,.18)}
+.rh .top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;opacity:.8}
+.rh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7d8a80;margin-right:7px;vertical-align:1px}
+.rh .dot.on{background:#8fd18a;box-shadow:0 0 0 3px rgba(143,209,138,.18)}
+.rh .lnk{border:0;background:none;padding:8px 2px;min-height:40px;font-size:14px;color:var(--goldl)}
+.rh h1{margin:2px 0 0;font-weight:500;font-size:22px;line-height:1.2;color:var(--cream)}
+.rh p{margin:2px 0 0;font-size:14px;opacity:.7}
+.prog{display:flex;gap:4px;margin-top:10px}
+.prog i{flex:1;height:3px;border-radius:2px;background:rgba(239,230,207,.18)}
+.prog i.d{background:rgba(226,199,126,.55)}.prog i.c{background:var(--goldl)}
+.rm>*{flex:none}
+.rm{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.22);font-size:15px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bind)}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(0,0,0,.28);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--bind)}
+.tip{margin:0;font-size:14px;opacity:.7}
+.card{display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:12px 14px 14px;transition:opacity .2s,border-color .2s}
+.card[aria-pressed=true]{border-color:var(--gold)}
+.faded .card[aria-pressed=false]{opacity:.45}
+.card .ch{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:4px}
+.card .ch b{font-weight:500;color:var(--gold)}
+.card .ar{margin:0;font-size:25px;line-height:1.95;display:flex;flex-wrap:wrap;gap:2px 6px}
+.card .da{margin:4px 0 0;font-size:16px;line-height:1.45;display:flex;flex-wrap:wrap;gap:0 5px}
+.card.q{background:var(--paper2)}.card.q .da{font-style:italic}
+.card .who{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.hlm .card .w{border-bottom:1px dashed rgba(180,138,44,.45)}
+.ghost{align-self:center;border:0;background:none;color:var(--goldl);min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.nextc{border-top:1px solid rgba(239,230,207,.15);padding-top:12px;font-size:14px;opacity:.7}
+.nextc b{display:block;font-weight:500;font-size:16px;opacity:1;color:var(--cream)}
+.big{display:flex;flex-direction:column;gap:10px}
+.big button{min-height:84px;border-radius:16px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.25);text-align:left;padding:14px 18px;font-size:20px}
+.big button small{display:block;font-size:14px;opacity:.7}
+.big .ar{display:block;font:400 26px/1.5 Amiri,serif;direction:rtl;text-align:right;color:var(--goldl);float:right}
+.rec-card .ar{font-size:32px;line-height:2.05}
+.rec-card .da{font-size:17px}
+.nxa{opacity:.5}
+.nxa .ar{font-size:22px}
+.side h2{margin:6px 0 8px;font-size:14px;font-weight:500;opacity:.75}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nums button{min-height:48px;border-radius:10px;border:1px solid rgba(226,199,126,.35);background:rgba(0,0,0,.25);font-size:17px}
+.nums button[aria-pressed=true]{background:var(--gold);color:var(--bind);border-color:var(--gold)}
+.mins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.mins button{aspect-ratio:1.15;border-radius:16px;border:1px solid rgba(226,199,126,.4);background:rgba(0,0,0,.25);font-size:28px;line-height:1}
+.mins button small{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.clockp{margin:8vh 0 0;text-align:center;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;color:var(--goldl)}
+.pbar{height:3px;border-radius:2px;background:rgba(239,230,207,.18);overflow:hidden;margin:18px 10%}
+.pbar i{display:block;height:100%;background:var(--goldl);transform-origin:left}
+.rf{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:rgba(10,30,22,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(226,199,126,.18)}
+.rf.three{grid-template-columns:1fr 1fr 1.6fr}
+.rf button{min-height:64px;border-radius:16px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.25);font-size:18px}
+.rf .pri{background:var(--gold);border-color:var(--gold);color:var(--bind);font-size:22px;font-weight:500}
+.codein{width:100%;min-height:72px;border-radius:16px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:500 34px/1 Alegreya,serif;text-align:center;letter-spacing:.12em}
+.codein:focus{outline:2px solid var(--goldl);outline-offset:2px}
+.rf .pri:active,.big button:active,.card:active,.chip:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
+@media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
+</style>
+</head>
+<body>
+<div id="tools" role="toolbar" aria-label="Fremhæv"><span>Fremhæv:</span><button data-s="3" aria-pressed="true">1 Rød</button><button data-s="2" aria-pressed="false">2 Markér</button><button class="x" data-c="1">Ryd (C)</button><button class="x" data-done="1">Færdig (E)</button></div>
+<section id="rc" aria-label="Fjernbetjening"></section>
+<main id="page"><div class="cart ar" aria-hidden="true">سُورَةُ يس</div><div id="in"></div></main>
+<nav id="path" aria-label="Hvor vi er i suraen"></nav>
+<script>
+{
+const AY={1:'يس',2:'وَالْقُرْآنِ الْحَكِيمِ',3:'إِنَّكَ لَمِنَ الْمُرْسَلِينَ',4:'عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ',5:'تَنزِيلَ الْعَزِيزِ الرَّحِيمِ',6:'لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ',
+7:'لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ',8:'إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ',9:'وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ',10:'وَسَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ',
+11:'إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ وَخَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍ وَأَجْرٍ كَرِيمٍ',12:'إِنَّا نَحْنُ نُحْيِي الْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ ۚ وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُّبِينٍ',
+13:'وَاضْرِبْ لَهُم مَّثَلًا أَصْحَابَ الْقَرْيَةِ إِذْ جَاءَهَا الْمُرْسَلُونَ',14:'إِذْ أَرْسَلْنَا إِلَيْهِمُ اثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍ فَقَالُوا إِنَّا إِلَيْكُم مُّرْسَلُونَ',15:'قَالُوا مَا أَنتُمْ إِلَّا بَشَرٌ مِّثْلُنَا وَمَا أَنزَلَ الرَّحْمَٰنُ مِن شَيْءٍ إِنْ أَنتُمْ إِلَّا تَكْذِبُونَ',
+16:'قَالُوا رَبُّنَا يَعْلَمُ إِنَّا إِلَيْكُمْ لَمُرْسَلُونَ',17:'وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ',18:'قَالُوا إِنَّا تَطَيَّرْنَا بِكُمْ ۖ لَئِن لَّمْ تَنتَهُوا لَنَرْجُمَنَّكُمْ وَلَيَمَسَّنَّكُم مِّنَّا عَذَابٌ أَلِيمٌ',
+19:'قَالُوا طَائِرُكُم مَّعَكُمْ ۚ أَئِن ذُكِّرْتُم ۚ بَلْ أَنتُمْ قَوْمٌ مُّسْرِفُونَ',20:'وَجَاءَ مِنْ أَقْصَى الْمَدِينَةِ رَجُلٌ يَسْعَىٰ قَالَ يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ',21:'اتَّبِعُوا مَن لَّا يَسْأَلُكُمْ أَجْرًا وَهُم مُّهْتَدُونَ',
+22:'وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي وَإِلَيْهِ تُرْجَعُونَ',23:'أَأَتَّخِذُ مِن دُونِهِ آلِهَةً إِن يُرِدْنِ الرَّحْمَٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّي شَفَاعَتُهُمْ شَيْئًا وَلَا يُنقِذُونِ',
+24:'إِنِّي إِذًا لَّفِي ضَلَالٍ مُّبِينٍ',
+25:'إِنِّي آمَنتُ بِرَبِّكُمْ فَاسْمَعُونِ',
+26:'قِيلَ ادْخُلِ الْجَنَّةَ ۖ قَالَ يَا لَيْتَ قَوْمِي يَعْلَمُونَ',
+27:'بِمَا غَفَرَ لِي رَبِّي وَجَعَلَنِي مِنَ الْمُكْرَمِينَ',
+28:'۞ وَمَا أَنزَلْنَا عَلَىٰ قَوْمِهِ مِن بَعْدِهِ مِن جُندٍ مِّنَ السَّمَاءِ وَمَا كُنَّا مُنزِلِينَ',
+29:'إِن كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ خَامِدُونَ',
+30:'يَا حَسْرَةً عَلَى الْعِبَادِ ۚ مَا يَأْتِيهِم مِّن رَّسُولٍ إِلَّا كَانُوا بِهِ يَسْتَهْزِئُونَ',
+31:'أَلَمْ يَرَوْا كَمْ أَهْلَكْنَا قَبْلَهُم مِّنَ الْقُرُونِ أَنَّهُمْ إِلَيْهِمْ لَا يَرْجِعُونَ',
+32:'وَإِن كُلٌّ لَّمَّا جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ',
+33:'وَآيَةٌ لَّهُمُ الْأَرْضُ الْمَيْتَةُ أَحْيَيْنَاهَا وَأَخْرَجْنَا مِنْهَا حَبًّا فَمِنْهُ يَأْكُلُونَ',
+34:'وَجَعَلْنَا فِيهَا جَنَّاتٍ مِّن نَّخِيلٍ وَأَعْنَابٍ وَفَجَّرْنَا فِيهَا مِنَ الْعُيُونِ',
+35:'لِيَأْكُلُوا مِن ثَمَرِهِ وَمَا عَمِلَتْهُ أَيْدِيهِمْ ۖ أَفَلَا يَشْكُرُونَ',
+36:'سُبْحَانَ الَّذِي خَلَقَ الْأَزْوَاجَ كُلَّهَا مِمَّا تُنبِتُ الْأَرْضُ وَمِنْ أَنفُسِهِمْ وَمِمَّا لَا يَعْلَمُونَ',
+37:'وَآيَةٌ لَّهُمُ اللَّيْلُ نَسْلَخُ مِنْهُ النَّهَارَ فَإِذَا هُم مُّظْلِمُونَ',
+38:'وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا ۚ ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ',
+39:'وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ',
+40:'لَا الشَّمْسُ يَنبَغِي لَهَا أَن تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ',
+41:'وَآيَةٌ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِي الْفُلْكِ الْمَشْحُونِ',
+42:'وَخَلَقْنَا لَهُم مِّن مِّثْلِهِ مَا يَرْكَبُونَ',
+43:'وَإِن نَّشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ وَلَا هُمْ يُنقَذُونَ',
+44:'إِلَّا رَحْمَةً مِّنَّا وَمَتَاعًا إِلَىٰ حِينٍ',
+45:'وَإِذَا قِيلَ لَهُمُ اتَّقُوا مَا بَيْنَ أَيْدِيكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ',
+46:'وَمَا تَأْتِيهِم مِّنْ آيَةٍ مِّنْ آيَاتِ رَبِّهِمْ إِلَّا كَانُوا عَنْهَا مُعْرِضِينَ',
+47:'وَإِذَا قِيلَ لَهُمْ أَنفِقُوا مِمَّا رَزَقَكُمُ اللَّهُ قَالَ الَّذِينَ كَفَرُوا لِلَّذِينَ آمَنُوا أَنُطْعِمُ مَن لَّوْ يَشَاءُ اللَّهُ أَطْعَمَهُ إِنْ أَنتُمْ إِلَّا فِي ضَلَالٍ مُّبِينٍ',
+48:'وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ',
+49:'مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ',
+50:'فَلَا يَسْتَطِيعُونَ تَوْصِيَةً وَلَا إِلَىٰ أَهْلِهِمْ يَرْجِعُونَ',
+51:'وَنُفِخَ فِي الصُّورِ فَإِذَا هُم مِّنَ الْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنسِلُونَ',
+52:'قَالُوا يَا وَيْلَنَا مَن بَعَثَنَا مِن مَّرْقَدِنَا ۜ ۗ هَٰذَا مَا وَعَدَ الرَّحْمَٰنُ وَصَدَقَ الْمُرْسَلُونَ',
+53:'إِن كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ',
+54:'فَالْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْئًا وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ',
+55:'إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ فَاكِهُونَ',
+56:'هُمْ وَأَزْوَاجُهُمْ فِي ظِلَالٍ عَلَى الْأَرَائِكِ مُتَّكِئُونَ',
+57:'لَهُمْ فِيهَا فَاكِهَةٌ وَلَهُم مَّا يَدَّعُونَ',
+58:'سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ',
+59:'وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ',
+60:'۞ أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ أَن لَّا تَعْبُدُوا الشَّيْطَانَ ۖ إِنَّهُ لَكُمْ عَدُوٌّ مُّبِينٌ',
+61:'وَأَنِ اعْبُدُونِي ۚ هَٰذَا صِرَاطٌ مُّسْتَقِيمٌ',
+62:'وَلَقَدْ أَضَلَّ مِنكُمْ جِبِلًّا كَثِيرًا ۖ أَفَلَمْ تَكُونُوا تَعْقِلُونَ',
+63:'هَٰذِهِ جَهَنَّمُ الَّتِي كُنتُمْ تُوعَدُونَ',
+64:'اصْلَوْهَا الْيَوْمَ بِمَا كُنتُمْ تَكْفُرُونَ',
+65:'الْيَوْمَ نَخْتِمُ عَلَىٰ أَفْوَاهِهِمْ وَتُكَلِّمُنَا أَيْدِيهِمْ وَتَشْهَدُ أَرْجُلُهُم بِمَا كَانُوا يَكْسِبُونَ',
+66:'وَلَوْ نَشَاءُ لَطَمَسْنَا عَلَىٰ أَعْيُنِهِمْ فَاسْتَبَقُوا الصِّرَاطَ فَأَنَّىٰ يُبْصِرُونَ',
+67:'وَلَوْ نَشَاءُ لَمَسَخْنَاهُمْ عَلَىٰ مَكَانَتِهِمْ فَمَا اسْتَطَاعُوا مُضِيًّا وَلَا يَرْجِعُونَ',
+68:'وَمَن نُّعَمِّرْهُ نُنَكِّسْهُ فِي الْخَلْقِ ۖ أَفَلَا يَعْقِلُونَ',
+69:'وَمَا عَلَّمْنَاهُ الشِّعْرَ وَمَا يَنبَغِي لَهُ ۚ إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْآنٌ مُّبِينٌ',
+70:'لِّيُنذِرَ مَن كَانَ حَيًّا وَيَحِقَّ الْقَوْلُ عَلَى الْكَافِرِينَ',
+71:'أَوَلَمْ يَرَوْا أَنَّا خَلَقْنَا لَهُم مِّمَّا عَمِلَتْ أَيْدِينَا أَنْعَامًا فَهُمْ لَهَا مَالِكُونَ',
+72:'وَذَلَّلْنَاهَا لَهُمْ فَمِنْهَا رَكُوبُهُمْ وَمِنْهَا يَأْكُلُونَ',
+73:'وَلَهُمْ فِيهَا مَنَافِعُ وَمَشَارِبُ ۖ أَفَلَا يَشْكُرُونَ',
+74:'وَاتَّخَذُوا مِن دُونِ اللَّهِ آلِهَةً لَّعَلَّهُمْ يُنصَرُونَ',
+75:'لَا يَسْتَطِيعُونَ نَصْرَهُمْ وَهُمْ لَهُمْ جُندٌ مُّحْضَرُونَ',
+76:'فَلَا يَحْزُنكَ قَوْلُهُمْ ۘ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ',
+77:'أَوَلَمْ يَرَ الْإِنسَانُ أَنَّا خَلَقْنَاهُ مِن نُّطْفَةٍ فَإِذَا هُوَ خَصِيمٌ مُّبِينٌ',
+78:'وَضَرَبَ لَنَا مَثَلًا وَنَسِيَ خَلْقَهُ ۖ قَالَ مَن يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ',
+79:'قُلْ يُحْيِيهَا الَّذِي أَنشَأَهَا أَوَّلَ مَرَّةٍ ۖ وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ',
+80:'الَّذِي جَعَلَ لَكُم مِّنَ الشَّجَرِ الْأَخْضَرِ نَارًا فَإِذَا أَنتُم مِّنْهُ تُوقِدُونَ',
+81:'أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ عَلَىٰ أَن يَخْلُقَ مِثْلَهُم ۚ بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ',
+82:'إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَن يَقُولَ لَهُ كُن فَيَكُونُ',
+83:'فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ'};
+const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de udsendte,',4:'på en lige vej.',5:'En åbenbaring fra Den Almægtige, Den Barmhjertige,',6:'for at du skal advare et folk, hvis forfædre ikke blev advaret – så de er uopmærksomme.',
+7:'Ordet er allerede blevet sandt over de fleste af dem, så de tror ikke.',8:'Vi har lagt lænker om deres halse op til hagen, så deres hoveder er tvunget i vejret.',9:'Og Vi har sat en mur foran dem og en mur bag dem og tildækket dem, så de ikke ser.',10:'Det er det samme for dem, om du advarer dem eller ej – de tror ikke.',
+11:'Du advarer kun den, der følger Påmindelsen og frygter Den Nåderige i det skjulte. Giv ham det glade budskab om tilgivelse og en ædel løn.',12:'Det er Os, der giver de døde liv, og Vi nedskriver, hvad de har sendt forud, og de spor, de efterlader. Alt har Vi opregnet i en klar fortegnelse.',
+13:'Og præg dem et eksempel: byens folk, da sendebudene kom til den.',14:'Da Vi sendte to til dem, og de kaldte dem løgnere. Så styrkede Vi dem med en tredje, og de sagde: “Vi er sendt til jer.”',15:'De sagde: “I er kun mennesker som os, og Den Nåderige har intet sendt ned. I lyver bare.”',
+16:'De sagde: “Vor Herre ved, at vi i sandhed er sendt til jer,',17:'og vores opgave er kun den klare overbringelse.”',18:'De sagde: “Vi ser jer som et dårligt varsel. Hvis I ikke holder op, vil vi stene jer, og en smertefuld straf fra os vil ramme jer.”',
+19:'De sagde: “Jeres varsel er med jer selv. Er det, fordi I bliver påmindet? Nej, I er et folk, der går over grænsen.”',20:'Og fra byens yderste ende kom en mand løbende. Han sagde: “Mit folk, følg sendebudene!',21:'Følg dem, der ikke beder jer om løn, og som er rettledte.',
+22:'Og hvorfor skulle jeg ikke tilbede Ham, der skabte mig – og til Ham vil I blive bragt tilbage?',23:'Skulle jeg tage guder ved siden af Ham? Hvis Den Nåderige vil mig noget ondt, kan deres forbøn intet hjælpe mig, og de kan ikke redde mig.”',
+24:'så ville jeg i sandhed være i åbenlys vildfarelse.',
+25:'Jeg tror på jeres Herre – så hør mig!”',
+26:'Der blev sagt: “Gå ind i Paradiset.” Han sagde: “Gid mit folk vidste',
+27:'at min Herre har tilgivet mig og gjort mig til en af de ærede.”',
+28:'Og efter ham sendte Vi ingen hær ned fra himlen mod hans folk, og det var ikke nødvendigt for Os.',
+29:'Det var kun ét eneste råb – og straks var de slukket.',
+30:'Ve over tjenerne! Der kom intet sendebud til dem, uden at de gjorde nar af ham.',
+31:'Har de ikke set, hvor mange slægter Vi har tilintetgjort før dem – at de ikke vender tilbage til dem?',
+32:'Og alle som én vil de blive bragt frem for Os.',
+33:'Et tegn for dem er den døde jord: Vi giver den liv og frembringer korn af den, som de spiser af.',
+34:'Og Vi har lagt haver med palmer og vinstokke i den og ladet kilder springe frem i den,',
+35:'så de kan spise af dens frugt – og det er ikke deres hænder, der har frembragt den. Vil de da ikke være taknemmelige?',
+36:'Ophøjet er Han, der skabte alle par: af det, jorden lader gro, af dem selv og af det, de ikke kender.',
+37:'Og et tegn for dem er natten: Vi trækker dagen ud af den, og så er de i mørke.',
+38:'Og solen løber mod sit bestemte sted. Det er Den Almægtiges, Den Alvidendes fastsættelse.',
+39:'Og månen har Vi fastsat faser for, indtil den igen bliver som en gammel, krum palmestilk.',
+40:'Det tilkommer ikke solen at indhente månen, og natten kommer ikke dagen i forkøbet. Hver svæver i sin bane.',
+41:'Og et tegn for dem er, at Vi bar deres slægt i det fuldt lastede skib.',
+42:'Og Vi har skabt noget lignende til dem, som de rider på.',
+43:'Hvis Vi ville, kunne Vi drukne dem – så ville ingen høre deres råb, og de ville ikke blive reddet,',
+44:'medmindre det er som en barmhjertighed fra Os og en nydelse for en tid.',
+45:'Og når der bliver sagt til dem: “Vær på vagt over for det, der er foran jer, og det, der er bag jer, så I må få barmhjertighed” …',
+46:'Og der kommer intet tegn til dem af deres Herres tegn, uden at de vender sig bort fra det.',
+47:'Og når der bliver sagt til dem: “Giv af det, Allah har forsørget jer med,” siger de, der ikke tror, til de troende: “Skal vi give mad til en, som Allah selv kunne give mad, hvis Han ville? I er kun i åbenlys vildfarelse.”',
+48:'Og de siger: “Hvornår kommer dette løfte, hvis I taler sandt?”',
+49:'De venter kun på ét eneste råb, der griber dem, mens de skændes.',
+50:'Så kan de hverken efterlade et sidste ord eller vende hjem til deres familier.',
+51:'Og der blæses i Basunen – og straks skynder de sig fra gravene mod deres Herre.',
+52:'De siger: “Ve os! Hvem har rejst os fra vores hvilested?” “Dette er, hvad Den Nåderige lovede, og sendebudene talte sandt.”',
+53:'Det er kun ét eneste råb – og straks er de alle bragt frem for Os.',
+54:'Denne dag bliver ingen sjæl uretfærdigt behandlet det mindste, og I bliver kun gengældt for det, I gjorde.',
+55:'Paradisets folk er den dag optaget af glæde,',
+56:'de og deres ægtefæller, i skygge, lænet på ophøjede lejer.',
+57:'Der har de frugt, og de har alt, hvad de beder om.',
+58:'“Fred” – et ord fra en barmhjertig Herre.',
+59:'“Og træd til side i dag, I forbrydere!',
+60:'Pålagde Jeg jer ikke, Adams børn, at I ikke skulle tilbede Satan – han er jeres åbenlyse fjende –',
+61:'og at I skulle tilbede Mig? Dette er en lige vej.',
+62:'Han har allerede ført en stor mængde af jer vild. Brugte I da ikke jeres forstand?',
+63:'Dette er Helvede, som I blev lovet.',
+64:'Brænd i det i dag for jeres vantro.”',
+65:'Den dag forsegler Vi deres munde, og deres hænder taler til Os, og deres fødder vidner om det, de gjorde.',
+66:'Og hvis Vi ville, kunne Vi have slettet deres øjne, og de ville styrte mod vejen – men hvordan skulle de kunne se?',
+67:'Og hvis Vi ville, kunne Vi have forvandlet dem på stedet, så de hverken kunne gå frem eller vende tilbage.',
+68:'Og den, Vi giver et langt liv, vender Vi om i skabelsen. Forstår de da ikke?',
+69:'Vi har ikke lært ham digtning, og det sømmer sig ikke for ham. Det er kun en påmindelse og en klar Quran,',
+70:'for at han kan advare den, der er levende, og for at Ordet kan blive sandt over de vantro.',
+71:'Ser de ikke, at Vi af det, Vore hænder har gjort, har skabt kvæg til dem, og at de ejer det?',
+72:'Og Vi har gjort det føjeligt for dem, så nogle af dem rider de på, og af nogle spiser de.',
+73:'Og de har andre fordele og drikke af dem. Vil de da ikke være taknemmelige?',
+74:'Men de har taget guder ved siden af Allah i håb om at få hjælp.',
+75:'De kan ikke hjælpe dem – tværtimod står de selv klar som en hær for dem.',
+76:'Lad ikke deres tale bedrøve dig. Vi ved, hvad de skjuler, og hvad de viser.',
+77:'Ser mennesket ikke, at Vi har skabt det af en dråbe – og straks er det en åbenlys modstander?',
+78:'Og han præger Os et eksempel og glemmer sin egen skabelse. Han siger: “Hvem kan give knoglerne liv, når de er smuldret?”',
+79:'Sig: “Han giver dem liv, som skabte dem første gang, og Han kender til al skabelse.',
+80:'Han, der har gjort ild til jer af det grønne træ – og se, I tænder op med det.”',
+81:'Er Han, der skabte himlene og jorden, ikke i stand til at skabe deres lige? Jo! Han er Skaberen, Den Alvidende.',
+82:'Hans befaling, når Han vil noget, er blot, at Han siger til det: “Vær!” – og det er.',
+83:'Så ophøjet er Han, i hvis hånd herredømmet over alting er, og til Ham vil I blive bragt tilbage.'};
+// hele suraens forløb (āyāt 1–83). Afsnit med q = gennemgået i serien; resten vises som det, der venter.
+const S=[
+ {a:1,b:4,t:'Ed ved den vise Quran',p:0,q:[['أَيِ: الْمُحْكَمُ الَّذِي لَا يَأْتِيهِ الْبَاطِلُ مِنْ بَيْنِ يَدَيْهِ وَلَا مِنْ خَلْفِهِ','Det vil sige: det fuldkomne, som falskhed ikke kan nå forfra eller bagfra.','Ibn Kathīr om āyah 2'],['أَيْ: عَلَىٰ مَنْهَجٍ وَدِينٍ قَوِيمٍ، وَشَرْعٍ مُسْتَقِيمٍ','Det vil sige: på en ret metode og en ret religion og en lige sharīʿah.','Ibn Kathīr om āyah 4']]},
+ {a:5,b:6,t:'Et folk i ghaflah',p:0,q:[['يَعْنِي بِهِمُ: الْعَرَبَ ... وَذِكْرُهُمْ وَحْدَهُمْ لَا يَنْفِي مَنْ عَدَاهُمْ','Hermed menes araberne … men at de nævnes alene, udelukker ikke andre.','Ibn Kathīr om āyah 6'],['وَيُقَالُ لِلْمُعْرِضِ عَنِ الشَّيْءِ إِنَّهُ غَافِلٌ عَنْهُ','Om den, der vender sig bort fra noget, siger man, at han er uopmærksom over for det.','al-Qurṭubī om āyah 6']]},
+ {a:7,b:10,t:'Lænker og mure',p:0,img:1,q:[['وَالْمُقْمَحُ: الَّذِي رَفَعَ رَأْسَهُ وَغَضَّ بَصَرَهُ','Al-muqmaḥ er den, der har løftet hovedet og sænket blikket.','al-Baghawī om āyah 8'],['وَهَذَا فِيمَنْ سَبَقَ فِي عِلْمِ اللَّهِ أَنَّهُ يَمُوتُ عَلَىٰ كُفْرِهِ','Dette gælder den, som Allah på forhånd vidste ville dø i sin kufr.','al-Qurṭubī om āyah 7']]},
+ {a:11,b:12,t:'Hvem gavner advarslen?',p:0,q:[['أَيْ: حَيْثُ لَا يَرَاهُ أَحَدٌ إِلَّا اللَّهُ تَبَارَكَ وَتَعَالَىٰ، يَعْلَمُ أَنَّ اللَّهَ مُطَّلِعٌ عَلَيْهِ','“I det skjulte”: hvor ingen ser ham undtagen Allah – og han ved, at Allah ser ham.','Ibn Kathīr om āyah 11'],['يَا بَنِي سَلِمَةَ، دِيَارَكُمْ تُكْتَبْ آثَارُكُمْ','O Banu Salimah, bliv i jeres hjem – jeres fodspor bliver skrevet.','Ṣaḥīḥ Muslim 665']]},
+ {a:13,b:14,t:'Sendebudene kommer',p:1,q:[['أَيْ: قَوَّيْنَاهُمَا وَشَدَدْنَا أَزْرَهُمَا بِرَسُولٍ ثَالِثٍ','Det vil sige: Vi styrkede de to og gav dem ryg med et tredje sendebud.','Ibn Kathīr om āyah 14'],['أَنَّ أَهْلَ أَنْطَاكِيَةَ آمَنُوا بِرُسُلِ الْمَسِيحِ إِلَيْهِمْ، وَكَانُوا أَوَّلَ مَدِينَةٍ آمَنَتْ بِالْمَسِيحِ','Mange sagde Antiokia. Ibn Kathīr er uenig: Antiokias folk troede på Messias’ sendebud – de var den første by, der troede på ham.','Ibn Kathīr, efter āyah 29']]},
+ {a:15,b:17,t:'“Mennesker som os”',p:1,q:[['فَكَيْفَ أُوحِيَ إِلَيْكُمْ وَأَنْتُمْ بَشَرٌ وَنَحْنُ بَشَرٌ، فَلِمَ لَا أُوحِيَ إِلَيْنَا مِثْلَكُمْ؟','Hvordan kan der være åbenbaret til jer, når I er mennesker og vi er mennesker? Hvorfor så ikke til os?','Ibn Kathīr om āyah 15'],['إِنَّمَا عَلَيْنَا أَنْ نُبَلِّغَكُمْ مَا أُرْسِلْنَا بِهِ إِلَيْكُمْ، فَإِذَا أَطَعْتُمْ كَانَتْ لَكُمُ السَّعَادَةُ فِي الدُّنْيَا وَالْآخِرَةِ','Vores opgave er kun at bringe jer det, vi er sendt med. Hvis I adlyder, har I lykken i dette liv og det næste.','Ibn Kathīr om āyah 17']]},
+ {a:18,b:19,t:'Trusler og svar',p:1,q:[['حُبِسَ عَنْهُمُ الْمَطَرُ ثَلَاثَ سِنِينَ فَقَالُوا: هَذَا بِشُؤْمِكُمْ','Regnen blev holdt tilbage i tre år, og de sagde: “Det er på grund af jeres ulykke.”','al-Qurṭubī fra Muqātil, om āyah 18'],['﴿طَائِرُكُمْ مَعَكُمْ﴾ أَيْ: مَرْدُودٌ عَلَيْكُمْ','“Jeres varsel er med jer” – det vil sige: det falder tilbage på jer selv.','Ibn Kathīr om āyah 19']]},
+ {a:20,b:21,t:'Manden, der kom løbende',p:1,q:[['اسْمُ صَاحِبِ يس حَبِيبٌ النَّجَّارُ، فَقَتَلَهُ قَوْمُهُ','Ifølge beretningerne hed manden Ḥabīb al-Najjār, og hans folk dræbte ham.','Ibn Kathīr om āyah 20'],['أَيْ: لَوْ كَانُوا مُتَّهَمِينَ لَطَلَبُوا مِنْكُمُ الْمَالَ','“Som ikke beder jer om løn”: hvis de havde skjulte motiver, ville de have bedt jer om penge.','al-Qurṭubī om āyah 21']]},
+ {a:22,b:23,t:'Hvorfor ikke tilbede Skaberen?',p:1,q:[['وَمَا يَمْنَعُنِي مِنْ إِخْلَاصِ الْعِبَادَةِ لِلَّذِي خَلَقَنِي وَحْدَهُ لَا شَرِيكَ لَهُ','Og hvad forhindrer mig i at vie al tilbedelse til Ham, der skabte mig, alene og uden partner?','Ibn Kathīr om āyah 22'],['وَهَذِهِ الْأَصْنَامُ لَا تَمْلِكُ دَفْعَ ذَلِكَ وَلَا مَنْعَهُ، وَلَا يُنْقِذُونَنِي مِمَّا أَنَا فِيهِ','Disse afguder kan hverken afværge eller forhindre det, og de kan ikke redde mig fra det, jeg står i.','Ibn Kathīr om āyah 23']]},
+ {a:24,b:27,t:'Manden bekender sin tro'},{a:28,b:32,t:'Byens endeligt'},{a:33,b:40,t:'Jorden, natten, solen og månen'},
+ {a:41,b:50,t:'Skibene – og deres svar'},{a:51,b:54,t:'Basunen'},{a:55,b:67,t:'Paradisets folk og de skyldige'},{a:68,b:70,t:'Ikke en digter'},{a:71,b:83,t:'Han, der giver liv'}];
+// mushaf-sider (Madīnah-mushaf s. 440–445) – suraens egne sider 1–6
+const PAGES=[[1,12],[13,27],[28,40],[41,54],[55,70],[71,83]];
+const PARTS=[{name:'Del 1',sub:'Side 1, āyāt 1–12',big:'يس'},{name:'Del 2',sub:'Byens folk, āyāt 13–23',big:'أَصْحَابُ الْقَرْيَةِ'}];
+
+
+const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=id=>document.getElementById(id);
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+let part=-1,steps=[],i=0,showQ=false,tool=3;const HL={};
+const wrap=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w" data-w="${id}-${j}">${w}</span>`).join(' ');
+const key=()=>part+'-'+i;
+let room=null,applying=false,focusN=0,lastKey='',vis=[];
+function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
+let rec=0,pz=null,pzT=0;
+function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz})}catch(e){}};
+const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
+function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
+const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p}];
+
+function secHTML(k){
+  const x=S[k],ids=rng(x.a,x.b);
+  let h=`<p class="head"><span>Āyāt ${x.a}–${x.b}</span>${x.t}</p><div class="rows">`+
+    ids.map((n,r)=>`<div class="da" data-n="${n}" style="--r:${r}">${wrap(DA[n],'d'+n)}</div><div class="no" data-n="${n}" style="--r:${r}" title="Fokus på āyah ${n}"><span class="ro"><span>${n}</span></span></div><div class="ar" data-n="${n}" style="--r:${r}">${wrap(AY[n],'a'+n)}</div>`).join('')+'</div>';
+  if(showQ){
+    const rows=x.q.map((q,j)=>`<div class="da">${wrap(q[1],'qd'+j)}</div><div class="no"></div><div class="ar">${wrap(q[0],'qa'+j)}</div><div class="who">${q[2]}</div>`).join('');
+    const img=x.img?`<img src="collar.jpg" alt="Skulptur: jernring om halsen og en stang under hagen, så hovedet tvinges op">`:'';
+    h+=`<div class="lrd"><h2>De lærde</h2><div class="${img?'lrd-img':''}">${img}<div class="rows">${rows}</div></div></div>`;
+  }
+  return h;
+}
+function fit(top){
+  const el=$('in'),max=el.clientHeight;
+  let f=top?Math.min(window.innerWidth*0.036,top):Math.min(window.innerWidth*0.024,44);
+  const set=()=>el.querySelectorAll('.rows').forEach(r=>r.style.fontSize=f+'px');
+  set();
+  while(f>13&&el.scrollHeight>max+2){f-=1;set()}
+}
+// de fem rukūʿ i mushaffen
+const ACTS=[[1,12,'Budskabet og budbringeren'],[13,32,'Byens folk'],[33,50,'Tegnene i skabelsen'],[51,67,'Basunen og de to boliger'],[68,83,'Beviset for opstandelsen']];
+const PX=a=>(a-1)/82*100;
+function initPath(){
+  const nav=$('path');if(nav.dataset.ok)return;nav.dataset.ok=1;
+  nav.innerHTML=`<div class="acts">${ACTS.map(t=>`<div class="act" style="left:${PX(t[0])}%;width:calc(${PX(t[1])-PX(t[0])}% - 6px)">${t[2]}</div>`).join('')}</div>
+  <div class="thread"><b class="past"></b><span class="seg"></span>${PAGES.slice(1).map(g=>`<i class="pg" style="left:${PX(g[0]-.5)}%" title="Side ${PAGES.indexOf(g)+1}"></i>`).join('')}${S.map(x=>`<i class="star" style="left:${PX(x.a)}%"></i>`).join('')}<span class="light"></span></div><div class="tags"></div>`;
+}
+function path(){
+  initPath();
+  const st=steps[i],nav=$('path');
+  const k=st.kind==='sec'?st.k:(st.kind==='title'?S.findIndex(x=>x.p===st.p)-.5:S.map(x=>x.p).lastIndexOf(st.p)+.5);
+  const cur=Number.isInteger(k)?S[k]:null;
+  const pos=cur?PX((cur.a+cur.b)/2):(st.kind==='title'?PX(S[Math.ceil(k)].a):PX(S[Math.floor(k)].b));
+  nav.querySelector('.past').style.width=pos+'%';
+  const seg=nav.querySelector('.seg');
+  if(cur){seg.style.opacity=1;seg.style.left=PX(cur.a)+'%';seg.style.width=Math.max(.6,PX(cur.b)-PX(cur.a))+'%'}else seg.style.opacity=0;
+  nav.querySelector('.light').style.left=pos+'%';
+  nav.querySelectorAll('.star').forEach((el,j)=>{el.classList.toggle('done',j<k);el.classList.toggle('cur',j===k)});
+  const ay=cur?cur.a:(st.kind==='title'?S[Math.ceil(k)].a:S[Math.floor(k)].b);
+  nav.querySelectorAll('.act').forEach((el,j)=>el.classList.toggle('on',ay>=ACTS[j][0]&&ay<=ACTS[j][1]));
+  const pv=Math.ceil(k)-1,nx=Math.floor(k)+1;
+  const tag=(j,cls,lead)=>S[j]?`<div class="tag ${cls}"><small>${lead}, āyāt ${S[j].a}–${S[j].b}</small>${S[j].t}</div>`:'<div class="tag"></div>';
+  const tags=nav.querySelector('.tags');
+  tags.innerHTML=`<div class="grp">${tag(pv,'pv','Før')}${cur?tag(k,'cur','Nu'):'<div class="tag cur"><small>&nbsp;</small>&nbsp;</div>'}${tag(nx,'nx',S[nx]&&S[nx].q?'Næste':'Senere')}</div>`;
+  const g=tags.firstElementChild,W=tags.clientWidth,c=g.children[1];
+  const center=c.offsetLeft+c.offsetWidth/2;
+  const left=Math.max(0,Math.min(W-g.offsetWidth,pos/100*W-center));
+  g.style.left=left+'px';
+}
+function recView(){
+  const el=$('in');el.className='';void el.offsetWidth;el.classList.add('rec');
+  el.innerHTML=`<p class="head"><span>Recitation</span>Āyah ${rec} af 83</p><div class="rows"><div class="da" data-n="${rec}">${wrap(DA[rec],'d'+rec)}</div><div class="no"><span class="ro"><span>${rec}</span></span></div><div class="ar" data-n="${rec}">${wrap(AY[rec],'a'+rec)}</div></div>`;
+  fit(54);initPath();const nav=$('path');nav.classList.remove('off');const pos=PX(rec);
+  nav.querySelector('.past').style.width=pos+'%';const seg=nav.querySelector('.seg');seg.style.opacity=1;seg.style.left=pos+'%';seg.style.width='.6%';
+  nav.querySelector('.light').style.left=pos+'%';
+  nav.querySelectorAll('.star').forEach((x,j)=>{x.classList.toggle('done',S[j].b<rec);x.classList.toggle('cur',S[j].a<=rec&&rec<=S[j].b)});
+  nav.querySelectorAll('.act').forEach((x,j)=>x.classList.toggle('on',rec>=ACTS[j][0]&&rec<=ACTS[j][1]));
+  const tags=nav.querySelector('.tags');tags.innerHTML=`<div class="grp"><div class="tag cur"><small>Recitation</small>Āyah ${rec}</div></div>`;
+  const g=tags.firstElementChild;g.style.left=Math.max(0,Math.min(tags.clientWidth-g.offsetWidth,pos/100*tags.clientWidth-g.offsetWidth/2))+'px';
+}
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function pzTick(){if(!pz)return;const left=pz.end-Date.now();const c=document.querySelector('.pz .clock');if(c)c.textContent=mmss(left);
+  const b=document.querySelector('.pz .bar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,left/pz.dur))})`;
+  const m=document.querySelector('.pz .msg');if(m)m.textContent=left>0?'Vi fortsætter om lidt':'Vi fortsætter';
+  const r=document.querySelector('#rc .clockp');if(r)r.textContent=mmss(left)}
+function pzView(){
+  const el=$('in');el.className='';void el.offsetWidth;el.classList.add('title','pz');$('path').classList.add('off');
+  el.innerHTML=`<p class="ar">سُورَةُ يس</p><p class="clock"></p><div class="bar"><i></i></div><p class="msg"></p>`;pzTick();
+}
+setInterval(pzTick,250);
+function render(){if(pz)pzView();else if(rec)recView();else if(part<0)menu(true);else show()}
+function show(){
+  if(pz||rec){render();emitState();return}
+  const st=steps[i],el=$('in');
+  el.className='';void el.offsetWidth;
+  if(st.kind==='title'){const P=PARTS[st.p];el.classList.add('title');el.innerHTML=`<p class="ar">${P.big}</p><h1>Sūrat Yā-Sīn, ${P.name.toLowerCase()}</h1><p>${P.sub}</p>`}
+  else if(st.kind==='end'){const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];el.classList.add('title');
+    el.innerHTML=`<p class="ar" style="font-size:clamp(44px,5vw,100px)">${st.p?'وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ':'إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ'}</p><h1 style="font-size:clamp(22px,2vw,40px)">${st.p?'Og vores opgave er kun den klare overbringelse.':'Du advarer kun den, der følger Påmindelsen.'}</h1>${nx?`<p>Næste gang: <span class="gold">${nx.t}</span>, āyāt ${nx.a}–${nx.b}</p>`:''}`}
+  else{const same=lastKey===key();el.classList.toggle('still',same);el.innerHTML=secHTML(st.k);paint();applyFocus();applyVis();fit()}
+  lastKey=key();
+  $('path').classList.remove('off');path();emitState();
+}
+function menu(keep){
+  if(!keep&&(pz||rec)){part=-1;render();return}
+  part=-1;$('path').classList.add('off');const el=$('in');el.className='title';
+  emitState();el.innerHTML=`<p class="ar">سُورَةُ يس</p><div class="pick"><button data-p="0">Del 1, āyāt 1–12</button><button data-p="1">Del 2, āyāt 13–23</button></div><p class="help">Rumkode til telefonen: <span class="gold" style="font-size:1.6em;letter-spacing:.06em">${fmtCode(getCode())}</span>${room?"":" (venter på forbindelse)"}</p><p class="help">R: Quran-recitation (pile skifter āyah). P: pause med nedtælling (5 min).</p><p class="help">Mellemrum eller klik: videre. Venstre pil: tilbage. L: vis eller skjul de lærde. E: fremhæv ord (1 rød, 2 markér, C ryd). F: fuld skærm.</p>`;
+}
+function setTool(t){tool=t;document.querySelectorAll('#tools [data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===t))}
+function clearHL(){delete HL[key()];paint();emitHL()}
+function editMode(on){if(part<0||steps[i].kind!=='sec')on=false;document.body.classList.toggle('hl',on)}
+function start(p){part=p;steps=build(p);i=0;showQ=false;try{history.replaceState(null,'','#del-'+(p+1))}catch(e){}show()}
+function go(d){if(part<0)return;const n=Math.max(0,Math.min(steps.length-1,i+d));if(n!==i){i=n;showQ=false;focusN=0;vis=[];editMode(false);show()}}
+document.addEventListener('click',e=>{
+  if(REMOTE)return;
+  const b=e.target.closest('.pick button');if(b){start(+b.dataset.p);return}
+  const tb=e.target.closest('#tools button');if(tb){if(tb.dataset.s)setTool(+tb.dataset.s);else if(tb.dataset.c)clearHL();else editMode(false);return}
+  if(document.body.classList.contains('hl')){const w=e.target.closest('.w');if(w){const m=HL[key()]||(HL[key()]={});m[w.dataset.w]=m[w.dataset.w]===tool?0:tool;paint();emitHL()}return}
+  if(pz)return;
+  if(rec){rec=Math.max(1,Math.min(83,rec+(e.clientX<window.innerWidth*0.2?-1:1)));render();emitState();return}
+  if(part<0)return;
+  const no=e.target.closest('#in .no[data-n]');if(no){const n=+no.dataset.n;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];applyVis();emitState();return}
+  e.clientX<window.innerWidth*0.2?go(-1):go(1);
+});
+document.addEventListener('keydown',e=>{
+  if(REMOTE)return;
+  const k=e.key;
+  if(k==='p'||k==='P'){pz=pz?null:{end:Date.now()+300000,dur:300000};render();emitState();return}
+  if(pz){if(k==='Escape'){pz=null;render();emitState()}return}
+  if(k==='r'||k==='R'){if(rec)rec=0;else{const st=part>=0?steps[i]:null;rec=st&&st.kind==='sec'?S[st.k].a:(part>=0?S.find(x=>x.p===part).a:1)}render();emitState();return}
+  if(rec){if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();rec=Math.min(83,rec+1)}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();rec=Math.max(1,rec-1)}else if(k==='Escape')rec=0;else return;render();emitState();return}
+  if(part<0){if(k==='1')start(0);if(k==='2')start(1);return}
+  if(k==='e'||k==='E'){editMode(!document.body.classList.contains('hl'));return}
+  if(document.body.classList.contains('hl')){if(k==='1')setTool(3);else if(k==='2')setTool(2);else if(k==='c'||k==='C'||k==='Delete')clearHL();else if(k==='Escape')editMode(false);return}
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();go(1)}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(-1)}
+  else if(k==='l'||k==='L'||k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(steps[i].kind==='sec'){showQ=!showQ;show()}}
+  else if(k==='Escape'||k==='m'||k==='M')menu();
+  else if(k==='t'||k==='T')$('path').classList.toggle('off');
+  else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}}
+});
+window.addEventListener('resize',()=>{if(!REMOTE&&(part>=0||rec||pz))render()});
+const okKey=k=>typeof k==='string'&&/^-?\d+-\d+$/.test(k);
+const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Object.entries(m))if(/^(a|d|qa|qd)\d+-\d+$/.test(a)&&[0,1,2,3].includes(v))o[a]=v;return o};
+function applyState(d){if(!d||typeof d!=='object')return;const p=d.part===0||d.part===1?d.part:-1;
+  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));
+  pz=d.pz&&typeof d.pz==='object'&&isFinite(d.pz.end)&&isFinite(d.pz.dur)&&d.pz.dur>0&&d.pz.dur<=7200000?{end:+d.pz.end,dur:+d.pz.dur}:null;
+  if(p<0){part=-1;if(!REMOTE)render()}
+  else{if(part!==p){part=p;steps=build(p)}i=Math.max(0,Math.min(steps.length-1,(d.i|0)));showQ=!!d.showQ;focusN=Math.max(0,Math.min(83,(d.focusN|0)));vis=Array.isArray(d.vis)?d.vis.map(x=>x|0).filter(x=>x>0&&x<=83).slice(0,12):[];if(!REMOTE){editMode(false);render()}}
+  applying=false;if(REMOTE)rRender()}
+/* ---------- forbindelse via Supabase Realtime ---------- */
+const CODEK='yasin-kode';
+function getCode(){try{return localStorage.getItem(CODEK)||''}catch(e){return''}}
+function setCode(c){try{localStorage.setItem(CODEK,c)}catch(e){}}
+if(!REMOTE&&!getCode())setCode(String(Math.floor(100000+Math.random()*900000)));
+const fmtCode=c=>c?c.slice(0,3)+' '+c.slice(3):'';
+async function makeRoom(){
+  const cfg=window.YASIN_CFG,code=getCode();
+  if(!cfg||!window.supabase||/INDSAET/.test(cfg.key)||!/^\d{6}$/.test(code))return null;
+  const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false}});
+  const ch=sb.channel('yasin-'+code,{config:{broadcast:{self:false}}}),H={};
+  for(const t of ['state','hl','hello'])ch.on('broadcast',{event:t},m=>(H[t]||[]).forEach(f=>{try{f(m.payload)}catch(e){}}));
+  const ok=await new Promise(res=>{ch.subscribe(s=>{if(s==='SUBSCRIBED')res(true);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')res(false)})});
+  if(!ok)return null;
+  return{on:(t,f)=>(H[t]=H[t]||[]).push(f),emit:(t,d)=>ch.send({type:'broadcast',event:t,payload:d})};
+}
+/* ---------- fjernbetjening (telefon) ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pick='',hm=false,rKey='';
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';return S[st.k].t}
+function rSub(st){if(st.kind==='sec'){const x=S[st.k];return'Āyāt '+x.a+'–'+x.b}return st.kind==='title'?PARTS[st.p].sub:'Slutnings-āyah og næste gang'}
+function head(title,sub,right,prog){
+  const con=room?'<span class="dot on"></span>Forbundet':'<span class="dot"></span>Ikke forbundet';right=(right||'')+(part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
+  return `<header class="rh"><div class="top"><span>${con}${part>=0&&!pick&&!rec&&!pz?', '+PARTS[part].name:''}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
+}
+function rRender(){
+  const rc=$('rc'),old=rc.querySelector('.rm'),keep=old?old.scrollTop:0;
+  const k=(pz?'pz':rec?'r'+rec:pick?'p'+pick:key())+(hm?'h':'');
+  let h='';
+  if(!getCode()||pick==='code'){
+    rc.innerHTML=`<header class="rh"><div class="top"><span><span class="dot"></span>Ikke forbundet</span>${getCode()?'<button class="lnk" data-r="nopick">Fortryd</button>':''}</div><h1>Forbind til storskærmen</h1><p>Skriv rumkoden, som står på storskærmens startside.</p></header>
+    <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
+    setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
+  if(pz){
+    h=head('Pause','Storskærmen viser nedtællingen')+`<main class="rm"><p class="clockp">${mmss(pz.end-Date.now())}</p><div class="pbar"><i></i></div></main>
+    <footer class="rf three"><button data-r="pz-">−1 min</button><button data-r="pz+">+1 min</button><button class="pri" data-r="pzoff">Afslut pause</button></footer>`;
+  }else if(rec){
+    const nx=rec<83?`<div class="card nxa"><div class="ch"><span>Næste</span><b>${rec+1}</b></div><p class="ar">${AY[rec+1]}</p></div>`:'';
+    h=head('Recitation',`Āyah ${rec} af 83`,'<button class="lnk" data-r="roff">Afslut</button>')+
+    `<main class="rm"><div class="card rec-card"><div class="ch"><span>Vises nu</span><b>${rec}</b></div><p class="ar">${AY[rec]}</p><p class="da">${esc(DA[rec])}</p></div>${nx}</main>
+    <footer class="rf"><button data-r="rprev" ${rec>1?'':'disabled'}>Forrige</button><button class="pri" data-r="rnext" ${rec<83?'':'disabled'}>Næste āyah</button></footer>`;
+  }else if(pick==='rec'){
+    const cur=part>=0&&steps[i].kind==='sec'?S[steps[i].k].a:(part>=0?S.find(x=>x.p===part).a:0);
+    h=head('Hvor starter recitationen?','Tryk på en āyah. Derefter går du én āyah frem ad gangen.','<button class="lnk" data-r="nopick">Fortryd</button>')+
+    `<main class="rm">${PAGES.map((g,j)=>`<section class="side"><h2>Side ${j+1}, āyāt ${g[0]}–${g[1]}</h2><div class="nums">${rng(g[0],g[1]).map(n=>`<button data-rs="${n}" aria-pressed="${n===cur}">${n}</button>`).join('')}</div></section>`).join('')}</main>`;
+  }else if(pick==='pz'){
+    h=head('Hvor lang en pause?','Du kan forlænge eller stoppe den undervejs.','<button class="lnk" data-r="nopick">Fortryd</button>')+
+    `<main class="rm"><div class="mins">${[1,2,3,5,10,15].map(m=>`<button data-pm="${m}">${m}<small>min</small></button>`).join('')}</div></main>`;
+  }else if(part<0){
+    h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
+    `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
+    <div class="chips"><button class="chip" data-r="pickrec">Quran-recitation</button><button class="chip" data-r="pickpz">Pause</button></div></main>`;
+  }else{
+    const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
+    const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
+    h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,'<button class="lnk" data-r="menu">Oversigt</button>',prog);
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${showQ}">De lærde</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button>`:''}<button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button></div>`;
+    if(sec){
+      const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
+      const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
+      if(hm)m+=`<div class="seg">${[3,2].map(t=>`<button data-r="t${t}" aria-pressed="${tool===t}">${t===3?'Rød':'Markér'}</button>`).join('')}<button data-r="clr">Ryd alt</button></div><p class="tip">Tryk på et ord for at fremhæve det på storskærmen.</p>`;
+      else m+=`<p class="tip">${vis.length?'Kun de valgte āyāt står tydeligt på storskærmen.':'Tryk på en āyah for at sætte fokus på den. De andre bliver dæmpet.'}</p>`;
+      m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div role="button" tabindex="0" class="card" data-v="${n}" aria-pressed="${vis.includes(n)}"><div class="ch"><span>${vis.includes(n)?'I fokus':''}</span><b>${n}</b></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(DA[n],'d'+n)}</p></div>`).join('')+`</div>`;
+      if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
+      if(showQ)m+=x.q.map((q,j)=>`<div class="card q"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(q[1],'qd'+j)}</p><span class="who">${esc(q[2])}</span></div>`).join('');
+    }else m+=`<p class="tip">Storskærmen viser ${st.kind==='title'?'titlen på '+PARTS[st.p].name.toLowerCase():'afslutningen'}.</p>`;
+    m+=`<div class="nextc">Næste<b>${nx?esc(nx.kind==='sec'?S[nx.k].t+', āyāt '+S[nx.k].a+'–'+S[nx.k].b:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase()}</b></div>`;
+    h+=`<main class="rm${hm?' hlm':''}">${m}</main><footer class="rf"><button data-r="prev" ${i>0?'':'disabled'}>Tilbage</button><button class="pri" data-r="next" ${nx?'':'disabled'}>Næste</button></footer>`;
+  }
+  rc.innerHTML=h;
+  const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
+  rTick();
+}
+function rTick(){if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
+if(REMOTE)setInterval(rTick,500);
+function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz})}catch(e){}rRender()}
+function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;showQ=false;focusN=0;vis=[];hm=false;buzz();rSend()}
+$('rc').addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(hm&&w&&part>=0){const M=HL[key()]||(HL[key()]={});M[w.dataset.w]=M[w.dataset.w]===tool?0:tool;emitHL();rRender();return}
+  const v=e.target.closest('[data-v]');if(v&&!hm){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
+  const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));pz=null;buzz();rSend();return}
+  const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
+  const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
+  if(r==='pickrec'||r==='pickpz'){pick=r==='pickrec'?'rec':'pz';rRender();return}
+  if(r==='nopick'){pick='';rRender();return}
+  if(r==='pickcode'){pick='code';rRender();return}
+  if(r==='setcode'){const v=($('code').value||'').replace(/\D/g,'');if(v.length!==6){$('codemsg').textContent='Koden har 6 cifre.';return}setCode(v);location.reload();return}
+  if(r==='rnext'){rec=Math.min(83,rec+1);buzz();rSend();return}
+  if(r==='rprev'){rec=Math.max(1,rec-1);buzz();rSend();return}
+  if(r==='roff'){rec=0;rSend();return}
+  if(r==='pzoff'){pz=null;rSend();return}
+  if(r==='pz+'||r==='pz-'){const d=r==='pz+'?60000:-60000;const end=Math.max(Date.now()+5000,pz.end+d);pz={end,dur:Math.max(pz.dur,end-Date.now())};rSend();return}
+  if(r==='p0'||r==='p1'){part=+r[1];steps=build(part);i=0;showQ=false;focusN=0;vis=[];hm=false;rSend()}
+  else if(r==='next')rStep(1);
+  else if(r==='prev')rStep(-1);
+  else if(r==='q'){showQ=!showQ;rSend()}
+  else if(r==='hm'){hm=!hm;rRender()}
+  else if(r==='menu'){part=-1;hm=false;rSend()}
+  else if(r==='all'){vis=[];rSend()}
+  else if(r==='clr'){delete HL[key()];emitHL();rRender()}
+  else if(r[0]==='t'){tool=+r[1];rRender()}
+});
+$('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code'){const b=document.querySelector('[data-r=setcode]');if(b)b.click();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-v]')){e.preventDefault();e.target.click()}});
+/* hold telefonens skærm tændt mens fjernbetjeningen er åben */
+let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
+if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
+if(REMOTE){document.body.classList.add('remote');rRender()}
+else{const h=location.hash;if(h==='#del-1')start(0);else if(h==='#del-2')start(1);else menu()}
+(async()=>{try{
+  room=await makeRoom();if(!room){if(REMOTE)rRender();return}
+  room.on('state',d=>applyState(d&&d.data!==undefined?d.data:d));
+  room.on('hl',d=>{d=d&&d.data!==undefined?d.data:d;if(!d||!okKey(d.key))return;HL[d.key]=cleanMap(d.map);if(REMOTE)rRender();else paint()});
+  room.on('hello',()=>{if(!REMOTE){emitState();for(const k of Object.keys(HL))try{room.emit('hl',{key:k,map:HL[k]})}catch(e){}}});
+  if(REMOTE){rRender();room.emit('hello',{})}else{emitState();if(part<0&&!rec&&!pz)menu(true)}
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
