@@ -13,9 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="supabase.js"></script>
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: værdig og stille – siden støtter taleren og konkurrerer ikke med ham.
    IDEA: en åben mushaf-side på en grøn, mønstret bogbind-flade – samme verden som seriens grøn/guld-slides.
@@ -34,7 +33,7 @@ box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 10px var(--paper),inset 0 0 0
 #page::before,#page::after{content:"";position:absolute;width:30px;height:30px;top:6px;background:var(--gold);
 clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%)}
 #page::before{left:6px}#page::after{right:6px}
-#in{position:absolute;inset:34px 4vw 28px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:in .45s ease-out both}
+#in{position:absolute;inset:clamp(48px,6.2vh,72px) 4vw 28px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:in .45s ease-out both}
 @keyframes in{from{opacity:0}to{opacity:1}}
 .head{margin:0;text-align:center;color:var(--bind);font-size:clamp(16px,1.15vw,24px)}
 .head span{display:block;color:var(--gold);font-size:.8em}
@@ -182,6 +181,28 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .codein{width:100%;min-height:72px;border-radius:16px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:500 34px/1 Alegreya,serif;text-align:center;letter-spacing:.12em}
 .codein:focus{outline:2px solid var(--goldl);outline-offset:2px}
 .rf .pri:active,.big button:active,.card:active,.chip:active{transform:scale(.98)}
+#blk{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;z-index:20}
+body.blk #blk{opacity:1}
+body.nocur,body.nocur *{cursor:none!important}
+#fs{position:fixed;right:1.2vw;bottom:1.2vh;z-index:6;font:14px Alegreya,serif;color:var(--cream);background:rgba(0,0,0,.35);border:1px solid rgba(226,199,126,.4);border-radius:999px;padding:6px 14px;cursor:pointer;transition:opacity .4s}
+body.nocur #fs,body.isfs #fs,.remote #fs{opacity:0;pointer-events:none}
+#rc .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;overflow:visible}
+#rc .chip{min-height:46px;padding:0 6px;font-size:14px;border-radius:12px}
+#rc .card{background:rgba(255,255,255,.06);color:var(--cream);border-color:rgba(239,230,207,.12)}
+#rc .card[aria-pressed=true]{border-color:var(--goldl);background:rgba(226,199,126,.12)}
+#rc .card .ch{color:rgba(239,230,207,.55)}#rc .card .ch b{color:var(--goldl)}
+#rc .card.q{background:rgba(0,0,0,.25)}#rc .card .who{color:rgba(239,230,207,.6)}
+#rc .w.s3{color:#ff9a8a}#rc .w.s2{background:rgba(214,170,60,.45)}
+#rc .hlm .card .w{border-bottom-color:rgba(226,199,126,.35)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.45);border:1px solid rgba(226,199,126,.4);border-radius:12px;padding:8px 8px 8px 14px;font-size:15px}
+.banner button{min-height:40px;border-radius:10px;border:0;background:var(--gold);color:var(--bind);padding:0 14px}
+.rh .warn{color:#f2b8a8}
+.jump{display:flex;flex-direction:column;gap:8px}
+.jump button{display:flex;gap:12px;align-items:baseline;text-align:left;min-height:56px;border-radius:12px;border:1px solid rgba(226,199,126,.3);background:rgba(0,0,0,.25);padding:10px 14px;font-size:16px}
+.jump button small{opacity:.6;font-size:13px;min-width:4.6em}
+.jump button[aria-current=true]{border-color:var(--goldl);background:rgba(226,199,126,.14)}
+.jump h2{margin:8px 0 0;font-size:14px;font-weight:500;opacity:.75}
+.lnk.armed{color:#f2b8a8!important}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -191,6 +212,8 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 <section id="rc" aria-label="Fjernbetjening"></section>
 <main id="page"><div class="cart ar" aria-hidden="true">سُورَةُ يس</div><div id="in"></div></main>
 <nav id="path" aria-label="Hvor vi er i suraen"></nav>
+<div id="blk" aria-hidden="true"></div>
+<button id="fs" type="button">Fuld skærm (F)</button>
 <script>
 {
 const AY={1:'يس',2:'وَالْقُرْآنِ الْحَكِيمِ',3:'إِنَّكَ لَمِنَ الْمُرْسَلِينَ',4:'عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ',5:'تَنزِيلَ الْعَزِيزِ الرَّحِيمِ',6:'لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ',
@@ -271,12 +294,12 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 25:'Jeg tror på jeres Herre – så hør mig!”',
 26:'Der blev sagt: “Gå ind i Paradiset.” Han sagde: “Gid mit folk vidste',
 27:'at min Herre har tilgivet mig og gjort mig til en af de ærede.”',
-28:'Og efter ham sendte Vi ingen hær ned fra himlen mod hans folk, og det var ikke nødvendigt for Os.',
+28:'Og efter ham sendte Vi ingen hær ned fra himlen mod hans folk, og Vi skulle heller ikke sende nogen ned.',
 29:'Det var kun ét eneste råb – og straks var de slukket.',
-30:'Ve over tjenerne! Der kom intet sendebud til dem, uden at de gjorde nar af ham.',
+30:'Ak, hvilken fortrydelse for tjenerne! Der kom intet sendebud til dem, uden at de gjorde nar af ham.',
 31:'Har de ikke set, hvor mange slægter Vi har tilintetgjort før dem – at de ikke vender tilbage til dem?',
 32:'Og alle som én vil de blive bragt frem for Os.',
-33:'Et tegn for dem er den døde jord: Vi giver den liv og frembringer korn af den, som de spiser af.',
+33:'Et tegn for dem er den døde jord: Vi gav den liv og frembragte korn af den, som de spiser af.',
 34:'Og Vi har lagt haver med palmer og vinstokke i den og ladet kilder springe frem i den,',
 35:'så de kan spise af dens frugt – og det er ikke deres hænder, der har frembragt den. Vil de da ikke være taknemmelige?',
 36:'Ophøjet er Han, der skabte alle par: af det, jorden lader gro, af dem selv og af det, de ikke kender.',
@@ -286,7 +309,7 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 40:'Det tilkommer ikke solen at indhente månen, og natten kommer ikke dagen i forkøbet. Hver svæver i sin bane.',
 41:'Og et tegn for dem er, at Vi bar deres slægt i det fuldt lastede skib.',
 42:'Og Vi har skabt noget lignende til dem, som de rider på.',
-43:'Hvis Vi ville, kunne Vi drukne dem – så ville ingen høre deres råb, og de ville ikke blive reddet,',
+43:'Hvis Vi ville, kunne Vi drukne dem – så ville ingen komme dem til undsætning, og de ville ikke blive reddet,',
 44:'medmindre det er som en barmhjertighed fra Os og en nydelse for en tid.',
 45:'Og når der bliver sagt til dem: “Vær på vagt over for det, der er foran jer, og det, der er bag jer, så I må få barmhjertighed” …',
 46:'Og der kommer intet tegn til dem af deres Herres tegn, uden at de vender sig bort fra det.',
@@ -295,19 +318,19 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 49:'De venter kun på ét eneste råb, der griber dem, mens de skændes.',
 50:'Så kan de hverken efterlade et sidste ord eller vende hjem til deres familier.',
 51:'Og der blæses i Basunen – og straks skynder de sig fra gravene mod deres Herre.',
-52:'De siger: “Ve os! Hvem har rejst os fra vores hvilested?” “Dette er, hvad Den Nåderige lovede, og sendebudene talte sandt.”',
+52:'De siger: “Ve os! Hvem har rejst os fra vores sovested?” “Dette er, hvad Den Nåderige lovede, og sendebudene talte sandt.”',
 53:'Det er kun ét eneste råb – og straks er de alle bragt frem for Os.',
 54:'Denne dag bliver ingen sjæl uretfærdigt behandlet det mindste, og I bliver kun gengældt for det, I gjorde.',
 55:'Paradisets folk er den dag optaget af glæde,',
 56:'de og deres ægtefæller, i skygge, lænet på ophøjede lejer.',
 57:'Der har de frugt, og de har alt, hvad de beder om.',
 58:'“Fred” – et ord fra en barmhjertig Herre.',
-59:'“Og træd til side i dag, I forbrydere!',
+59:'“Og skil jer ud i dag, I forbrydere!',
 60:'Pålagde Jeg jer ikke, Adams børn, at I ikke skulle tilbede Satan – han er jeres åbenlyse fjende –',
 61:'og at I skulle tilbede Mig? Dette er en lige vej.',
 62:'Han har allerede ført en stor mængde af jer vild. Brugte I da ikke jeres forstand?',
 63:'Dette er Helvede, som I blev lovet.',
-64:'Brænd i det i dag for jeres vantro.”',
+64:'Brænd i det i dag, fordi I var vantro.”',
 65:'Den dag forsegler Vi deres munde, og deres hænder taler til Os, og deres fødder vidner om det, de gjorde.',
 66:'Og hvis Vi ville, kunne Vi have slettet deres øjne, og de ville styrte mod vejen – men hvordan skulle de kunne se?',
 67:'Og hvis Vi ville, kunne Vi have forvandlet dem på stedet, så de hverken kunne gå frem eller vende tilbage.',
@@ -318,7 +341,7 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 72:'Og Vi har gjort det føjeligt for dem, så nogle af dem rider de på, og af nogle spiser de.',
 73:'Og de har andre fordele og drikke af dem. Vil de da ikke være taknemmelige?',
 74:'Men de har taget guder ved siden af Allah i håb om at få hjælp.',
-75:'De kan ikke hjælpe dem – tværtimod står de selv klar som en hær for dem.',
+75:'De kan ikke hjælpe dem, mens de selv står som en hær, der er stillet op for dem.',
 76:'Lad ikke deres tale bedrøve dig. Vi ved, hvad de skjuler, og hvad de viser.',
 77:'Ser mennesket ikke, at Vi har skabt det af en dråbe – og straks er det en åbenlys modstander?',
 78:'Og han præger Os et eksempel og glemmer sin egen skabelse. Han siger: “Hvem kan give knoglerne liv, når de er smuldret?”',
@@ -353,9 +376,10 @@ const wrap=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w" da
 const key=()=>part+'-'+i;
 let room=null,applying=false,focusN=0,lastKey='',vis=[];
 function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
-let rec=0,pz=null,pzT=0;
+let rec=0,pz=null,pzT=0,blk=false;
+const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
-const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz})}catch(e){}};
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
 function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p}];
@@ -465,6 +489,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(REMOTE)return;
   const k=e.key;
+  if(k==='b'||k==='B'||k==='.'){blk=!blk;setBlk();emitState();return}
   if(k==='p'||k==='P'){pz=pz?null:{end:Date.now()+300000,dur:300000};render();emitState();return}
   if(pz){if(k==='Escape'){pz=null;render();emitState()}return}
   if(k==='r'||k==='R'){if(rec)rec=0;else{const st=part>=0?steps[i]:null;rec=st&&st.kind==='sec'?S[st.k].a:(part>=0?S.find(x=>x.p===part).a:1)}render();emitState();return}
@@ -483,7 +508,7 @@ window.addEventListener('resize',()=>{if(!REMOTE&&(part>=0||rec||pz))render()});
 const okKey=k=>typeof k==='string'&&/^-?\d+-\d+$/.test(k);
 const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Object.entries(m))if(/^(a|d|qa|qd)\d+-\d+$/.test(a)&&[0,1,2,3].includes(v))o[a]=v;return o};
 function applyState(d){if(!d||typeof d!=='object')return;const p=d.part===0||d.part===1?d.part:-1;
-  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));
+  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));blk=!!d.blk;setBlk();
   pz=d.pz&&typeof d.pz==='object'&&isFinite(d.pz.end)&&isFinite(d.pz.dur)&&d.pz.dur>0&&d.pz.dur<=7200000?{end:+d.pz.end,dur:+d.pz.dur}:null;
   if(p<0){part=-1;if(!REMOTE)render()}
   else{if(part!==p){part=p;steps=build(p)}i=Math.max(0,Math.min(steps.length-1,(d.i|0)));showQ=!!d.showQ;focusN=Math.max(0,Math.min(83,(d.focusN|0)));vis=Array.isArray(d.vis)?d.vis.map(x=>x|0).filter(x=>x>0&&x<=83).slice(0,12):[];if(!REMOTE){editMode(false);render()}}
@@ -494,25 +519,30 @@ function getCode(){try{return localStorage.getItem(CODEK)||''}catch(e){return''}
 function setCode(c){try{localStorage.setItem(CODEK,c)}catch(e){}}
 if(!REMOTE&&!getCode())setCode(String(Math.floor(100000+Math.random()*900000)));
 const fmtCode=c=>c?c.slice(0,3)+' '+c.slice(3):'';
+let lastBeat=0;
 async function makeRoom(){
   const cfg=window.YASIN_CFG,code=getCode();
   if(!cfg||!window.supabase||/INDSAET/.test(cfg.key)||!/^\d{6}$/.test(code))return null;
   const sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false}});
   const ch=sb.channel('yasin-'+code,{config:{broadcast:{self:false}}}),H={};
   for(const t of ['state','hl','hello'])ch.on('broadcast',{event:t},m=>(H[t]||[]).forEach(f=>{try{f(m.payload)}catch(e){}}));
-  const ok=await new Promise(res=>{ch.subscribe(s=>{if(s==='SUBSCRIBED')res(true);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')res(false)})});
-  if(!ok)return null;
-  return{on:(t,f)=>(H[t]=H[t]||[]).push(f),emit:(t,d)=>ch.send({type:'broadcast',event:t,payload:d})};
+  ch.on('broadcast',{event:'beat'},()=>{lastBeat=Date.now()});
+  const R={live:false,on:(t,f)=>(H[t]=H[t]||[]).push(f),emit:(t,d)=>ch.send({type:'broadcast',event:t,payload:d})};
+  const ok=await new Promise(res=>{ch.subscribe(s=>{const was=R.live;R.live=s==='SUBSCRIBED';if(R.live&&!was&&R.onUp)R.onUp();if(s==='SUBSCRIBED')res(true);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')res(false)})});
+  if(!ok){try{sb.removeChannel(ch)}catch(e){}return null}
+  return R;
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let pick='',hm=false,rKey='';
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+let pick='',hm=false,rKey='',menuArm=0,armT=0;
+const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';return S[st.k].t}
 function rSub(st){if(st.kind==='sec'){const x=S[st.k];return'Āyāt '+x.a+'–'+x.b}return st.kind==='title'?PARTS[st.p].sub:'Slutnings-āyah og næste gang'}
+function conTxt(){if(!room||!room.live)return'<span class="dot"></span><span class="warn">Forbinder …</span>';return Date.now()-lastBeat<20000?'<span class="dot on"></span>Storskærmen er forbundet':'<span class="dot"></span><span class="warn">Storskærmen svarer ikke</span>'}
+function rStatus(){const e=document.getElementById('rcon');if(e)e.innerHTML=conTxt()}
 function head(title,sub,right,prog){
-  const con=room?'<span class="dot on"></span>Forbundet':'<span class="dot"></span>Ikke forbundet';right=(right||'')+(part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
-  return `<header class="rh"><div class="top"><span>${con}${part>=0&&!pick&&!rec&&!pz?', '+PARTS[part].name:''}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
+  const con=`<span id="rcon">${conTxt()}</span>`;right=(right||'')+(part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
+  return `<header class="rh"><div class="top"><span>${con}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
 }
 function rRender(){
   const rc=$('rc'),old=rc.querySelector('.rm'),keep=old?old.scrollTop:0;
@@ -535,18 +565,22 @@ function rRender(){
     const cur=part>=0&&steps[i].kind==='sec'?S[steps[i].k].a:(part>=0?S.find(x=>x.p===part).a:0);
     h=head('Hvor starter recitationen?','Tryk på en āyah. Derefter går du én āyah frem ad gangen.','<button class="lnk" data-r="nopick">Fortryd</button>')+
     `<main class="rm">${PAGES.map((g,j)=>`<section class="side"><h2>Side ${j+1}, āyāt ${g[0]}–${g[1]}</h2><div class="nums">${rng(g[0],g[1]).map(n=>`<button data-rs="${n}" aria-pressed="${n===cur}">${n}</button>`).join('')}</div></section>`).join('')}</main>`;
+  }else if(pick==='jump'&&part>=0){
+    h=head('Gå til','Tryk på det, storskærmen skal vise nu.','<button class="lnk" data-r="nopick">Fortryd</button>')+
+    `<main class="rm"><div class="jump">${steps.map((st,j)=>`<button data-j="${j}" aria-current="${j===i}"><small>${st.kind==='sec'?'Āyāt '+S[st.k].a+'–'+S[st.k].b:st.kind==='title'?'Titel':'Slut'}</small>${esc(rTitle(st))}</button>`).join('')}
+    <h2>Skift del</h2>${PARTS.map((P,j)=>j===part?'':`<button data-r="p${j}"><small>${P.name}</small>${esc(P.sub)}</button>`).join('')}</div></main>`;
   }else if(pick==='pz'){
     h=head('Hvor lang en pause?','Du kan forlænge eller stoppe den undervejs.','<button class="lnk" data-r="nopick">Fortryd</button>')+
     `<main class="rm"><div class="mins">${[1,2,3,5,10,15].map(m=>`<button data-pm="${m}">${m}<small>min</small></button>`).join('')}</div></main>`;
   }else if(part<0){
     h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
     `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
-    <div class="chips"><button class="chip" data-r="pickrec">Quran-recitation</button><button class="chip" data-r="pickpz">Pause</button></div></main>`;
+    <div class="chips"><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div></main>`;
   }else{
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
-    h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,'<button class="lnk" data-r="menu">Oversigt</button>',prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${showQ}">De lærde</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button>`:''}<button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button></div>`;
+    h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${showQ}">De lærde</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
@@ -559,21 +593,25 @@ function rRender(){
     m+=`<div class="nextc">Næste<b>${nx?esc(nx.kind==='sec'?S[nx.k].t+', āyāt '+S[nx.k].a+'–'+S[nx.k].b:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase()}</b></div>`;
     h+=`<main class="rm${hm?' hlm':''}">${m}</main><footer class="rf"><button data-r="prev" ${i>0?'':'disabled'}>Tilbage</button><button class="pri" data-r="next" ${nx?'':'disabled'}>Næste</button></footer>`;
   }
+  if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen er sort</span><button data-r="blk">Vis igen</button></div>');
   rc.innerHTML=h;
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
   rTick();
 }
 function rTick(){if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
 if(REMOTE)setInterval(rTick,500);
-function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz})}catch(e){}rRender()}
+function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk})}catch(e){}rRender()}
 function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;showQ=false;focusN=0;vis=[];hm=false;buzz();rSend()}
 $('rc').addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(hm&&w&&part>=0){const M=HL[key()]||(HL[key()]={});M[w.dataset.w]=M[w.dataset.w]===tool?0:tool;emitHL();rRender();return}
   const v=e.target.closest('[data-v]');if(v&&!hm){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
+  const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));showQ=false;focusN=0;vis=[];hm=false;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
+  if(r==='jump'){pick='jump';rRender();return}
+  if(r==='blk'){blk=!blk;rSend();return}
   if(r==='pickrec'||r==='pickpz'){pick=r==='pickrec'?'rec':'pz';rRender();return}
   if(r==='nopick'){pick='';rRender();return}
   if(r==='pickcode'){pick='code';rRender();return}
@@ -588,7 +626,7 @@ $('rc').addEventListener('click',e=>{
   else if(r==='prev')rStep(-1);
   else if(r==='q'){showQ=!showQ;rSend()}
   else if(r==='hm'){hm=!hm;rRender()}
-  else if(r==='menu'){part=-1;hm=false;rSend()}
+  else if(r==='menu'){if(!menuArm){menuArm=1;rRender();clearTimeout(armT);armT=setTimeout(()=>{menuArm=0;rRender()},3000);return}menuArm=0;part=-1;hm=false;rSend()}
   else if(r==='all'){vis=[];rSend()}
   else if(r==='clr'){delete HL[key()];emitHL();rRender()}
   else if(r[0]==='t'){tool=+r[1];rRender()}
@@ -597,15 +635,33 @@ $('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')
 /* hold telefonens skærm tændt mens fjernbetjeningen er åben */
 let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
 if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
+const SAVEK='yasin-tilstand';
+function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,vis,rec,pz,blk,HL}))}catch(e){}}
 if(REMOTE){document.body.classList.add('remote');rRender()}
-else{const h=location.hash;if(h==='#del-1')start(0);else if(h==='#del-2')start(1);else menu()}
-(async()=>{try{
-  room=await makeRoom();if(!room){if(REMOTE)rRender();return}
+else{
+  let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}
+  const h=location.hash;
+  if(h==='#del-1')start(0);else if(h==='#del-2')start(1);
+  else if(sv&&Date.now()-sv.t<12*3600e3){if(sv.HL&&typeof sv.HL==='object')for(const [k,m] of Object.entries(sv.HL))if(okKey(k))HL[k]=cleanMap(m);applyState(sv)}
+  else menu();
+  setInterval(saveState,1000);window.addEventListener('pagehide',saveState);
+  let ct=0;const wake=()=>{document.body.classList.remove('nocur');clearTimeout(ct);ct=setTimeout(()=>document.body.classList.add('nocur'),2500)};
+  document.addEventListener('mousemove',wake);wake();
+  const fsOn=()=>document.body.classList.toggle('isfs',!!document.fullscreenElement);document.addEventListener('fullscreenchange',fsOn);
+  $('fs').addEventListener('click',e=>{e.stopPropagation();try{document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}});
+}
+async function connect(){try{
+  const r=await makeRoom();if(!r){setTimeout(connect,4000);if(REMOTE)rStatus();return}
+  room=r;room.onUp=()=>{if(REMOTE)room.emit('hello',{});else emitState();rStatus()};
   room.on('state',d=>applyState(d&&d.data!==undefined?d.data:d));
   room.on('hl',d=>{d=d&&d.data!==undefined?d.data:d;if(!d||!okKey(d.key))return;HL[d.key]=cleanMap(d.map);if(REMOTE)rRender();else paint()});
   room.on('hello',()=>{if(!REMOTE){emitState();for(const k of Object.keys(HL))try{room.emit('hl',{key:k,map:HL[k]})}catch(e){}}});
   if(REMOTE){rRender();room.emit('hello',{})}else{emitState();if(part<0&&!rec&&!pz)menu(true)}
-}catch(e){}})();
+}catch(e){setTimeout(connect,4000)}}
+connect();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!REMOTE)setInterval(()=>{if(room&&room.live)try{room.emit('beat',{})}catch(e){}},7000);
+if(REMOTE){setInterval(rStatus,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room)try{room.emit('hello',{})}catch(e){}})}
 }
 </script>
 </body>
