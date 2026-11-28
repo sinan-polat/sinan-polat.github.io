@@ -223,7 +223,7 @@ body.wfon #in>*{opacity:.07;filter:blur(1.5px)}
 ::view-transition-group(head){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 @keyframes vtOut{to{opacity:0;transform:translateY(-16px)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(20px)}}
-.vt #in,.vt .rows>div,.vt .lrd{animation:none!important}
+#in.nointro,#in.nointro .rows>div,#in.nointro .lrd{animation:none!important}
 /* surah-navnet tegnes op */
 .title svg.draw{width:min(72vw,1150px);height:auto;overflow:visible;margin:-2vh 0 -1vh}
 .draw text{font-family:Amiri,serif;direction:rtl;fill:var(--bind);stroke:var(--gold);stroke-width:0;stroke-linejoin:round}
@@ -498,12 +498,12 @@ function show(){
   const k=key();
   if(document.startViewTransition&&!REMOTE&&!RM&&lastKey&&lastKey!==k&&!lastKey.startsWith('-')){
     document.documentElement.classList.add('vt');
-    try{const t=document.startViewTransition(()=>showNow());t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.documentElement.classList.remove('vt'))}catch(e){document.documentElement.classList.remove('vt');showNow()}
+    try{const t=document.startViewTransition(()=>showNow(true));t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.documentElement.classList.remove('vt'))}catch(e){document.documentElement.classList.remove('vt');showNow()}
   }else showNow();
 }
-function showNow(){
+function showNow(vt){
   const st=steps[i],el=$('in');
-  el.className='';void el.offsetWidth;
+  el.className=vt?'nointro':'';void el.offsetWidth;
   if(st.kind==='title'){const P=PARTS[st.p];el.classList.add('title');const first=!drawn.has(st.p);drawn.add(st.p);const fz=[...P.big].length>8?150:240;el.innerHTML=`<svg class="draw${first?' go':''}" viewBox="0 0 1200 380" role="img" aria-label="${P.big}"><text x="600" y="${fz>200?265:240}" text-anchor="middle" font-size="${fz}">${P.big}</text></svg><h1>Sūrat Yā-Sīn, ${P.name.toLowerCase()}</h1><p>${P.sub}</p>`}
   else if(st.kind==='end'){const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];el.classList.add('title');
     el.innerHTML=`<p class="ar" style="font-size:clamp(44px,5vw,100px)">${st.p?'وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ':'إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ'}</p><h1 style="font-size:clamp(22px,2vw,40px)">${st.p?'Og vores opgave er kun den klare overbringelse.':'Du advarer kun den, der følger Påmindelsen.'}</h1>${nx?`<p>Næste gang: <span class="gold">${nx.t}</span>, āyāt ${nx.a}–${nx.b}</p>`:''}`}
