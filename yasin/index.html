@@ -33,7 +33,7 @@ box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 10px var(--paper),inset 0 0 0
 #page::before,#page::after{content:"";position:absolute;width:30px;height:30px;top:6px;background:var(--gold);
 clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%)}
 #page::before{left:6px}#page::after{right:6px}
-#in{position:absolute;inset:clamp(48px,6.2vh,72px) 4vw 28px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:in .45s ease-out both}
+#in{position:absolute;inset:clamp(48px,6.2vh,72px) 4vw 28px;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:in .45s ease-out backwards}
 @keyframes in{from{opacity:0}to{opacity:1}}
 .head{margin:0;text-align:center;color:var(--bind);font-size:clamp(16px,1.15vw,24px)}
 .head span{display:block;color:var(--gold);font-size:.8em}
@@ -72,7 +72,7 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .pz .bar{width:min(36vw,640px);height:2px;background:rgba(180,138,44,.22);border-radius:2px;overflow:hidden}
 .pz .bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transition:transform .3s linear}
 .pz .msg{margin:0;color:var(--soft);font-size:clamp(16px,1.3vw,26px)}
-.lrd{animation:lift .5s ease-out both}
+.lrd{animation:lift .5s ease-out backwards}
 @keyframes lift{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .cart{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--gold);border-radius:999px;padding:.05em 1.6em .15em;font:400 clamp(18px,1.4vw,28px)/1.5 Amiri,serif;color:var(--bind);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(180,138,44,.5);z-index:2}
 .lrd{background:var(--paper2);border-radius:2px;padding:.8em 1.2em .4em}
@@ -211,7 +211,7 @@ body.nocur #net,.remote #net{opacity:0}
 #wf .box{text-align:center;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 body.wfon #wf .box{opacity:1;transform:none}
 #in>*{transition:opacity .45s,filter .45s}
-body.wfon #in>*{opacity:.07;filter:blur(1.5px)}
+body.wfon #in>*{opacity:.05;filter:blur(1.5px)}
 #wf .wd{font:400 clamp(110px,13vw,260px)/1.6 "Scheherazade New",Amiri,serif;color:var(--bind);direction:rtl;margin:0}
 #wf .wm{margin:0;font:400 clamp(28px,2.6vw,52px)/1.3 Alegreya,serif;color:var(--ink)}
 #wf .rule{width:90px;height:2px;background:var(--gold);margin:1.4vh auto 2vh}
@@ -226,6 +226,7 @@ body.wfon #in>*{opacity:.07;filter:blur(1.5px)}
 @keyframes vtIn{from{opacity:0;transform:translateY(20px)}}
 #in.nointro,#in.nointro .rows>div,#in.nointro .lrd{animation:none!important}
 /* surah-navnet tegnes op */
+.title svg.endd{width:min(80vw,1400px)}
 .title svg.draw{width:min(72vw,1150px);height:auto;overflow:visible;margin:-2vh 0 -1vh}
 .draw text{font-family:Amiri,serif;direction:rtl;fill:var(--bind);stroke:var(--gold);stroke-width:0;stroke-linejoin:round}
 .draw.go text{fill:rgba(22,56,43,0);stroke-width:2.4;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 2.8s cubic-bezier(.5,0,.3,1) forwards,fillin 1.3s 2.4s ease forwards}
@@ -275,6 +276,58 @@ body.wson #ws{display:block}
 #ws .dots i.on{background:var(--goldl);transform:scale(1.3)}
 #ws.last .when,#ws.last .left{color:#ff9a8a;opacity:1}
 @media(prefers-reduced-motion:reduce){#ws .ros{animation:none}#ws .draw.go text{animation:none;fill:var(--goldl);stroke-width:0}#ws .sl,#ws .ay span{transition:none}}
+/* --- v8: større venteskærm --- */
+#ws .stage{inset:5vh 6vw 21vh}
+#ws .kick{font-size:clamp(20px,1.6vw,32px)}
+#ws .big{font-size:clamp(40px,3.9vw,80px)}
+#ws .sub{font-size:clamp(22px,1.8vw,36px)}
+#ws .ay{font-size:clamp(52px,5.4vw,112px);max-width:86vw}
+#ws .tr{font-size:clamp(28px,2.45vw,50px);max-width:78vw;opacity:.92}
+#ws .src{font-size:clamp(17px,1.25vw,25px)}
+#ws .recap div{font-size:clamp(26px,2.2vw,44px)}
+#ws .mini .lb{font-size:clamp(15px,1.1vw,21px)}
+#ws .when{font-size:clamp(30px,2.6vw,54px)}
+#ws .left{font-size:clamp(20px,1.6vw,32px);opacity:.8}
+#ws svg.draw{width:min(66vw,1100px)}
+#ws .draw.done text,#ws .draw.go text{animation:draw 3.2s cubic-bezier(.5,0,.3,1) forwards,fillgold 1.4s 2.8s ease forwards,glow 4s 4.2s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 0 rgba(255,220,150,0))}to{filter:drop-shadow(0 0 16px rgba(255,220,150,.45))}}
+#ws.last::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(170,30,20,.35),rgba(90,10,8,.55));animation:pulse 2.4s ease-in-out infinite alternate;pointer-events:none}
+#ws.last .foot{z-index:2}
+#ws.last .when{font-size:clamp(40px,3.6vw,74px)}
+/* --- tydelig CTA i pausens sidste minut --- */
+body.pzlast #page{background:#f6ded8;box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 10px #f6ded8,inset 0 0 0 11px #a3271a,inset 0 0 0 15px #f6ded8,inset 0 0 0 16px #a3271a;transition:background .8s}
+body.pzlast{background-color:#3a0f0c}
+.pz.last .msg{font-size:clamp(30px,2.8vw,58px);color:#8f1f14;font-weight:500;animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.72}to{opacity:1}}
+/* --- ord i fokus tegnes --- */
+#wf svg.draw{width:min(80vw,1500px);height:auto;overflow:visible}
+/* --- ur --- */
+#clk{position:fixed;top:1.1vh;right:1.6vw;z-index:7;font:500 clamp(22px,2vw,40px) Alegreya,serif;color:var(--cream);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s,color .4s;background:rgba(0,0,0,.28);border-radius:999px;padding:2px 14px}
+body.clkon #clk{opacity:.9}
+#clk.over{color:#ffb3a6}
+#clk small{font-size:.65em;opacity:.7;margin-left:.4em}
+.remote #clk{display:none}
+.rh .tm{color:var(--goldl);font-variant-numeric:tabular-nums;margin-left:10px}
+.rh .tm.over{color:#ff9a8a}
+.bigclock{margin:5vh 0 1vh;text-align:center;font-size:76px;line-height:1;font-variant-numeric:tabular-nums;color:var(--cream)}
+.bigclock.run{color:var(--goldl)}.bigclock.over{color:#ff9a8a}
+/* --- søg i Quran --- */
+.sbox{width:100%;min-height:54px;border-radius:14px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:400 18px Alegreya,serif;padding:0 14px}
+.sbox:focus{outline:2px solid var(--goldl);outline-offset:2px}
+.res{display:flex;flex-direction:column;gap:8px}
+.res button{display:block;text-align:left;border-radius:12px;border:1px solid rgba(226,199,126,.25);background:rgba(255,255,255,.05);padding:10px 12px;font-size:15px;line-height:1.4}
+.res button b{display:block;font-weight:500;color:var(--goldl);font-size:13px;margin-bottom:2px}
+.res mark{background:rgba(214,170,60,.4);color:inherit;border-radius:3px}
+.qcard .ar{font-size:27px!important}
+.qsrc{font-size:12px;opacity:.6;margin:0}
+.qv .head span{color:var(--gold)}
+.qv .tlab{display:block;font-size:.5em;color:var(--soft);margin-top:.5em;font-style:normal}
+.lrdq{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.lrdq button{min-height:38px;border-radius:10px;border:1px solid var(--goldl);background:none;color:var(--goldl);padding:0 14px;font-size:14px}
+.lrdq button[aria-pressed=true]{background:var(--goldl);color:var(--bind)}
+.card.q.on{border-color:var(--goldl)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 button{min-height:44px;border-radius:12px;border:1px solid rgba(226,199,126,.4);background:rgba(0,0,0,.25);font-size:15px}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -286,6 +339,7 @@ body.wson #ws{display:block}
 <nav id="path" aria-label="Hvor vi er i suraen"></nav>
 <div id="wf" aria-live="polite"><div class="box"></div></div>
 <section id="ws" aria-live="polite"></section>
+<div id="clk" aria-hidden="true"></div>
 <div id="blk" aria-hidden="true"></div>
 <button id="fs" type="button">Fuld skærm (F)</button>
 <div id="net" aria-live="polite"></div>
@@ -446,17 +500,19 @@ const PARTS=[{name:'Del 1',sub:'Side 1, āyāt 1–12',big:'يس'},{name:'Del 2'
 const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=id=>document.getElementById(id);
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-let part=-1,steps=[],i=0,showQ=false,tool=3;const HL={};
+let part=-1,steps=[],i=0,showQ=false,qs=[],tool=3,qv=null,tm={run:false,el:0,show:false,goal:0},tmT0=0;const HL={};
 const wrap=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w" data-w="${id}-${j}">${w}</span>`).join(' ');
 const key=()=>part+'-'+i;
 let room=null,applying=false,focusN=0,lastKey='',vis=[];
 function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
 let rec=0,pz=null,pzT=0,blk=false,wf=null,ws=null;const drawn=new Set();
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
-function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk;if(on)b.innerHTML=`<p class="wd">${esc(wf.w)}</p>${wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:''}`;document.body.classList.toggle('wfon',on)}
+let wfKey='';
+function drawSVG(t,w,h,fs,cls){return `<svg class="draw go ${cls||''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}"><text x="${w/2}" y="${Math.round(h*0.68)}" text-anchor="middle" font-size="${fs}">${esc(t)}</text></svg>`}
+function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
-const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf,ws})}catch(e){}};
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
 function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p}];
@@ -466,7 +522,7 @@ function secHTML(k){
   let h=`<p class="head"><span>Āyāt ${x.a}–${x.b}</span>${x.t}</p><div class="rows">`+
     ids.map((n,r)=>`<div class="da" data-n="${n}" style="--r:${r}">${wrap(DA[n],'d'+n)}</div><div class="no" data-n="${n}" style="--r:${r}" title="Fokus på āyah ${n}"><span class="ro"><span>${n}</span></span></div><div class="ar" data-n="${n}" style="--r:${r}">${wrap(AY[n],'a'+n)}</div>`).join('')+'</div>';
   if(showQ){
-    const rows=x.q.map((q,j)=>`<div class="da">${wrap(q[1],'qd'+j)}</div><div class="no"></div><div class="ar">${wrap(q[0],'qa'+j)}</div><div class="who">${q[2]}</div>`).join('');
+    const rows=x.q.map((q,j)=>[q,j]).filter(o=>qs.includes(o[1])).map(([q,j])=>`<div class="da">${wrap(q[1],'qd'+j)}</div><div class="no"></div><div class="ar">${wrap(q[0],'qa'+j)}</div><div class="who">${q[2]}</div>`).join('');
     const img=x.img?`<img src="collar.jpg" alt="Skulptur: jernring om halsen og en stang under hagen, så hovedet tvinges op">`:'';
     h+=`<div class="lrd"><h2>De lærde</h2><div class="${img?'lrd-img':''}">${img}<div class="rows">${rows}</div></div></div>`;
   }
@@ -523,14 +579,34 @@ function recView(){
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 function pzTick(){if(!pz)return;const left=pz.end-Date.now();const c=document.querySelector('.pz .clock');if(c)c.textContent=mmss(left);
   const b=document.querySelector('.pz .bar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,left/pz.dur))})`;
-  const last=left<=60000;const z=document.querySelector('.pz');if(z)z.classList.toggle('last',last);
-  const m=document.querySelector('.pz .msg');if(m)m.textContent=left<=0?'Vi starter nu':last?'Find venligst jeres pladser, vi starter om lidt':'Vi fortsætter om lidt';
+  const last=left<=60000;const z=document.querySelector('.pz');if(z)z.classList.toggle('last',last);if(!REMOTE)document.body.classList.toggle('pzlast',!!z&&last);
+  const m=document.querySelector('.pz .msg');if(m)m.textContent=left<=0?'Vi starter nu':last?'Tag venligst plads, så vi kan starte til tiden':'Vi fortsætter om lidt';
   const r=document.querySelector('#rc .clockp');if(r){r.textContent=mmss(left);r.classList.toggle('last',last)}}
 function pzView(){
   const el=$('in');el.className='';void el.offsetWidth;el.classList.add('title','pz');$('path').classList.add('off');
   el.innerHTML=`<p class="ar">سُورَةُ يس</p><p class="clock"></p><div class="bar"><i></i></div><p class="msg"></p>`;pzTick();
 }
 setInterval(pzTick,250);
+/* ---------- ur ---------- */
+const tmEl=()=>tm.run?Date.now()-tmT0:tm.el;
+const tmOut=()=>({run:tm.run,el:tmEl(),show:tm.show,goal:tm.goal});
+const hms=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+function applyTm(){if(REMOTE)return;const c=$('clk');if(!c)return;const on=tm.show&&(tm.run||tm.el>0);document.body.classList.toggle('clkon',on);if(on){const e=tmEl();c.innerHTML=hms(e)+(tm.goal?`<small>/ ${tm.goal} min</small>`:'');c.classList.toggle('over',!!tm.goal&&e>tm.goal*60000)}}
+setInterval(()=>{applyTm();if(REMOTE){const t=document.querySelector('.rh .tm');if(t){const e=tmEl();t.textContent=hms(e);t.classList.toggle('over',!!tm.goal&&e>tm.goal*60000)}const b=document.querySelector('.bigclock');if(b){const e=tmEl();b.textContent=hms(e);b.classList.toggle('over',!!tm.goal&&e>tm.goal*60000)}}},500);
+/* ---------- hele Quran ---------- */
+let QD=null,QP=null;
+function loadQ(){if(QD)return Promise.resolve(QD);if(QP)return QP;QP=Promise.all(['meta','ar','no','en'].map(n=>fetch('quran/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([meta,ar,no,en])=>{QD={meta,ar,no,en};return QD}).catch(e=>{QP=null;throw e});return QP}
+const TLAB={no:'Norsk oversættelse: Einar Berg',en:'Engelsk oversættelse: Saheeh International'};
+function qText(s,a,l){if(s===36&&a<=83&&DA[a]&&l!=='en'&&l!=='no2')return{tr:DA[a],lab:'Dansk betydning'};return{tr:QD[l][s-1][a-1],lab:TLAB[l]}}
+function qvView(){
+  const el=$('in');el.className='';void el.offsetWidth;el.classList.add('qv');$('path').classList.add('off');
+  if(!QD){el.innerHTML='<p class="head">Henter āyah …</p>';loadQ().then(()=>{if(qv)qvView()}).catch(()=>{el.innerHTML='<p class="head">Kunne ikke hente Quran-teksten</p>'});return}
+  const m=QD.meta[qv.s-1];if(qv.a>m[2]){qv.a=m[2]}
+  const ar=QD.ar[qv.s-1][qv.a-1],t=qText(qv.s,qv.a,qv.l);
+  el.innerHTML=`<p class="head"><span>Perspektiv</span>Sūrat ${esc(m[1])} <span class="ar" style="display:inline;color:var(--bind);font-size:1.1em">${esc(m[0])}</span>, āyah ${qv.a}</p><div class="rows"><div class="da">${esc(t.tr)}<span class="tlab">${t.lab}</span></div><div class="no"><span class="ro"><span>${qv.a}</span></span></div><div class="ar">${esc(ar)}</div></div>`;
+  fit(52);
+}
+function qStep(d){if(!qv||!QD)return;const n=qv.a+d,m=QD.meta[qv.s-1][2];if(n<1||n>m)return;qv={...qv,a:n};if(REMOTE)rSend();else{render();emitState()}}
 /* ---------- venteskærm ---------- */
 const kl=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
 const ROS='<svg class="ros" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#e2c77e" stroke-width=".35">'+[0,22.5,45,67.5].map(r=>`<rect x="-70" y="-70" width="140" height="140" transform="rotate(${r})"/>`).join('')+'<circle r="47"/><circle r="92"/><circle r="30"/>'+[0,45].map(r=>`<rect x="-33" y="-33" width="66" height="66" transform="rotate(${r})"/>`).join('')+'</svg>';
@@ -540,7 +616,8 @@ function wsSlides(p){
   const P=PARTS[p],prev=p>0?S.filter(x=>x.p===p-1):[],today=S.filter(x=>x.p===p);
   const a0=today[0].a,a1=today[today.length-1].b,pa=prev.length?prev[prev.length-1].b:0;
   const ay=(n,kick)=>`<p class="kick">${kick}</p><p class="ay">${wrapW(AY[n])}</p><p class="tr">${esc(DA[n])}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
-  const sl=[`<svg class="draw" viewBox="0 0 1200 380" role="img" aria-label="يس"><text x="600" y="265" text-anchor="middle" font-size="250">يس</text></svg><p class="big">Velkommen til Sūrat Yā-Sīn</p><p class="sub">${P.name}: ${esc(P.sub)}</p>`];
+  const cal=(t,n)=>`<svg class="draw" viewBox="0 0 1600 360" role="img" aria-label="${t}"><text x="800" y="250" text-anchor="middle" font-size="190">${t}</text></svg><p class="tr" style="font-style:italic">${esc(DA[n])}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
+  const sl=[`<svg class="draw" viewBox="0 0 1200 380" role="img" aria-label="يس"><text x="600" y="265" text-anchor="middle" font-size="250">يس</text></svg><p class="big">Velkommen til Sūrat Yā-Sīn</p><p class="sub">${P.name}: ${esc(P.sub)}</p>`,cal('وَالْقُرْآنِ الْحَكِيمِ',2)];
   if(prev.length){
     sl.push(`<p class="kick">Sidst gennemgik vi</p><div class="recap">${prev.map(x=>`<div><small>Āyāt ${x.a}–${x.b}</small>${esc(x.t)}</div>`).join('')}</div>`);
     const fl=[...new Set([prev[prev.length-1].a,pa])];
@@ -549,6 +626,7 @@ function wsSlides(p){
   const X=n=>(n-1)/82*100;
   sl.push(`<p class="kick">I aften</p><p class="big">${esc(P.sub)}</p><div class="mini"><span class="ln"></span>${pa?`<span class="dn" style="width:${X(pa)}%"></span>`:''}<span class="td" style="left:${X(a0)}%;width:${Math.max(1.2,X(a1)-X(a0))}%"></span><span class="lb" style="left:0">Āyah 1</span><span class="lb" style="left:${X((a0+a1)/2)}%">Āyāt ${a0}–${a1}</span><span class="lb" style="left:100%">83</span></div>`);
   sl.push(ay(a0,'Vi begynder med'));
+  sl.push(cal('سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ',58));
   return sl;
 }
 const wrapW=t=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span style="transition-delay:${(j*.18).toFixed(2)}s">${esc(w)}</span>`).join(' ');
@@ -565,13 +643,13 @@ function wsNext(){const sl=[...document.querySelectorAll('#ws .sl')];if(!sl.leng
 function wsTick(){if(!ws)return;const left=ws.at-Date.now(),box=$('ws');
   const w=box.querySelector('.when'),l=box.querySelector('.left');const last=left<=60000;box.classList.toggle('last',last&&left>0);
   if(w)w.textContent=left>0?'Vi begynder kl. '+kl(ws.at):'Vi begynder nu';
-  if(l){const m=Math.ceil(left/60000);l.textContent=left<=0?'':last?'Find venligst jeres pladser':m>=60?'om '+Math.floor(m/60)+' t '+(m%60)+' min':'om '+m+' min'}
+  if(l){const m=Math.ceil(left/60000);l.textContent=left<=0?'':last?'Tag venligst plads, så vi kan starte til tiden':m>=60?'om '+Math.floor(m/60)+' t '+(m%60)+' min':'om '+m+' min'}
   const r=document.querySelector('#rc .clockp');if(r&&!pz){r.textContent=left>0?mmss(left):'0:00';r.classList.toggle('last',last)}}
 setInterval(()=>{if(ws)wsTick()},1000);
-function render(){wsShow(!!ws);if(ws){wsView();return}if(pz)pzView();else if(rec)recView();else if(part<0)menu(true);else show()}
+function render(){wsShow(!!ws);applyTm();document.body.classList.remove('pzlast');if(ws){wsView();return}if(pz)pzView();else if(rec)recView();else if(qv)qvView();else if(part<0)menu(true);else show()}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(){
-  if(ws||pz||rec){render();emitState();return}
+  if(ws||pz||rec||qv){render();emitState();return}
   const k=key();
   if(document.startViewTransition&&!REMOTE&&!RM&&lastKey&&lastKey!==k&&!lastKey.startsWith('-')){
     document.documentElement.classList.add('vt');
@@ -583,7 +661,7 @@ function showNow(vt){
   el.className=vt?'nointro':'';void el.offsetWidth;
   if(st.kind==='title'){const P=PARTS[st.p];el.classList.add('title');const first=!drawn.has(st.p);drawn.add(st.p);const fz=[...P.big].length>8?150:240;el.innerHTML=`<svg class="draw${first?' go':''}" viewBox="0 0 1200 380" role="img" aria-label="${P.big}"><text x="600" y="${fz>200?265:240}" text-anchor="middle" font-size="${fz}">${P.big}</text></svg><h1>Sūrat Yā-Sīn, ${P.name.toLowerCase()}</h1><p>${P.sub}</p>`}
   else if(st.kind==='end'){const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];el.classList.add('title');
-    el.innerHTML=`<p class="ar" style="font-size:clamp(44px,5vw,100px)">${st.p?'وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ':'إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ'}</p><h1 style="font-size:clamp(22px,2vw,40px)">${st.p?'Og vores opgave er kun den klare overbringelse.':'Du advarer kun den, der følger Påmindelsen.'}</h1>${nx?`<p>Næste gang: <span class="gold">${nx.t}</span>, āyāt ${nx.a}–${nx.b}</p>`:''}`}
+    el.innerHTML=`${drawSVG(st.p?'وَمَا عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ':'إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ',1600,320,st.p?130:140,'endd')}<h1 style="font-size:clamp(22px,2vw,40px)">${st.p?'Og vores opgave er kun den klare overbringelse.':'Du advarer kun den, der følger Påmindelsen.'}</h1>${nx?`<p>Næste gang: <span class="gold">${nx.t}</span>, āyāt ${nx.a}–${nx.b}</p>`:''}`}
   else{const same=lastKey===key();el.classList.toggle('still',same);el.innerHTML=secHTML(st.k);paint();applyFocus();applyVis();fit()}
   lastKey=key();applyWf();
   $('path').classList.remove('off');path();emitState();
@@ -596,8 +674,8 @@ function menu(keep){
 function setTool(t){tool=t;document.querySelectorAll('#tools [data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===t))}
 function clearHL(){delete HL[key()];paint();emitHL()}
 function editMode(on){if(part<0||steps[i].kind!=='sec')on=false;document.body.classList.toggle('hl',on)}
-function start(p){part=p;steps=build(p);i=0;showQ=false;try{history.replaceState(null,'','#del-'+(p+1))}catch(e){}show()}
-function go(d){if(part<0)return;const n=Math.max(0,Math.min(steps.length-1,i+d));if(n!==i){i=n;showQ=false;focusN=0;vis=[];wf=null;applyWf();editMode(false);show()}}
+function start(p){part=p;steps=build(p);i=0;showQ=false;qs=[];try{history.replaceState(null,'','#del-'+(p+1))}catch(e){}show()}
+function go(d){if(part<0)return;const n=Math.max(0,Math.min(steps.length-1,i+d));if(n!==i){i=n;showQ=false;qs=[];focusN=0;vis=[];wf=null;applyWf();editMode(false);show()}}
 document.addEventListener('click',e=>{
   if(REMOTE)return;
   const b=e.target.closest('.pick button');if(b){start(+b.dataset.p);return}
@@ -612,6 +690,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(REMOTE)return;
   const k=e.key;
+  if(qv&&(k==='Escape'||k==='q'||k==='Q')){qv=null;render();emitState();return}
+  if(qv&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();qStep(k==='ArrowRight'?1:-1);return}
   if(wf&&k==='Escape'){wf=null;applyWf();emitState();return}
   if(k==='v'||k==='V'){if(ws)ws=null;else{const d=new Date();d.setHours(19,0,0,0);ws={at:+d,p:part>=0?part:0}}render();emitState();return}
   if(ws){if(k==='Escape'){ws=null;render();emitState()}return}
@@ -625,7 +705,7 @@ document.addEventListener('keydown',e=>{
   if(document.body.classList.contains('hl')){if(k==='c'||k==='C'||k==='Delete')clearHL();else if(k==='Escape')editMode(false);return}
   if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();go(1)}
   else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(-1)}
-  else if(k==='l'||k==='L'||k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(steps[i].kind==='sec'){showQ=!showQ;show()}}
+  else if(k==='l'||k==='L'||k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(steps[i].kind==='sec'){qs=qs.length?[]:S[steps[i].k].q.map((_,j)=>j);showQ=qs.length>0;show()}}
   else if(k==='Escape'||k==='m'||k==='M')menu();
   else if(k==='t'||k==='T')$('path').classList.toggle('off');
   else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(err){}}
@@ -633,16 +713,18 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(!REMOTE&&(part>=0||rec||pz))render()});
 const okKey=k=>typeof k==='string'&&/^-?\d+-\d+$/.test(k);
 const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Object.entries(m))if(/^(a|d|qa|qd)\d+-\d+$/.test(a)&&[0,1,2,3].includes(v))o[a]=v;return o};
-const modeKey=()=>ws?'ws'+ws.p:pz?'pz':rec?'r'+rec:part<0?'menu':key()+'|'+showQ;
+const modeKey=()=>ws?'ws'+ws.p:pz?'pz':rec?'r'+rec:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(',');
 function applyState(d){if(!d||typeof d!=='object')return;const p=d.part===0||d.part===1?d.part:-1;
   const before=modeKey();
   applying=true;rec=Math.max(0,Math.min(83,d.rec|0));
+  qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:d.qv.l==='en'?'en':'no'}:null;
+  if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(d.ws.p===0||d.ws.p===1)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
   wf=d.wf&&typeof d.wf==='object'&&typeof d.wf.w==='string'&&wfClean(d.wf.w)?{w:wfClean(d.wf.w).slice(0,60),m:typeof d.wf.m==='string'?d.wf.m.slice(0,160):''}:null;
   pz=d.pz&&typeof d.pz==='object'&&isFinite(d.pz.end)&&isFinite(d.pz.dur)&&d.pz.dur>0&&d.pz.dur<=7200000?{end:+d.pz.end,dur:+d.pz.dur}:null;
   if(p<0){part=-1}
-  else{if(part!==p){part=p;steps=build(p)}i=Math.max(0,Math.min(steps.length-1,(d.i|0)));showQ=!!d.showQ;focusN=Math.max(0,Math.min(83,(d.focusN|0)));vis=Array.isArray(d.vis)?d.vis.map(x=>x|0).filter(x=>x>0&&x<=83).slice(0,12):[]}
-  if(!REMOTE){if(modeKey()!==before||!$('in').innerHTML){editMode(false);render()}else{applyVis();pzTick();saveState()}}
+  else{if(part!==p){part=p;steps=build(p)}i=Math.max(0,Math.min(steps.length-1,(d.i|0)));qs=Array.isArray(d.qs)?d.qs.map(x=>x|0).filter(x=>x>=0&&x<10).slice(0,10):(d.showQ&&steps[i]&&steps[i].kind==='sec'?S[steps[i].k].q.map((_,j)=>j):[]);showQ=qs.length>0;focusN=Math.max(0,Math.min(83,(d.focusN|0)));vis=Array.isArray(d.vis)?d.vis.map(x=>x|0).filter(x=>x>0&&x<=83).slice(0,12):[]}
+  if(!REMOTE){if(modeKey()!==before||!$('in').innerHTML){editMode(false);render()}else{applyVis();pzTick();applyTm();saveState()}}
   applying=false;applyWf();if(REMOTE)rRender()}
 /* ---------- forbindelse via Supabase Realtime ---------- */
 const CODEK='yasin-kode';
@@ -665,7 +747,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let wsTime='19:00',wsPart=1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';return S[st.k].t}
@@ -674,7 +756,8 @@ function conTxt(){if(!room||!room.live)return'<span class="dot"></span><span cla
 function rStatus(){const e=document.getElementById('rcon');if(e)e.innerHTML=conTxt()}
 function head(title,sub,right,prog){
   const con=`<span id="rcon">${conTxt()}</span>`;right=(right||'')+(part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
-  return `<header class="rh"><div class="top"><span>${con}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
+  const tmh=(tm.run||tm.el>0)?`<span class="tm">${hms(tmEl())}</span>`:'';
+  return `<header class="rh"><div class="top"><span>${con}${tmh}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
 }
 function rRender(){
   const rc=$('rc'),old=rc.querySelector('.rm'),keep=old?old.scrollTop:0;
@@ -685,7 +768,28 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(ws){const P=PARTS[ws.p];
+  if(pick==='clock'){const e=tmEl();
+    h=head('Ur','Tiden kører på telefonen. Du kan vise den diskret på storskærmen.','<button class="lnk" data-r="nopick">Færdig</button>')+
+    `<main class="rm"><p class="bigclock${tm.run?' run':''}${tm.goal&&e>tm.goal*60000?' over':''}">${hms(e)}</p>
+    <div class="seg" style="grid-template-columns:repeat(5,1fr)">${[0,30,45,60,90].map(g=>`<button data-tg="${g}" aria-pressed="${tm.goal===g}">${g?g+' min':'Intet mål'}</button>`).join('')}</div>
+    <div class="row2"><button data-r="tmshow" aria-pressed="${tm.show}" style="${tm.show?'background:var(--gold);color:var(--bind)':''}">${tm.show?'Vises på storskærmen':'Vis på storskærmen'}</button><button data-r="tmreset">Nulstil</button></div></main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="tmgo">${tm.run?'Stop':'Start'}</button></footer>`;
+  }else if(pick==='search'){
+    h=head('Søg i Quran','Skriv fx 2:255, “baqara 255”, et ord eller arabisk.','<button class="lnk" data-r="nopick">Luk</button>')+
+    `<main class="rm"><input id="sq" class="sbox" type="search" enterkeyhint="search" autocomplete="off" placeholder="Søg …" value="${esc(sq)}" aria-label="Søg i Quran"><div class="seg" style="grid-template-columns:1fr 1fr">${['no','en'].map(l=>`<button data-sl="${l}" aria-pressed="${sl===l}">${l==='no'?'Norsk':'Engelsk'}</button>`).join('')}</div><div id="sres" class="res"></div></main>`;
+  }else if(pick==='qprev'&&selQ&&QD){const m=QD.meta[selQ.s-1],t=qText(selQ.s,selQ.a,sl);
+    h=head(`Sūrat ${m[1]}, āyah ${selQ.a}`,`${selQ.s}:${selQ.a}`,'<button class="lnk" data-r="search">Tilbage</button>')+
+    `<main class="rm"><div class="card qcard"><div class="ch"><span>${esc(m[0])}</span><b>${selQ.s}:${selQ.a}</b></div><p class="ar">${esc(QD.ar[selQ.s-1][selQ.a-1])}</p><p class="da">${esc(t.tr)}</p><p class="qsrc">${t.lab}</p></div>
+    <div class="row2"><button data-r="pv-" ${selQ.a>1?'':'disabled'}>Forrige āyah</button><button data-r="pv+" ${selQ.a<m[2]?'':'disabled'}>Næste āyah</button></div></main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="qshow">Vis på storskærmen</button></footer>`;
+  }else if(qv&&!pz&&!ws&&!rec){
+    const m=QD?QD.meta[qv.s-1]:null,t=QD?qText(qv.s,qv.a,qv.l):null;
+    h=head('Vises nu: perspektiv',m?`Sūrat ${m[1]}, āyah ${qv.a} (${qv.s}:${qv.a})`:'','<button class="lnk" data-r="qoff">Luk</button>')+
+    `<main class="rm">${m?`<div class="card qcard"><p class="ar">${esc(QD.ar[qv.s-1][qv.a-1])}</p><p class="da">${esc(t.tr)}</p><p class="qsrc">${t.lab}</p></div>`:'<p class="tip">Henter …</p>'}
+    <div class="row2"><button data-r="search">Søg igen</button><button data-r="qoff">Tilbage til gennemgangen</button></div></main>
+    <footer class="rf"><button data-r="qv-">Forrige āyah</button><button class="pri" data-r="qv+">Næste āyah</button></footer>`;
+    if(!QD)loadQ().then(rRender).catch(()=>{});
+  }else if(ws){const P=PARTS[ws.p];
     h=head('Venteskærm',`Starter kl. ${kl(ws.at)}, ${P.name}`,'<button class="lnk" data-r="wsoff">Afslut</button>')+`<main class="rm"><p class="clockp">${mmss(ws.at-Date.now())}</p><p class="tip" style="text-align:center">Storskærmen viser velkomst, tilbageblik og āyāt på skift.</p></main>
     <footer class="rf three"><button data-r="ws-">−5 min</button><button data-r="ws+">+5 min</button><button class="pri" data-r="wsgo">Start ${P.name.toLowerCase()}</button></footer>`;
   }else if(pick==='ws'){
@@ -720,12 +824,12 @@ function rRender(){
   }else if(part<0){
     h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
     `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
-    <div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div></main>`;
+    <div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div></main>`;
   }else{
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${showQ}">De lærde</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div>`;
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
@@ -734,40 +838,85 @@ function rRender(){
       else m+=`<p class="tip">${vis.length?'Kun de valgte āyāt står tydeligt på storskærmen.':'Tryk på en āyah for at sætte fokus på den. De andre bliver dæmpet.'}</p>`;
       m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div role="button" tabindex="0" class="card" data-v="${n}" aria-pressed="${vis.includes(n)}"><div class="ch"><span>${vis.includes(n)?'I fokus':''}</span><b>${n}</b></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(DA[n],'d'+n)}</p></div>`).join('')+`</div>`;
       if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
-      if(showQ)m+=x.q.map((q,j)=>`<div class="card q"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(q[1],'qd'+j)}</p><span class="who">${esc(q[2])}</span></div>`).join('');
+      if(qp){m+=`<div class="banner" style="background:rgba(0,0,0,.25)"><span>De lærde: vælg, hvad der vises</span></div><div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(q[1],'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${esc(q[2])}</span><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('')}
     }else m+=`<p class="tip">Storskærmen viser ${st.kind==='title'?'titlen på '+PARTS[st.p].name.toLowerCase():'afslutningen'}.</p>`;
     m+=`<div class="nextc">Næste<b>${nx?esc(nx.kind==='sec'?S[nx.k].t+', āyāt '+S[nx.k].a+'–'+S[nx.k].b:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase()}</b></div>`;
     h+=`<main class="rm${hm?' hlm':''}${wm?' wmode':''}">${m}</main><footer class="rf"><button data-r="prev" ${i>0?'':'disabled'}>Tilbage</button><button class="pri" data-r="next" ${nx?'':'disabled'}>Næste</button></footer>`;
   }
   if(wf&&!pick&&!rec&&!pz&&part>=0)h=h.replace(/(<main class="rm[^>]*>)/,`$1<div class="banner"><span>Vises stort: <b class="ar" style="font-size:20px;font-weight:400">${esc(wf.w)}</b></span><button data-r="wfoff">Skjul</button></div>`);
   if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen er sort</span><button data-r="blk">Vis igen</button></div>');
-  const keepIn=['mean','code'].map(id=>{const x=document.getElementById(id);return x?[id,x.value]:null}).filter(Boolean);
+  const keepIn=['mean','code','sq'].map(id=>{const x=document.getElementById(id);return x?[id,x.value]:null}).filter(Boolean);
   rc.innerHTML=h;
   for(const [id,v] of keepIn){const x=document.getElementById(id);if(x&&v)x.value=v}
+  if(pick==='search')runSearch();
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
   rTick();
 }
 function rTick(){if(ws){const r=document.querySelector('#rc .clockp');if(r){const l=ws.at-Date.now();r.textContent=l>0?mmss(l):'0:00';r.classList.toggle('last',l<=60000)}return}if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
 if(REMOTE)setInterval(rTick,500);
-function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf,ws})}catch(e){}rRender()}
-function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;showQ=false;focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
+const AR_RE=/[؀-ۿ]/;
+const stripAr=t=>t.replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const normL=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[‘’'`ʿʾ\-]/g,'');
+let QIDX=null;
+function qIndex(){if(QIDX)return QIDX;QIDX={ar:QD.ar.map(su=>su.map(stripAr)),no:QD.no.map(su=>su.map(normL)),en:QD.en.map(su=>su.map(normL)),names:QD.meta.map(m=>normL(m[1]).replace(/^(al|an|as|ash|at|ad|ar|az)(?=[a-z])/,''))};return QIDX}
+function tokMatch(txt,t){if(txt.includes(t))return true;if(t.length>=6&&txt.includes(t.slice(0,-2)))return true;return false}
+function qSearch(q){
+  q=q.trim();if(!q)return[];const X=qIndex(),out=[];
+  let m=q.match(/^(\d{1,3})\s*[:., ]\s*(\d{1,3})$/);
+  if(m){const s=+m[1],a=+m[2];if(s>=1&&s<=114&&a>=1&&a<=QD.meta[s-1][2])out.push([s,a]);return out}
+  m=q.match(/^(\d{1,3})$/);if(m){const s=+m[1];if(s>=1&&s<=114)for(let a=1;a<=Math.min(QD.meta[s-1][2],20);a++)out.push([s,a]);return out}
+  m=normL(q).match(/^(?:al|an|as|ash|at|ad|ar|az)?\s*([a-z]+)\s*(\d{1,3})?$/);
+  if(m&&!AR_RE.test(q)){const nm=m[1];const hits=X.names.map((n,j)=>[n,j]).filter(([n])=>n.startsWith(nm)||n.replace(/[^a-z]/g,'').startsWith(nm));
+    if(hits.length&&(m[2]||nm.length>=3)){for(const [,j] of hits.slice(0,3)){if(m[2]){const a=+m[2];if(a<=QD.meta[j][2])out.push([j+1,a])}else for(let a=1;a<=Math.min(QD.meta[j][2],5);a++)out.push([j+1,a])}if(out.length)return out}}
+  if(AR_RE.test(q)){const tks=stripAr(q).split(/\s+/).filter(Boolean);
+    X.ar.forEach((su,si)=>su.forEach((t,ai)=>{if(out.length<60&&tks.every(k=>t.includes(k)))out.push([si+1,ai+1])}));return out}
+  let tks=normL(q).split(/\s+/).filter(t=>t.length>1);if(!tks.length)return[];
+  const alt=t=>t==='allah'?['allah','gud','god']:[t];
+  const L=sl==='en'?X.en:X.no;
+  L.forEach((su,si)=>su.forEach((t,ai)=>{if(out.length<60&&tks.every(k=>alt(k).some(a=>tokMatch(t,a))))out.push([si+1,ai+1])}));
+  return out}
+let sT=0;
+function runSearch(){const box=$('sres'),inp=$('sq');if(!box||!inp)return;
+  if(!QD){box.innerHTML='<p class="tip">Henter hele Quran (første gang tager det et øjeblik) …</p>';loadQ().then(runSearch).catch(()=>{box.innerHTML='<p class="tip">Kunne ikke hente Quran-teksten. Tjek internettet.</p>'});return}
+  const q=inp.value;sq=q;const res=qSearch(q);
+  if(!q.trim()){box.innerHTML='<p class="tip">Tip: “36 12”, “baqara 255”, “tålmod”, “إِنَّا لِلَّهِ”.</p>';return}
+  if(!res.length){box.innerHTML='<p class="tip">Ingen resultater. Prøv et andet ord eller en henvisning som 2:153.</p>';return}
+  const tks=AR_RE.test(q)?[]:normL(q).split(/\s+/).filter(t=>t.length>2);
+  box.innerHTML=res.slice(0,40).map(([s,a])=>{let t=esc(qText(s,a,sl).tr);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
+function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}rRender()}
+function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
 $('rc').addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(wm&&w&&part>=0){const t=wfClean(w.textContent);if(t&&/^(a|qa)/.test(w.dataset.w)){selW=t;pick='word';rRender()}return}
   if(hm&&w&&part>=0){const M=HL[key()]||(HL[key()]={});M[w.dataset.w]=M[w.dataset.w]===tool?0:tool;emitHL();rRender();return}
   const v=e.target.closest('[data-v]');if(v&&!hm&&!wm){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
+  const qi=e.target.closest('[data-qi]');if(qi){const j=+qi.dataset.qi;qs=qs.includes(j)?qs.filter(x=>x!==j):[...qs,j].sort();showQ=qs.length>0;rSend();return}
+  const qr=e.target.closest('[data-qr]');if(qr){const [a,b]=qr.dataset.qr.split(':').map(Number);selQ={s:a,a:b};pick='qprev';rRender();return}
+  const slb=e.target.closest('[data-sl]');if(slb){sl=slb.dataset.sl;rRender();return}
+  const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
-  const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));showQ=false;focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
+  const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
+  if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
+  if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:sl};wf=null;rSend();return}
+  if(r==='qoff'){qv=null;rSend();return}
+  if(r==='qv+'||r==='qv-'){qStep(r==='qv+'?1:-1);return}
+  if(r==='pv+'||r==='pv-'){selQ={...selQ,a:selQ.a+(r==='pv+'?1:-1)};rRender();return}
+  if(r==='qall'){qs=S[steps[i].k].q.map((_,j)=>j);showQ=true;rSend();return}
+  if(r==='qnone'){qs=[];showQ=false;rSend();return}
+  if(r==='clock'){pick='clock';rRender();return}
+  if(r==='tmgo'){if(tm.run){tm={...tm,run:false,el:Date.now()-tmT0}}else{tmT0=Date.now()-tm.el;tm={...tm,run:true}}rSend();pick='clock';rRender();return}
+  if(r==='tmreset'){tm={...tm,run:false,el:0};tmT0=Date.now();rSend();pick='clock';rRender();return}
+  if(r==='tmshow'){tm={...tm,show:!tm.show};rSend();pick='clock';rRender();return}
   if(r==='pickws'){pick='ws';rRender();return}
   if(r==='wsstart'){const [hh,mm]=wsTime.split(':').map(Number);const d=new Date();d.setHours(hh,mm,0,0);ws={at:+d,p:wsPart};pz=null;rec=0;rSend();return}
   if(r==='ws+'||r==='ws-'){ws={...ws,at:ws.at+(r==='ws+'?300000:-300000)};rSend();return}
   if(r==='wsoff'){ws=null;rSend();return}
-  if(r==='wsgo'){part=ws.p;steps=build(part);i=0;showQ=false;focusN=0;vis=[];wf=null;ws=null;rSend();return}
+  if(r==='wsgo'){part=ws.p;steps=build(part);i=0;showQ=false;qs=[];focusN=0;vis=[];wf=null;ws=null;rSend();return}
   if(r==='wm'){wm=!wm;if(wm)hm=false;rRender();return}
   if(r==='wfshow'){const m=($('mean').value||'').trim().slice(0,160);putMean(selW,m);wf={w:selW,m};rSend();return}
   if(r==='wfoff'){wf=null;rSend();return}
@@ -781,22 +930,23 @@ $('rc').addEventListener('click',e=>{
   if(r==='roff'){rec=0;rSend();return}
   if(r==='pzoff'){pz=null;rSend();return}
   if(r==='pz+'||r==='pz-'){const d=r==='pz+'?60000:-60000;const end=Math.max(Date.now()+5000,pz.end+d);pz={end,dur:Math.max(pz.dur,end-Date.now())};rSend();return}
-  if(r==='p0'||r==='p1'){part=+r[1];steps=build(part);i=0;showQ=false;focusN=0;vis=[];hm=false;rSend()}
+  if(r==='p0'||r==='p1'){part=+r[1];steps=build(part);i=0;showQ=false;qs=[];focusN=0;vis=[];hm=false;rSend()}
   else if(r==='next')rStep(1);
   else if(r==='prev')rStep(-1);
-  else if(r==='q'){showQ=!showQ;rSend()}
+  else if(r==='q'){qp=!qp;rRender()}
   else if(r==='hm'){hm=!hm;if(hm)wm=false;rRender()}
   else if(r==='menu'){if(!menuArm){menuArm=1;rRender();clearTimeout(armT);armT=setTimeout(()=>{menuArm=0;rRender()},3000);return}menuArm=0;part=-1;hm=false;rSend()}
   else if(r==='all'){vis=[];rSend()}
   else if(r==='clr'){delete HL[key()];emitHL();rRender()}
   else if(r[0]==='t'){tool=+r[1];rRender()}
 });
-$('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mean'){const b=document.querySelector('[data-r=wfshow]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='code'){const b=document.querySelector('[data-r=setcode]');if(b)b.click();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-v]')){e.preventDefault();e.target.click()}});
+$('rc').addEventListener('input',e=>{if(e.target.id==='sq'){clearTimeout(sT);sT=setTimeout(runSearch,180)}});
+$('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sq'){e.target.blur();return}if(e.key==='Enter'&&e.target.id==='mean'){const b=document.querySelector('[data-r=wfshow]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='code'){const b=document.querySelector('[data-r=setcode]');if(b)b.click();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-v]')){e.preventDefault();e.target.click()}});
 /* hold telefonens skærm tændt mens fjernbetjeningen er åben */
 let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
 if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
 const SAVEK='yasin-tilstand';
-function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,vis,rec,pz,blk,wf,ws,HL}))}catch(e){}}
+function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,qs,vis,rec,pz,blk,wf,ws,qv,tm:tmOut(),HL}))}catch(e){}}
 if(REMOTE){document.body.classList.add('remote');rRender()}
 else{
   let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}
