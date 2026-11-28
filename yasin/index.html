@@ -68,7 +68,7 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .rec .rows .ar{font-size:1.25em}
 .pz{align-items:center;text-align:center;gap:2vh}
 .pz .ar{font:400 clamp(40px,4.4vw,90px)/1.4 Amiri,serif;color:var(--bind);margin:0}
-.pz .clock{font:400 clamp(90px,11vw,230px)/1 Alegreya,serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
+.pz .clock{font:400 clamp(64px,6.4vw,140px)/1 Alegreya,serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
 .pz .bar{width:min(36vw,640px);height:2px;background:rgba(180,138,44,.22);border-radius:2px;overflow:hidden}
 .pz .bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transition:transform .3s linear}
 .pz .msg{margin:0;color:var(--soft);font-size:clamp(16px,1.3vw,26px)}
@@ -321,6 +321,9 @@ body.clkon #clk{opacity:.9}
 .qcard .ar{font-size:27px!important}
 .qsrc{font-size:12px;opacity:.6;margin:0}
 .qv .head span{color:var(--gold)}
+.qv .solo{display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}
+.qv .solo .ar{margin:0;line-height:2;color:var(--ink);max-width:88%}
+.qv .solo .ro{font-size:clamp(18px,1.3vw,26px)}
 .qv .tlab{display:block;font-size:.5em;color:var(--soft);margin-top:.5em;font-style:normal}
 .lrdq{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .lrdq button{min-height:38px;border-radius:10px;border:1px solid var(--goldl);background:none;color:var(--goldl);padding:0 14px;font-size:14px}
@@ -328,6 +331,24 @@ body.clkon #clk{opacity:.9}
 .card.q.on{border-color:var(--goldl)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row2 button{min-height:44px;border-radius:12px;border:1px solid rgba(226,199,126,.4);background:rgba(0,0,0,.25);font-size:15px}
+/* pausens rejse gennem suraen */
+.pz{gap:1.4vh}
+.pzj{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.pzs{position:relative;width:100%;min-height:36vh;display:grid;place-items:center}
+.pzc{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:.6vh;opacity:0;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.pzc.on{opacity:1;transform:none}
+.pzc svg.draw{width:min(66vw,1150px);height:auto;overflow:visible}
+.pzc .pt{margin:0;font:400 clamp(16px,1.2vw,24px) Alegreya,serif;color:var(--gold)}
+.pzc .th{margin:0;max-width:62vw;font:italic 400 clamp(26px,2.3vw,48px)/1.35 Alegreya,serif;color:var(--ink)}
+.pzp{position:relative;width:min(70vw,1200px);height:26px}
+.pzp .ln{position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(29,43,36,.18)}
+.pzp .dn{position:absolute;left:0;top:11px;height:3px;border-radius:2px;background:var(--gold);transition:width 1.6s cubic-bezier(.6,0,.2,1)}
+.pzp i{position:absolute;top:13px;width:9px;height:9px;transform:translate(-50%,-50%);background:rgba(29,43,36,.22);clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%,7% 80%,22% 50%,7% 20%,39% 28%);transition:background .8s,width .8s,height .8s}
+.pzp i.v{background:var(--gold)}
+.pzp i.c{width:20px;height:20px;background:var(--gold)}
+.pzp .lt{position:absolute;top:13px;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#fff3cf;box-shadow:0 0 12px 4px rgba(214,170,60,.6);transition:left 1.6s cubic-bezier(.6,0,.2,1)}
+body.pzlast .pzj{display:none}
+body.pzlast .pz .clock{font-size:clamp(110px,12vw,250px)}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -412,13 +433,13 @@ const AY={1:'يس',2:'وَالْقُرْآنِ الْحَكِيمِ',3:'إِنَ
 81:'أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ عَلَىٰ أَن يَخْلُقَ مِثْلَهُم ۚ بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ',
 82:'إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَن يَقُولَ لَهُ كُن فَيَكُونُ',
 83:'فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ'};
-const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de udsendte,',4:'på en lige vej.',5:'En åbenbaring fra Den Almægtige, Den Barmhjertige,',6:'for at du skal advare et folk, hvis forfædre ikke blev advaret – så de er uopmærksomme.',
+const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de udsendte,',4:'på en lige vej.',5:'En åbenbaring fra al‑ʿAzīz, ar‑Raḥīm,',6:'for at du skal advare et folk, hvis forfædre ikke blev advaret – så de er uopmærksomme.',
 7:'Ordet er allerede blevet sandt over de fleste af dem, så de tror ikke.',8:'Vi har lagt lænker om deres halse op til hagen, så deres hoveder er tvunget i vejret.',9:'Og Vi har sat en mur foran dem og en mur bag dem og tildækket dem, så de ikke ser.',10:'Det er det samme for dem, om du advarer dem eller ej – de tror ikke.',
-11:'Du advarer kun den, der følger Påmindelsen og frygter Den Nåderige i det skjulte. Giv ham det glade budskab om tilgivelse og en ædel løn.',12:'Det er Os, der giver de døde liv, og Vi nedskriver, hvad de har sendt forud, og de spor, de efterlader. Alt har Vi opregnet i en klar fortegnelse.',
-13:'Og præg dem et eksempel: byens folk, da sendebudene kom til den.',14:'Da Vi sendte to til dem, og de kaldte dem løgnere. Så styrkede Vi dem med en tredje, og de sagde: “Vi er sendt til jer.”',15:'De sagde: “I er kun mennesker som os, og Den Nåderige har intet sendt ned. I lyver bare.”',
+11:'Du advarer kun den, der følger Påmindelsen og frygter ar‑Raḥmān i det skjulte. Giv ham det glade budskab om tilgivelse og en ædel løn.',12:'Det er Os, der giver de døde liv, og Vi nedskriver, hvad de har sendt forud, og de spor, de efterlader. Alt har Vi opregnet i en klar fortegnelse.',
+13:'Og præg dem et eksempel: byens folk, da sendebudene kom til den.',14:'Da Vi sendte to til dem, og de kaldte dem løgnere. Så styrkede Vi dem med en tredje, og de sagde: “Vi er sendt til jer.”',15:'De sagde: “I er kun mennesker som os, og ar‑Raḥmān har intet sendt ned. I lyver bare.”',
 16:'De sagde: “Vor Herre ved, at vi i sandhed er sendt til jer,',17:'og vores opgave er kun den klare overbringelse.”',18:'De sagde: “Vi ser jer som et dårligt varsel. Hvis I ikke holder op, vil vi stene jer, og en smertefuld straf fra os vil ramme jer.”',
 19:'De sagde: “Jeres varsel er med jer selv. Er det, fordi I bliver påmindet? Nej, I er et folk, der går over grænsen.”',20:'Og fra byens yderste ende kom en mand løbende. Han sagde: “Mit folk, følg sendebudene!',21:'Følg dem, der ikke beder jer om løn, og som er rettledte.',
-22:'Og hvorfor skulle jeg ikke tilbede Ham, der skabte mig – og til Ham vil I blive bragt tilbage?',23:'Skulle jeg tage guder ved siden af Ham? Hvis Den Nåderige vil mig noget ondt, kan deres forbøn intet hjælpe mig, og de kan ikke redde mig.”',
+22:'Og hvorfor skulle jeg ikke tilbede Ham, der skabte mig – og til Ham vil I blive bragt tilbage?',23:'Skulle jeg tage guder ved siden af Ham? Hvis ar‑Raḥmān vil mig noget ondt, kan deres forbøn intet hjælpe mig, og de kan ikke redde mig.”',
 24:'så ville jeg i sandhed være i åbenlys vildfarelse.',
 25:'Jeg tror på jeres Herre – så hør mig!”',
 26:'Der blev sagt: “Gå ind i Paradiset.” Han sagde: “Gid mit folk vidste',
@@ -433,7 +454,7 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 35:'så de kan spise af dens frugt – og det er ikke deres hænder, der har frembragt den. Vil de da ikke være taknemmelige?',
 36:'Ophøjet er Han, der skabte alle par: af det, jorden lader gro, af dem selv og af det, de ikke kender.',
 37:'Og et tegn for dem er natten: Vi trækker dagen ud af den, og så er de i mørke.',
-38:'Og solen løber mod sit bestemte sted. Det er Den Almægtiges, Den Alvidendes fastsættelse.',
+38:'Og solen løber mod sit bestemte sted. Det er fastsat af al‑ʿAzīz, al‑ʿAlīm.',
 39:'Og månen har Vi fastsat faser for, indtil den igen bliver som en gammel, krum palmestilk.',
 40:'Det tilkommer ikke solen at indhente månen, og natten kommer ikke dagen i forkøbet. Hver svæver i sin bane.',
 41:'Og et tegn for dem er, at Vi bar deres slægt i det fuldt lastede skib.',
@@ -447,7 +468,7 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 49:'De venter kun på ét eneste råb, der griber dem, mens de skændes.',
 50:'Så kan de hverken efterlade et sidste ord eller vende hjem til deres familier.',
 51:'Og der blæses i Basunen – og straks skynder de sig fra gravene mod deres Herre.',
-52:'De siger: “Ve os! Hvem har rejst os fra vores sovested?” “Dette er, hvad Den Nåderige lovede, og sendebudene talte sandt.”',
+52:'De siger: “Ve os! Hvem har rejst os fra vores sovested?” “Dette er, hvad ar‑Raḥmān lovede, og sendebudene talte sandt.”',
 53:'Det er kun ét eneste råb – og straks er de alle bragt frem for Os.',
 54:'Denne dag bliver ingen sjæl uretfærdigt behandlet det mindste, og I bliver kun gengældt for det, I gjorde.',
 55:'Paradisets folk er den dag optaget af glæde,',
@@ -476,7 +497,7 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 78:'Og han præger Os et eksempel og glemmer sin egen skabelse. Han siger: “Hvem kan give knoglerne liv, når de er smuldret?”',
 79:'Sig: “Han giver dem liv, som skabte dem første gang, og Han kender til al skabelse.',
 80:'Han, der har gjort ild til jer af det grønne træ – og se, I tænder op med det.”',
-81:'Er Han, der skabte himlene og jorden, ikke i stand til at skabe deres lige? Jo! Han er Skaberen, Den Alvidende.',
+81:'Er Han, der skabte himlene og jorden, ikke i stand til at skabe deres lige? Jo! Han er al‑Khallāq, al‑ʿAlīm.',
 82:'Hans befaling, når Han vil noget, er blot, at Han siger til det: “Vær!” – og det er.',
 83:'Så ophøjet er Han, i hvis hånd herredømmet over alting er, og til Ham vil I blive bragt tilbage.'};
 // hele suraens forløb (āyāt 1–83). Afsnit med q = gennemgået i serien; resten vises som det, der venter.
@@ -584,8 +605,27 @@ function pzTick(){if(!pz)return;const left=pz.end-Date.now();const c=document.qu
   const r=document.querySelector('#rc .clockp');if(r){r.textContent=mmss(left);r.classList.toggle('last',last)}}
 function pzView(){
   const el=$('in');el.className='';void el.offsetWidth;el.classList.add('title','pz');$('path').classList.add('off');
-  el.innerHTML=`<p class="ar">سُورَةُ يس</p><p class="clock"></p><div class="bar"><i></i></div><p class="msg"></p>`;pzTick();
+  const L=pzList();
+  el.innerHTML=`<div class="pzj"><div class="pzs">${L.map((x,j)=>`<div class="pzc" data-k="${j}">${drawSVG(REFL[x.a].ph,1600,330,REFL[x.a].ph.length>16?120:160,'')}<p class="pt">Āyāt ${x.a}–${x.b}: ${esc(x.t)}</p><p class="th">${esc(REFL[x.a].th)}</p></div>`).join('')}</div>
+  <div class="pzp"><span class="ln"></span><span class="dn"></span>${L.map(x=>`<i style="left:${(x.a-1)/(L[L.length-1].b-1||1)*100}%"></i>`).join('')}<span class="lt"></span></div></div><p class="clock"></p><div class="bar"><i></i></div><p class="msg"></p>`;
+  pzI=-1;clearInterval(pzJ);pzStep();pzJ=setInterval(pzStep,12000);pzTick();
 }
+// tanker til hvert afsnit, som pauseskærmen viser på skift
+const REFL={1:{ph:'وَالْقُرْآنِ الْحَكِيمِ',th:'Hvornår læste du sidst Quran for at blive ledt, og ikke kun for at blive færdig?'},
+5:{ph:'فَهُمْ غَافِلُونَ',th:'Hvad gør mig uopmærksom i min hverdag?'},
+7:{ph:'فَهُمْ لَا يُبْصِرُونَ',th:'Hvilke mure står mellem mig og sandheden?'},
+11:{ph:'وَخَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ',th:'Hvordan er jeg, når kun Allah ser mig?'},
+13:{ph:'فَعَزَّزْنَا بِثَالِثٍ',th:'Hvem styrker mig, når jeg bærer budskabet?'},
+15:{ph:'الْبَلَاغُ الْمُبِينُ',th:'Er jeg klar, når jeg overbringer – eller bare høflig?'},
+18:{ph:'طَائِرُكُم مَّعَكُمْ',th:'Lægger jeg skylden udenfor, når den ligger hos mig selv?'},
+20:{ph:'رَجُلٌ يَسْعَىٰ',th:'Hvad ville få mig til at løbe for sandheden?'},
+22:{ph:'الَّذِي فَطَرَنِي',th:'Hvorfor skulle jeg ikke tilbede Ham, der skabte mig?'}};
+let pzI=-1,pzJ=0;
+function pzList(){const done=S.filter(x=>REFL[x.a]&&x.q);if(part<0)return done;const st=steps[i];const lim=st&&st.kind==='sec'?S[st.k].b:(st&&st.kind==='end'?S.filter(x=>x.p===part).pop().b:S.filter(x=>x.p===part)[0].a-1);const L=done.filter(x=>x.b<=Math.max(lim,12));return L.length?L:done.slice(0,4)}
+function pzStep(){const C=[...document.querySelectorAll('.pzc')];if(!C.length||!pz){clearInterval(pzJ);return}pzI=(pzI+1)%C.length;
+  C.forEach((e,j)=>{e.classList.toggle('on',j===pzI);const d=e.querySelector('svg.draw');if(j===pzI&&d){d.classList.remove('go');void d.getBoundingClientRect();d.classList.add('go')}});
+  const I=[...document.querySelectorAll('.pzp i')];I.forEach((e,j)=>{e.classList.toggle('v',j<=pzI);e.classList.toggle('c',j===pzI)});
+  const cur=I[pzI];if(cur){const left=cur.style.left;document.querySelector('.pzp .lt').style.left=left;document.querySelector('.pzp .dn').style.width=left}}
 setInterval(pzTick,250);
 /* ---------- ur ---------- */
 const tmEl=()=>tm.run?Date.now()-tmT0:tm.el;
@@ -596,15 +636,17 @@ setInterval(()=>{applyTm();if(REMOTE){const t=document.querySelector('.rh .tm');
 /* ---------- hele Quran ---------- */
 let QD=null,QP=null;
 function loadQ(){if(QD)return Promise.resolve(QD);if(QP)return QP;QP=Promise.all(['meta','ar','no','en'].map(n=>fetch('quran/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([meta,ar,no,en])=>{QD={meta,ar,no,en};return QD}).catch(e=>{QP=null;throw e});return QP}
-const TLAB={no:'Norsk oversættelse: Einar Berg',en:'Engelsk oversættelse: Saheeh International'};
-function qText(s,a,l){if(s===36&&a<=83&&DA[a]&&l!=='en'&&l!=='no2')return{tr:DA[a],lab:'Dansk betydning'};return{tr:QD[l][s-1][a-1],lab:TLAB[l]}}
+// Dansk tekst findes for Yā-Sīn. Flere āyāt kan tilføjes her som 'surah:āyah':'dansk tekst'.
+const DAX={};
+function qText(s,a){const k=s+':'+a;if(s===36&&DA[a])return{tr:DA[a],lab:'Dansk betydning'};if(DAX[k])return{tr:DAX[k],lab:'Dansk betydning'};return{tr:'',lab:''}}
 function qvView(){
   const el=$('in');el.className='';void el.offsetWidth;el.classList.add('qv');$('path').classList.add('off');
   if(!QD){el.innerHTML='<p class="head">Henter āyah …</p>';loadQ().then(()=>{if(qv)qvView()}).catch(()=>{el.innerHTML='<p class="head">Kunne ikke hente Quran-teksten</p>'});return}
   const m=QD.meta[qv.s-1];if(qv.a>m[2]){qv.a=m[2]}
-  const ar=QD.ar[qv.s-1][qv.a-1],t=qText(qv.s,qv.a,qv.l);
-  el.innerHTML=`<p class="head"><span>Perspektiv</span>Sūrat ${esc(m[1])} <span class="ar" style="display:inline;color:var(--bind);font-size:1.1em">${esc(m[0])}</span>, āyah ${qv.a}</p><div class="rows"><div class="da">${esc(t.tr)}<span class="tlab">${t.lab}</span></div><div class="no"><span class="ro"><span>${qv.a}</span></span></div><div class="ar">${esc(ar)}</div></div>`;
-  fit(52);
+  const ar=QD.ar[qv.s-1][qv.a-1],t=qText(qv.s,qv.a);
+  const hd=`<p class="head"><span>Perspektiv</span>Sūrat ${esc(m[1])} <span class="ar" style="display:inline;color:var(--bind);font-size:1.1em">${esc(m[0])}</span>, āyah ${qv.a}</p>`;
+  if(t.tr){el.innerHTML=hd+`<div class="rows"><div class="da">${esc(t.tr)}</div><div class="no"><span class="ro"><span>${qv.a}</span></span></div><div class="ar">${esc(ar)}</div></div>`;fit(52)}
+  else{el.innerHTML=hd+`<div class="solo"><p class="ar">${esc(ar)}</p><span class="ro"><span>${qv.a}</span></span></div>`;const sz=Math.max(40,Math.min(110,4200/Math.sqrt(ar.length*14)));el.querySelector('.solo .ar').style.fontSize=sz+'px';let f=sz;const box=el.querySelector('.solo .ar');while(f>28&&el.scrollHeight>el.clientHeight+2){f-=3;box.style.fontSize=f+'px'}}
 }
 function qStep(d){if(!qv||!QD)return;const n=qv.a+d,m=QD.meta[qv.s-1][2];if(n<1||n>m)return;qv={...qv,a:n};if(REMOTE)rSend();else{render();emitState()}}
 /* ---------- venteskærm ---------- */
@@ -717,7 +759,7 @@ const modeKey=()=>ws?'ws'+ws.p:pz?'pz':rec?'r'+rec:qv?'q'+qv.s+':'+qv.a+qv.l:par
 function applyState(d){if(!d||typeof d!=='object')return;const p=d.part===0||d.part===1?d.part:-1;
   const before=modeKey();
   applying=true;rec=Math.max(0,Math.min(83,d.rec|0));
-  qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:d.qv.l==='en'?'en':'no'}:null;
+  qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:'da'}:null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(d.ws.p===0||d.ws.p===1)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
   wf=d.wf&&typeof d.wf==='object'&&typeof d.wf.w==='string'&&wfClean(d.wf.w)?{w:wfClean(d.wf.w).slice(0,60),m:typeof d.wf.m==='string'?d.wf.m.slice(0,160):''}:null;
@@ -775,17 +817,17 @@ function rRender(){
     <div class="row2"><button data-r="tmshow" aria-pressed="${tm.show}" style="${tm.show?'background:var(--gold);color:var(--bind)':''}">${tm.show?'Vises på storskærmen':'Vis på storskærmen'}</button><button data-r="tmreset">Nulstil</button></div></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="tmgo">${tm.run?'Stop':'Start'}</button></footer>`;
   }else if(pick==='search'){
-    h=head('Søg i Quran','Skriv fx 2:255, “baqara 255”, et ord eller arabisk.','<button class="lnk" data-r="nopick">Luk</button>')+
-    `<main class="rm"><input id="sq" class="sbox" type="search" enterkeyhint="search" autocomplete="off" placeholder="Søg …" value="${esc(sq)}" aria-label="Søg i Quran"><div class="seg" style="grid-template-columns:1fr 1fr">${['no','en'].map(l=>`<button data-sl="${l}" aria-pressed="${sl===l}">${l==='no'?'Norsk':'Engelsk'}</button>`).join('')}</div><div id="sres" class="res"></div></main>`;
-  }else if(pick==='qprev'&&selQ&&QD){const m=QD.meta[selQ.s-1],t=qText(selQ.s,selQ.a,sl);
+    h=head('Søg i Quran','Skriv fx 2:255, “baqara 255”, et dansk ord eller arabisk.','<button class="lnk" data-r="nopick">Luk</button>')+
+    `<main class="rm"><input id="sq" class="sbox" type="search" enterkeyhint="search" autocomplete="off" placeholder="Søg …" value="${esc(sq)}" aria-label="Søg i Quran"><div id="sres" class="res"></div></main>`;
+  }else if(pick==='qprev'&&selQ&&QD){const m=QD.meta[selQ.s-1],t=qText(selQ.s,selQ.a);
     h=head(`Sūrat ${m[1]}, āyah ${selQ.a}`,`${selQ.s}:${selQ.a}`,'<button class="lnk" data-r="search">Tilbage</button>')+
-    `<main class="rm"><div class="card qcard"><div class="ch"><span>${esc(m[0])}</span><b>${selQ.s}:${selQ.a}</b></div><p class="ar">${esc(QD.ar[selQ.s-1][selQ.a-1])}</p><p class="da">${esc(t.tr)}</p><p class="qsrc">${t.lab}</p></div>
+    `<main class="rm"><div class="card qcard"><div class="ch"><span>${esc(m[0])}</span><b>${selQ.s}:${selQ.a}</b></div><p class="ar">${esc(QD.ar[selQ.s-1][selQ.a-1])}</p>${t.tr?`<p class="da">${esc(t.tr)}</p>`:'<p class="qsrc">Storskærmen viser den arabiske tekst. Dansk tekst findes for Yā-Sīn.</p>'}</div>
     <div class="row2"><button data-r="pv-" ${selQ.a>1?'':'disabled'}>Forrige āyah</button><button data-r="pv+" ${selQ.a<m[2]?'':'disabled'}>Næste āyah</button></div></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="qshow">Vis på storskærmen</button></footer>`;
   }else if(qv&&!pz&&!ws&&!rec){
-    const m=QD?QD.meta[qv.s-1]:null,t=QD?qText(qv.s,qv.a,qv.l):null;
+    const m=QD?QD.meta[qv.s-1]:null,t=QD?qText(qv.s,qv.a):null;
     h=head('Vises nu: perspektiv',m?`Sūrat ${m[1]}, āyah ${qv.a} (${qv.s}:${qv.a})`:'','<button class="lnk" data-r="qoff">Luk</button>')+
-    `<main class="rm">${m?`<div class="card qcard"><p class="ar">${esc(QD.ar[qv.s-1][qv.a-1])}</p><p class="da">${esc(t.tr)}</p><p class="qsrc">${t.lab}</p></div>`:'<p class="tip">Henter …</p>'}
+    `<main class="rm">${m?`<div class="card qcard"><p class="ar">${esc(QD.ar[qv.s-1][qv.a-1])}</p>${t.tr?`<p class="da">${esc(t.tr)}</p>`:''}</div>`:'<p class="tip">Henter …</p>'}
     <div class="row2"><button data-r="search">Søg igen</button><button data-r="qoff">Tilbage til gennemgangen</button></div></main>
     <footer class="rf"><button data-r="qv-">Forrige āyah</button><button class="pri" data-r="qv+">Næste āyah</button></footer>`;
     if(!QD)loadQ().then(rRender).catch(()=>{});
@@ -872,7 +914,7 @@ function qSearch(q){
     X.ar.forEach((su,si)=>su.forEach((t,ai)=>{if(out.length<60&&tks.every(k=>t.includes(k)))out.push([si+1,ai+1])}));return out}
   let tks=normL(q).split(/\s+/).filter(t=>t.length>1);if(!tks.length)return[];
   const alt=t=>t==='allah'?['allah','gud','god']:[t];
-  const L=sl==='en'?X.en:X.no;
+  const L=X.no;
   L.forEach((su,si)=>su.forEach((t,ai)=>{if(out.length<60&&tks.every(k=>alt(k).some(a=>tokMatch(t,a))))out.push([si+1,ai+1])}));
   return out}
 let sT=0;
@@ -882,7 +924,7 @@ function runSearch(){const box=$('sres'),inp=$('sq');if(!box||!inp)return;
   if(!q.trim()){box.innerHTML='<p class="tip">Tip: “36 12”, “baqara 255”, “tålmod”, “إِنَّا لِلَّهِ”.</p>';return}
   if(!res.length){box.innerHTML='<p class="tip">Ingen resultater. Prøv et andet ord eller en henvisning som 2:153.</p>';return}
   const tks=AR_RE.test(q)?[]:normL(q).split(/\s+/).filter(t=>t.length>2);
-  box.innerHTML=res.slice(0,40).map(([s,a])=>{let t=esc(qText(s,a,sl).tr);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
+  box.innerHTML=res.slice(0,40).map(([s,a])=>{const dt=qText(s,a).tr;if(!dt){let ar=QD.ar[s-1][a-1];if(ar.length>140)ar=ar.slice(0,140)+' …';return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b><span class="ar" style="display:block;direction:rtl;font-size:21px;line-height:1.8">${esc(ar)}</span></button>`}let t=esc(dt);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
 function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}rRender()}
 function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
 $('rc').addEventListener('click',e=>{
@@ -902,7 +944,7 @@ $('rc').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
   if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
-  if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:sl};wf=null;rSend();return}
+  if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:'da'};wf=null;rSend();return}
   if(r==='qoff'){qv=null;rSend();return}
   if(r==='qv+'||r==='qv-'){qStep(r==='qv+'?1:-1);return}
   if(r==='pv+'||r==='pv-'){selQ={...selQ,a:selQ.a+(r==='pv+'?1:-1)};rRender();return}
