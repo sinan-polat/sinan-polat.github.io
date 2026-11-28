@@ -238,6 +238,43 @@ body.wfon #in>*{opacity:.07;filter:blur(1.5px)}
 .mean:focus{outline:2px solid var(--goldl);outline-offset:2px}
 .wmode .card .ar .w{border-bottom:1px dashed rgba(226,199,126,.45)}
 @media(prefers-reduced-motion:reduce){.draw.go text{animation:none;fill:var(--bind);stroke-width:0}.draw.go~h1,.draw.go~p{animation:none}::view-transition-old(content),::view-transition-new(content){animation:none}#wf .box{transition:none}}
+/* venteskærm */
+#ws{position:fixed;inset:0;z-index:15;background:var(--bind) url(bg.jpg) center/cover;color:var(--cream);display:none;overflow:hidden}
+body.wson #ws{display:block}
+#ws::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,240,200,.08),transparent 62%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.45),transparent 60%)}
+#ws .ros{position:absolute;left:50%;top:44%;width:min(115vh,90vw);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.13;animation:spin 240s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#ws .stage{position:absolute;inset:6vh 8vw 19vh;display:grid;place-items:center}
+#ws .sl{grid-area:1/1;width:100%;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#ws .sl.on{opacity:1;transform:none}
+#ws .kick{margin:0 0 2vh;font:400 clamp(16px,1.25vw,24px) Alegreya,serif;color:var(--goldl);opacity:.85}
+#ws .big{margin:0;font:400 clamp(30px,3vw,60px)/1.25 Alegreya,serif}
+#ws .sub{margin:1.4vh 0 0;font:400 clamp(17px,1.35vw,26px) Alegreya,serif;opacity:.7}
+#ws svg.draw{width:min(60vw,980px);height:auto;overflow:visible;margin:0 0 1vh}
+#ws .draw text{fill:var(--goldl);stroke:var(--goldl)}
+#ws .draw.go text{fill:rgba(226,199,126,0);animation:draw 3.2s cubic-bezier(.5,0,.3,1) forwards,fillgold 1.4s 2.8s ease forwards}
+@keyframes fillgold{to{fill:rgba(226,199,126,1);stroke-width:0}}
+#ws .ay{margin:0 auto;max-width:78vw;font:400 clamp(44px,4.6vw,96px)/1.9 "Scheherazade New",Amiri,serif;direction:rtl;color:var(--cream)}
+#ws .ay span{display:inline-block;opacity:0;filter:blur(3px);transition:opacity 1s ease,filter 1.2s ease;margin:0 .14em}
+#ws .sl.on .ay span{opacity:1;filter:none}
+#ws .tr{margin:2.4vh auto 0;max-width:62vw;font:italic 400 clamp(20px,1.7vw,34px)/1.45 Alegreya,serif;opacity:.82}
+#ws .src{margin:1.6vh 0 0;font:400 clamp(14px,1vw,19px) Alegreya,serif;color:var(--goldl);opacity:.8}
+#ws .recap{display:inline-flex;flex-direction:column;gap:1.3vh;text-align:left;margin-top:2.5vh}
+#ws .recap div{display:flex;gap:1.4vw;align-items:baseline;font:400 clamp(20px,1.65vw,32px) Alegreya,serif}
+#ws .recap small{min-width:5.4em;color:var(--goldl);opacity:.8;font-size:.62em}
+#ws .mini{position:relative;width:min(62vw,1000px);height:30px;margin:4vh auto 0}
+#ws .mini .ln{position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(239,230,207,.25)}
+#ws .mini .dn{position:absolute;left:0;top:13px;height:3px;border-radius:2px;background:var(--goldl);opacity:.75}
+#ws .mini .td{position:absolute;top:9px;height:11px;border-radius:6px;background:var(--goldl);box-shadow:0 0 14px 2px rgba(255,230,160,.45)}
+#ws .mini .lb{position:absolute;top:30px;transform:translateX(-50%);font:400 clamp(12px,.85vw,16px) Alegreya,serif;opacity:.65;white-space:nowrap}
+#ws .foot{position:absolute;left:0;right:0;bottom:6vh;text-align:center}
+#ws .when{margin:0;font:400 clamp(22px,1.9vw,38px) Alegreya,serif;color:var(--cream)}
+#ws .left{margin:.6vh 0 0;font:400 clamp(16px,1.2vw,23px) Alegreya,serif;opacity:.65;font-variant-numeric:tabular-nums}
+#ws .dots{display:flex;gap:10px;justify-content:center;margin-top:2.2vh}
+#ws .dots i{width:6px;height:6px;border-radius:50%;background:rgba(239,230,207,.25);transition:background .6s,transform .6s}
+#ws .dots i.on{background:var(--goldl);transform:scale(1.3)}
+#ws.last .when,#ws.last .left{color:#ff9a8a;opacity:1}
+@media(prefers-reduced-motion:reduce){#ws .ros{animation:none}#ws .draw.go text{animation:none;fill:var(--goldl);stroke-width:0}#ws .sl,#ws .ay span{transition:none}}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -248,6 +285,7 @@ body.wfon #in>*{opacity:.07;filter:blur(1.5px)}
 <main id="page"><div class="cart ar" aria-hidden="true">سُورَةُ يس</div><div id="in"></div></main>
 <nav id="path" aria-label="Hvor vi er i suraen"></nav>
 <div id="wf" aria-live="polite"><div class="box"></div></div>
+<section id="ws" aria-live="polite"></section>
 <div id="blk" aria-hidden="true"></div>
 <button id="fs" type="button">Fuld skærm (F)</button>
 <div id="net" aria-live="polite"></div>
@@ -413,12 +451,12 @@ const wrap=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w" da
 const key=()=>part+'-'+i;
 let room=null,applying=false,focusN=0,lastKey='',vis=[];
 function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
-let rec=0,pz=null,pzT=0,blk=false,wf=null;const drawn=new Set();
+let rec=0,pz=null,pzT=0,blk=false,wf=null,ws=null;const drawn=new Set();
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk;if(on)b.innerHTML=`<p class="wd">${esc(wf.w)}</p>${wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:''}`;document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
-const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf})}catch(e){}};
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf,ws})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
 function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p}];
@@ -482,7 +520,7 @@ function recView(){
   const tags=nav.querySelector('.tags');tags.innerHTML=`<div class="grp"><div class="tag cur"><small>Recitation</small>Āyah ${rec}</div></div>`;
   const g=tags.firstElementChild;g.style.left=Math.max(0,Math.min(tags.clientWidth-g.offsetWidth,pos/100*tags.clientWidth-g.offsetWidth/2))+'px';
 }
-const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 function pzTick(){if(!pz)return;const left=pz.end-Date.now();const c=document.querySelector('.pz .clock');if(c)c.textContent=mmss(left);
   const b=document.querySelector('.pz .bar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,left/pz.dur))})`;
   const last=left<=60000;const z=document.querySelector('.pz');if(z)z.classList.toggle('last',last);
@@ -493,10 +531,47 @@ function pzView(){
   el.innerHTML=`<p class="ar">سُورَةُ يس</p><p class="clock"></p><div class="bar"><i></i></div><p class="msg"></p>`;pzTick();
 }
 setInterval(pzTick,250);
-function render(){if(pz)pzView();else if(rec)recView();else if(part<0)menu(true);else show()}
+/* ---------- venteskærm ---------- */
+const kl=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
+const ROS='<svg class="ros" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#e2c77e" stroke-width=".35">'+[0,22.5,45,67.5].map(r=>`<rect x="-70" y="-70" width="140" height="140" transform="rotate(${r})"/>`).join('')+'<circle r="47"/><circle r="92"/><circle r="30"/>'+[0,45].map(r=>`<rect x="-33" y="-33" width="66" height="66" transform="rotate(${r})"/>`).join('')+'</svg>';
+let wsT=0,wsI=0,wsKey='';
+function wsShow(on){if(REMOTE)return;document.body.classList.toggle('wson',on);if(!on){clearInterval(wsT);wsT=0;wsKey=''}}
+function wsSlides(p){
+  const P=PARTS[p],prev=p>0?S.filter(x=>x.p===p-1):[],today=S.filter(x=>x.p===p);
+  const a0=today[0].a,a1=today[today.length-1].b,pa=prev.length?prev[prev.length-1].b:0;
+  const ay=(n,kick)=>`<p class="kick">${kick}</p><p class="ay">${wrapW(AY[n])}</p><p class="tr">${esc(DA[n])}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
+  const sl=[`<svg class="draw" viewBox="0 0 1200 380" role="img" aria-label="يس"><text x="600" y="265" text-anchor="middle" font-size="250">يس</text></svg><p class="big">Velkommen til Sūrat Yā-Sīn</p><p class="sub">${P.name}: ${esc(P.sub)}</p>`];
+  if(prev.length){
+    sl.push(`<p class="kick">Sidst gennemgik vi</p><div class="recap">${prev.map(x=>`<div><small>Āyāt ${x.a}–${x.b}</small>${esc(x.t)}</div>`).join('')}</div>`);
+    const fl=[...new Set([prev[prev.length-1].a,pa])];
+    fl.forEach(n=>sl.push(ay(n,'Fra sidste gang')));
+  }else sl.push(ay(82,'Fra suraens slutning'));
+  const X=n=>(n-1)/82*100;
+  sl.push(`<p class="kick">I aften</p><p class="big">${esc(P.sub)}</p><div class="mini"><span class="ln"></span>${pa?`<span class="dn" style="width:${X(pa)}%"></span>`:''}<span class="td" style="left:${X(a0)}%;width:${Math.max(1.2,X(a1)-X(a0))}%"></span><span class="lb" style="left:0">Āyah 1</span><span class="lb" style="left:${X((a0+a1)/2)}%">Āyāt ${a0}–${a1}</span><span class="lb" style="left:100%">83</span></div>`);
+  sl.push(ay(a0,'Vi begynder med'));
+  return sl;
+}
+const wrapW=t=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span style="transition-delay:${(j*.18).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+function wsView(){
+  const box=$('ws'),k='p'+ws.p;
+  if(wsKey!==k){wsKey=k;const sl=wsSlides(ws.p);
+    box.innerHTML=ROS+`<div class="stage">${sl.map((h,j)=>`<div class="sl" data-i="${j}">${h}</div>`).join('')}</div><div class="foot"><p class="when"></p><p class="left"></p><div class="dots">${sl.map(()=>'<i></i>').join('')}</div></div>`;
+    wsI=-1;wsNext();clearInterval(wsT);wsT=setInterval(wsNext,17000)}
+  wsTick();
+}
+function wsNext(){const sl=[...document.querySelectorAll('#ws .sl')];if(!sl.length)return;wsI=(wsI+1)%sl.length;
+  sl.forEach((e,j)=>e.classList.toggle('on',j===wsI));document.querySelectorAll('#ws .dots i').forEach((e,j)=>e.classList.toggle('on',j===wsI));
+  const d=sl[wsI].querySelector('svg.draw');if(d){d.classList.remove('go');void d.getBoundingClientRect();d.classList.add('go')}}
+function wsTick(){if(!ws)return;const left=ws.at-Date.now(),box=$('ws');
+  const w=box.querySelector('.when'),l=box.querySelector('.left');const last=left<=60000;box.classList.toggle('last',last&&left>0);
+  if(w)w.textContent=left>0?'Vi begynder kl. '+kl(ws.at):'Vi begynder nu';
+  if(l){const m=Math.ceil(left/60000);l.textContent=left<=0?'':last?'Find venligst jeres pladser':m>=60?'om '+Math.floor(m/60)+' t '+(m%60)+' min':'om '+m+' min'}
+  const r=document.querySelector('#rc .clockp');if(r&&!pz){r.textContent=left>0?mmss(left):'0:00';r.classList.toggle('last',last)}}
+setInterval(()=>{if(ws)wsTick()},1000);
+function render(){wsShow(!!ws);if(ws){wsView();return}if(pz)pzView();else if(rec)recView();else if(part<0)menu(true);else show()}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(){
-  if(pz||rec){render();emitState();return}
+  if(ws||pz||rec){render();emitState();return}
   const k=key();
   if(document.startViewTransition&&!REMOTE&&!RM&&lastKey&&lastKey!==k&&!lastKey.startsWith('-')){
     document.documentElement.classList.add('vt');
@@ -538,6 +613,8 @@ document.addEventListener('keydown',e=>{
   if(REMOTE)return;
   const k=e.key;
   if(wf&&k==='Escape'){wf=null;applyWf();emitState();return}
+  if(k==='v'||k==='V'){if(ws)ws=null;else{const d=new Date();d.setHours(19,0,0,0);ws={at:+d,p:part>=0?part:0}}render();emitState();return}
+  if(ws){if(k==='Escape'){ws=null;render();emitState()}return}
   if(k==='b'||k==='B'||k==='.'){blk=!blk;setBlk();emitState();return}
   if(k==='p'||k==='P'){pz=pz?null:{end:Date.now()+300000,dur:300000};render();emitState();return}
   if(pz){if(k==='Escape'){pz=null;render();emitState()}return}
@@ -556,10 +633,11 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(!REMOTE&&(part>=0||rec||pz))render()});
 const okKey=k=>typeof k==='string'&&/^-?\d+-\d+$/.test(k);
 const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Object.entries(m))if(/^(a|d|qa|qd)\d+-\d+$/.test(a)&&[0,1,2,3].includes(v))o[a]=v;return o};
-const modeKey=()=>pz?'pz':rec?'r'+rec:part<0?'menu':key()+'|'+showQ;
+const modeKey=()=>ws?'ws'+ws.p:pz?'pz':rec?'r'+rec:part<0?'menu':key()+'|'+showQ;
 function applyState(d){if(!d||typeof d!=='object')return;const p=d.part===0||d.part===1?d.part:-1;
   const before=modeKey();
-  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));blk=!!d.blk;setBlk();
+  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));
+  ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(d.ws.p===0||d.ws.p===1)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
   wf=d.wf&&typeof d.wf==='object'&&typeof d.wf.w==='string'&&wfClean(d.wf.w)?{w:wfClean(d.wf.w).slice(0,60),m:typeof d.wf.m==='string'?d.wf.m.slice(0,160):''}:null;
   pz=d.pz&&typeof d.pz==='object'&&isFinite(d.pz.end)&&isFinite(d.pz.dur)&&d.pz.dur>0&&d.pz.dur<=7200000?{end:+d.pz.end,dur:+d.pz.dur}:null;
   if(p<0){part=-1}
@@ -587,7 +665,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let wsTime='19:00',wsPart=1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';return S[st.k].t}
@@ -607,7 +685,16 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pz){
+  if(ws){const P=PARTS[ws.p];
+    h=head('Venteskærm',`Starter kl. ${kl(ws.at)}, ${P.name}`,'<button class="lnk" data-r="wsoff">Afslut</button>')+`<main class="rm"><p class="clockp">${mmss(ws.at-Date.now())}</p><p class="tip" style="text-align:center">Storskærmen viser velkomst, tilbageblik og āyāt på skift.</p></main>
+    <footer class="rf three"><button data-r="ws-">−5 min</button><button data-r="ws+">+5 min</button><button class="pri" data-r="wsgo">Start ${P.name.toLowerCase()}</button></footer>`;
+  }else if(pick==='ws'){
+    const t=wsTime||'19:00',pp=wsPart;
+    h=head('Venteskærm','Vises indtil I går i gang. Du starter selv, når tiden er.','<button class="lnk" data-r="nopick">Fortryd</button>')+
+    `<main class="rm"><p class="tip">Hvornår begynder I?</p><div class="mins">${['18:30','19:00','19:30','20:00','20:30','21:00'].map(x=>`<button data-wt="${x}" aria-pressed="${x===t}" style="aspect-ratio:auto;min-height:64px;font-size:22px">${x.replace(':','.')}</button>`).join('')}</div>
+    <p class="tip">Hvilken del er det i aften?</p><div class="seg" style="grid-template-columns:1fr 1fr">${PARTS.map((P,j)=>`<button data-wp="${j}" aria-pressed="${j===pp}">${P.name}</button>`).join('')}</div></main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="wsstart">Vis venteskærm</button></footer>`;
+  }else if(pz){
     h=head('Pause','Storskærmen viser nedtællingen')+`<main class="rm"><p class="clockp">${mmss(pz.end-Date.now())}</p><div class="pbar"><i></i></div></main>
     <footer class="rf three"><button data-r="pz-">−1 min</button><button data-r="pz+">+1 min</button><button class="pri" data-r="pzoff">Afslut pause</button></footer>`;
   }else if(rec){
@@ -633,7 +720,7 @@ function rRender(){
   }else if(part<0){
     h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
     `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
-    <div class="chips"><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div></main>`;
+    <div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button></div></main>`;
   }else{
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
@@ -660,20 +747,27 @@ function rRender(){
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
   rTick();
 }
-function rTick(){if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
+function rTick(){if(ws){const r=document.querySelector('#rc .clockp');if(r){const l=ws.at-Date.now();r.textContent=l>0?mmss(l):'0:00';r.classList.toggle('last',l<=60000)}return}if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
 if(REMOTE)setInterval(rTick,500);
-function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf})}catch(e){}rRender()}
+function rSend(){pick='';if(room)try{room.emit('state',{part,i,showQ,focusN,vis,rec,pz,blk,wf,ws})}catch(e){}rRender()}
 function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;showQ=false;focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
 $('rc').addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(wm&&w&&part>=0){const t=wfClean(w.textContent);if(t&&/^(a|qa)/.test(w.dataset.w)){selW=t;pick='word';rRender()}return}
   if(hm&&w&&part>=0){const M=HL[key()]||(HL[key()]={});M[w.dataset.w]=M[w.dataset.w]===tool?0:tool;emitHL();rRender();return}
   const v=e.target.closest('[data-v]');if(v&&!hm&&!wm){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
+  const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
+  const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
   const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));showQ=false;focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
+  if(r==='pickws'){pick='ws';rRender();return}
+  if(r==='wsstart'){const [hh,mm]=wsTime.split(':').map(Number);const d=new Date();d.setHours(hh,mm,0,0);ws={at:+d,p:wsPart};pz=null;rec=0;rSend();return}
+  if(r==='ws+'||r==='ws-'){ws={...ws,at:ws.at+(r==='ws+'?300000:-300000)};rSend();return}
+  if(r==='wsoff'){ws=null;rSend();return}
+  if(r==='wsgo'){part=ws.p;steps=build(part);i=0;showQ=false;focusN=0;vis=[];wf=null;ws=null;rSend();return}
   if(r==='wm'){wm=!wm;if(wm)hm=false;rRender();return}
   if(r==='wfshow'){const m=($('mean').value||'').trim().slice(0,160);putMean(selW,m);wf={w:selW,m};rSend();return}
   if(r==='wfoff'){wf=null;rSend();return}
@@ -702,7 +796,7 @@ $('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mean')
 let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
 if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
 const SAVEK='yasin-tilstand';
-function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,vis,rec,pz,blk,wf,HL}))}catch(e){}}
+function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,vis,rec,pz,blk,wf,ws,HL}))}catch(e){}}
 if(REMOTE){document.body.classList.add('remote');rRender()}
 else{
   let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}
