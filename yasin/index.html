@@ -560,6 +560,78 @@ body.scon .cart{opacity:0}
 .sc-raab.s2 .win{opacity:0;transition-delay:var(--w)}
 .sc-raab.s2 .star{animation:none;opacity:0;transition:opacity 2s 1.5s}
 .sc-raab .dark{opacity:0}.sc-raab.s2 .dark{animation:fadeTo 3s ease 1.8s forwards;--to:.75}
+/* Del 2 som fortælling */
+.sc-byensfolk .L{opacity:0;transition:opacity 1.3s ease}
+.sc-byensfolk .L.txt{transition:opacity .9s ease .5s}
+.sc-byensfolk .ctitle{font:500 26px Alegreya,serif;fill:#e2c77e;letter-spacing:.02em}
+.sc-byensfolk .narr text{font:400 38px Alegreya,serif;fill:#f1e7cf}
+.sc-byensfolk .narr .n2{font-style:italic;font-size:32px;fill:rgba(241,231,207,.78)}
+.sc-byensfolk .door{fill:#0e1410;stroke:rgba(226,199,126,.3);stroke-width:2;transform-box:fill-box}
+.sc-byensfolk .dl{transform-origin:left center;transform:scaleX(.06)}.sc-byensfolk .dr{transform-origin:right center;transform:scaleX(.06)}
+.sc-byensfolk.c3 .dl,.sc-byensfolk.c3 .dr{transform:none;transition:transform .35s cubic-bezier(.7,0,.9,.4) 1.2s}
+.sc-byensfolk.c4 .dl,.sc-byensfolk.c4 .dr,.sc-byensfolk.c10 .dl,.sc-byensfolk.c10 .dr{transform:none}
+.sc-byensfolk .o1,.sc-byensfolk .o2{transform:translate(-80px,0)}
+.sc-byensfolk.c2 .o1{animation:walk1 4.4s cubic-bezier(.3,0,.3,1) .6s forwards}.sc-byensfolk.c2 .o2{animation:walk2 4.4s cubic-bezier(.3,0,.3,1) .85s forwards}
+.sc-byensfolk.c3 .o1,.sc-byensfolk.c4 .o1{transform:translate(940px,0)}.sc-byensfolk.c3 .o2,.sc-byensfolk.c4 .o2{transform:translate(900px,0)}
+.sc-byensfolk.c3 .o1 .orb,.sc-byensfolk.c3 .o2 .orb{animation:flick 1.6s ease-in-out 1.6s 2}
+.sc-byensfolk .o3{opacity:0;transform:translate(960px,-120px)}
+.sc-byensfolk.c4 .o3{animation:desc 2.8s cubic-bezier(.3,0,.2,1) .8s forwards}
+.sc-byensfolk.c4 .o1 .orb,.sc-byensfolk.c4 .o2 .orb{animation:swell 1.4s ease 3.4s forwards}
+.sc-byensfolk .orb{transform-box:fill-box;transform-origin:center}
+.sc-byensfolk .crowd{transform:translateY(0)}
+.sc-byensfolk.c5 .crowd{animation:crowdup 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+.sc-byensfolk .red{opacity:0;transition:opacity 1.6s}
+.sc-byensfolk.c5 .red{opacity:.32}.sc-byensfolk.c7 .red{opacity:.18}.sc-byensfolk.c8 .red{animation:redflash 1.4s ease 1.2s forwards}.sc-byensfolk.c9 .red{opacity:.12}
+.sc-byensfolk .lights3{opacity:0;transition:opacity 1.6s}.sc-byensfolk.c5 .lights3,.sc-byensfolk.c6 .lights3{opacity:1}
+.sc-byensfolk .beam{opacity:0;transform-origin:800px 150px}
+.sc-byensfolk.c6 .beam{animation:sweep 2.6s ease-out .8s forwards}
+.sc-byensfolk .bird{fill:none;stroke:#020403;stroke-width:6;stroke-linecap:round;transform-box:fill-box;transform-origin:center;opacity:0}
+.sc-byensfolk.c7 .bird,.sc-byensfolk.c8 .bird,.sc-byensfolk.c9 .bird{opacity:1;animation:flap .4s ease-in-out infinite alternate}
+.sc-byensfolk.c7 .flock{animation:flock 5.5s cubic-bezier(.3,0,.4,1) .6s forwards}
+.sc-byensfolk.c8 .flock{transform:translateX(-1400px)}
+.sc-byensfolk.c9 .flock{animation:back 5s cubic-bezier(.4,0,.2,1) .6s forwards;transform:translateX(-1400px)}
+.sc-byensfolk .stone{fill:#2a2e2a;stroke:rgba(226,199,126,.35);stroke-width:2;opacity:0;transform:translateY(80px)}
+.sc-byensfolk.c8 .stone{animation:raise .7s cubic-bezier(.2,.8,.2,1.3) calc(1.2s + var(--k)) forwards}
+.sc-byensfolk .runner{transform:translate(1760px,660px)}
+.sc-byensfolk.c10 .runner{animation:run 4s cubic-bezier(.25,.1,.25,1) .6s forwards}
+.sc-byensfolk .runbody{animation:bob .3s ease-in-out infinite alternate}
+.sc-byensfolk.c10 .runner .dustc circle{animation:puff .9s ease-out infinite;animation-delay:var(--d)}
+.sc-byensfolk .rarm,.sc-byensfolk .rarm2{transform-box:fill-box;transition:transform .7s}
+.sc-byensfolk .shaft{opacity:.25;transition:opacity 2s}.sc-byensfolk.c11 .shaft{opacity:.9;transition-delay:4.4s}
+.sc-byensfolk .idol{opacity:1}
+.sc-byensfolk .ibody rect,.sc-byensfolk .ibody circle,.sc-byensfolk .ped{fill:url(#gStone);stroke:rgba(220,90,50,.6);stroke-width:2.5}
+.sc-byensfolk .red2{opacity:.35;transition:opacity 2.4s}.sc-byensfolk.c11 .red2{opacity:.05;transition-delay:4.2s}
+.sc-byensfolk .crack{fill:none;stroke:#ffb36b;stroke-width:3;stroke-dasharray:500;stroke-dashoffset:500;filter:drop-shadow(0 0 6px #ff9a4a)}
+.sc-byensfolk.c11 .crack{animation:trace .5s ease calc(2.6s + var(--k)) forwards,fadeTo .6s ease calc(3.9s + var(--k)) forwards;--to:0}
+.sc-byensfolk.c11 .ibody{transform-box:fill-box;transform-origin:50% 100%;animation:crumble 1.4s cubic-bezier(.6,0,.9,.5) calc(3.2s + var(--k)) forwards}
+.sc-byensfolk.c11 .dustc circle{animation:puff 1.6s ease-out calc(3.8s + var(--d)) forwards}
+.sc-byensfolk .tw{fill:#060a08;stroke:rgba(226,199,126,.12);stroke-width:1.5}
+.sc-byensfolk .tww{fill:#9fb6d0;opacity:.55}
+.sc-byensfolk .ant,.sc-byensfolk .pole{stroke:#0b120e;stroke-width:6}
+.sc-byensfolk .mod circle,.sc-byensfolk .mod rect,.sc-byensfolk .mod path{fill:#020403;stroke:rgba(226,199,126,.3);stroke-width:2}
+.sc-byensfolk .mod path{stroke:#020403}
+.sc-byensfolk .phone{fill:#bfe0ff!important;stroke:none!important}
+.sc-byensfolk .pglow{fill:#8fc4ff!important;stroke:none!important;opacity:.22;filter:url(#fBlur)}
+.sc-byensfolk .tshaft{opacity:0}.sc-byensfolk.c12 .tshaft{animation:fadeTo 2s ease 1s forwards;--to:.8}
+.sc-byensfolk .walker{transform-box:fill-box;transform-origin:50% 100%}
+.sc-byensfolk.c12 .walker{animation:step12 6s ease-in-out 1s forwards}
+@keyframes step12{to{transform:translateY(40px) scale(1.12)}}
+.sc-byensfolk .qs text{font:400 52px Alegreya,serif;fill:#f1e7cf;opacity:0;paint-order:stroke;stroke:rgba(0,0,0,.85);stroke-width:10px}
+.sc-byensfolk.c12 .qs text:nth-child(1){animation:fadeTo 1.2s ease 1.6s forwards}
+.sc-byensfolk.c12 .qs text:nth-child(2){animation:fadeTo 1.2s ease 3.6s forwards}
+.sc-byensfolk.c12 .qs text:nth-child(3){animation:fadeTo 1.2s ease 5.6s forwards;fill:#e9cd84}
+.sc-byensfolk.c1 .k1{opacity:1}
+.sc-byensfolk.c2 .k2{opacity:1}
+.sc-byensfolk.c3 .k3{opacity:1}
+.sc-byensfolk.c4 .k4{opacity:1}
+.sc-byensfolk.c5 .k5{opacity:1}
+.sc-byensfolk.c6 .k6{opacity:1}
+.sc-byensfolk.c7 .k7{opacity:1}
+.sc-byensfolk.c8 .k8{opacity:1}
+.sc-byensfolk.c9 .k9{opacity:1}
+.sc-byensfolk.c10 .k10{opacity:1}
+.sc-byensfolk.c11 .k11{opacity:1}
+.sc-byensfolk.c12 .k12{opacity:1}
 /* små forhåndsvisninger på telefonen: vis slutbilledet uden animation */
 .scv.thumb,.scv.thumb *{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .scv.thumb{animation:none!important}
@@ -783,7 +855,36 @@ const BIRD=(x,y,s,k)=>`<path class="bird" d="M${x-14*s} ${y} Q${x-7*s} ${y-9*s} 
 const IDOL=(x,h,k)=>`<g class="idol" style="--k:${k}ms"><rect x="${x-46}" y="${660-30}" width="92" height="30" class="ped"/><g class="ibody"><rect x="${x-26}" y="${630-h}" width="52" height="${h}" rx="6"/><circle cx="${x}" cy="${630-h-24}" r="24"/><rect x="${x-44}" y="${630-h+14}" width="88" height="18" rx="5"/></g><path class="crack" d="M${x-8} ${630-h-36} L${x+6} ${630-h+10} L${x-10} ${630-h+60} L${x+8} ${630-h/2+40} L${x-4} ${630}"/></g>`;
 const ORB=(x,y,r,cls)=>`<g class="orb ${cls}"><circle cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#gGlow)" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff4d6"/></g>`;
 const CROWD=(y0)=>{y0-=50;let s='';for(let k=0;k<11;k++)s+=MAN(170+k*125+(k%2)*30,y0-22,.78,'back',k%3===0);for(let k=0;k<9;k++)s+=MAN(230+k*150+(k%2)*20,y0,1.02,'front',k%2===1);return s};
+// --- Del 2 som én sammenhængende fortælling (āyāt 13–23 + i dag) ---
+const STORY=[
+ [13,'En by i skumringen',['En by som så mange andre.','Travl, tryg – og optaget af sit eget.']],
+ [14,'To sendebud kommer',['To sendebud kommer med et budskab.','Ikke med våben. Kun med ord.']],
+ [14,'Porten lukkes',['Porten lukkes i.','Budskabet bliver kaldt løgn.']],
+ [14,'En tredje styrker dem',['Allah styrker dem med en tredje.','Sandheden trækker sig ikke.']],
+ [15,'“Mennesker som os”',['“I er bare mennesker som os.”','Det letteste er at gøre budbringeren lille.']],
+ [17,'Den klare overbringelse',['“Vores opgave er kun den klare overbringelse.”','De presser ingen. Ansvaret ligger hos den, der hører.']],
+ [18,'Skylden',['Da det går dem imod, får budbringerne skylden.','“I bringer ulykke over os.”']],
+ [18,'Truslen',['Så kommer truslen:','“Hold op – ellers stener vi jer.”']],
+ [19,'Svaret',['“Jeres ulykke er med jer selv.”','Det onde kommer ikke fra budskabet, men fra afvisningen.']],
+ [20,'En mand kommer løbende',['Fra byens yderste ende kommer en mand løbende.','Han kunne have tiet. Han valgte at løbe.']],
+ [22,'Ham, der skabte mig',['“Hvorfor skulle jeg ikke tilbede Ham, der skabte mig?”','Afguderne kan intet hjælpe. Han står fast.']],
+ [20,'Og i dag?',['Byen har skiftet form.','Fortællingen har ikke.']]
+];
+const MODERN=(x,y,s,ph)=>`<g class="mod" transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-172" r="17"/><rect x="-24" y="-152" width="48" height="86" rx="18"/><path d="M-16,-70 L-20,0 M16,-70 L20,0" stroke-width="16" stroke-linecap="round"/>${ph?`<rect class="phone" x="-8" y="-122" width="16" height="24" rx="3"/><circle class="pglow" cx="0" cy="-118" r="34"/>`:''}</g>`;
+const TOWERS=()=>{let s='';const T=[[30,300],[150,420],[300,360],[430,520],[600,380],[740,470],[900,560],[1050,400],[1190,480],[1330,350],[1460,430]];T.forEach(([x,h],j)=>{s+=`<rect class="tw" x="${x}" y="${660-h}" width="${110+(j%3)*12}" height="${h}"/>`;for(let r=0;r<Math.floor(h/34)-1;r++)for(let c=0;c<4;c++)if(((j*7+r*3+c)%5)>1)s+=`<rect class="tww" x="${x+12+c*24}" y="${660-h+18+r*34}" width="12" height="16"/>`;if(j===6)s+=`<line x1="${x+60}" y1="${660-h}" x2="${x+60}" y2="${660-h-80}" class="ant"/>`});for(let k=0;k<6;k++)s+=`<line x1="${120+k*270}" y1="660" x2="${120+k*270}" y2="560" class="pole"/><circle cx="${120+k*270}" cy="556" r="60" fill="url(#gGlow)" opacity=".35"/>`;return s};
+const NARR=(lines)=>`<g class="narr"><text x="800" y="728" text-anchor="middle">${esc(lines[0])}</text><text x="800" y="772" text-anchor="middle" class="n2">${esc(lines[1])}</text></g>`;
+const STORYSVG=()=>{
+  const L=(ks,inner,cls)=>`<g class="L ${cls||''} ${ks.map(k=>'k'+k).join(' ')}">${inner}</g>`;
+  const chs=STORY.map((c,j)=>L([j+1],`<text class="ctitle" x="800" y="688" text-anchor="middle">Kapitel ${j+1}: ${esc(c[1])}</text>${NARR(c[2])}`,'txt')).join('');
+  return `${L([1,2,3,4,10],`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="gate"><rect x="1040" y="420" width="190" height="240" fill="#050806"/><path d="M1040 420 Q1135 330 1230 420 Z" fill="#050806"/><rect class="door dl" x="1060" y="440" width="75" height="220"/><rect class="door dr" x="1135" y="440" width="75" height="220"/></g>`)}
+  ${L([2,3,4],`<g class="o1">${ORB(0,560,9,'')}</g><g class="o2">${ORB(0,600,9,'')}</g><g class="o3">${ORB(0,0,10,'')}</g>`)}
+  ${L([10],`<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g>`)}
+  ${L([5,6,7,8,9],`${STAGE(1)}<g class="lights3">${ORB(700,170,8,'')}${ORB(800,140,8,'')}${ORB(900,170,8,'')}</g><polygon class="beam" points="800,150 520,800 1080,800" fill="url(#gShaft)"/><g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(780)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${510-k%2*30} ${318+k*200},${498-k%2*30} ${334+k*200},${512-k%2*30} ${322+k*200},${528-k%2*30} ${304+k*200},${524-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/>`)}
+  ${L([11],`${STAGE()}<rect class="red2" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}`)}
+  ${L([12],`<rect width="1600" height="800" fill="url(#gSky)"/>${TOWERS()}<rect y="660" width="1600" height="140" fill="#050806"/>${[0,1,2,3,4,5,6,7].map(k=>MODERN(180+k*175+(k>3?120:0),700,.9,1)).join('')}<g class="walker">${MODERN(800,700,1.05,0)}</g><polygon class="tshaft" points="770,0 830,0 880,700 720,700" fill="url(#gShaft)"/><g class="qs"><text x="800" y="330" text-anchor="middle">Hvem er budbringeren i dag?</text><text x="800" y="400" text-anchor="middle">Hvem lukker porten?</text><text x="800" y="470" text-anchor="middle">Og hvem af os løber?</text></g>`)}
+  <rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>${chs}`};
 const SCN={
+ byensfolk:{auto:[600,8000,7500,7500,8500,9000,8500,8000,8500,8500,9500,9500],a:13,t:'Hele fortællingen',steps:STORY.map(c=>[c[1],c[0]]),shake:{3:1500,8:1900,11:3500},svg:STORYSVG},
  laenker:{auto:[600,3200],a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
   svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
  mur:{auto:[600,3400,3400],a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
@@ -821,7 +922,7 @@ function scenePlayer(host,small,onShake){
     if(P.ctrl){if(st>P.st)P.ctrl.step(st,false)}else if(X.three&&hasGL&&!P.svg){P.want=Math.max(P.want||0,st)}
     P.st=st;P.applySvg()};
   P.svgMode=id=>{host.innerHTML=`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv sc-${id}" aria-hidden="true">${SCN[id].svg()}</svg>`;P.svg=host.firstChild};
-  P.applySvg=()=>{if(!P.svg)return;for(let k=1;k<=3;k++)P.svg.classList.toggle('s'+k,P.st>=k)};
+  P.applySvg=()=>{if(!P.svg)return;for(let k=1;k<=15;k++){P.svg.classList.toggle('s'+k,P.st>=k);P.svg.classList.toggle('c'+k,P.st===k)}};
   P.dispose=()=>{P.tok++;if(P.ctrl){try{P.ctrl.dispose()}catch(e){}P.ctrl=null}P.svg=null;host.innerHTML='';P.id=null;P.st=0;P.want=0};
   return P}
 let SP=null,AUTO={id:null,tm:[]};
@@ -836,7 +937,7 @@ function applyScene(){autoRun();if(REMOTE)return;const box=$('scn'),on=!!sc&&!!S
   SP.show(sc.id,sc.st);
   if(!SP.ctrl&&!(X.three&&hasGL)&&sc.st>prev&&X.shake&&X.shake[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},X.shake[sc.st]);
 }
-const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[1,2,3].filter(k=>st>=k).map(k=>' s'+k).join('')}" aria-hidden="true">${SCN[id].svg()}</svg>`;
+const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[...Array(15)].map((_,j)=>j+1).filter(k=>st>=k).map(k=>' s'+k).join('')} c${st}" aria-hidden="true">${SCN[id].svg()}</svg>`;
 
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
@@ -1082,7 +1183,7 @@ const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Objec
 const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!qv?'c'+nxd+nxon+nxdon+'|':'')+(ws?'ws'+ws.p:pz?'pz':rec?'r'+rec+'.'+ri:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(','));
 function applyState(d){if(!d||typeof d!=='object')return;const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
   const before=modeKey();
-  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(3,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
+  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(15,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
   qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:'da'}:null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(Number.isInteger(d.ws.p)&&d.ws.p>=0&&d.ws.p<PARTS.length)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
