@@ -759,23 +759,23 @@ const IDOL=(x,h,k)=>`<g class="idol" style="--k:${k}ms"><rect x="${x-46}" y="${6
 const ORB=(x,y,r,cls)=>`<g class="orb ${cls}"><circle cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#gGlow)" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff4d6"/></g>`;
 const CROWD=(y0)=>{y0-=50;let s='';for(let k=0;k<11;k++)s+=MAN(170+k*125+(k%2)*30,y0-22,.78,'back',k%3===0);for(let k=0;k<9;k++)s+=MAN(230+k*150+(k%2)*20,y0,1.02,'front',k%2===1);return s};
 const SCN={
- laenker:{a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
+ laenker:{auto:[600,3200],a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
   svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- mur:{a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
+ mur:{auto:[600,3400,3400],a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
   svg:()=>`${STAGE()}${SKY(40)}<polygon class="shaft" points="760,0 840,0 910,660 690,660" fill="url(#gShaft)"/><ellipse class="pool" cx="800" cy="664" rx="150" ry="16" fill="url(#gGlow)"/>${MAN(800,660,1.15,'hero')}${SLAB(1000,170,150,490,'wallF')}${DUSTC(1075,660,'dF')}${SLAB(450,170,150,490,'wallB')}${DUSTC(525,660,'dB')}${SLAB(410,110,780,64,'lid')}${DUSTC(800,190,'dL')}<rect class="dark" width="1600" height="800" fill="#000"/>`},
- spor:{a:12,t:'Deres spor bliver skrevet',steps:[['Fodsporene',12],['Alt er opregnet',12]],
+ spor:{auto:[600,4800],a:12,t:'Deres spor bliver skrevet',steps:[['Fodsporene',12],['Alt er opregnet',12]],
   svg:()=>`${STAGE()}${SKY(60)}${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150,s=1.3-t*.75;return `<ellipse class="fp" cx="${x}" cy="${y}" rx="${22*s}" ry="${9*s}" style="--k:${k*260}ms"/>`}).join('')}<g class="kitab"><rect x="700" y="80" width="200" height="130" rx="4"/><line x1="800" y1="80" x2="800" y2="210"/></g><circle class="kglow" cx="800" cy="145" r="170" fill="url(#gGlow)"/>${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150;return `<path class="rise" d="M${x} ${y} C${x} ${y-200} 800 ${400} 800 215" style="--k:${k*110}ms"/>`}).join('')}`},
- sendebud:{a:14,t:'To sendebud, og en tredje',steps:[['To sendebud kommer',13],['De kalder dem løgnere',14],['Styrket med en tredje',14]],shake:{2:300},
+ sendebud:{auto:[600,4600,3600],a:14,t:'To sendebud, og en tredje',steps:[['To sendebud kommer',13],['De kalder dem løgnere',14],['Styrket med en tredje',14]],shake:{2:300},
   svg:()=>`${STAGE(1)}${CITYD(1)}<g class="gate"><rect x="1040" y="420" width="190" height="240" fill="#050806"/><path d="M1040 420 Q1135 330 1230 420 Z" fill="#050806"/><rect class="door dl" x="1060" y="440" width="75" height="220"/><rect class="door dr" x="1135" y="440" width="75" height="220"/></g><g class="o1">${ORB(0,560,9,'')}</g><g class="o2">${ORB(0,600,9,'')}</g><g class="o3">${ORB(0,0,10,'')}</g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- afvist:{a:15,t:'“I er kun mennesker som os”',steps:[['Folket vender ryggen til',15],['“Vor Herre ved det”',16],['Den klare overbringelse',17]],
+ afvist:{auto:[600,4200,3800],a:15,t:'“I er kun mennesker som os”',steps:[['Folket vender ryggen til',15],['“Vor Herre ved det”',16],['Den klare overbringelse',17]],
   svg:()=>`${STAGE(1)}<g class="lights">${ORB(700,170,8,'')}${ORB(800,140,8,'')}${ORB(900,170,8,'')}</g><polygon class="beam" points="800,150 520,800 1080,800" fill="url(#gShaft)"/><g class="crowd">${CROWD(780)}</g><rect class="red" width="1600" height="800" fill="#3a0d08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- varsel:{a:18,t:'Et dårligt varsel',steps:[['“Vi ser jer som et dårligt varsel”',18],['Trusler om stening',18],['“Jeres varsel er med jer selv”',19]],shake:{2:420},
+ varsel:{auto:[600,5400,3800],a:18,t:'Et dårligt varsel',steps:[['“Vi ser jer som et dårligt varsel”',18],['Trusler om stening',18],['“Jeres varsel er med jer selv”',19]],shake:{2:420},
   svg:()=>`${STAGE(1)}<g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(790)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${560-k%2*30} ${318+k*200},${548-k%2*30} ${334+k*200},${562-k%2*30} ${322+k*200},${578-k%2*30} ${304+k*200},${574-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- loeber:{a:20,t:'Fra byens yderste ende',steps:[['Han kommer løbende',20],['“Mit folk, følg sendebudene!”',20]],
+ loeber:{auto:[600,4400],a:20,t:'Fra byens yderste ende',steps:[['Han kommer løbende',20],['“Mit folk, følg sendebudene!”',20]],
   svg:()=>`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g><text class="call" x="800" y="250" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- afguder:{a:22,three:1,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
+ afguder:{auto:[600,3600,4000],a:22,three:1,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
   svg:()=>`${STAGE()}<rect class="red" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}<rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- raab:{a:29,three:1,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
+ raab:{auto:[600,5000],a:29,three:1,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
   svg:()=>`${STAGE(1)}${SKY(40)}${CITYD(1)}<rect class="flash" width="1600" height="800" fill="#fff6e0"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="150" r="40" style="--k:${k*240}ms"/>`).join('')}<rect class="dark" width="1600" height="800" fill="#000"/>`}
 };
 const scFor=st=>st&&st.kind==='sec'?Object.entries(SCN).filter(([k,v])=>v.a>=S[st.k].a&&v.a<=S[st.k].b).map(([k])=>k):[];
@@ -799,8 +799,11 @@ function scenePlayer(host,small,onShake){
   P.applySvg=()=>{if(!P.svg)return;for(let k=1;k<=3;k++)P.svg.classList.toggle('s'+k,P.st>=k)};
   P.dispose=()=>{P.tok++;if(P.ctrl){try{P.ctrl.dispose()}catch(e){}P.ctrl=null}P.svg=null;host.innerHTML='';P.id=null;P.st=0;P.want=0};
   return P}
-let SP=null;
-function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);
+let SP=null,AUTO={id:null,tm:[]};
+// "Afspil selv": storskærmen kører trinene selv i det tempo, scenen er lavet til
+function autoRun(){if(REMOTE)return;const want=sc&&sc.auto?sc.id:null;if(AUTO.id===want)return;AUTO.tm.forEach(clearTimeout);AUTO={id:want,tm:[]};if(!want)return;
+  const X=SCN[want];let t=0;X.auto.forEach((ms,j)=>{t+=ms;if(sc.st>j)return;AUTO.tm.push(setTimeout(()=>{if(!sc||sc.id!==want||!sc.auto)return;sc={...sc,st:j+1};applyScene();emitState();if(j===X.auto.length-1){sc={...sc,auto:false};AUTO={id:null,tm:[]};emitState()}},t))})}
+function applyScene(){autoRun();if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);
   if(!box.querySelector('.stage')){box.innerHTML='<div class="cap"><p class="ar"></p><p class="da"></p></div><div class="stage"></div>';SP=scenePlayer(box.querySelector('.stage'),false)}
   if(!on){if(SP.id)SP.dispose();box.dataset.ca='';box.dataset.st=0;return}
   const X=SCN[sc.id],ca=scCap(X,sc.st),prev=SP.id===sc.id?SP.st:0;
@@ -1054,7 +1057,7 @@ const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Objec
 const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!qv?'c'+nxd+nxon+nxdon+'|':'')+(ws?'ws'+ws.p:pz?'pz':rec?'r'+rec+'.'+ri:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(','));
 function applyState(d){if(!d||typeof d!=='object')return;const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
   const before=modeKey();
-  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(3,d.sc.st|0))}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
+  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(3,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
   qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:'da'}:null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(Number.isInteger(d.ws.p)&&d.ws.p>=0&&d.ws.p<PARTS.length)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
@@ -1085,7 +1088,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let scp=false,scOpen='',pvId='',scAll=false;const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let scp=false,scOpen='',pvId='',scAll=false,pvT=[];const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
@@ -1106,11 +1109,11 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),inPart=Object.keys(SCN).filter(k=>scPart(k)===part),others=Object.keys(SCN).filter(k=>scPart(k)!==part),all=[...here,...inPart.filter(k=>!here.includes(k)),...(scAll?others:[])];
+  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),inPart=Object.keys(SCN).filter(k=>scPart(k)===part),others=Object.keys(SCN).filter(k=>scPart(k)!==part),all=[...here,...inPart.filter(k=>!here.includes(k)),];
     if(!pvId||!SCN[pvId]||!all.includes(pvId))pvId=(sc&&all.includes(sc.id)&&sc.id)||here[0]||all[0];if(!pvId){h=head('Animation','Der er ingen animationer i denne del endnu.','<button class="lnk" data-r="nopick">Færdig</button>')+'<main class="rm"></main>'}else{const X=SCN[pvId],cur=sc&&sc.id===pvId?sc.st:0;
     h=head('Animation','Prøv først på telefonen. Vis derefter på storskærmen.','<button class="lnk" data-r="nopick">Færdig</button>')+
-    `<main class="rm"><p class="pvlab" style="text-align:left">${PARTS[part].name}: animationer${here.length?' (guldkant = dette afsnit)':''}</p><div class="scsel">${all.map(id=>`<button data-pv="${id}" aria-pressed="${id===pvId}" class="${here.includes(id)?'here':''}">${scPart(id)!==part?PARTS[scPart(id)].name+': ':''}${esc(SCN[id].t)}</button>`).join('')}${others.length?`<button data-r="scall">${scAll?'Skjul andre dele':'Andre dele …'}</button>`:''}</div>
-    <div class="pvslot"></div><p class="pvlab">Forhåndsvisning – kun på din telefon${X.three?' (3D)':''}</p>
+    `<main class="rm"><p class="pvlab" style="text-align:left">${PARTS[part].name}: animationer${here.length?' (guldkant = dette afsnit)':''}</p><div class="scsel">${all.map(id=>`<button data-pv="${id}" aria-pressed="${id===pvId}" class="${here.includes(id)?'here':''}">${esc(SCN[id].t)}</button>`).join('')}</div>
+    <div class="pvslot"></div><div class="row2"><button data-r="pvauto">▶ Afspil selv (telefon)</button><button data-r="scauto" ${sc&&sc.id===pvId&&sc.auto?'aria-pressed="true" style="background:var(--gold);color:var(--bind)"':''}>▶ Afspil selv på skærm</button></div><p class="pvlab">Forhåndsvisning – kun på din telefon${X.three?' (3D)':''}</p>
     <div>${X.steps.map((t,j)=>`<div class="strow"><span>${j+1}. ${esc(t[0])}</span><button data-pvst="${j+1}" class="${PVP&&PVP.st>j&&PVP.id===pvId?'tried':''}">Prøv</button><button data-sc="${pvId}" data-st="${j+1}" class="${cur>j?'on':''}">På skærm</button></div>`).join('')}</div>
     <button class="ghost" data-r="pvreset">Start forhåndsvisningen forfra</button></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen på storskærmen</button></footer>`;}
@@ -1266,7 +1269,7 @@ $('rc').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
-  const pvb=e.target.closest('[data-pv]');if(pvb){pvId=pvb.dataset.pv;if(PVP)PVP.dispose();rRender();return}
+  const pvb=e.target.closest('[data-pv]');if(pvb){pvId=pvb.dataset.pv;pvT.forEach(clearTimeout);pvT=[];if(PVP)PVP.dispose();rRender();return}
   const pvs=e.target.closest('[data-pvst]');if(pvs){const n=+pvs.dataset.pvst;if(PVP){if(n<=PVP.st&&PVP.id===pvId){PVP.dispose()}PVP.show(pvId,0);for(let k=Math.max(1,PVP.st+1);k<=n;k++){}PVP.show(pvId,n)}rRender();return}
   const sco=e.target.closest('[data-scopen]');if(sco){scOpen=sco.dataset.scopen;rRender();return}
   const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;pvId=id;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
@@ -1276,7 +1279,8 @@ $('rc').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
   if(r==='scp'){pick='scene';rRender();return}
-  if(r==='scall'){scAll=!scAll;rRender();return}
+  if(r==='pvauto'){if(PVP){PVP.dispose();PVP.show(pvId,0);pvT.forEach(clearTimeout);pvT=[];let t=0;SCN[pvId].auto.forEach((ms,j)=>{t+=ms;pvT.push(setTimeout(()=>{if(PVP&&PVP.id===pvId){PVP.show(pvId,j+1);rRender()}},t))})}return}
+  if(r==='scauto'){sc={id:pvId,st:0,auto:true};wf=null;rSend();pick='scene';rRender();return}
   if(r==='pvreset'){if(PVP){PVP.dispose();PVP.show(pvId,0)}rRender();return}
   if(r==='scoff'){sc=null;rSend();pick='scene';rRender();return}
   if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
