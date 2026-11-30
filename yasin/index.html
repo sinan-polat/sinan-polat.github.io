@@ -386,6 +386,31 @@ body.scon #in{opacity:0;transition:opacity .4s}
 body.scon .cart{opacity:0}
 #scn .stage,#scn .stage>*{position:absolute;inset:0;width:100%;height:100%}
 .s3 canvas{display:block;width:100%!important;height:100%!important}
+.sclist{display:flex;flex-direction:column;gap:10px}
+.sccard{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:8px;border-radius:14px;border:1px solid rgba(226,199,126,.25);background:rgba(255,255,255,.04);color:var(--cream)}
+.sccard.on{border-color:var(--goldl);background:rgba(226,199,126,.12)}
+.sccard .sthumb{margin:0}
+.sctext{display:flex;flex-direction:column;gap:3px}
+.sctext b{font-weight:500;font-size:17px;line-height:1.25}
+.sctext small{font-size:13px;opacity:.65}
+.sctext em{font-style:normal;font-size:12px;color:var(--goldl)}
+.sctext em.live,.sechead .live{color:#8fd18a}
+.pvbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;opacity:.9}
+.pvbar span{opacity:.7}
+.pvbar button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);font-size:15px}
+.sechead{margin:6px 0 0;font-size:14px;opacity:.85;display:flex;justify-content:space-between}
+.stlist{list-style:none;margin:0;padding:0;counter-reset:st;display:flex;flex-direction:column}
+.stlist li{counter-increment:st;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(239,230,207,.1)}
+.stlist li::before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(226,199,126,.5);font-size:14px}
+.stlist li.done::before{background:var(--gold);color:var(--bind);border-color:var(--gold)}
+.stlist li.now{background:rgba(226,199,126,.08);border-radius:10px}
+.stlist li span{font-size:16px;line-height:1.3}
+.stlist li button{min-height:44px;min-width:64px;border-radius:10px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.25);font-size:15px}
+.stlist li.done button{opacity:.6}
+.scquick{display:grid;grid-template-columns:34% 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:8px;border-radius:14px;border:1px dashed rgba(226,199,126,.45);background:rgba(226,199,126,.06);color:var(--cream)}
+.scquick .sthumb{margin:0}
+.scquick small{display:block;font-size:12px;opacity:.65}
+.scquick b{font-weight:500;font-size:16px}
 .pvbox{position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#050806;border:1px solid rgba(226,199,126,.35)}
 .pvbox>*{position:absolute;inset:0;width:100%;height:100%}
 .pvlab{margin:0;font-size:13px;opacity:.7;text-align:center}
@@ -404,11 +429,11 @@ body.scon .cart{opacity:0}
 @keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 #scn .cap .ar{margin:0;font:400 clamp(30px,2.7vw,56px)/1.75 "Scheherazade New",Amiri,serif;direction:rtl;color:#f1e3bd;text-shadow:0 0 24px rgba(0,0,0,.9),0 0 40px rgba(214,170,60,.18)}
 #scn .cap .da{margin:.2vh auto 0;max-width:70vw;font:italic 400 clamp(18px,1.4vw,28px)/1.4 Alegreya,serif;color:rgba(239,230,207,.78);text-shadow:0 0 16px #000}
-.scv{animation:cam 24s ease-out forwards;transform-origin:50% 60%}
+.scv{transform-origin:50% 60%}
 @keyframes cam{from{transform:scale(1)}to{transform:scale(1.07)}}
 .scv .man circle,.scv .man path,.scv .runfig *{fill:#020403;stroke:rgba(226,199,126,.4);stroke-width:2}
 .scv .man.back circle,.scv .man.back path{fill:#0b130e;stroke:rgba(226,199,126,.16)}
-.scv .star{fill:#efe6cf;opacity:.5;animation:tw 3.5s ease-in-out infinite alternate;animation-delay:var(--k)}
+.scv .star{fill:#efe6cf;opacity:.3}
 @keyframes tw{to{opacity:.12}}
 .scv .bld{fill:#060a08;stroke:rgba(226,199,126,.12);stroke-width:1.5}
 .scv .win{fill:#e9b85c;opacity:.85;transition:opacity .35s}
@@ -479,8 +504,8 @@ body.scon .cart{opacity:0}
 .sc-afvist.s3 .red{opacity:.32;animation:none;transition:opacity 2s;opacity:.08}
 .sc-afvist .lights{opacity:0}.sc-afvist.s2 .lights{animation:fadeTo 2s ease forwards}
 .sc-afvist .beam{opacity:0;transform-origin:800px 150px;transform:rotate(-38deg)}
-.sc-afvist.s3 .beam{animation:sweep 4.5s ease-in-out forwards}
-@keyframes sweep{0%{opacity:0;transform:rotate(-38deg)}15%{opacity:.9}85%{opacity:.9;transform:rotate(38deg)}100%{opacity:.6;transform:rotate(0)}}
+.sc-afvist.s3 .beam{animation:sweep 2.4s ease-out forwards}
+@keyframes sweep{0%{opacity:0;transform:rotate(-30deg)}20%{opacity:.85}100%{opacity:.7;transform:rotate(0)}}
 /* varsel */
 .sc-varsel .bird{fill:none;stroke:#020403;stroke-width:6;stroke-linecap:round;opacity:0}
 .sc-varsel .flock{transform:translateX(0)}
@@ -787,12 +812,12 @@ const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getCo
 // én fælles "scenespiller", brugt både på storskærmen og som forhåndsvisning på telefonen
 function scenePlayer(host,small,onShake){
   const P={id:null,st:0,ctrl:null,svg:null,tok:0};
-  P.show=(id,st)=>{const X=SCN[id];if(!X)return;
-    if(P.id!==id||st<P.st){const back=P.id===id&&st<P.st;P.dispose();P.id=id;P.st=0;const tok=++P.tok;
+  P.show=(id,st,still)=>{const X=SCN[id];if(!X)return;
+    if(P.id!==id||st<P.st){const back=(P.id===id&&st<P.st)||!!still;P.dispose();P.id=id;P.st=0;const tok=++P.tok;
       if(X.three&&hasGL){host.innerHTML='<div class="s3"></div>';const el=host.firstChild;
         load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
         P.wantInstant=back;P.want=st;P.st=st;return}
-      P.svgMode(id);if(!back&&st>0){P.st=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{P.st=st;P.applySvg()}));return}}
+      P.svgMode(id);if(still&&P.svg)P.svg.classList.add('thumb');if(!back&&st>0){P.st=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{P.st=st;P.applySvg()}));return}}
     if(P.ctrl){if(st>P.st)P.ctrl.step(st,false)}else if(X.three&&hasGL&&!P.svg){P.want=Math.max(P.want||0,st)}
     P.st=st;P.applySvg()};
   P.svgMode=id=>{host.innerHTML=`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv sc-${id}" aria-hidden="true">${SCN[id].svg()}</svg>`;P.svg=host.firstChild};
@@ -1088,7 +1113,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let scp=false,scOpen='',pvId='',scAll=false,pvT=[];const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let scp=false,scOpen='',pvId='',scAll=false,pvT=[],scDet='';const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
@@ -1109,14 +1134,19 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),inPart=Object.keys(SCN).filter(k=>scPart(k)===part),others=Object.keys(SCN).filter(k=>scPart(k)!==part),all=[...here,...inPart.filter(k=>!here.includes(k)),];
-    if(!pvId||!SCN[pvId]||!all.includes(pvId))pvId=(sc&&all.includes(sc.id)&&sc.id)||here[0]||all[0];if(!pvId){h=head('Animation','Der er ingen animationer i denne del endnu.','<button class="lnk" data-r="nopick">Færdig</button>')+'<main class="rm"></main>'}else{const X=SCN[pvId],cur=sc&&sc.id===pvId?sc.st:0;
-    h=head('Animation','Prøv først på telefonen. Vis derefter på storskærmen.','<button class="lnk" data-r="nopick">Færdig</button>')+
-    `<main class="rm"><p class="pvlab" style="text-align:left">${PARTS[part].name}: animationer${here.length?' (guldkant = dette afsnit)':''}</p><div class="scsel">${all.map(id=>`<button data-pv="${id}" aria-pressed="${id===pvId}" class="${here.includes(id)?'here':''}">${esc(SCN[id].t)}</button>`).join('')}</div>
-    <div class="pvslot"></div><div class="row2"><button data-r="pvauto">▶ Afspil selv (telefon)</button><button data-r="scauto" ${sc&&sc.id===pvId&&sc.auto?'aria-pressed="true" style="background:var(--gold);color:var(--bind)"':''}>▶ Afspil selv på skærm</button></div><p class="pvlab">Forhåndsvisning – kun på din telefon${X.three?' (3D)':''}</p>
-    <div>${X.steps.map((t,j)=>`<div class="strow"><span>${j+1}. ${esc(t[0])}</span><button data-pvst="${j+1}" class="${PVP&&PVP.st>j&&PVP.id===pvId?'tried':''}">Prøv</button><button data-sc="${pvId}" data-st="${j+1}" class="${cur>j?'on':''}">På skærm</button></div>`).join('')}</div>
-    <button class="ghost" data-r="pvreset">Start forhåndsvisningen forfra</button></main>
-    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen på storskærmen</button></footer>`;}
+  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),ids=[...here,...Object.keys(SCN).filter(k=>scPart(k)===part&&!here.includes(k))];
+    if(scDet&&!ids.includes(scDet))scDet='';
+    if(!scDet){
+      h=head(`Animationer i ${PARTS[part].name}`,ids.length?'Vælg en animation for at se den og afspille den.':'Der er ingen animationer i denne del endnu.','<button class="lnk" data-r="nopick">Luk</button>')+
+      `<main class="rm"><div class="sclist">${ids.map(id=>{const X=SCN[id],on=sc&&sc.id===id;return `<button class="sccard${on?' on':''}" data-scd="${id}"><span class="sthumb">${scThumb(id,X.steps.length)}</span><span class="sctext"><b>${esc(X.t)}</b><small>Āyah ${[...new Set(X.steps.map(x=>x[1]))].join(', ')}, ${X.steps.length} trin</small>${on?`<em class="live">På skærmen nu, trin ${sc.st} af ${X.steps.length}</em>`:here.includes(id)?'<em>Passer til dette afsnit</em>':''}</span></button>`}).join('')}</div></main>`+
+      (sc?`<footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff">Luk animationen på skærmen</button></footer>`:'');
+    }else{const id=scDet,X=SCN[id],on=sc&&sc.id===id,cur=on?sc.st:0;
+      h=head(X.t,`Āyah ${[...new Set(X.steps.map(x=>x[1]))].join(', ')}`,'<button class="lnk" data-r="scback">‹ Alle animationer</button>')+
+      `<main class="rm"><div class="pvslot"></div><div class="pvbar"><span>Kun på din telefon</span><button data-r="pvauto">▶ Prøv her</button></div>
+      <p class="sechead">Trin ${on?`<span class="live">på skærmen: ${cur} af ${X.steps.length}</span>`:''}</p>
+      <ol class="stlist">${X.steps.map((t,j)=>`<li class="${cur>j?'done':''}${cur===j+1?' now':''}"><span>${esc(t[0])}</span><button data-sc="${id}" data-st="${j+1}">${cur>j?'Vist':'Vis'}</button></li>`).join('')}</ol></main>
+      <footer class="rf"${on?'':' style="grid-template-columns:1fr"'}>${on?'<button data-r="scoff">Luk på skærmen</button>':''}<button class="pri" data-r="scauto">${on&&sc.auto?'Afspiller …':'▶ Afspil på skærmen'}</button></footer>`;
+    }
   }else if(pick==='log'){const L=logRows(),tot=L.reduce((a,x)=>a+x.d,0),secs=L.filter(x=>x.k==='sec').reduce((a,x)=>a+x.d,0),per=L.filter(x=>x.k==='qv').length;
     h=head('Log fra i aften','Hvad der blev vist, og hvor længe.','<button class="lnk" data-r="nopick">Luk</button>')+
     `<main class="rm"><div class="logsum"><div><b>${hms(tot)}</b>i alt</div><div><b>${hms(secs)}</b>gennemgang</div><div><b>${per}</b>perspektiver</div></div>
@@ -1187,10 +1217,11 @@ function rRender(){
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animation</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animationer</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
+      {const hs=scFor(st);if(sc){const X=SCN[sc.id];m+=`<div class="banner"><span>Animation på skærmen: <b>${esc(X.t)}</b>, trin ${sc.st} af ${X.steps.length}</span><button data-scd="${sc.id}">Åbn</button></div>`}else if(hs.length)m+=`<button class="scquick" data-scd="${hs[0]}"><span class="sthumb">${scThumb(hs[0],SCN[hs[0]].steps.length)}</span><span><small>Animation til afsnittet</small><b>${esc(SCN[hs[0]].t)}</b></span></button>`}
       if(wm)m+=`<p class="tip">Tryk på et arabisk ord for at vise det stort på storskærmen.</p>`;
       else if(hm)m+=`<div class="banner" style="background:rgba(0,0,0,.25)"><span>Tryk på et ord: det bliver markeret og rødt. Tryk igen for at fjerne.</span><button data-r="clr">Ryd alt</button></div>`;
       else m+=`<p class="tip">${vis.length?'Kun de valgte āyāt står tydeligt på storskærmen.':'Tryk på en āyah for at sætte fokus på den. De andre bliver dæmpet.'}</p>`;
@@ -1206,7 +1237,7 @@ function rRender(){
   if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen er sort</span><button data-r="blk">Vis igen</button></div>');
   const keepIn=['mean','code','sq'].map(id=>{const x=document.getElementById(id);return x?[id,x.value]:null}).filter(Boolean);
   rc.innerHTML=h;
-  {const slot=rc.querySelector('.pvslot');if(slot){if(!PVP)PVP=scenePlayer(PVN,true);slot.replaceWith(PVN);if(PVP.id!==pvId)PVP.show(pvId,0)}else if(PVP&&PVP.id){PVP.dispose()}}
+  {const slot=rc.querySelector('.pvslot');if(slot){pvId=scDet;if(!PVP)PVP=scenePlayer(PVN,true);slot.replaceWith(PVN);if(PVP.id!==pvId){pvT.forEach(clearTimeout);pvT=[];PVP.show(pvId,SCN[pvId].steps.length,true)}}else if(PVP&&PVP.id){PVP.dispose()}}
   for(const [id,v] of keepIn){const x=document.getElementById(id);if(x&&v)x.value=v}
   if(pick==='search')runSearch();
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
@@ -1269,20 +1300,22 @@ $('rc').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
+  const scd=e.target.closest('[data-scd]');if(scd){scDet=scd.dataset.scd;pick='scene';rRender();return}
   const pvb=e.target.closest('[data-pv]');if(pvb){pvId=pvb.dataset.pv;pvT.forEach(clearTimeout);pvT=[];if(PVP)PVP.dispose();rRender();return}
   const pvs=e.target.closest('[data-pvst]');if(pvs){const n=+pvs.dataset.pvst;if(PVP){if(n<=PVP.st&&PVP.id===pvId){PVP.dispose()}PVP.show(pvId,0);for(let k=Math.max(1,PVP.st+1);k<=n;k++){}PVP.show(pvId,n)}rRender();return}
   const sco=e.target.closest('[data-scopen]');if(sco){scOpen=sco.dataset.scopen;rRender();return}
-  const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;pvId=id;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
+  const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;pvId=id;scDet=id;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
   const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));sc=null;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));ri=1;pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
-  if(r==='scp'){pick='scene';rRender();return}
+  if(r==='scp'){pick='scene';scDet='';rRender();return}
+  if(r==='scback'){scDet='';pvT.forEach(clearTimeout);pvT=[];if(PVP)PVP.dispose();rRender();return}
   if(r==='pvauto'){if(PVP){PVP.dispose();PVP.show(pvId,0);pvT.forEach(clearTimeout);pvT=[];let t=0;SCN[pvId].auto.forEach((ms,j)=>{t+=ms;pvT.push(setTimeout(()=>{if(PVP&&PVP.id===pvId){PVP.show(pvId,j+1);rRender()}},t))})}return}
-  if(r==='scauto'){sc={id:pvId,st:0,auto:true};wf=null;rSend();pick='scene';rRender();return}
+  if(r==='scauto'){if(sc&&sc.id===scDet&&sc.auto)return;sc={id:scDet,st:0,auto:true};wf=null;rSend();pick='scene';rRender();return}
   if(r==='pvreset'){if(PVP){PVP.dispose();PVP.show(pvId,0)}rRender();return}
-  if(r==='scoff'){sc=null;rSend();pick='scene';rRender();return}
+  if(r==='scoff'){const keep=pick;sc=null;rSend();if(keep==='scene'){pick='scene';rRender()}return}
   if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
   if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:'da'};wf=null;rSend();return}
   if(r==='qoff'){qv=null;rSend();return}

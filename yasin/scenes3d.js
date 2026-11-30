@@ -128,8 +128,8 @@ function mur(el, opts) {
   const stone = new THREE.MeshStandardMaterial({ map: stoneTex(), roughness: .95, color: 0xb0aa9a });
   const mk = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 1, 1, 1), stone); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.visible = false; scene.add(m); return m; };
   const wF = mk(.9, 4.6, 3.2, 2.1, 2.3, 0), wB = mk(.9, 4.6, 3.2, -2.1, 2.3, 0), lid = mk(5.4, .7, 3.6, 0, 4.95, 0);
-  A.camBase.set(2.2, 2.3, 11.5); A.look.set(0, 2.0, 0);
-  A.updaters.push((dt, t) => { const q = Math.min(t, 40); A.camBase.set(2.2 - q * .03, 2.3 + Math.sin(t * .2) * .06, 11.5 - q * .09); });
+  A.camBase.set(1.6, 2.4, 10.5); A.look.set(0, 2.1, 0);
+
   const drop = (m, y1, dur, done) => { m.visible = true; const y0 = y1 + 16; m.position.y = y0; A.tween(dur, p => { m.position.y = y0 + (y1 - y0) * ease.in(p); }, 0, () => { m.position.y = y1; A.shake(.55); A.dust(new THREE.Vector3(m.position.x, m === lid ? 4.6 : .1, m.position.z), 34, m === lid ? 4.5 : 2.2); A.tween(.25, p => { m.position.y = y1 + Math.sin(p * Math.PI) * .12; }); done && done(); }); };
   let cur = 0;
   return {
@@ -175,8 +175,8 @@ function afguder(el, opts) {
     add(new THREE.SphereGeometry(.32, 20, 14), .45 + h * .85 + .32);
     scene.add(g); return { g, parts, h };
   });
-  A.camBase.set(0, 2.8, 10); A.look.set(0, 1.6, -1.2);
-  A.updaters.push((dt, t) => { A.camBase.set(Math.sin(t * .08) * 1.6, 2.8, 10 - Math.min(t, 30) * .07); });
+  A.camBase.set(0, 2.9, 9.4); A.look.set(0, 1.7, -1.2);
+
   let cur = 0;
   return {
     step(n, instant) {
@@ -232,8 +232,8 @@ function raab(el, opts) {
   const flash = new THREE.AmbientLight(0xfff4dc, 0); scene.add(flash);
   const ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 96), new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
   ring.rotation.x = -Math.PI / 2; ring.position.set(0, 8, -18); scene.add(ring);
-  A.camBase.set(0, 6, 16); A.look.set(0, 2.5, -14);
-  A.updaters.push((dt, t) => { A.camBase.set(0, 6 - Math.min(t, 30) * .03, 16 - Math.min(t, 30) * .12); });
+  A.camBase.set(0, 5.4, 13); A.look.set(0, 2.5, -14);
+
   bmats.sort((a, b) => a.dist - b.dist);
   let cur = 0;
   return {
