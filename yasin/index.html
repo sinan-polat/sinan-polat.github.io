@@ -384,7 +384,21 @@ body.pzlast .pz .clock{font-size:clamp(110px,12vw,250px)}
 body.scon #scn{display:flex}
 body.scon #in{opacity:0;transition:opacity .4s}
 body.scon .cart{opacity:0}
-#scn svg.scv{position:absolute;inset:0;width:100%;height:100%}
+#scn .stage,#scn .stage>*{position:absolute;inset:0;width:100%;height:100%}
+.s3 canvas{display:block;width:100%!important;height:100%!important}
+.pvbox{position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#050806;border:1px solid rgba(226,199,126,.35)}
+.pvbox>*{position:absolute;inset:0;width:100%;height:100%}
+.pvlab{margin:0;font-size:13px;opacity:.7;text-align:center}
+.scsel{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.scsel::-webkit-scrollbar{display:none}
+.scsel button{flex:none;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(226,199,126,.4);background:rgba(0,0,0,.25);font-size:14px}
+.scsel button[aria-pressed=true]{background:var(--cream);color:var(--bind)}
+.scsel button.here{border-color:var(--goldl)}
+.strow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(239,230,207,.1)}
+.strow span{font-size:16px}
+.strow button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.25);font-size:14px}
+.strow button.on{background:var(--gold);color:var(--bind);border-color:var(--gold)}
+.strow button.tried{border-color:var(--cream)}
 #scn .cap{position:relative;z-index:2;text-align:center;padding:3.2vh 6vw 0;opacity:0}
 #scn .cap.in{animation:capin 1.4s ease-out forwards}
 @keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
@@ -747,7 +761,7 @@ const CROWD=(y0)=>{y0-=50;let s='';for(let k=0;k<11;k++)s+=MAN(170+k*125+(k%2)*3
 const SCN={
  laenker:{a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
   svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- mur:{a:9,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
+ mur:{a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
   svg:()=>`${STAGE()}${SKY(40)}<polygon class="shaft" points="760,0 840,0 910,660 690,660" fill="url(#gShaft)"/><ellipse class="pool" cx="800" cy="664" rx="150" ry="16" fill="url(#gGlow)"/>${MAN(800,660,1.15,'hero')}${SLAB(1000,170,150,490,'wallF')}${DUSTC(1075,660,'dF')}${SLAB(450,170,150,490,'wallB')}${DUSTC(525,660,'dB')}${SLAB(410,110,780,64,'lid')}${DUSTC(800,190,'dL')}<rect class="dark" width="1600" height="800" fill="#000"/>`},
  spor:{a:12,t:'Deres spor bliver skrevet',steps:[['Fodsporene',12],['Alt er opregnet',12]],
   svg:()=>`${STAGE()}${SKY(60)}${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150,s=1.3-t*.75;return `<ellipse class="fp" cx="${x}" cy="${y}" rx="${22*s}" ry="${9*s}" style="--k:${k*260}ms"/>`}).join('')}<g class="kitab"><rect x="700" y="80" width="200" height="130" rx="4"/><line x1="800" y1="80" x2="800" y2="210"/></g><circle class="kglow" cx="800" cy="145" r="170" fill="url(#gGlow)"/>${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150;return `<path class="rise" d="M${x} ${y} C${x} ${y-200} 800 ${400} 800 215" style="--k:${k*110}ms"/>`}).join('')}`},
@@ -759,21 +773,41 @@ const SCN={
   svg:()=>`${STAGE(1)}<g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(790)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${560-k%2*30} ${318+k*200},${548-k%2*30} ${334+k*200},${562-k%2*30} ${322+k*200},${578-k%2*30} ${304+k*200},${574-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
  loeber:{a:20,t:'Fra byens yderste ende',steps:[['Han kommer løbende',20],['“Mit folk, følg sendebudene!”',20]],
   svg:()=>`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g><text class="call" x="800" y="250" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- afguder:{a:22,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
+ afguder:{a:22,three:1,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
   svg:()=>`${STAGE()}<rect class="red" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}<rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- raab:{a:29,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
+ raab:{a:29,three:1,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
   svg:()=>`${STAGE(1)}${SKY(40)}${CITYD(1)}<rect class="flash" width="1600" height="800" fill="#fff6e0"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="150" r="40" style="--k:${k*240}ms"/>`).join('')}<rect class="dark" width="1600" height="800" fill="#000"/>`}
 };
 const scFor=st=>st&&st.kind==='sec'?Object.entries(SCN).filter(([k,v])=>v.a>=S[st.k].a&&v.a<=S[st.k].b).map(([k])=>k):[];
 let sc=null,scKey='';
 const scCap=(X,st)=>st>0?X.steps[Math.min(st,X.steps.length)-1][1]:X.steps[0][1];
-function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);if(!on){scKey='';return}
-  const X=SCN[sc.id],ca=scCap(X,sc.st);
-  if(scKey!==sc.id){scKey=sc.id;box.innerHTML=`<div class="cap"><p class="ar"></p><p class="da"></p></div><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv sc-${sc.id}" aria-hidden="true">${X.svg()}</svg>`;box.dataset.st=0;box.dataset.ca=''}
+// 3D-motoren (Three.js) hentes først, når en 3D-scene skal vises
+let S3P=null;const load3D=()=>S3P||(S3P=import('./scenes3d.js').catch(e=>{S3P=null;throw e}));
+const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+// én fælles "scenespiller", brugt både på storskærmen og som forhåndsvisning på telefonen
+function scenePlayer(host,small,onShake){
+  const P={id:null,st:0,ctrl:null,svg:null,tok:0};
+  P.show=(id,st)=>{const X=SCN[id];if(!X)return;
+    if(P.id!==id||st<P.st){P.dispose();P.id=id;P.st=0;const tok=++P.tok;
+      if(X.three&&hasGL){host.innerHTML='<div class="s3"></div>';const el=host.firstChild;
+        load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
+        P.wantInstant=st>0;P.want=st;P.st=st;return}
+      P.svgMode(id)}
+    if(P.ctrl){if(st>P.st)P.ctrl.step(st,false)}else if(X.three&&hasGL&&!P.svg){P.want=Math.max(P.want||0,st)}
+    P.st=st;P.applySvg()};
+  P.svgMode=id=>{host.innerHTML=`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv sc-${id}" aria-hidden="true">${SCN[id].svg()}</svg>`;P.svg=host.firstChild};
+  P.applySvg=()=>{if(!P.svg)return;for(let k=1;k<=3;k++)P.svg.classList.toggle('s'+k,P.st>=k)};
+  P.dispose=()=>{P.tok++;if(P.ctrl){try{P.ctrl.dispose()}catch(e){}P.ctrl=null}P.svg=null;host.innerHTML='';P.id=null;P.st=0;P.want=0};
+  return P}
+let SP=null;
+function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);
+  if(!box.querySelector('.stage')){box.innerHTML='<div class="cap"><p class="ar"></p><p class="da"></p></div><div class="stage"></div>';SP=scenePlayer(box.querySelector('.stage'),false)}
+  if(!on){if(SP.id)SP.dispose();box.dataset.ca='';box.dataset.st=0;return}
+  const X=SCN[sc.id],ca=scCap(X,sc.st),prev=SP.id===sc.id?SP.st:0;
   if(box.dataset.ca!==String(ca)){const c=box.querySelector('.cap');c.classList.remove('in');void c.offsetWidth;c.querySelector('.ar').textContent=AY[ca];c.querySelector('.da').textContent=DA[ca];c.classList.add('in');box.dataset.ca=ca}
-  const v=box.querySelector('svg'),prev=+box.dataset.st||0;for(let k=1;k<=3;k++)v.classList.toggle('s'+k,sc.st>=k);
-  if(sc.st>prev&&X.shake&&X.shake[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},X.shake[sc.st]);
-  box.dataset.st=sc.st}
+  SP.show(sc.id,sc.st);
+  if(!SP.ctrl&&!(X.three&&hasGL)&&sc.st>prev&&X.shake&&X.shake[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},X.shake[sc.st]);
+}
 const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[1,2,3].filter(k=>st>=k).map(k=>' s'+k).join('')}" aria-hidden="true">${SCN[id].svg()}</svg>`;
 
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
@@ -1051,7 +1085,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let scp=false,scOpen='',qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let scp=false,scOpen='',pvId='';const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
@@ -1072,11 +1106,14 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),rest=Object.keys(SCN).filter(k=>!here.includes(k));
-    const grp=(id,thumbs)=>{const X=SCN[id],cur=sc&&sc.id===id?sc.st:0;return `<div class="scgrp"><h2>${esc(X.t)}<small>āyah ${X.steps.map(x=>x[1]).filter((v,j,a)=>a.indexOf(v)===j).join(', ')}</small></h2>${thumbs?X.steps.map((t,j)=>`<button class="scstep" data-sc="${id}" data-st="${j+1}" aria-pressed="${cur>j}"><span class="sthumb">${scThumb(id,j+1)}</span><span>${j+1}. ${esc(t[0])}</span></button>`).join(''):`<button class="chip" data-scopen="${id}" style="width:100%">Vis trin og forhåndsvisning</button>`}</div>`};
-    h=head('Animation',here.length?'Forslag til dette afsnit øverst. Tryk på trinene i rækkefølge.':'Vælg en animation. Tryk på trinene i rækkefølge.','<button class="lnk" data-r="nopick">Færdig</button>')+
-    `<main class="rm">${here.map(id=>grp(id,true)).join('')}${rest.length?`<p class="tip" style="margin-top:8px">Andre animationer</p>`+rest.map(id=>grp(id,scOpen===id||(sc&&sc.id===id))).join(''):''}</main>
-    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen</button></footer>`;
+  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),all=[...here,...Object.keys(SCN).filter(k=>!here.includes(k))];
+    if(!pvId||!SCN[pvId])pvId=(sc&&sc.id)||here[0]||all[0];const X=SCN[pvId],cur=sc&&sc.id===pvId?sc.st:0;
+    h=head('Animation','Prøv først på telefonen. Vis derefter på storskærmen.','<button class="lnk" data-r="nopick">Færdig</button>')+
+    `<main class="rm"><div class="scsel">${all.map(id=>`<button data-pv="${id}" aria-pressed="${id===pvId}" class="${here.includes(id)?'here':''}">${esc(SCN[id].t)}</button>`).join('')}</div>
+    <div class="pvslot"></div><p class="pvlab">Forhåndsvisning – kun på din telefon${X.three?' (3D)':''}</p>
+    <div>${X.steps.map((t,j)=>`<div class="strow"><span>${j+1}. ${esc(t[0])}</span><button data-pvst="${j+1}" class="${PVP&&PVP.st>j&&PVP.id===pvId?'tried':''}">Prøv</button><button data-sc="${pvId}" data-st="${j+1}" class="${cur>j?'on':''}">På skærm</button></div>`).join('')}</div>
+    <button class="ghost" data-r="pvreset">Start forhåndsvisningen forfra</button></main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen på storskærmen</button></footer>`;
   }else if(pick==='log'){const L=logRows(),tot=L.reduce((a,x)=>a+x.d,0),secs=L.filter(x=>x.k==='sec').reduce((a,x)=>a+x.d,0),per=L.filter(x=>x.k==='qv').length;
     h=head('Log fra i aften','Hvad der blev vist, og hvor længe.','<button class="lnk" data-r="nopick">Luk</button>')+
     `<main class="rm"><div class="logsum"><div><b>${hms(tot)}</b>i alt</div><div><b>${hms(secs)}</b>gennemgang</div><div><b>${per}</b>perspektiver</div></div>
@@ -1166,6 +1203,7 @@ function rRender(){
   if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen er sort</span><button data-r="blk">Vis igen</button></div>');
   const keepIn=['mean','code','sq'].map(id=>{const x=document.getElementById(id);return x?[id,x.value]:null}).filter(Boolean);
   rc.innerHTML=h;
+  {const slot=rc.querySelector('.pvslot');if(slot){if(!PVP)PVP=scenePlayer(PVN,true);slot.replaceWith(PVN);if(PVP.id!==pvId)PVP.show(pvId,0)}else if(PVP&&PVP.id){PVP.dispose()}}
   for(const [id,v] of keepIn){const x=document.getElementById(id);if(x&&v)x.value=v}
   if(pick==='search')runSearch();
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
@@ -1228,14 +1266,17 @@ $('rc').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
+  const pvb=e.target.closest('[data-pv]');if(pvb){pvId=pvb.dataset.pv;if(PVP)PVP.dispose();rRender();return}
+  const pvs=e.target.closest('[data-pvst]');if(pvs){const n=+pvs.dataset.pvst;if(PVP){if(n<=PVP.st&&PVP.id===pvId){PVP.dispose()}PVP.show(pvId,0);for(let k=Math.max(1,PVP.st+1);k<=n;k++){}PVP.show(pvId,n)}rRender();return}
   const sco=e.target.closest('[data-scopen]');if(sco){scOpen=sco.dataset.scopen;rRender();return}
-  const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
+  const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;pvId=id;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
   const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));sc=null;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));ri=1;pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
   if(r==='scp'){pick='scene';rRender();return}
+  if(r==='pvreset'){if(PVP){PVP.dispose();PVP.show(pvId,0)}rRender();return}
   if(r==='scoff'){sc=null;rSend();pick='scene';rRender();return}
   if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
   if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:'da'};wf=null;rSend();return}
