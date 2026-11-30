@@ -379,6 +379,83 @@ body.pzlast .pz .clock{font-size:clamp(110px,12vw,250px)}
 .logsum div{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 4px;font-size:13px;opacity:.85}
 .logsum b{display:block;font-size:22px;font-weight:500;color:var(--goldl)}
 .dtin{width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:400 18px Alegreya,serif;padding:0 12px;color-scheme:dark}
+/* animationer */
+#scn{position:fixed;left:4.5vw;right:4.5vw;top:3.5vh;bottom:15vh;z-index:3;display:none;flex-direction:column;align-items:center;padding:4.5vh 3vw 2vh;pointer-events:none}
+body.scon #scn{display:flex}
+body.scon #in{opacity:0;transition:opacity .4s}
+#scn::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(13,23,18,.2),rgba(13,23,18,.72));opacity:0;transition:opacity 1.8s ease .9s;border-radius:3px}
+#scn.dim::before{opacity:1}
+#scn>*{position:relative}
+#scn.dim .cap .ar{color:var(--cream);transition:color 1.8s .9s}#scn.dim .cap .da{color:rgba(239,230,207,.8);transition:color 1.8s .9s}
+#scn .cap{text-align:center;animation:rise .8s ease-out both}
+#scn .cap .ar{margin:0;font:400 clamp(30px,2.8vw,58px)/1.7 "Scheherazade New",Amiri,serif;direction:rtl;color:var(--bind)}
+#scn .cap .da{margin:.2vh 0 0;font:italic 400 clamp(18px,1.4vw,28px)/1.35 Alegreya,serif;color:var(--soft);max-width:70vw}
+#scn svg{flex:1;width:100%;min-height:0}
+.scv .fig line,.scv .fig circle{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.scv .fig .eye{fill:var(--ink);stroke:none;transition:transform .5s}
+.scv .ground{stroke:rgba(29,43,36,.35);stroke-width:3}
+.scv .wallb{fill:#2b3a32;stroke:var(--gold);stroke-width:3}
+.scv .mortar{stroke:rgba(226,199,126,.35);stroke-width:2}
+.scv .wallF,.scv .wallB,.scv .lid{transform:translateY(-1000px)}
+.scv.s1 .wallF{animation:drop .85s cubic-bezier(.55,0,.8,.2) forwards}
+.scv.s2 .wallB{animation:drop .85s cubic-bezier(.55,0,.8,.2) forwards}
+.scv.s3 .lid{animation:drop .75s cubic-bezier(.55,0,.8,.2) forwards}
+@keyframes drop{0%{transform:translateY(-1000px)}82%{transform:translateY(8px)}90%{transform:translateY(-6px)}100%{transform:none}}
+.scv .dark{opacity:0;pointer-events:none}
+.scv .fig .nose{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.scv .bar{fill:var(--gold);opacity:0;transition:opacity .6s .5s}
+.scv.s2 .bar{opacity:1}
+.scv.s3 .dark{animation:fadeTo .9s ease .9s forwards;--to:.6}
+.scv.s3 .eye{transform:scaleY(.15);transform-box:fill-box;transform-origin:center;transition-delay:1s}
+@keyframes fadeTo{to{opacity:var(--to,1)}}
+.scv .dust circle{fill:rgba(120,100,70,.35);opacity:0}
+.scv.s1 .dF circle{animation:puff 1s ease-out calc(.8s + var(--d)) forwards}
+.scv.s2 .dB circle{animation:puff 1s ease-out calc(.8s + var(--d)) forwards}
+@keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),-50px) scale(1.8)}}
+#page.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-2px)}30%,50%,70%{transform:translate(-9px,3px)}40%,60%{transform:translate(9px,-3px)}}
+/* lænker */
+.scv .collar{opacity:0;transform:scale(1.6);transform-box:fill-box;transform-origin:center}
+.scv.s1 .collar{animation:clamp .7s cubic-bezier(.2,.8,.2,1.2) forwards}
+@keyframes clamp{to{opacity:1;transform:none}}
+.scv .collar ellipse,.scv .collar path{fill:none;stroke:#6b6b6b;stroke-width:9}
+.scv .collar>ellipse{stroke:var(--gold);stroke-width:12}
+.scv .fig.big .head{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.3,0,.2,1)}
+.scv.s2 .fig.big .head{transform:rotate(-24deg) translateY(-10px)}
+.scv.s2 .fig.big .eye{transform:translate(4px,10px)}
+/* spor */
+.scv .step{fill:var(--ink);opacity:0}
+.scv.s1 .step{animation:fadeTo .4s ease var(--k) forwards;--to:.75}
+.scv.s2 .step{fill:var(--gold);transition:fill .6s}
+.scv .book rect,.scv .book line{fill:none;stroke:var(--gold);stroke-width:4}
+.scv .book{opacity:0}
+.scv.s2 .book{animation:fadeTo .8s ease .2s forwards}
+.scv .trace{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;opacity:.8}
+.scv.s2 .trace{animation:trace 1.4s ease var(--k) forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+/* by, løber, råb */
+.scv .house{fill:rgba(29,43,36,.12);stroke:rgba(29,43,36,.45);stroke-width:3}
+.scv .win{fill:var(--gold);opacity:.85;transition:opacity .5s}
+.scv .runner{transform:translateX(1700px)}
+.scv.s1 .runner{animation:run 3.2s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes run{to{transform:translateX(800px)}}
+.scv.s1 .fig.run .lg1{transform-origin:0 -40px;animation:leg .32s ease-in-out infinite alternate}
+.scv.s1 .fig.run .lg2{transform-origin:0 -40px;animation:leg .32s ease-in-out infinite alternate-reverse}
+.scv.s2 .fig.run .lg1,.scv.s2 .fig.run .lg2{animation:none}
+@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.scv.s1 .dR circle{animation:puff .8s ease-out infinite;animation-delay:var(--d)}
+.scv.s2 .dR circle{animation:none;opacity:0}
+.scv .fig.run .arms{transform-origin:0 -105px;transition:transform .6s}
+.scv.s2 .fig.run .arms{transform:scaleY(-1)}
+.scv .call{font:400 64px "Scheherazade New",Amiri,serif;fill:var(--gold);opacity:0}
+.scv.s2 .call{animation:rise .9s ease-out .3s forwards}
+.scv .wave{fill:none;stroke:var(--gold);stroke-width:6;opacity:0;transform-box:fill-box;transform-origin:center}
+.scv.s1 .wave{animation:wave 1.6s ease-out var(--k) forwards}
+@keyframes wave{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(30)}}
+.scv.s2 .win{opacity:0;transition-delay:var(--w)}
+.scv .dark2{opacity:0}
+.scv.s2 .dark2{animation:fadeTo 2.4s ease 1.2s forwards;--to:.45}
+@media(prefers-reduced-motion:reduce){.scv *{animation-duration:.01s!important;transition-duration:.01s!important}#page.shake{animation:none}}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -389,6 +466,7 @@ body.pzlast .pz .clock{font-size:clamp(110px,12vw,250px)}
 <main id="page"><div class="cart ar" aria-hidden="true">سُورَةُ يس</div><div id="in"></div></main>
 <nav id="path" aria-label="Hvor vi er i suraen"></nav>
 <div id="wf" aria-live="polite"><div class="box"></div></div>
+<div id="scn" aria-hidden="true"></div>
 <section id="ws" aria-live="polite"></section>
 <div id="clk" aria-hidden="true"></div>
 <div id="blk" aria-hidden="true"></div>
@@ -566,10 +644,36 @@ let rec=0,ri=0,nxd='',nxon=true,nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=n
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
 let wfKey='';
 function drawSVG(t,w,h,fs,cls){return `<svg class="draw go ${cls||''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}"><text x="${w/2}" y="${Math.round(h*0.68)}" text-anchor="middle" font-size="${fs}">${esc(t)}</text></svg>`}
-function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
+/* ---------- animationer til udvalgte āyāt ---------- */
+// Hver animation: hvilken āyah den hører til, trin som betjeneren udløser, og en tegning (SVG).
+const FIG=(x,y,s,cls)=>`<g class="fig ${cls||''}" transform="translate(${x} ${y}) scale(${s})"><g class="head"><circle cx="0" cy="-150" r="26"/><circle class="eye" cx="10" cy="-153" r="3.4"/><path class="nose" d="M24 -158 L36 -148 L25 -143"/></g><line x1="0" y1="-124" x2="0" y2="-40"/><g class="arms"><line x1="0" y1="-105" x2="-34" y2="-62"/><line x1="0" y1="-105" x2="34" y2="-62"/></g><g class="legs"><line class="lg1" x1="0" y1="-40" x2="-26" y2="0"/><line class="lg2" x1="0" y1="-40" x2="26" y2="0"/></g></g>`;
+const BRICKS=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="wallb"/>`;for(let r=0,yy=y+38;yy<y+h;r++,yy+=38)s+=`<line x1="${x}" y1="${yy}" x2="${x+w}" y2="${yy}" class="mortar"/>`;for(let r=0,yy=y;yy<y+h;r++,yy+=38)for(let xx=x+(r%2?30:60);xx<x+w;xx+=60)s+=`<line x1="${xx}" y1="${yy}" x2="${xx}" y2="${Math.min(yy+38,y+h)}" class="mortar"/>`;return s};
+const DUST=(x,y,cls)=>`<g class="dust ${cls}">${[-60,-30,0,30,60].map((d,j)=>`<circle cx="${x+d}" cy="${y}" r="${10+j%3*5}" style="--dx:${d*1.6}px;--d:${j*40}ms"/>`).join('')}</g>`;
+const CITY=()=>{let s='';const H=[[60,150],[180,210],[300,170],[420,240],[560,190],[690,260],[820,200],[960,230],[1090,180],[1210,250],[1340,200],[1460,170]];H.forEach(([x,h],j)=>{s+=`<rect class="house" x="${x}" y="${640-h}" width="100" height="${h}"/>`;if(j%3===1)s+=`<path class="house" d="M${x+10} ${640-h} Q${x+50} ${640-h-70} ${x+90} ${640-h} Z"/>`;for(let k=0;k<3;k++)s+=`<rect class="win" x="${x+18+k*26}" y="${640-h+30+(k%2)*40}" width="14" height="20" style="--w:${(j*3+k)*90}ms"/>`});return s};
+const SCN={
+ laenker:{a:8,t:'Lænker om halsen',steps:['Lænker om halsen','Hovedet tvinges op'],
+  svg:()=>`${FIG(800,690,2.3,'big')}<rect class="bar" x="838" y="352" width="14" height="58" rx="5"/><g class="collar"><ellipse cx="800" cy="410" rx="62" ry="20"/><path d="M745 412 L735 470 M855 412 L865 470"/><g class="chain">${[0,1,2,3,4].map(k=>`<ellipse cx="${738-k*6}" cy="${480+k*34}" rx="10" ry="16"/><ellipse cx="${862+k*6}" cy="${480+k*34}" rx="10" ry="16"/>`).join('')}</g></g>`},
+ mur:{a:9,t:'En mur foran og en mur bag',steps:['Mur foran','Mur bagved','Tildæk dem'],
+  svg:()=>`<line class="ground" x1="200" y1="640" x2="1400" y2="640"/>${FIG(800,640,1.25,'')}<g class="wallF">${BRICKS(1000,250,120,390)}</g>${DUST(1060,640,'dF')}<g class="wallB">${BRICKS(480,250,120,390)}</g>${DUST(540,640,'dB')}<g class="lid">${BRICKS(440,190,720,60)}</g>`},
+ spor:{a:12,t:'Det, de sendte forud, og deres spor',steps:['Fodsporene','Skrevet ned'],
+  svg:()=>`<line class="ground" x1="150" y1="640" x2="1450" y2="640"/>${[0,1,2,3,4,5,6,7,8].map(k=>`<ellipse class="step" cx="${300+k*120}" cy="${k%2?660:620}" rx="26" ry="11" style="--k:${k*230}ms"/>`).join('')}<g class="book"><rect x="1240" y="150" width="200" height="140" rx="6"/><line x1="1340" y1="150" x2="1340" y2="290"/>${[0,1,2,3].map(k=>`<line x1="1258" y1="${180+k*26}" x2="1322" y2="${180+k*26}"/><line x1="1358" y1="${180+k*26}" x2="1422" y2="${180+k*26}"/>`).join('')}</g>${[0,1,2,3,4,5,6,7,8].map(k=>`<path class="trace" d="M${300+k*120} ${k%2?650:610} Q${(300+k*120+1340)/2} ${200} 1340 ${300}" style="--k:${k*120}ms"/>`).join('')}`},
+ loeber:{a:20,t:'Fra byens yderste ende',steps:['Han kommer løbende','“Mit folk, følg sendebudene!”'],
+  svg:()=>`${CITY()}<line class="ground" x1="0" y1="640" x2="1600" y2="640"/><g class="runner">${FIG(0,640,1,'run')}${DUST(-20,640,'dR')}</g><text class="call" x="800" y="200" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text>`},
+ raab:{a:29,t:'Ét eneste råb',steps:['Ét eneste råb','Slukket'],
+  svg:()=>`${CITY()}<line class="ground" x1="0" y1="640" x2="1600" y2="640"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="120" r="40" style="--k:${k*260}ms"/>`).join('')}`}
+};
+const scFor=st=>st&&st.kind==='sec'?Object.entries(SCN).filter(([k,v])=>v.a>=S[st.k].a&&v.a<=S[st.k].b).map(([k])=>k):[];
+let sc=null,scKey='';
+function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);if(!on){scKey='';box.classList.remove('dim');return}
+  const S0=SCN[sc.id];if(scKey!==sc.id){scKey=sc.id;box.innerHTML=`<div class="cap"><p class="ar">${esc(AY[S0.a].split(/\s+/).slice(0,12).join(' '))}</p><p class="da">${esc(DA[S0.a])}</p></div><svg viewBox="0 0 1600 800" class="scv sc-${sc.id}" aria-hidden="true">${S0.svg()}</svg>`;box.dataset.st=0}
+  const v=box.querySelector('svg'),prev=+box.dataset.st||0;for(let k=1;k<=3;k++)v.classList.toggle('s'+k,sc.st>=k);
+  if(sc.st>prev){const hit={mur:{1:820,2:820,3:700},raab:{1:180}}[sc.id];if(hit&&hit[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},hit[sc.st])}
+  box.classList.toggle('dim',(sc.id==='mur'&&sc.st>=3)||(sc.id==='raab'&&sc.st>=2));box.dataset.st=sc.st}
+
+function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
-const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}};
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
 function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p},{kind:'close',p}];
@@ -768,7 +872,7 @@ function setTool(t){tool=t;document.querySelectorAll('#tools [data-s]').forEach(
 function clearHL(){delete HL[key()];paint();emitHL()}
 function editMode(on){if(part<0||steps[i].kind!=='sec')on=false;document.body.classList.toggle('hl',on)}
 function start(p){part=p;steps=build(p);i=0;showQ=false;qs=[];try{history.replaceState(null,'','#del-'+(p+1))}catch(e){}show()}
-function go(d){if(part<0)return;const n=Math.max(0,Math.min(steps.length-1,i+d));if(n!==i){i=n;showQ=false;qs=[];focusN=0;vis=[];wf=null;applyWf();editMode(false);show()}}
+function go(d){if(part<0)return;const n=Math.max(0,Math.min(steps.length-1,i+d));if(n!==i){i=n;sc=null;applyScene();showQ=false;qs=[];focusN=0;vis=[];wf=null;applyWf();editMode(false);show()}}
 document.addEventListener('click',e=>{
   if(REMOTE)return;
   const b=e.target.closest('.pick button');if(b){start(+b.dataset.p);return}
@@ -783,6 +887,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(REMOTE)return;
   const k=e.key;
+  if(sc&&k==='Escape'){sc=null;applyScene();emitState();return}
   if(qv&&(k==='Escape'||k==='q'||k==='Q')){qv=null;render();emitState();return}
   if(qv&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();qStep(k==='ArrowRight'?1:-1);return}
   if(wf&&k==='Escape'){wf=null;applyWf();emitState();return}
@@ -809,7 +914,7 @@ const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Objec
 const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!qv?'c'+nxd+nxon+nxdon+'|':'')+(ws?'ws'+ws.p:pz?'pz':rec?'r'+rec+'.'+ri:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(','));
 function applyState(d){if(!d||typeof d!=='object')return;const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
   const before=modeKey();
-  applying=true;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
+  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(3,d.sc.st|0))}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
   qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:'da'}:null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(Number.isInteger(d.ws.p)&&d.ws.p>=0&&d.ws.p<PARTS.length)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
@@ -818,7 +923,7 @@ function applyState(d){if(!d||typeof d!=='object')return;const p=Number.isIntege
   if(p<0){part=-1}
   else{if(part!==p){part=p;steps=build(p)}i=Math.max(0,Math.min(steps.length-1,(d.i|0)));qs=Array.isArray(d.qs)?d.qs.map(x=>x|0).filter(x=>x>=0&&x<10).slice(0,10):(d.showQ&&steps[i]&&steps[i].kind==='sec'?S[steps[i].k].q.map((_,j)=>j):[]);showQ=qs.length>0;focusN=Math.max(0,Math.min(83,(d.focusN|0)));vis=Array.isArray(d.vis)?d.vis.map(x=>x|0).filter(x=>x>0&&x<=83).slice(0,12):[]}
   if(!REMOTE){if(modeKey()!==before||!$('in').innerHTML){editMode(false);render()}else{applyVis();pzTick();applyTm();saveState()}}
-  applying=false;applyWf();if(REMOTE){logTick();rRender()}}
+  applying=false;applyWf();applyScene();if(REMOTE){logTick();rRender()}}
 /* ---------- forbindelse via Supabase Realtime ---------- */
 const CODEK='yasin-kode';
 function getCode(){try{return localStorage.getItem(CODEK)||''}catch(e){return''}}
@@ -840,7 +945,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let scp=false,qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
@@ -861,7 +966,11 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pick==='log'){const L=logRows(),tot=L.reduce((a,x)=>a+x.d,0),secs=L.filter(x=>x.k==='sec').reduce((a,x)=>a+x.d,0),per=L.filter(x=>x.k==='qv').length;
+  if(pick==='scene'&&part>=0){const ids=scFor(steps[i]);
+    h=head('Animation','Tryk på trinene i rækkefølge, når taleren når til ordene.','<button class="lnk" data-r="nopick">Færdig</button>')+
+    `<main class="rm">${ids.map(id=>{const X=SCN[id],cur=sc&&sc.id===id?sc.st:0;return `<div class="card" style="cursor:default"><div class="ch"><span>${esc(X.t)}</span><b>āyah ${X.a}</b></div><div class="mins" style="grid-template-columns:1fr">${X.steps.map((t,j)=>`<button data-sc="${id}" data-st="${j+1}" aria-pressed="${cur>j}" style="aspect-ratio:auto;min-height:58px;font-size:18px;text-align:left;padding:0 16px;${cur>j?'background:var(--gold);color:var(--bind)':''}">${j+1}. ${esc(t)}</button>`).join('')}</div></div>`}).join('')}</main>
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen</button></footer>`;
+  }else if(pick==='log'){const L=logRows(),tot=L.reduce((a,x)=>a+x.d,0),secs=L.filter(x=>x.k==='sec').reduce((a,x)=>a+x.d,0),per=L.filter(x=>x.k==='qv').length;
     h=head('Log fra i aften','Hvad der blev vist, og hvor længe.','<button class="lnk" data-r="nopick">Luk</button>')+
     `<main class="rm"><div class="logsum"><div><b>${hms(tot)}</b>i alt</div><div><b>${hms(secs)}</b>gennemgang</div><div><b>${per}</b>perspektiver</div></div>
     <div class="log">${L.length?L.map(x=>`<div><small>${x.at}</small><span>${esc(x.l)}</span><em>${hms(x.d)}</em></div>`).join(''):'<p class="tip">Ingen log endnu. Den starter, når storskærmen viser noget.</p>'}</div></main>
@@ -931,7 +1040,7 @@ function rRender(){
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${scFor(st).length?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animation</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
@@ -999,8 +1108,8 @@ function runSearch(){const box=$('sres'),inp=$('sq');if(!box||!inp)return;
   if(!res.length){box.innerHTML='<p class="tip">Ingen resultater. Prøv et andet ord eller en henvisning som 2:153.</p>';return}
   const tks=AR_RE.test(q)?[]:normL(q).split(/\s+/).filter(t=>t.length>2);
   box.innerHTML=res.slice(0,40).map(([s,a])=>{const dt=qText(s,a).tr;if(!dt){let ar=QD.ar[s-1][a-1];if(ar.length>140)ar=ar.slice(0,140)+' …';return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b><span class="ar" style="display:block;direction:rtl;font-size:21px;line-height:1.8">${esc(ar)}</span></button>`}let t=esc(dt);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
-function rSend(){pick='';logTick();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}rRender()}
-function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
+function rSend(){pick='';logTick();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}rRender()}
+function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;sc=null;scp=false;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
 $('rc').addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(wm&&w&&part>=0){const t=wfClean(w.textContent);if(t&&/^(a|qa)/.test(w.dataset.w)){selW=t;pick='word';rRender()}return}
@@ -1012,11 +1121,14 @@ $('rc').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
-  const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
+  const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
+  const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));sc=null;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));ri=1;pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
   if(r==='jump'){pick='jump';rRender();return}
+  if(r==='scp'){pick='scene';rRender();return}
+  if(r==='scoff'){sc=null;rSend();pick='scene';rRender();return}
   if(r==='search'){pick='search';rRender();setTimeout(()=>{const x=$('sq');if(x)x.focus()},60);return}
   if(r==='qshow'){qv={s:selQ.s,a:selQ.a,l:'da'};wf=null;rSend();return}
   if(r==='qoff'){qv=null;rSend();return}
@@ -1070,7 +1182,7 @@ $('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sq'){e
 let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
 if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
 const SAVEK='yasin-tilstand';
-function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,qs,vis,rec,ri,nxd,nxon,nxdon,pz,blk,wf,ws,qv,tm:tmOut(),HL}))}catch(e){}}
+function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,qs,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),HL}))}catch(e){}}
 if(REMOTE){document.body.classList.add('remote');rRender()}
 else{
   let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}
