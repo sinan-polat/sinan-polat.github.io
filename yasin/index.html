@@ -379,83 +379,161 @@ body.pzlast .pz .clock{font-size:clamp(110px,12vw,250px)}
 .logsum div{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 4px;font-size:13px;opacity:.85}
 .logsum b{display:block;font-size:22px;font-weight:500;color:var(--goldl)}
 .dtin{width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:400 18px Alegreya,serif;padding:0 12px;color-scheme:dark}
-/* animationer */
-#scn{position:fixed;left:4.5vw;right:4.5vw;top:3.5vh;bottom:15vh;z-index:3;display:none;flex-direction:column;align-items:center;padding:4.5vh 3vw 2vh;pointer-events:none}
+/* animationer (filmisk) */
+#scn{position:fixed;left:4.5vw;right:4.5vw;top:3.5vh;bottom:15vh;z-index:3;display:none;flex-direction:column;overflow:hidden;border-radius:3px;background:#050806;pointer-events:none}
 body.scon #scn{display:flex}
 body.scon #in{opacity:0;transition:opacity .4s}
-#scn::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(13,23,18,.2),rgba(13,23,18,.72));opacity:0;transition:opacity 1.8s ease .9s;border-radius:3px}
-#scn.dim::before{opacity:1}
-#scn>*{position:relative}
-#scn.dim .cap .ar{color:var(--cream);transition:color 1.8s .9s}#scn.dim .cap .da{color:rgba(239,230,207,.8);transition:color 1.8s .9s}
-#scn .cap{text-align:center;animation:rise .8s ease-out both}
-#scn .cap .ar{margin:0;font:400 clamp(30px,2.8vw,58px)/1.7 "Scheherazade New",Amiri,serif;direction:rtl;color:var(--bind)}
-#scn .cap .da{margin:.2vh 0 0;font:italic 400 clamp(18px,1.4vw,28px)/1.35 Alegreya,serif;color:var(--soft);max-width:70vw}
-#scn svg{flex:1;width:100%;min-height:0}
-.scv .fig line,.scv .fig circle{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
-.scv .fig .eye{fill:var(--ink);stroke:none;transition:transform .5s}
-.scv .ground{stroke:rgba(29,43,36,.35);stroke-width:3}
-.scv .wallb{fill:#2b3a32;stroke:var(--gold);stroke-width:3}
-.scv .mortar{stroke:rgba(226,199,126,.35);stroke-width:2}
-.scv .wallF,.scv .wallB,.scv .lid{transform:translateY(-1000px)}
-.scv.s1 .wallF{animation:drop .85s cubic-bezier(.55,0,.8,.2) forwards}
-.scv.s2 .wallB{animation:drop .85s cubic-bezier(.55,0,.8,.2) forwards}
-.scv.s3 .lid{animation:drop .75s cubic-bezier(.55,0,.8,.2) forwards}
-@keyframes drop{0%{transform:translateY(-1000px)}82%{transform:translateY(8px)}90%{transform:translateY(-6px)}100%{transform:none}}
-.scv .dark{opacity:0;pointer-events:none}
-.scv .fig .nose{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
-.scv .bar{fill:var(--gold);opacity:0;transition:opacity .6s .5s}
-.scv.s2 .bar{opacity:1}
-.scv.s3 .dark{animation:fadeTo .9s ease .9s forwards;--to:.6}
-.scv.s3 .eye{transform:scaleY(.15);transform-box:fill-box;transform-origin:center;transition-delay:1s}
+body.scon .cart{opacity:0}
+#scn svg.scv{position:absolute;inset:0;width:100%;height:100%}
+#scn .cap{position:relative;z-index:2;text-align:center;padding:3.2vh 6vw 0;opacity:0}
+#scn .cap.in{animation:capin 1.4s ease-out forwards}
+@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+#scn .cap .ar{margin:0;font:400 clamp(30px,2.7vw,56px)/1.75 "Scheherazade New",Amiri,serif;direction:rtl;color:#f1e3bd;text-shadow:0 0 24px rgba(0,0,0,.9),0 0 40px rgba(214,170,60,.18)}
+#scn .cap .da{margin:.2vh auto 0;max-width:70vw;font:italic 400 clamp(18px,1.4vw,28px)/1.4 Alegreya,serif;color:rgba(239,230,207,.78);text-shadow:0 0 16px #000}
+.scv{animation:cam 24s ease-out forwards;transform-origin:50% 60%}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.07)}}
+.scv .man circle,.scv .man path,.scv .runfig *{fill:#020403;stroke:rgba(226,199,126,.4);stroke-width:2}
+.scv .man.back circle,.scv .man.back path{fill:#0b130e;stroke:rgba(226,199,126,.16)}
+.scv .star{fill:#efe6cf;opacity:.5;animation:tw 3.5s ease-in-out infinite alternate;animation-delay:var(--k)}
+@keyframes tw{to{opacity:.12}}
+.scv .bld{fill:#060a08;stroke:rgba(226,199,126,.12);stroke-width:1.5}
+.scv .win{fill:#e9b85c;opacity:.85;transition:opacity .35s}
+.scv .dustc circle{fill:rgba(150,128,96,.5);opacity:0;filter:url(#fBlur)}
+@keyframes puff{0%{opacity:.85;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--dx),-90px) scale(2.2)}}
+.scv .vigx{pointer-events:none}
 @keyframes fadeTo{to{opacity:var(--to,1)}}
-.scv .dust circle{fill:rgba(120,100,70,.35);opacity:0}
-.scv.s1 .dF circle{animation:puff 1s ease-out calc(.8s + var(--d)) forwards}
-.scv.s2 .dB circle{animation:puff 1s ease-out calc(.8s + var(--d)) forwards}
-@keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),-50px) scale(1.8)}}
-#page.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-2px)}30%,50%,70%{transform:translate(-9px,3px)}40%,60%{transform:translate(9px,-3px)}}
+@keyframes drop{0%{transform:translateY(-1100px)}80%{transform:translateY(10px)}88%{transform:translateY(-8px)}100%{transform:none}}
+#page.shake{animation:shake .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-3px,1px)}20%,80%{transform:translate(6px,-2px)}30%,50%,70%{transform:translate(-12px,4px)}40%,60%{transform:translate(12px,-4px)}}
+/* mur */
+.sc-mur .wallF,.sc-mur .wallB,.sc-mur .lid{transform:translateY(-1100px)}
+.sc-mur.s1 .wallF{animation:drop .85s cubic-bezier(.6,0,.85,.2) forwards}
+.sc-mur.s2 .wallB{animation:drop .85s cubic-bezier(.6,0,.85,.2) forwards}
+.sc-mur.s3 .lid{animation:drop .75s cubic-bezier(.6,0,.85,.2) forwards}
+.sc-mur.s1 .dF circle,.sc-mur.s2 .dB circle,.sc-mur.s3 .dL circle{animation:puff 1.3s ease-out calc(.78s + var(--d)) forwards}
+.sc-mur .shaft{opacity:.8;transition:opacity 1.2s ease .7s}
+.sc-mur .pool{opacity:.5;transition:opacity 1.2s ease .7s}
+.sc-mur.s3 .shaft,.sc-mur.s3 .pool{opacity:0}
+.sc-mur .dark{opacity:0}
+.sc-mur.s3 .dark{animation:fadeTo 2.2s ease .9s forwards;--to:.7}
+.sc-mur.s3 .hero circle,.sc-mur.s3 .hero path{stroke:rgba(226,199,126,.08);transition:stroke 2s 1s}
 /* lænker */
-.scv .collar{opacity:0;transform:scale(1.6);transform-box:fill-box;transform-origin:center}
-.scv.s1 .collar{animation:clamp .7s cubic-bezier(.2,.8,.2,1.2) forwards}
+.sc-laenker .bust path{fill:#020403;stroke:rgba(226,199,126,.45);stroke-width:2.5}
+.sc-laenker .collar{opacity:0;transform:scale(1.5);transform-box:fill-box;transform-origin:center}
+.sc-laenker.s1 .collar{animation:clamp .55s cubic-bezier(.2,.9,.2,1.15) forwards}
 @keyframes clamp{to{opacity:1;transform:none}}
-.scv .collar ellipse,.scv .collar path{fill:none;stroke:#6b6b6b;stroke-width:9}
-.scv .collar>ellipse{stroke:var(--gold);stroke-width:12}
-.scv .fig.big .head{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.3,0,.2,1)}
-.scv.s2 .fig.big .head{transform:rotate(-24deg) translateY(-10px)}
-.scv.s2 .fig.big .eye{transform:translate(4px,10px)}
+.sc-laenker .collar ellipse{fill:none;stroke:#7d7466;stroke-width:9}
+.sc-laenker .collar>ellipse{stroke:#a98b47;stroke-width:16}
+.sc-laenker .chain{transform:translateY(-120px);opacity:0}
+.sc-laenker.s1 .chain{animation:chain .9s cubic-bezier(.5,0,.6,1.4) .35s forwards}
+@keyframes chain{to{transform:none;opacity:1}}
+.sc-laenker .bhead{transform-box:fill-box;transform-origin:30% 95%;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.sc-laenker.s2 .bhead{transform:rotate(-24deg) translate(-6px,-16px)}
+.sc-laenker .vigx{opacity:.6;transition:opacity 1.6s}
+.sc-laenker.s2 .vigx{opacity:1}
 /* spor */
-.scv .step{fill:var(--ink);opacity:0}
-.scv.s1 .step{animation:fadeTo .4s ease var(--k) forwards;--to:.75}
-.scv.s2 .step{fill:var(--gold);transition:fill .6s}
-.scv .book rect,.scv .book line{fill:none;stroke:var(--gold);stroke-width:4}
-.scv .book{opacity:0}
-.scv.s2 .book{animation:fadeTo .8s ease .2s forwards}
-.scv .trace{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;opacity:.8}
-.scv.s2 .trace{animation:trace 1.4s ease var(--k) forwards}
+.sc-spor .fp{fill:#c79a45;opacity:0;filter:drop-shadow(0 0 6px rgba(255,190,90,.8))}
+.sc-spor.s1 .fp{animation:fadeTo .6s ease var(--k) forwards;--to:.9}
+.sc-spor .kitab rect,.sc-spor .kitab line{fill:rgba(20,16,8,.6);stroke:#e2c77e;stroke-width:3}
+.sc-spor .kitab,.sc-spor .kglow{opacity:0}
+.sc-spor.s2 .kitab{animation:fadeTo 1s ease 1.4s forwards}
+.sc-spor.s2 .kglow{animation:fadeTo 1.6s ease 1.6s forwards;--to:.55}
+.sc-spor .rise{fill:none;stroke:#e2c77e;stroke-width:2.2;stroke-dasharray:900;stroke-dashoffset:900;opacity:.75;filter:drop-shadow(0 0 4px rgba(255,200,110,.9))}
+.sc-spor.s2 .rise{animation:trace 1.6s cubic-bezier(.5,0,.3,1) var(--k) forwards}
 @keyframes trace{to{stroke-dashoffset:0}}
-/* by, løber, råb */
-.scv .house{fill:rgba(29,43,36,.12);stroke:rgba(29,43,36,.45);stroke-width:3}
-.scv .win{fill:var(--gold);opacity:.85;transition:opacity .5s}
-.scv .runner{transform:translateX(1700px)}
-.scv.s1 .runner{animation:run 3.2s cubic-bezier(.3,.1,.3,1) forwards}
-@keyframes run{to{transform:translateX(800px)}}
-.scv.s1 .fig.run .lg1{transform-origin:0 -40px;animation:leg .32s ease-in-out infinite alternate}
-.scv.s1 .fig.run .lg2{transform-origin:0 -40px;animation:leg .32s ease-in-out infinite alternate-reverse}
-.scv.s2 .fig.run .lg1,.scv.s2 .fig.run .lg2{animation:none}
-@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-.scv.s1 .dR circle{animation:puff .8s ease-out infinite;animation-delay:var(--d)}
-.scv.s2 .dR circle{animation:none;opacity:0}
-.scv .fig.run .arms{transform-origin:0 -105px;transition:transform .6s}
-.scv.s2 .fig.run .arms{transform:scaleY(-1)}
-.scv .call{font:400 64px "Scheherazade New",Amiri,serif;fill:var(--gold);opacity:0}
-.scv.s2 .call{animation:rise .9s ease-out .3s forwards}
-.scv .wave{fill:none;stroke:var(--gold);stroke-width:6;opacity:0;transform-box:fill-box;transform-origin:center}
-.scv.s1 .wave{animation:wave 1.6s ease-out var(--k) forwards}
-@keyframes wave{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(30)}}
-.scv.s2 .win{opacity:0;transition-delay:var(--w)}
-.scv .dark2{opacity:0}
-.scv.s2 .dark2{animation:fadeTo 2.4s ease 1.2s forwards;--to:.45}
-@media(prefers-reduced-motion:reduce){.scv *{animation-duration:.01s!important;transition-duration:.01s!important}#page.shake{animation:none}}
+/* sendebud (lys, ingen figurer) */
+.sc-sendebud .o1{transform:translate(-80px,0)}.sc-sendebud .o2{transform:translate(-80px,0)}
+.sc-sendebud.s1 .o1{animation:walk1 3.6s cubic-bezier(.3,0,.3,1) forwards}
+.sc-sendebud.s1 .o2{animation:walk2 3.6s cubic-bezier(.3,0,.3,1) .25s forwards}
+@keyframes walk1{to{transform:translate(940px,0)}}@keyframes walk2{to{transform:translate(900px,0)}}
+.sc-sendebud .door{fill:#0e1410;stroke:rgba(226,199,126,.3);stroke-width:2;transform-box:fill-box}
+.sc-sendebud .dl{transform-origin:left center;transform:scaleX(.06)}.sc-sendebud .dr{transform-origin:right center;transform:scaleX(.06)}
+.sc-sendebud.s2 .dl,.sc-sendebud.s2 .dr{transform:none;transition:transform .35s cubic-bezier(.7,0,.9,.4)}
+.sc-sendebud.s2 .o1 .orb,.sc-sendebud.s2 .o2 .orb{animation:flick 1.6s ease-in-out .3s 2}
+@keyframes flick{30%{opacity:.25}60%{opacity:.8}}
+.sc-sendebud .o3{transform:translate(960px,-120px);opacity:0}
+.sc-sendebud.s3 .o3{animation:desc 2.6s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes desc{0%{opacity:0;transform:translate(960px,-120px)}100%{opacity:1;transform:translate(960px,520px)}}
+.sc-sendebud.s3 .o1 .orb,.sc-sendebud.s3 .o2 .orb{animation:swell 1.4s ease 2.4s forwards}
+@keyframes swell{to{transform:scale(1.25);opacity:1}}
+.sc-sendebud .orb{transform-box:fill-box;transform-origin:center}
+/* afvist */
+.sc-afvist .crowd{transform:translateY(260px);opacity:0}
+.sc-afvist.s1 .crowd{animation:crowdup 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes crowdup{to{transform:none;opacity:1}}
+.sc-afvist .red{opacity:0}.sc-afvist.s1 .red{animation:fadeTo 2s ease .4s forwards;--to:.32}
+.sc-afvist.s3 .red{opacity:.32;animation:none;transition:opacity 2s;opacity:.08}
+.sc-afvist .lights{opacity:0}.sc-afvist.s2 .lights{animation:fadeTo 2s ease forwards}
+.sc-afvist .beam{opacity:0;transform-origin:800px 150px;transform:rotate(-38deg)}
+.sc-afvist.s3 .beam{animation:sweep 4.5s ease-in-out forwards}
+@keyframes sweep{0%{opacity:0;transform:rotate(-38deg)}15%{opacity:.9}85%{opacity:.9;transform:rotate(38deg)}100%{opacity:.6;transform:rotate(0)}}
+/* varsel */
+.sc-varsel .bird{fill:none;stroke:#020403;stroke-width:6;stroke-linecap:round;opacity:0}
+.sc-varsel .flock{transform:translateX(0)}
+.sc-varsel.s1 .flock{animation:flock 5s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes flock{to{transform:translateX(-1400px)}}
+.sc-varsel.s1 .bird{animation:fadeTo .6s ease var(--k) forwards,flap .4s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.sc-varsel .bird{transform-box:fill-box;transform-origin:center}
+.sc-varsel.s3 .flock{animation:back 4.5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes back{from{transform:translateX(-1400px)}to{transform:translate(-1000px,330px) scale(1.15)}}
+.sc-varsel .stone{fill:#2a2e2a;stroke:rgba(226,199,126,.35);stroke-width:2;opacity:0;transform:translateY(80px)}
+.sc-varsel.s2 .stone{animation:raise .7s cubic-bezier(.2,.8,.2,1.3) var(--k) forwards}
+@keyframes raise{to{opacity:1;transform:translateY(-40px)}}
+.sc-varsel .red{opacity:0}.sc-varsel.s2 .red{animation:redflash 1.2s ease .3s forwards}
+@keyframes redflash{0%{opacity:0}25%{opacity:.6}100%{opacity:.3}}
+.sc-varsel.s3 .red{animation:none;opacity:.18;transition:opacity 2s}
+/* løber */
+.sc-loeber .runner{transform:translate(1760px,660px)}
+.sc-loeber.s1 .runner{animation:run 3.4s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes run{to{transform:translate(800px,660px)}}
+.sc-loeber .runbody{animation:bob .3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+.sc-loeber.s2 .runbody{animation:none}
+.sc-loeber .runner .dustc circle{animation:none}
+.sc-loeber.s1 .runner .dustc circle{animation:puff .9s ease-out infinite;animation-delay:var(--d)}
+.sc-loeber.s2 .runner .dustc circle{animation:none;opacity:0}
+.sc-loeber .rarm,.sc-loeber .rarm2{transform-box:fill-box;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sc-loeber .rarm{transform-origin:100% 0}.sc-loeber .rarm2{transform-origin:0 0}
+.sc-loeber.s2 .rarm{transform:rotate(70deg)}.sc-loeber.s2 .rarm2{transform:rotate(-70deg)}
+.sc-loeber .call{font:400 76px "Scheherazade New",Amiri,serif;fill:#e9cd84;opacity:0;filter:drop-shadow(0 0 14px rgba(255,200,110,.6))}
+.sc-loeber.s2 .call{animation:fadeTo 1.4s ease .5s forwards}
+/* afguder */
+.sc-afguder .shaft{opacity:0}.sc-afguder.s1 .shaft{animation:fadeTo 2s ease forwards;--to:.85}
+.sc-afguder .hero{opacity:.15;transition:opacity 1.6s}.sc-afguder.s1 .hero{opacity:1}
+.sc-afguder .idol{opacity:0;transform:translateY(40px)}
+.sc-afguder.s2 .idol{animation:idolup 1.6s cubic-bezier(.2,.7,.2,1) var(--k) forwards}
+@keyframes idolup{to{opacity:1;transform:none}}
+.sc-afguder .ibody rect,.sc-afguder .ibody circle,.sc-afguder .ped{fill:url(#gStone);stroke:rgba(220,90,50,.6);stroke-width:2.5}
+.sc-afguder .red{opacity:0}.sc-afguder.s2 .red{animation:fadeTo 2s ease forwards;--to:.35}
+.sc-afguder .crack{fill:none;stroke:#ffb36b;stroke-width:3;stroke-dasharray:500;stroke-dashoffset:500;filter:drop-shadow(0 0 6px #ff9a4a)}
+.sc-afguder.s3 .crack{animation:trace .5s ease var(--k) forwards,fadeTo .6s ease calc(1.2s + var(--k)) forwards;--to:0}
+.sc-afguder.s3 .ibody{transform-box:fill-box;transform-origin:50% 100%;animation:crumble 1.4s cubic-bezier(.6,0,.9,.5) calc(.5s + var(--k)) forwards}
+@keyframes crumble{0%{transform:none;opacity:1}30%{transform:rotate(3deg)}100%{transform:translateY(220px) rotate(-14deg) scale(.7);opacity:0}}
+.sc-afguder.s3 .dustc circle{animation:puff 1.6s ease-out calc(1.1s + var(--d)) forwards}
+.sc-afguder.s3 .red{animation:none;opacity:.35;transition:opacity 2.4s 1.4s;opacity:0}
+/* råb */
+.sc-raab .flash{opacity:0}.sc-raab.s1 .flash{animation:flash 1.4s ease-out forwards}
+@keyframes flash{0%{opacity:0}8%{opacity:.85}100%{opacity:0}}
+.sc-raab .wave{fill:none;stroke:#f3dfa8;stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+.sc-raab.s1 .wave{animation:wave 2s ease-out var(--k) forwards}
+@keyframes wave{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(34)}}
+.sc-raab.s2 .win{opacity:0;transition-delay:var(--w)}
+.sc-raab.s2 .star{animation:none;opacity:0;transition:opacity 2s 1.5s}
+.sc-raab .dark{opacity:0}.sc-raab.s2 .dark{animation:fadeTo 3s ease 1.8s forwards;--to:.75}
+/* små forhåndsvisninger på telefonen: vis slutbilledet uden animation */
+.scv.thumb,.scv.thumb *{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+.scv.thumb{animation:none!important}
+.sthumb{display:block;width:100%;aspect-ratio:2/1;border-radius:8px;overflow:hidden;background:#050806;margin-bottom:6px;position:relative}
+.sthumb svg{width:100%;height:100%;display:block}
+.scstep{display:grid;grid-template-columns:44% 1fr;gap:10px;align-items:center;text-align:left;width:100%;min-height:70px;border-radius:12px;border:1px solid rgba(226,199,126,.35);background:rgba(0,0,0,.25);padding:6px;font-size:16px;color:var(--cream)}
+.scstep[aria-pressed=true]{border-color:var(--goldl);background:rgba(226,199,126,.15)}
+.scstep .sthumb{margin:0}
+.scgrp{display:flex;flex-direction:column;gap:8px}
+.scgrp h2{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--goldl)}
+.scgrp h2 small{opacity:.6;font-weight:400;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.scv *{animation-duration:.01s!important;transition-duration:.01s!important}.scv{animation:none}#page.shake{animation:none}}
+
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
@@ -467,6 +545,15 @@ body.scon #in{opacity:0;transition:opacity .4s}
 <nav id="path" aria-label="Hvor vi er i suraen"></nav>
 <div id="wf" aria-live="polite"><div class="box"></div></div>
 <div id="scn" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d0a"/><stop offset="1" stop-color="#16251c"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f12"/><stop offset=".62" stop-color="#2a2318"/><stop offset="1" stop-color="#5a3a1c"/></linearGradient>
+<linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d37"/><stop offset="1" stop-color="#121512"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gShaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a6" stop-opacity=".04"/></linearGradient>
+<radialGradient id="gVig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+<filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs></svg>
 <section id="ws" aria-live="polite"></section>
 <div id="clk" aria-hidden="true"></div>
 <div id="blk" aria-hidden="true"></div>
@@ -644,31 +731,50 @@ let rec=0,ri=0,nxd='',nxon=true,nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=n
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
 let wfKey='';
 function drawSVG(t,w,h,fs,cls){return `<svg class="draw go ${cls||''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}"><text x="${w/2}" y="${Math.round(h*0.68)}" text-anchor="middle" font-size="${fs}">${esc(t)}</text></svg>`}
-/* ---------- animationer til udvalgte āyāt ---------- */
-// Hver animation: hvilken āyah den hører til, trin som betjeneren udløser, og en tegning (SVG).
-const FIG=(x,y,s,cls)=>`<g class="fig ${cls||''}" transform="translate(${x} ${y}) scale(${s})"><g class="head"><circle cx="0" cy="-150" r="26"/><circle class="eye" cx="10" cy="-153" r="3.4"/><path class="nose" d="M24 -158 L36 -148 L25 -143"/></g><line x1="0" y1="-124" x2="0" y2="-40"/><g class="arms"><line x1="0" y1="-105" x2="-34" y2="-62"/><line x1="0" y1="-105" x2="34" y2="-62"/></g><g class="legs"><line class="lg1" x1="0" y1="-40" x2="-26" y2="0"/><line class="lg2" x1="0" y1="-40" x2="26" y2="0"/></g></g>`;
-const BRICKS=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="wallb"/>`;for(let r=0,yy=y+38;yy<y+h;r++,yy+=38)s+=`<line x1="${x}" y1="${yy}" x2="${x+w}" y2="${yy}" class="mortar"/>`;for(let r=0,yy=y;yy<y+h;r++,yy+=38)for(let xx=x+(r%2?30:60);xx<x+w;xx+=60)s+=`<line x1="${xx}" y1="${yy}" x2="${xx}" y2="${Math.min(yy+38,y+h)}" class="mortar"/>`;return s};
-const DUST=(x,y,cls)=>`<g class="dust ${cls}">${[-60,-30,0,30,60].map((d,j)=>`<circle cx="${x+d}" cy="${y}" r="${10+j%3*5}" style="--dx:${d*1.6}px;--d:${j*40}ms"/>`).join('')}</g>`;
-const CITY=()=>{let s='';const H=[[60,150],[180,210],[300,170],[420,240],[560,190],[690,260],[820,200],[960,230],[1090,180],[1210,250],[1340,200],[1460,170]];H.forEach(([x,h],j)=>{s+=`<rect class="house" x="${x}" y="${640-h}" width="100" height="${h}"/>`;if(j%3===1)s+=`<path class="house" d="M${x+10} ${640-h} Q${x+50} ${640-h-70} ${x+90} ${640-h} Z"/>`;for(let k=0;k<3;k++)s+=`<rect class="win" x="${x+18+k*26}" y="${640-h+30+(k%2)*40}" width="14" height="20" style="--w:${(j*3+k)*90}ms"/>`});return s};
+/* ---------- animationer til udvalgte āyāt (filmisk stil) ---------- */
+// Hver animation: āyāt den hører til, trin som betjeneren udløser (med den āyah der står øverst), og en tegning.
+const MAN=(x,y,s,cls,flip)=>`<g class="man ${cls||''}" transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><circle cx="0" cy="-181" r="17"/><path d="M-13,-161 C-33,-155 -41,-129 -43,-95 L-54,0 L54,0 L43,-95 C41,-129 33,-155 13,-161 Z"/></g>`;
+const RUNNER=()=>`<g class="runfig"><circle cx="16" cy="-178" r="17"/><path class="rbody" d="M2,-160 C-18,-150 -24,-118 -26,-90 L-70,-8 L-40,0 L-4,-62 L20,-6 L52,-4 L20,-92 C22,-122 26,-146 22,-158 Z"/><path class="rarm" d="M6,-140 L-34,-106 L-28,-98 L10,-124 Z"/><path class="rarm2" d="M14,-142 L52,-118 L48,-110 L12,-126 Z"/></g>`;
+const STAGE=(dusk)=>`<rect width="1600" height="800" fill="url(#${dusk?'gDusk':'gSky'})"/><rect y="660" width="1600" height="140" fill="#050806"/><line x1="0" y1="660" x2="1600" y2="660" stroke="rgba(226,199,126,.18)" stroke-width="2"/>`;
+const SKY=(n)=>{let s='';for(let k=0;k<n;k++){const x=(k*397)%1600,y=(k*151)%420;s+=`<circle class="star" cx="${x}" cy="${y}" r="${k%5?1.3:2.1}" style="--k:${(k%7)*.6}s"/>`}return s};
+const CITYD=(lit)=>{let s='';const H=[[20,170],[130,230],[250,190],[360,280],[500,210],[620,300],[760,240],[900,320],[1040,230],[1160,280],[1290,200],[1410,250],[1520,180]];H.forEach(([x,h],j)=>{s+=`<rect class="bld" x="${x}" y="${660-h}" width="${j%2?110:100}" height="${h}"/>`;if(j%4===1)s+=`<path class="bld" d="M${x+8} ${660-h} Q${x+55} ${660-h-80} ${x+102} ${660-h} Z"/>`;if(j===5)s+=`<rect class="bld" x="${x+44}" y="${660-h-150}" width="22" height="150"/>`;if(lit)for(let k=0;k<4;k++)s+=`<rect class="win" x="${x+16+(k%2)*46}" y="${660-h+34+Math.floor(k/2)*64}" width="16" height="24" style="--w:${((j*4+k)*137)%2400}ms"/>`});return s};
+const DUSTC=(x,y,cls)=>`<g class="dustc ${cls}">${[-120,-70,-25,25,70,120].map((d,j)=>`<circle cx="${x+d}" cy="${y-10}" r="${34+j%3*16}" style="--dx:${d*2.2}px;--d:${j*35}ms"/>`).join('')}</g>`;
+const SLAB=(x,y,w,h,cls)=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gStone)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="rgba(226,199,126,.28)" stroke-width="2"/>${[.27,.55,.8].map(f=>`<line x1="${x}" y1="${y+h*f}" x2="${x+w}" y2="${y+h*f+(f>.5?6:-4)}" stroke="rgba(0,0,0,.55)" stroke-width="3"/>`).join('')}</g>`;
+const BIRD=(x,y,s,k)=>`<path class="bird" d="M${x-14*s} ${y} Q${x-7*s} ${y-9*s} ${x} ${y} Q${x+7*s} ${y-9*s} ${x+14*s} ${y}" style="--k:${k}ms"/>`;
+const IDOL=(x,h,k)=>`<g class="idol" style="--k:${k}ms"><rect x="${x-46}" y="${660-30}" width="92" height="30" class="ped"/><g class="ibody"><rect x="${x-26}" y="${630-h}" width="52" height="${h}" rx="6"/><circle cx="${x}" cy="${630-h-24}" r="24"/><rect x="${x-44}" y="${630-h+14}" width="88" height="18" rx="5"/></g><path class="crack" d="M${x-8} ${630-h-36} L${x+6} ${630-h+10} L${x-10} ${630-h+60} L${x+8} ${630-h/2+40} L${x-4} ${630}"/></g>`;
+const ORB=(x,y,r,cls)=>`<g class="orb ${cls}"><circle cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#gGlow)" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff4d6"/></g>`;
+const CROWD=(y0)=>{y0-=50;let s='';for(let k=0;k<11;k++)s+=MAN(170+k*125+(k%2)*30,y0-22,.78,'back',k%3===0);for(let k=0;k<9;k++)s+=MAN(230+k*150+(k%2)*20,y0,1.02,'front',k%2===1);return s};
 const SCN={
- laenker:{a:8,t:'Lænker om halsen',steps:['Lænker om halsen','Hovedet tvinges op'],
-  svg:()=>`${FIG(800,690,2.3,'big')}<rect class="bar" x="838" y="352" width="14" height="58" rx="5"/><g class="collar"><ellipse cx="800" cy="410" rx="62" ry="20"/><path d="M745 412 L735 470 M855 412 L865 470"/><g class="chain">${[0,1,2,3,4].map(k=>`<ellipse cx="${738-k*6}" cy="${480+k*34}" rx="10" ry="16"/><ellipse cx="${862+k*6}" cy="${480+k*34}" rx="10" ry="16"/>`).join('')}</g></g>`},
- mur:{a:9,t:'En mur foran og en mur bag',steps:['Mur foran','Mur bagved','Tildæk dem'],
-  svg:()=>`<line class="ground" x1="200" y1="640" x2="1400" y2="640"/>${FIG(800,640,1.25,'')}<g class="wallF">${BRICKS(1000,250,120,390)}</g>${DUST(1060,640,'dF')}<g class="wallB">${BRICKS(480,250,120,390)}</g>${DUST(540,640,'dB')}<g class="lid">${BRICKS(440,190,720,60)}</g>`},
- spor:{a:12,t:'Det, de sendte forud, og deres spor',steps:['Fodsporene','Skrevet ned'],
-  svg:()=>`<line class="ground" x1="150" y1="640" x2="1450" y2="640"/>${[0,1,2,3,4,5,6,7,8].map(k=>`<ellipse class="step" cx="${300+k*120}" cy="${k%2?660:620}" rx="26" ry="11" style="--k:${k*230}ms"/>`).join('')}<g class="book"><rect x="1240" y="150" width="200" height="140" rx="6"/><line x1="1340" y1="150" x2="1340" y2="290"/>${[0,1,2,3].map(k=>`<line x1="1258" y1="${180+k*26}" x2="1322" y2="${180+k*26}"/><line x1="1358" y1="${180+k*26}" x2="1422" y2="${180+k*26}"/>`).join('')}</g>${[0,1,2,3,4,5,6,7,8].map(k=>`<path class="trace" d="M${300+k*120} ${k%2?650:610} Q${(300+k*120+1340)/2} ${200} 1340 ${300}" style="--k:${k*120}ms"/>`).join('')}`},
- loeber:{a:20,t:'Fra byens yderste ende',steps:['Han kommer løbende','“Mit folk, følg sendebudene!”'],
-  svg:()=>`${CITY()}<line class="ground" x1="0" y1="640" x2="1600" y2="640"/><g class="runner">${FIG(0,640,1,'run')}${DUST(-20,640,'dR')}</g><text class="call" x="800" y="200" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text>`},
- raab:{a:29,t:'Ét eneste råb',steps:['Ét eneste råb','Slukket'],
-  svg:()=>`${CITY()}<line class="ground" x1="0" y1="640" x2="1600" y2="640"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="120" r="40" style="--k:${k*260}ms"/>`).join('')}`}
+ laenker:{a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
+  svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ mur:{a:9,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
+  svg:()=>`${STAGE()}${SKY(40)}<polygon class="shaft" points="760,0 840,0 910,660 690,660" fill="url(#gShaft)"/><ellipse class="pool" cx="800" cy="664" rx="150" ry="16" fill="url(#gGlow)"/>${MAN(800,660,1.15,'hero')}${SLAB(1000,170,150,490,'wallF')}${DUSTC(1075,660,'dF')}${SLAB(450,170,150,490,'wallB')}${DUSTC(525,660,'dB')}${SLAB(410,110,780,64,'lid')}${DUSTC(800,190,'dL')}<rect class="dark" width="1600" height="800" fill="#000"/>`},
+ spor:{a:12,t:'Deres spor bliver skrevet',steps:[['Fodsporene',12],['Alt er opregnet',12]],
+  svg:()=>`${STAGE()}${SKY(60)}${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150,s=1.3-t*.75;return `<ellipse class="fp" cx="${x}" cy="${y}" rx="${22*s}" ry="${9*s}" style="--k:${k*260}ms"/>`}).join('')}<g class="kitab"><rect x="700" y="80" width="200" height="130" rx="4"/><line x1="800" y1="80" x2="800" y2="210"/></g><circle class="kglow" cx="800" cy="145" r="170" fill="url(#gGlow)"/>${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150;return `<path class="rise" d="M${x} ${y} C${x} ${y-200} 800 ${400} 800 215" style="--k:${k*110}ms"/>`}).join('')}`},
+ sendebud:{a:14,t:'To sendebud, og en tredje',steps:[['To sendebud kommer',13],['De kalder dem løgnere',14],['Styrket med en tredje',14]],shake:{2:300},
+  svg:()=>`${STAGE(1)}${CITYD(1)}<g class="gate"><rect x="1040" y="420" width="190" height="240" fill="#050806"/><path d="M1040 420 Q1135 330 1230 420 Z" fill="#050806"/><rect class="door dl" x="1060" y="440" width="75" height="220"/><rect class="door dr" x="1135" y="440" width="75" height="220"/></g><g class="o1">${ORB(0,560,9,'')}</g><g class="o2">${ORB(0,600,9,'')}</g><g class="o3">${ORB(0,0,10,'')}</g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ afvist:{a:15,t:'“I er kun mennesker som os”',steps:[['Folket vender ryggen til',15],['“Vor Herre ved det”',16],['Den klare overbringelse',17]],
+  svg:()=>`${STAGE(1)}<g class="lights">${ORB(700,170,8,'')}${ORB(800,140,8,'')}${ORB(900,170,8,'')}</g><polygon class="beam" points="800,150 520,800 1080,800" fill="url(#gShaft)"/><g class="crowd">${CROWD(780)}</g><rect class="red" width="1600" height="800" fill="#3a0d08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ varsel:{a:18,t:'Et dårligt varsel',steps:[['“Vi ser jer som et dårligt varsel”',18],['Trusler om stening',18],['“Jeres varsel er med jer selv”',19]],shake:{2:420},
+  svg:()=>`${STAGE(1)}<g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(790)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${560-k%2*30} ${318+k*200},${548-k%2*30} ${334+k*200},${562-k%2*30} ${322+k*200},${578-k%2*30} ${304+k*200},${574-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ loeber:{a:20,t:'Fra byens yderste ende',steps:[['Han kommer løbende',20],['“Mit folk, følg sendebudene!”',20]],
+  svg:()=>`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g><text class="call" x="800" y="250" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ afguder:{a:22,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
+  svg:()=>`${STAGE()}<rect class="red" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}<rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
+ raab:{a:29,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
+  svg:()=>`${STAGE(1)}${SKY(40)}${CITYD(1)}<rect class="flash" width="1600" height="800" fill="#fff6e0"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="150" r="40" style="--k:${k*240}ms"/>`).join('')}<rect class="dark" width="1600" height="800" fill="#000"/>`}
 };
 const scFor=st=>st&&st.kind==='sec'?Object.entries(SCN).filter(([k,v])=>v.a>=S[st.k].a&&v.a<=S[st.k].b).map(([k])=>k):[];
 let sc=null,scKey='';
-function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);if(!on){scKey='';box.classList.remove('dim');return}
-  const S0=SCN[sc.id];if(scKey!==sc.id){scKey=sc.id;box.innerHTML=`<div class="cap"><p class="ar">${esc(AY[S0.a].split(/\s+/).slice(0,12).join(' '))}</p><p class="da">${esc(DA[S0.a])}</p></div><svg viewBox="0 0 1600 800" class="scv sc-${sc.id}" aria-hidden="true">${S0.svg()}</svg>`;box.dataset.st=0}
+const scCap=(X,st)=>st>0?X.steps[Math.min(st,X.steps.length)-1][1]:X.steps[0][1];
+function applyScene(){if(REMOTE)return;const box=$('scn'),on=!!sc&&!!SCN[sc.id]&&!pz&&!ws&&!blk;document.body.classList.toggle('scon',on);if(!on){scKey='';return}
+  const X=SCN[sc.id],ca=scCap(X,sc.st);
+  if(scKey!==sc.id){scKey=sc.id;box.innerHTML=`<div class="cap"><p class="ar"></p><p class="da"></p></div><svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv sc-${sc.id}" aria-hidden="true">${X.svg()}</svg>`;box.dataset.st=0;box.dataset.ca=''}
+  if(box.dataset.ca!==String(ca)){const c=box.querySelector('.cap');c.classList.remove('in');void c.offsetWidth;c.querySelector('.ar').textContent=AY[ca];c.querySelector('.da').textContent=DA[ca];c.classList.add('in');box.dataset.ca=ca}
   const v=box.querySelector('svg'),prev=+box.dataset.st||0;for(let k=1;k<=3;k++)v.classList.toggle('s'+k,sc.st>=k);
-  if(sc.st>prev){const hit={mur:{1:820,2:820,3:700},raab:{1:180}}[sc.id];if(hit&&hit[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},hit[sc.st])}
-  box.classList.toggle('dim',(sc.id==='mur'&&sc.st>=3)||(sc.id==='raab'&&sc.st>=2));box.dataset.st=sc.st}
+  if(sc.st>prev&&X.shake&&X.shake[sc.st])setTimeout(()=>{const p=$('page');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},X.shake[sc.st]);
+  box.dataset.st=sc.st}
+const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[1,2,3].filter(k=>st>=k).map(k=>' s'+k).join('')}" aria-hidden="true">${SCN[id].svg()}</svg>`;
 
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
@@ -945,7 +1051,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let scp=false,qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let scp=false,scOpen='',qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{};
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
@@ -966,9 +1072,10 @@ function rRender(){
     <main class="rm"><input id="code" class="codein" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="123 456" aria-label="Rumkode"><p class="tip" id="codemsg"></p></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="setcode">Forbind</button></footer>`;
     setTimeout(()=>{const i=$('code');if(i)i.focus()},50);return}
-  if(pick==='scene'&&part>=0){const ids=scFor(steps[i]);
-    h=head('Animation','Tryk på trinene i rækkefølge, når taleren når til ordene.','<button class="lnk" data-r="nopick">Færdig</button>')+
-    `<main class="rm">${ids.map(id=>{const X=SCN[id],cur=sc&&sc.id===id?sc.st:0;return `<div class="card" style="cursor:default"><div class="ch"><span>${esc(X.t)}</span><b>āyah ${X.a}</b></div><div class="mins" style="grid-template-columns:1fr">${X.steps.map((t,j)=>`<button data-sc="${id}" data-st="${j+1}" aria-pressed="${cur>j}" style="aspect-ratio:auto;min-height:58px;font-size:18px;text-align:left;padding:0 16px;${cur>j?'background:var(--gold);color:var(--bind)':''}">${j+1}. ${esc(t)}</button>`).join('')}</div></div>`}).join('')}</main>
+  if(pick==='scene'&&part>=0){const here=scFor(steps[i]),rest=Object.keys(SCN).filter(k=>!here.includes(k));
+    const grp=(id,thumbs)=>{const X=SCN[id],cur=sc&&sc.id===id?sc.st:0;return `<div class="scgrp"><h2>${esc(X.t)}<small>āyah ${X.steps.map(x=>x[1]).filter((v,j,a)=>a.indexOf(v)===j).join(', ')}</small></h2>${thumbs?X.steps.map((t,j)=>`<button class="scstep" data-sc="${id}" data-st="${j+1}" aria-pressed="${cur>j}"><span class="sthumb">${scThumb(id,j+1)}</span><span>${j+1}. ${esc(t[0])}</span></button>`).join(''):`<button class="chip" data-scopen="${id}" style="width:100%">Vis trin og forhåndsvisning</button>`}</div>`};
+    h=head('Animation',here.length?'Forslag til dette afsnit øverst. Tryk på trinene i rækkefølge.':'Vælg en animation. Tryk på trinene i rækkefølge.','<button class="lnk" data-r="nopick">Færdig</button>')+
+    `<main class="rm">${here.map(id=>grp(id,true)).join('')}${rest.length?`<p class="tip" style="margin-top:8px">Andre animationer</p>`+rest.map(id=>grp(id,scOpen===id||(sc&&sc.id===id))).join(''):''}</main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="scoff" ${sc?'':'disabled'}>Luk animationen</button></footer>`;
   }else if(pick==='log'){const L=logRows(),tot=L.reduce((a,x)=>a+x.d,0),secs=L.filter(x=>x.k==='sec').reduce((a,x)=>a+x.d,0),per=L.filter(x=>x.k==='qv').length;
     h=head('Log fra i aften','Hvad der blev vist, og hvor længe.','<button class="lnk" data-r="nopick">Luk</button>')+
@@ -1040,7 +1147,7 @@ function rRender(){
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${scFor(st).length?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animation</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animation</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
@@ -1121,6 +1228,7 @@ $('rc').addEventListener('click',e=>{
   const tg=e.target.closest('[data-tg]');if(tg){tm={...tm,goal:+tg.dataset.tg};rSend();pick='clock';rRender();return}
   const wt=e.target.closest('[data-wt]');if(wt){wsTime=wt.dataset.wt;rRender();return}
   const wp=e.target.closest('[data-wp]');if(wp){wsPart=+wp.dataset.wp;rRender();return}
+  const sco=e.target.closest('[data-scopen]');if(sco){scOpen=sco.dataset.scopen;rRender();return}
   const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
   const jb=e.target.closest('[data-j]');if(jb){i=Math.max(0,Math.min(steps.length-1,+jb.dataset.j));sc=null;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;rSend();return}
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));ri=1;pz=null;buzz();rSend();return}
