@@ -411,6 +411,24 @@ body.scon .cart{opacity:0}
 .scquick .sthumb{margin:0}
 .scquick small{display:block;font-size:12px;opacity:.65}
 .scquick b{font-weight:500;font-size:16px}
+.film{position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden}
+.film .lb{position:absolute;left:0;right:0;height:9%;background:#000}.film .lb.t{top:0}.film .lb.b{bottom:0}
+.film .grain{position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+.film .cut{position:absolute;inset:0;background:#000;opacity:0}.film .cut.go{animation:cut 1.1s ease forwards}
+@keyframes cut{0%{opacity:0}35%{opacity:1}55%{opacity:1}100%{opacity:0}}
+.film .beat{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(120,10,0,.55));opacity:0}
+.film.pulse .beat{animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:.15}12%{opacity:.75}24%{opacity:.25}36%{opacity:.6}}
+.film .narr{position:absolute;left:8%;right:8%;bottom:11.5%;text-align:center;opacity:0}
+.film .narr.in{animation:narrIn 1.6s ease .9s forwards}.film .narr.in.now{animation-delay:0s;animation-duration:.01s}
+@keyframes narrIn{from{opacity:0;transform:translateY(1.5cqh);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.film .narr small{display:block;font:500 2.6cqh Alegreya,serif;color:#e2c77e;letter-spacing:.04em;margin-bottom:.8cqh}
+.film .narr p{margin:0;font:400 4.6cqh/1.3 Alegreya,serif;color:#f6eedb;text-shadow:0 0 2cqh #000,0 0 .6cqh #000}
+.film .narr .l2{font-style:italic;font-size:3.7cqh;color:rgba(246,238,219,.82);margin-top:.6cqh}
+.film .qs{position:absolute;left:0;right:0;top:24%;text-align:center}
+.film .qs p{margin:0 0 2.2cqh;font:400 6cqh Alegreya,serif;color:#f6eedb;opacity:0;text-shadow:0 0 3cqh #000,0 0 1cqh #000}
+.film.today .qs p:nth-child(1){animation:narrIn 1.4s ease 2.2s forwards}.film.today .qs p:nth-child(2){animation:narrIn 1.4s ease 4.4s forwards}.film.today .qs p:nth-child(3){animation:narrIn 1.4s ease 6.6s forwards;color:#e9cd84}
 .pvbox{position:relative;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#050806;border:1px solid rgba(226,199,126,.35)}
 .pvbox>*{position:absolute;inset:0;width:100%;height:100%}
 .pvlab{margin:0;font-size:13px;opacity:.7;text-align:center}
@@ -884,7 +902,7 @@ const STORYSVG=()=>{
   ${L([12],`<rect width="1600" height="800" fill="url(#gSky)"/>${TOWERS()}<rect y="660" width="1600" height="140" fill="#050806"/>${[0,1,2,3,4,5,6,7].map(k=>MODERN(180+k*175+(k>3?120:0),700,.9,1)).join('')}<g class="walker">${MODERN(800,700,1.05,0)}</g><polygon class="tshaft" points="770,0 830,0 880,700 720,700" fill="url(#gShaft)"/><g class="qs"><text x="800" y="330" text-anchor="middle">Hvem er budbringeren i dag?</text><text x="800" y="400" text-anchor="middle">Hvem lukker porten?</text><text x="800" y="470" text-anchor="middle">Og hvem af os løber?</text></g>`)}
   <rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>${chs}`};
 const SCN={
- byensfolk:{auto:[600,8000,7500,7500,8500,9000,8500,8000,8500,8500,9500,9500],a:13,t:'Hele fortællingen',steps:STORY.map(c=>[c[1],c[0]]),shake:{3:1500,8:1900,11:3500},svg:STORYSVG},
+ byensfolk:{three:1,auto:[600,8000,7500,7500,8500,9000,8500,8000,8500,8500,9500,9500],a:13,t:'Hele fortællingen',steps:STORY.map(c=>[c[1],c[0]]),shake:{3:1500,8:1900,11:3500},svg:STORYSVG},
  laenker:{auto:[600,3200],a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
   svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
  mur:{auto:[600,3400,3400],a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
@@ -916,7 +934,7 @@ function scenePlayer(host,small,onShake){
   P.show=(id,st,still)=>{const X=SCN[id];if(!X)return;
     if(P.id!==id||st<P.st){const back=(P.id===id&&st<P.st)||!!still;P.dispose();P.id=id;P.st=0;const tok=++P.tok;
       if(X.three&&hasGL){host.innerHTML='<div class="s3"></div>';const el=host.firstChild;
-        load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
+        load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake,story:STORY});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
         P.wantInstant=back;P.want=st;P.st=st;return}
       P.svgMode(id);if(still&&P.svg)P.svg.classList.add('thumb');if(!back&&st>0){P.st=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{P.st=st;P.applySvg()}));return}}
     if(P.ctrl){if(st>P.st)P.ctrl.step(st,false)}else if(X.three&&hasGL&&!P.svg){P.want=Math.max(P.want||0,st)}

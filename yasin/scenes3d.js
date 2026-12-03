@@ -258,6 +258,177 @@ function raab(el, opts) {
   };
 }
 
-const SCENES = { mur, afguder, raab };
+
+/* ---------------- Del 2 som 3D-kortfilm (āyāt 13–23 + i dag) ---------------- */
+function byensfolk(el, opts) {
+  seed = 13; const A = base(el, opts), { scene, camera, renderer } = A;
+  const story = opts.story || [];
+  // --- overlay: letterbox, filmkorn, fortælling ---
+  const ov = document.createElement('div'); ov.className = 'film';
+  ov.innerHTML = `<div class="lb t"></div><div class="lb b"></div><div class="grain"></div><div class="beat"></div><div class="cut"></div><div class="narr"><small></small><p class="l1"></p><p class="l2"></p></div><div class="qs"><p>Hvem er budbringeren i dag?</p><p>Hvem lukker porten?</p><p>Og hvem af os løber?</p></div>`;
+  el.appendChild(ov);
+  const nSmall = ov.querySelector('small'), nL1 = ov.querySelector('.l1'), nL2 = ov.querySelector('.l2'), narr = ov.querySelector('.narr');
+  // --- himmel ---
+  const skyTex = canvasTex(16, 256, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); r.addColorStop(0, '#05070a'); r.addColorStop(.55, '#1a1c22'); r.addColorStop(.78, '#5a3a22'); r.addColorStop(1, '#2a1a10'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 32, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false }));
+  scene.add(sky);
+  scene.fog = new THREE.FogExp2(0x2a1d14, .03);
+  const stars = A.stars(600, 120);
+  const hemi = new THREE.HemisphereLight(0x8a7a6a, 0x0a0705, .5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xff9a50, 1.1); sun.position.set(30, 8, -60); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 150 }); scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ map: sandTex(), roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  // --- den gamle by ---
+  const old = new THREE.Group(); scene.add(old);
+  const wallMap = stoneTex('#6a5c48'); const WT = [0, 1, 2, 3, 4, 5].map(() => windowsTex());
+  const bmats = [];
+  const house = (x, z, w, h, d) => { const m = new THREE.MeshStandardMaterial({ map: wallMap, roughness: .95, emissiveMap: WT[bmats.length % 6], emissive: 0xffb060, emissiveIntensity: 1.3 }); const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, h / 2, z); b.castShadow = b.receiveShadow = true; old.add(b); bmats.push(m); if (rnd() > .78) { const dome = new THREE.Mesh(new THREE.SphereGeometry(Math.min(w, d) * .45, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: wallMap, roughness: .9 })); dome.position.set(x, h, z); dome.castShadow = true; old.add(dome); } };
+  const street = (z0, z1) => { for (let z = z0; z > z1; z -= 2.6) for (const s of [-1, 1]) { house(s * (4.6 + rnd() * 1.2), z + rnd() * .6, 2 + rnd() * 1.2, 2.4 + rnd() * 3.4, 2.2 + rnd() * .6); if (rnd() > .35) house(s * (8.2 + rnd() * 2.5), z + rnd(), 2.4, 3 + rnd() * 4.5, 2.4); } };
+  street(-2, -9);
+  for (let z = -10.5; z > -28; z -= 2.6) for (const s of [-1, 1]) house(s * (12 + rnd() * 1.5), z, 2.6, 3 + rnd() * 4, 2.4);
+  for (let x = -10.5; x <= 10.5; x += 2.6) if (Math.abs(x) > 3) house(x, -29.5 - rnd(), 2.4, 3 + rnd() * 4, 2.4);
+  street(-31, -58);
+  const minaret = new THREE.Mesh(new THREE.CylinderGeometry(.5, .7, 12, 16), new THREE.MeshStandardMaterial({ map: wallMap })); minaret.position.set(-9, 6, -33); minaret.castShadow = true; old.add(minaret);
+  // byport
+  const stoneM = new THREE.MeshStandardMaterial({ map: stoneTex('#7a6a54'), roughness: .9 });
+  const box = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || stoneM); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; old.add(b); return b; };
+  box(1.8, 6, 1.8, -2.9, 3, 0); box(1.8, 6, 1.8, 2.9, 3, 0); box(7.6, 1.2, 1.8, 0, 6.4, 0);
+  for (const s of [-1, 1]) for (let k = 0; k < 8; k++) box(1.6, 4 + rnd(), 1.4, s * (4.6 + k * 1.6), 2.2, 0);
+  const doorM = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: .8 });
+  const doors = [-1, 1].map(s => { const pv = new THREE.Group(); pv.position.set(s * 2, 0, 0); const d = new THREE.Mesh(new THREE.BoxGeometry(2, 4.8, .25), doorM); d.position.set(-s * 1, 2.4, 0); d.castShadow = true; pv.add(d); pv.rotation.y = s * 1.45; old.add(pv); return pv; });
+  // afguder bag pladsen
+  const idolM = new THREE.MeshStandardMaterial({ map: stoneTex('#6a5a4c'), roughness: .9, emissiveMap: crackTex(), emissive: 0xff7a30, emissiveIntensity: 0 });
+  const idols = [[-6, -23, 2.6], [-2.4, -24.5, 3.2], [2.4, -24.5, 3.2], [6, -23, 2.6]].map(([x, z, h]) => { const g = new THREE.Group(); g.position.set(x, 0, z); const parts = []; const add = (geo, y) => { const m = new THREE.Mesh(geo, idolM); m.position.y = y; m.castShadow = true; g.add(m); parts.push(m); }; add(new THREE.BoxGeometry(1.4, .5, 1.4), .25); add(new THREE.BoxGeometry(.8, h * .55, .65), .5 + h * .27); add(new THREE.BoxGeometry(.75, h * .3, .6), .5 + h * .7); add(new THREE.BoxGeometry(1.5, .26, .5), .5 + h * .78); add(new THREE.SphereGeometry(.34, 20, 14), .5 + h * .92 + .34); old.add(g); return { g, parts }; });
+  // folkemængden (instanser)
+  const N = 54, robeGeo = new THREE.LatheGeometry([[0, 0], [.42, 0], [.38, .5], [.3, 1.0], [.26, 1.25], [.22, 1.38], [.12, 1.46], [0, 1.47]].map(p => new THREE.Vector2(p[0], p[1])), 20), headGeo = new THREE.SphereGeometry(.16, 16, 12);
+  const crowdM = new THREE.MeshStandardMaterial({ color: 0x15110e, roughness: .85 });
+  const robes = new THREE.InstancedMesh(robeGeo, crowdM, N), heads = new THREE.InstancedMesh(headGeo, crowdM, N); robes.castShadow = heads.castShadow = true; old.add(robes, heads);
+  const cpos = []; for (let k = 0; k < N; k++) { const row = Math.floor(k / 11), x = (k % 11 - 5) * 1.05 + (row % 2) * .5 + (rnd() - .5) * .3, z = -13.5 - row * 1.15 + (rnd() - .5) * .3; cpos.push({ x, z, ph: rnd() * 6, s: .92 + rnd() * .16 }); }
+  const dummy = new THREE.Object3D(); let sway = 0;
+  const placeCrowd = (t) => { cpos.forEach((c, k) => { dummy.position.set(c.x, 0, c.z); dummy.rotation.set(0, Math.PI + Math.sin(t * .8 + c.ph) * sway * .25, Math.sin(t * 1.3 + c.ph) * sway * .04); dummy.scale.setScalar(c.s); dummy.updateMatrix(); robes.setMatrixAt(k, dummy.matrix); dummy.position.y += 1.62 * c.s; dummy.updateMatrix(); heads.setMatrixAt(k, dummy.matrix); }); robes.instanceMatrix.needsUpdate = heads.instanceMatrix.needsUpdate = true; };
+  placeCrowd(0);
+  // sten i hænderne
+  const rocks = cpos.filter((_, k) => k % 4 === 1).map(c => { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.13, 0), new THREE.MeshStandardMaterial({ color: 0x555049, roughness: 1 })); r.position.set(c.x, 1.2, c.z); r.visible = false; old.add(r); return r; });
+  // de tre lys (sendebudene vises kun som lys)
+  const orb = () => { const g = new THREE.Group(); const core = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff1cc })); const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite, color: 0xffd98a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 })); glow.scale.setScalar(1.8); const l = new THREE.PointLight(0xffd9a0, 10, 9, 1.6); g.add(core, glow, l); g.userData = { l, glow }; g.visible = false; scene.add(g); return g; };
+  const o1 = orb(), o2 = orb(), o3 = orb();
+  const beam = lightCone(0xffe6b0, 14, 4.5); beam.material.opacity = 0; beam.position.set(0, 0, -11); beam.rotation.x = 0; scene.add(beam);
+  // fugle
+  const NB = 46, birdGeo = new THREE.BufferGeometry(); birdGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, -.5, .12, -.15, -.05, 0, .15, 0, 0, 0, .5, .12, -.15, .05, 0, .15], 3)); birdGeo.computeVertexNormals();
+  const birds = new THREE.InstancedMesh(birdGeo, new THREE.MeshBasicMaterial({ color: 0x050505, side: THREE.DoubleSide }), NB); birds.visible = false; scene.add(birds);
+  const bdat = [...Array(NB)].map(() => ({ o: new THREE.Vector3((rnd() - .5) * 8, (rnd() - .5) * 2.5, (rnd() - .5) * 6), ph: rnd() * 6, s: .6 + rnd() * .6 }));
+  let birdMode = 0, birdT = 0; // 1: fejer over himlen, 2: kredser over folket
+  // løberen
+  const runner = figure(new THREE.MeshStandardMaterial({ color: 0x0b0d0c, roughness: .85 })); runner.visible = false; scene.add(runner);
+  const runLight = new THREE.SpotLight(0xffe2a8, 0, 14, .3, .6, 1.2); runLight.castShadow = true; scene.add(runLight, runLight.target);
+  // det moderne sæt
+  const modern = new THREE.Group(); modern.visible = false; scene.add(modern);
+  const winCool = [0, 1, 2].map(() => canvasTex(128, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let y = 10; y < h; y += 22) for (let x = 8; x < w; x += 20) if (rnd() > .45) { g.fillStyle = rnd() > .3 ? `rgba(170,200,235,${.5 + rnd() * .5})` : `rgba(255,210,150,${.6 + rnd() * .4})`; g.fillRect(x, y, 10, 12); } }));
+  for (let z = 30; z > -60; z -= 4.5) for (const s of [-1, 1]) { const h = 8 + rnd() * 22, w = 3 + rnd() * 2; const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, 3.4), new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: .6, metalness: .2, emissiveMap: winCool[Math.floor(rnd() * 3)], emissive: 0xffffff, emissiveIntensity: .9 })); t.position.set(s * (6 + rnd() * 3), h / 2, z); t.castShadow = true; modern.add(t); }
+  for (let z = 20; z > -40; z -= 8) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 4, 8), new THREE.MeshStandardMaterial({ color: 0x111 })); p.position.set(s * 3.6, 2, z); modern.add(p); const l = new THREE.PointLight(0xffc98a, 4, 7, 1.8); l.position.set(s * 3.3, 3.9, z); modern.add(l); }
+  const people = []; for (let k = 0; k < 22; k++) { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .9, 4, 12), new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: .8 })); body.position.y = .95; const hd = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), body.material); hd.position.y = 1.72; const ph = new THREE.Mesh(new THREE.PlaneGeometry(.12, .2), new THREE.MeshBasicMaterial({ color: 0xbfe0ff })); ph.position.set(0, 1.25, .3); ph.rotation.x = -.6; const pl = new THREE.PointLight(0x9fd0ff, .9, 1.4); pl.position.set(0, 1.35, .45); g.add(body, hd, ph, pl); g.position.set((k % 11 - 5) * 1.2 + (rnd() - .5) * .4, 0, -13.5 - Math.floor(k / 11) * 1.4); g.rotation.y = Math.PI + (rnd() - .5) * .6; modern.add(g); people.push(g); }
+  const walker = new THREE.Group(); { const body = new THREE.Mesh(new THREE.CapsuleGeometry(.25, .95, 4, 12), new THREE.MeshStandardMaterial({ color: 0x0c0d0f })); body.position.y = 1; const hd = new THREE.Mesh(new THREE.SphereGeometry(.18, 14, 10), body.material); hd.position.y = 1.8; walker.add(body, hd); walker.position.set(0, 0, -17); modern.add(walker); }
+  const tSpot = new THREE.SpotLight(0xfff0d0, 0, 18, .25, .5, 1.2); tSpot.position.set(0, 12, -12); tSpot.target = walker; tSpot.castShadow = true; scene.add(tSpot);
+  // svævende støv i luften
+  const moteG = new THREE.BufferGeometry(), mp = []; for (let k = 0; k < 500; k++) mp.push((rnd() - .5) * 30, rnd() * 8, 10 - rnd() * 40); moteG.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3));
+  const motes = new THREE.Points(moteG, new THREE.PointsMaterial({ map: glowSprite, color: 0xffd9a0, size: .12, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(motes);
+  // --- kameraindstillinger og farvetoner pr. kapitel ---
+  const SHOT = [null,
+    { p: [0, 8, 34], l: [0, 2.5, -8] }, { p: [0, 1.7, 18], l: [0, 1.7, 0] }, { p: [4.5, 2.2, 8], l: [0, 2.4, 0] }, { p: [0, 2.6, 10], l: [0, 4, 0] },
+    { p: [0, 3.2, -5.5], l: [0, 1.3, -17] }, { p: [6, 5, -7], l: [0, 1, -16] }, { p: [0, 2.2, -6], l: [0, 6, -18] }, { p: [-4, 1.8, -10], l: [0, 1.6, -16] },
+    { p: [0, 1.7, -7.5], l: [0, 4.2, -16] }, { p: [1.2, 1.2, -25], l: [0, 1.4, -42] }, { p: [0, 2.6, -8], l: [0, 2.3, -20] }, { p: [0, 2.4, -4], l: [0, 2.2, -17] }];
+  const GRADE = [null,
+    { sky: 0xffffff, fog: 0x2a1d14, fd: .022, hemi: .65, sun: 1.4, sc: 0xff9a50, win: 1.4, ex: 1.15 }, { sky: 0xe8e0d8, fog: 0x231a14, fd: .03, hemi: .45, sun: .9, sc: 0xff9a50, win: 1.3, ex: 1.05 },
+    { sky: 0x8a8ea0, fog: 0x10141a, fd: .04, hemi: .3, sun: .25, sc: 0x8aa0ff, win: .7, ex: .95 }, { sky: 0xd8c8a8, fog: 0x1e1a14, fd: .03, hemi: .45, sun: .6, sc: 0xffc070, win: 1.1, ex: 1.1 },
+    { sky: 0xc07060, fog: 0x2a0d08, fd: .035, hemi: .35, sun: .7, sc: 0xff5030, win: .9, ex: 1 }, { sky: 0xd0b090, fog: 0x1e1610, fd: .03, hemi: .4, sun: .5, sc: 0xffb060, win: 1, ex: 1.05 },
+    { sky: 0xb0a8a8, fog: 0x1c1818, fd: .032, hemi: .35, sun: .35, sc: 0xa0a0b0, win: .8, ex: 1 }, { sky: 0xa04030, fog: 0x300806, fd: .045, hemi: .28, sun: .6, sc: 0xff3018, win: .6, ex: .95 },
+    { sky: 0xa07070, fog: 0x1a0e0e, fd: .034, hemi: .38, sun: .35, sc: 0x904040, win: .6, ex: 1 }, { sky: 0xe0c8a0, fog: 0x241a12, fd: .03, hemi: .45, sun: .9, sc: 0xffa060, win: 1, ex: 1.05 },
+    { sky: 0x806060, fog: 0x1a0c08, fd: .04, hemi: .3, sun: .2, sc: 0xff7030, win: .5, ex: 1 }, { sky: 0x405070, fog: 0x0c1018, fd: .022, hemi: .4, sun: 0, sc: 0x8090b0, win: 0, ex: 1.05 }];
+  const cur = { p: new THREE.Vector3(...SHOT[1].p), l: new THREE.Vector3(...SHOT[1].l) };
+  A.camBase.copy(cur.p); A.look.copy(cur.l);
+  let ch = 0, chT = 0;
+  const lerpC = (a, b, t) => a.clone().lerp(new THREE.Color(b), t);
+  function grade(g, dur) {
+    const s0 = { sky: sky.material.color.clone(), fog: scene.fog.color.clone(), fd: scene.fog.density, hemi: hemi.intensity, sun: sun.intensity, sc: sun.color.clone(), win: bmats[0].emissiveIntensity, ex: renderer.toneMappingExposure };
+    A.tween(dur, p => { const e = ease.inOut(p); sky.material.color.copy(lerpC(s0.sky, g.sky, e)); scene.fog.color.copy(lerpC(s0.fog, g.fog, e)); scene.fog.density = s0.fd + (g.fd - s0.fd) * e; hemi.intensity = s0.hemi + (g.hemi - s0.hemi) * e; sun.intensity = s0.sun + (g.sun - s0.sun) * e; sun.color.copy(lerpC(s0.sc, g.sc, e)); bmats.forEach(m => m.emissiveIntensity = s0.win + (g.win - s0.win) * e); renderer.toneMappingExposure = s0.ex + (g.ex - s0.ex) * e; });
+  }
+  const cutEl = ov.querySelector('.cut');
+  function shot(s, dur) {
+    const p1 = new THREE.Vector3(...s.p), l1 = new THREE.Vector3(...s.l);
+    // skift mellem uden for og inden for byen (eller lange spring): hårdt klip via sort, ikke gennem murene
+    if (dur > .1 && ((cur.p.z > 0) !== (p1.z > 0) || cur.p.distanceTo(p1) > 16)) { cutEl.classList.remove('go'); void cutEl.offsetWidth; cutEl.classList.add('go'); A.tween(.45, () => {}, 0, () => { cur.p.copy(p1); cur.l.copy(l1); chT = 0; }); return; }
+    const p0 = cur.p.clone(), l0 = cur.l.clone(); A.tween(dur, p => { const e = ease.inOut(p); cur.p.lerpVectors(p0, p1, e); cur.l.lerpVectors(l0, l1, e); }); }
+  // lille, rolig kamerabevægelse inden for hvert kapitel
+  A.updaters.push((dt, t) => {
+    chT += dt; const push = Math.min(chT, 12) * .05;
+    const dir = cur.l.clone().sub(cur.p).normalize();
+    A.camBase.copy(cur.p).addScaledVector(dir, push); A.look.copy(cur.l);
+    placeCrowd(t);
+    const mpos = motes.geometry.attributes.position; for (let k = 0; k < mpos.count; k++) { mpos.setY(k, (mpos.getY(k) + dt * .08) % 8); } mpos.needsUpdate = true;
+    [o1, o2, o3].forEach((o, j) => { if (o.visible) o.userData.glow.material.rotation += dt * .3; });
+    if (birds.visible) { birdT += dt; bdat.forEach((b, k) => { let c; if (birdMode === 1) c = new THREE.Vector3(30 - birdT * 9, 9 + Math.sin(birdT * .7) * 1.2, -14); else { const a = birdT * .9 + k * .14; c = new THREE.Vector3(Math.cos(a) * 5, 5 + Math.sin(birdT * 1.3 + k) * .5, -16 + Math.sin(a) * 3); } dummy.position.copy(c).add(b.o.clone().multiplyScalar(birdMode === 1 ? 1 : .35)); dummy.rotation.set(0, birdMode === 1 ? -Math.PI / 2 : -(birdT * .9 + k * .14), 0); const f = Math.sin(t * 14 + b.ph); dummy.scale.set(b.s, b.s * (.4 + Math.abs(f)), b.s); dummy.updateMatrix(); birds.setMatrixAt(k, dummy.matrix); }); birds.instanceMatrix.needsUpdate = true; }
+    if (runner.visible && runner.userData.run) { const r = runner.userData; r.t += dt; const p = Math.min(1, r.t / 4.2); runner.position.z = -52 + 39 * ease.out(p); runner.position.y = p < 1 ? Math.abs(Math.sin(r.t * 11)) * .12 : 0; runner.rotation.z = p < 1 ? -.18 : 0; runLight.position.set(1, 9, runner.position.z + 3); runLight.target.position.copy(runner.position); if (p < 1 && Math.floor(r.t * 6) !== r.lastPuff) { r.lastPuff = Math.floor(r.t * 6); A.dust(runner.position.clone().setY(.1), 3, .6); } }
+  });
+  // --- fortællingen ---
+  function say(n, instant) {
+    const c = story[n - 1]; if (!c) return;
+    narr.classList.remove('in'); void narr.offsetWidth;
+    nSmall.textContent = `Kapitel ${n}: ${c[1]}`; nL1.textContent = c[2][0]; nL2.textContent = c[2][1];
+    narr.classList.add('in'); if (instant) narr.classList.add('now'); else narr.classList.remove('now');
+    ov.classList.toggle('today', n === 12);
+    ov.classList.toggle('pulse', n === 8);
+  }
+  function enter(n, instant) {
+    const d = instant ? .01 : 1;
+    A.tweens.length = 0;
+    chT = 0;
+    say(n, instant);
+    shot(SHOT[n], instant ? .01 : 3.6);
+    grade(GRADE[n], instant ? .01 : 3);
+    const showOld = n !== 12; old.visible = showOld; modern.visible = !showOld; stars.visible = true;
+    // lysene
+    const atGate = (o, x) => { o.visible = true; o.position.set(x, 1.6, 2.4); };
+    o1.visible = o2.visible = o3.visible = false;
+    if (n === 2) { o1.visible = o2.visible = true; o1.position.set(-.5, 1.6, 30); o2.position.set(.5, 1.6, 31); A.tween(6 * d, p => { const e = ease.out(p); o1.position.z = 30 - 27.6 * e; o2.position.z = 31 - 28.6 * e; }); }
+    if (n === 3) { atGate(o1, -.6); atGate(o2, .6); }
+    if (n === 4) { atGate(o1, -.9); atGate(o2, .9); o3.visible = true; o3.position.set(0, 18, 2.4); A.tween(3.2 * d, p => { o3.position.y = 18 - 16.2 * ease.out(p); }, instant ? 0 : .8, () => { [o1, o2, o3].forEach(o => { o.userData.l.intensity = 16; o.userData.glow.scale.setScalar(2.6); }); if (!instant) A.shake(.12); }); }
+    if (n >= 5 && n <= 9) { [o1, o2, o3].forEach((o, j) => { o.visible = true; o.position.set((j - 1) * 1.6, 2.0, -11.2); o.userData.l.intensity = 9; o.userData.glow.scale.setScalar(1.1); }); }
+    // porten
+    const closed = n >= 3 && n !== 12; doors.forEach((pv, j) => { const s = j ? 1 : -1, r0 = pv.rotation.y, r1 = closed ? 0 : s * 1.45; if (n === 3 && !instant) { pv.rotation.y = s * 1.45; A.tween(.45, p => { pv.rotation.y = s * 1.45 * (1 - ease.in(p)); }, 1.4, () => { if (j === 0) { A.shake(.45); A.dust(new THREE.Vector3(0, .2, .4), 30, 3); [o1, o2].forEach(o => A.tween(1.6, q => { o.userData.l.intensity = 10 * (.35 + .65 * Math.abs(Math.cos(q * 9))); }, .1)); } }); } else pv.rotation.y = r1; });
+    // folket
+    sway = n === 7 || n === 8 ? 1 : n === 9 ? .5 : .15;
+    // lysstråle (den klare overbringelse)
+    beam.material.opacity = 0; if (n === 6) A.tween(2.5 * d, p => { beam.material.opacity = .13 * ease.out(p); beam.scale.set(1 + p * .3, 1, 1 + p * .3); }, instant ? 0 : .8);
+    // fugle
+    birds.visible = n >= 7 && n <= 9; birdMode = n === 7 ? 1 : 2; birdT = n === 7 ? 0 : 3;
+    // sten
+    rocks.forEach((r, j) => { r.visible = n === 8; if (n === 8) { r.position.y = 1.0; A.tween(.6 * d, p => { r.position.y = 1.0 + 1.2 * ease.out(p); }, instant ? 0 : 1.4 + j * .08); } });
+    if (n === 8 && !instant) { A.tween(.01, () => A.shake(.3), 1.8); }
+    // løberen
+    runner.visible = n === 10 || n === 11; runner.userData.run = false; runLight.intensity = 0;
+    if (n === 10) { runner.rotation.y = 0; runner.position.set(0, 0, -52); runner.userData = { ...runner.userData, run: true, t: instant ? 99 : 0, lastPuff: -1 }; runLight.intensity = 30; }
+    if (n === 11) { runner.position.set(0, 0, -13.4); runner.rotation.set(0, Math.PI, 0); runLight.intensity = 0; runLight.position.set(0, 12, -13); runLight.target.position.set(0, 0, -13.4); A.tween(3 * d, p => { runLight.intensity = 80 * ease.out(p); }, instant ? 0 : 3.6); }
+    // afguderne
+    idols.forEach(I => { I.g.visible = n !== 12; });
+    idolM.emissiveIntensity = 0;
+    if (n === 11) {
+      A.tween(.7 * d, p => { idolM.emissiveIntensity = p * 2.2; }, instant ? 0 : 1.6);
+      const breakAll = () => { if (!instant) A.shake(.5); idols.forEach(I => { const wp = new THREE.Vector3(); I.g.getWorldPosition(wp); if (!instant) A.dust(wp.clone().setY(.5), 26, 2.4, 0x8a6a50); I.parts.forEach(m => { const v = new THREE.Vector3((rnd() - .5) * 3, rnd() * 2 + .5, (rnd() - .5) * 2.5 + 1), w = new THREE.Vector3(rnd() * 4, rnd() * 4, rnd() * 4); m.material = idolM.clone(); m.material.transparent = true; let vy = v.y; A.tween(instant ? .01 : 2.6, p => { const dt = instant ? 2.6 : .016; vy -= 9.8 * dt; m.position.x += v.x * dt; m.position.z += v.z * dt; m.position.y = Math.max(.15, m.position.y + vy * dt); if (m.position.y <= .15) { vy = Math.abs(vy) * .25; v.multiplyScalar(.7); } m.rotation.x += w.x * dt; m.rotation.y += w.y * dt; m.rotation.z += w.z * dt; m.material.opacity = instant ? 0 : 1 - Math.max(0, p - .55) / .45; m.material.emissiveIntensity = 2.2 * (1 - p); }); }); }); };
+      A.tween(.01, () => {}, instant ? 0 : 2.6, breakAll);
+    }
+    // i dag
+    tSpot.intensity = 0; if (n === 12) { walker.position.z = -17; A.tween(3 * d, p => { tSpot.intensity = 70 * ease.out(p); }, instant ? 0 : 1.2); A.tween(7 * d, p => { walker.position.z = -17 + 3.4 * ease.inOut(p); }, instant ? 0 : 1.5); }
+    // vinduer slukkes ikke; i kapitel 3 flakker de
+    if (n === 3 && !instant) bmats.forEach((m, j) => { if (j % 3 === 0) A.tween(.8, p => { m.emissiveIntensity = .7 * (p < .5 ? .3 : 1); }, 1.6 + (j % 7) * .05); });
+  }
+  let cur2 = 0;
+  return {
+    step(n, instant) { if (n < 1 || n === cur2) return; cur2 = n; ch = n; enter(n, instant); },
+    dispose() { ov.remove(); A.dispose(); },
+  };
+}
+
+const SCENES = { mur, afguder, raab, byensfolk };
 export function build(name, el, opts = {}) { return SCENES[name] ? SCENES[name](el, opts) : null; }
 export const names = Object.keys(SCENES);
