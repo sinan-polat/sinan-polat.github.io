@@ -860,73 +860,12 @@ let rec=0,ri=0,nxd='',nxon=true,nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=n
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
 let wfKey='';
 function drawSVG(t,w,h,fs,cls){return `<svg class="draw go ${cls||''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}"><text x="${w/2}" y="${Math.round(h*0.68)}" text-anchor="middle" font-size="${fs}">${esc(t)}</text></svg>`}
-/* ---------- animationer til udvalgte āyāt (filmisk stil) ---------- */
-// Hver animation: āyāt den hører til, trin som betjeneren udløser (med den āyah der står øverst), og en tegning.
-const MAN=(x,y,s,cls,flip)=>`<g class="man ${cls||''}" transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><circle cx="0" cy="-181" r="17"/><path d="M-13,-161 C-33,-155 -41,-129 -43,-95 L-54,0 L54,0 L43,-95 C41,-129 33,-155 13,-161 Z"/></g>`;
-const RUNNER=()=>`<g class="runfig"><circle cx="16" cy="-178" r="17"/><path class="rbody" d="M2,-160 C-18,-150 -24,-118 -26,-90 L-70,-8 L-40,0 L-4,-62 L20,-6 L52,-4 L20,-92 C22,-122 26,-146 22,-158 Z"/><path class="rarm" d="M6,-140 L-34,-106 L-28,-98 L10,-124 Z"/><path class="rarm2" d="M14,-142 L52,-118 L48,-110 L12,-126 Z"/></g>`;
-const STAGE=(dusk)=>`<rect width="1600" height="800" fill="url(#${dusk?'gDusk':'gSky'})"/><rect y="660" width="1600" height="140" fill="#050806"/><line x1="0" y1="660" x2="1600" y2="660" stroke="rgba(226,199,126,.18)" stroke-width="2"/>`;
-const SKY=(n)=>{let s='';for(let k=0;k<n;k++){const x=(k*397)%1600,y=(k*151)%420;s+=`<circle class="star" cx="${x}" cy="${y}" r="${k%5?1.3:2.1}" style="--k:${(k%7)*.6}s"/>`}return s};
-const CITYD=(lit)=>{let s='';const H=[[20,170],[130,230],[250,190],[360,280],[500,210],[620,300],[760,240],[900,320],[1040,230],[1160,280],[1290,200],[1410,250],[1520,180]];H.forEach(([x,h],j)=>{s+=`<rect class="bld" x="${x}" y="${660-h}" width="${j%2?110:100}" height="${h}"/>`;if(j%4===1)s+=`<path class="bld" d="M${x+8} ${660-h} Q${x+55} ${660-h-80} ${x+102} ${660-h} Z"/>`;if(j===5)s+=`<rect class="bld" x="${x+44}" y="${660-h-150}" width="22" height="150"/>`;if(lit)for(let k=0;k<4;k++)s+=`<rect class="win" x="${x+16+(k%2)*46}" y="${660-h+34+Math.floor(k/2)*64}" width="16" height="24" style="--w:${((j*4+k)*137)%2400}ms"/>`});return s};
-const DUSTC=(x,y,cls)=>`<g class="dustc ${cls}">${[-120,-70,-25,25,70,120].map((d,j)=>`<circle cx="${x+d}" cy="${y-10}" r="${34+j%3*16}" style="--dx:${d*2.2}px;--d:${j*35}ms"/>`).join('')}</g>`;
-const SLAB=(x,y,w,h,cls)=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gStone)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="rgba(226,199,126,.28)" stroke-width="2"/>${[.27,.55,.8].map(f=>`<line x1="${x}" y1="${y+h*f}" x2="${x+w}" y2="${y+h*f+(f>.5?6:-4)}" stroke="rgba(0,0,0,.55)" stroke-width="3"/>`).join('')}</g>`;
-const BIRD=(x,y,s,k)=>`<path class="bird" d="M${x-14*s} ${y} Q${x-7*s} ${y-9*s} ${x} ${y} Q${x+7*s} ${y-9*s} ${x+14*s} ${y}" style="--k:${k}ms"/>`;
-const IDOL=(x,h,k)=>`<g class="idol" style="--k:${k}ms"><rect x="${x-46}" y="${660-30}" width="92" height="30" class="ped"/><g class="ibody"><rect x="${x-26}" y="${630-h}" width="52" height="${h}" rx="6"/><circle cx="${x}" cy="${630-h-24}" r="24"/><rect x="${x-44}" y="${630-h+14}" width="88" height="18" rx="5"/></g><path class="crack" d="M${x-8} ${630-h-36} L${x+6} ${630-h+10} L${x-10} ${630-h+60} L${x+8} ${630-h/2+40} L${x-4} ${630}"/></g>`;
-const ORB=(x,y,r,cls)=>`<g class="orb ${cls}"><circle cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#gGlow)" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff4d6"/></g>`;
-const CROWD=(y0)=>{y0-=50;let s='';for(let k=0;k<11;k++)s+=MAN(170+k*125+(k%2)*30,y0-22,.78,'back',k%3===0);for(let k=0;k<9;k++)s+=MAN(230+k*150+(k%2)*20,y0,1.02,'front',k%2===1);return s};
-// --- Del 2 som én sammenhængende fortælling (āyāt 13–23 + i dag) ---
-const STORY=[
- [13,'En by i skumringen',['En by som så mange andre.','Travl, tryg – og optaget af sit eget.']],
- [14,'To sendebud kommer',['To sendebud kommer med et budskab.','Ikke med våben. Kun med ord.']],
- [14,'Porten lukkes',['Porten lukkes i.','Budskabet bliver kaldt løgn.']],
- [14,'En tredje styrker dem',['Allah styrker dem med en tredje.','Sandheden trækker sig ikke.']],
- [15,'“Mennesker som os”',['“I er bare mennesker som os.”','Det letteste er at gøre budbringeren lille.']],
- [17,'Den klare overbringelse',['“Vores opgave er kun den klare overbringelse.”','De presser ingen. Ansvaret ligger hos den, der hører.']],
- [18,'Skylden',['Da det går dem imod, får budbringerne skylden.','“I bringer ulykke over os.”']],
- [18,'Truslen',['Så kommer truslen:','“Hold op – ellers stener vi jer.”']],
- [19,'Svaret',['“Jeres ulykke er med jer selv.”','Det onde kommer ikke fra budskabet, men fra afvisningen.']],
- [20,'En mand kommer løbende',['Fra byens yderste ende kommer en mand løbende.','Han kunne have tiet. Han valgte at løbe.']],
- [22,'Ham, der skabte mig',['“Hvorfor skulle jeg ikke tilbede Ham, der skabte mig?”','Afguderne kan intet hjælpe. Han står fast.']],
- [20,'Og i dag?',['Byen har skiftet form.','Fortællingen har ikke.']]
-];
-const MODERN=(x,y,s,ph)=>`<g class="mod" transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-172" r="17"/><rect x="-24" y="-152" width="48" height="86" rx="18"/><path d="M-16,-70 L-20,0 M16,-70 L20,0" stroke-width="16" stroke-linecap="round"/>${ph?`<rect class="phone" x="-8" y="-122" width="16" height="24" rx="3"/><circle class="pglow" cx="0" cy="-118" r="34"/>`:''}</g>`;
-const TOWERS=()=>{let s='';const T=[[30,300],[150,420],[300,360],[430,520],[600,380],[740,470],[900,560],[1050,400],[1190,480],[1330,350],[1460,430]];T.forEach(([x,h],j)=>{s+=`<rect class="tw" x="${x}" y="${660-h}" width="${110+(j%3)*12}" height="${h}"/>`;for(let r=0;r<Math.floor(h/34)-1;r++)for(let c=0;c<4;c++)if(((j*7+r*3+c)%5)>1)s+=`<rect class="tww" x="${x+12+c*24}" y="${660-h+18+r*34}" width="12" height="16"/>`;if(j===6)s+=`<line x1="${x+60}" y1="${660-h}" x2="${x+60}" y2="${660-h-80}" class="ant"/>`});for(let k=0;k<6;k++)s+=`<line x1="${120+k*270}" y1="660" x2="${120+k*270}" y2="560" class="pole"/><circle cx="${120+k*270}" cy="556" r="60" fill="url(#gGlow)" opacity=".35"/>`;return s};
-const NARR=(lines)=>`<g class="narr"><text x="800" y="728" text-anchor="middle">${esc(lines[0])}</text><text x="800" y="772" text-anchor="middle" class="n2">${esc(lines[1])}</text></g>`;
-const STORYSVG=()=>{
-  const L=(ks,inner,cls)=>`<g class="L ${cls||''} ${ks.map(k=>'k'+k).join(' ')}">${inner}</g>`;
-  const chs=STORY.map((c,j)=>L([j+1],`<text class="ctitle" x="800" y="688" text-anchor="middle">Kapitel ${j+1}: ${esc(c[1])}</text>${NARR(c[2])}`,'txt')).join('');
-  return `${L([1,2,3,4,10],`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="gate"><rect x="1040" y="420" width="190" height="240" fill="#050806"/><path d="M1040 420 Q1135 330 1230 420 Z" fill="#050806"/><rect class="door dl" x="1060" y="440" width="75" height="220"/><rect class="door dr" x="1135" y="440" width="75" height="220"/></g>`)}
-  ${L([2,3,4],`<g class="o1">${ORB(0,560,9,'')}</g><g class="o2">${ORB(0,600,9,'')}</g><g class="o3">${ORB(0,0,10,'')}</g>`)}
-  ${L([10],`<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g>`)}
-  ${L([5,6,7,8,9],`${STAGE(1)}<g class="lights3">${ORB(700,170,8,'')}${ORB(800,140,8,'')}${ORB(900,170,8,'')}</g><polygon class="beam" points="800,150 520,800 1080,800" fill="url(#gShaft)"/><g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(780)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${510-k%2*30} ${318+k*200},${498-k%2*30} ${334+k*200},${512-k%2*30} ${322+k*200},${528-k%2*30} ${304+k*200},${524-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/>`)}
-  ${L([11],`${STAGE()}<rect class="red2" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}`)}
-  ${L([12],`<rect width="1600" height="800" fill="url(#gSky)"/>${TOWERS()}<rect y="660" width="1600" height="140" fill="#050806"/>${[0,1,2,3,4,5,6,7].map(k=>MODERN(180+k*175+(k>3?120:0),700,.9,1)).join('')}<g class="walker">${MODERN(800,700,1.05,0)}</g><polygon class="tshaft" points="770,0 830,0 880,700 720,700" fill="url(#gShaft)"/><g class="qs"><text x="800" y="330" text-anchor="middle">Hvem er budbringeren i dag?</text><text x="800" y="400" text-anchor="middle">Hvem lukker porten?</text><text x="800" y="470" text-anchor="middle">Og hvem af os løber?</text></g>`)}
-  <rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>${chs}`};
-const SCN={
- byensfolk:{three:1,auto:[600,8000,7500,7500,8500,9000,8500,8000,8500,8500,9500,9500],a:13,t:'Hele fortællingen',steps:STORY.map(c=>[c[1],c[0]]),shake:{3:1500,8:1900,11:3500},svg:STORYSVG},
- laenker:{auto:[600,3200],a:8,t:'Lænker om halsen',steps:[['Lænker om halsen',8],['Hovedet tvinges op',8]],shake:{1:550},
-  svg:()=>`${STAGE()}<polygon points="980,0 1180,0 980,800 760,800" fill="url(#gShaft)" opacity=".5"/><g class="bust"><g class="bhead"><path d="M760,250 C800,248 832,272 838,304 L856,330 L842,338 L846,352 L836,358 L834,378 C826,396 806,400 786,398 L784,420 L716,420 L726,384 C700,366 692,330 700,300 C710,268 734,252 760,250 Z"/></g><path d="M700,420 L800,420 C860,430 920,470 940,560 L960,800 L540,800 L560,560 C580,470 640,430 700,420 Z"/></g><g class="collar"><ellipse cx="752" cy="430" rx="78" ry="24"/><g class="chain">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${700-k*4}" cy="${470+k*40}" rx="11" ry="19"/><ellipse cx="${808+k*4}" cy="${470+k*40}" rx="11" ry="19"/>`).join('')}</g></g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- mur:{auto:[600,3400,3400],a:9,three:1,t:'En mur foran, en mur bag',steps:[['Mur foran',9],['Mur bagved',9],['Tildæk dem',9]],shake:{1:820,2:820,3:720},
-  svg:()=>`${STAGE()}${SKY(40)}<polygon class="shaft" points="760,0 840,0 910,660 690,660" fill="url(#gShaft)"/><ellipse class="pool" cx="800" cy="664" rx="150" ry="16" fill="url(#gGlow)"/>${MAN(800,660,1.15,'hero')}${SLAB(1000,170,150,490,'wallF')}${DUSTC(1075,660,'dF')}${SLAB(450,170,150,490,'wallB')}${DUSTC(525,660,'dB')}${SLAB(410,110,780,64,'lid')}${DUSTC(800,190,'dL')}<rect class="dark" width="1600" height="800" fill="#000"/>`},
- spor:{auto:[600,4800],a:12,t:'Deres spor bliver skrevet',steps:[['Fodsporene',12],['Alt er opregnet',12]],
-  svg:()=>`${STAGE()}${SKY(60)}${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150,s=1.3-t*.75;return `<ellipse class="fp" cx="${x}" cy="${y}" rx="${22*s}" ry="${9*s}" style="--k:${k*260}ms"/>`}).join('')}<g class="kitab"><rect x="700" y="80" width="200" height="130" rx="4"/><line x1="800" y1="80" x2="800" y2="210"/></g><circle class="kglow" cx="800" cy="145" r="170" fill="url(#gGlow)"/>${[0,1,2,3,4,5,6,7,8,9].map(k=>{const t=k/9,x=420+t*620+(k%2?26:-26),y=780-t*150;return `<path class="rise" d="M${x} ${y} C${x} ${y-200} 800 ${400} 800 215" style="--k:${k*110}ms"/>`}).join('')}`},
- sendebud:{auto:[600,4600,3600],a:14,t:'To sendebud, og en tredje',steps:[['To sendebud kommer',13],['De kalder dem løgnere',14],['Styrket med en tredje',14]],shake:{2:300},
-  svg:()=>`${STAGE(1)}${CITYD(1)}<g class="gate"><rect x="1040" y="420" width="190" height="240" fill="#050806"/><path d="M1040 420 Q1135 330 1230 420 Z" fill="#050806"/><rect class="door dl" x="1060" y="440" width="75" height="220"/><rect class="door dr" x="1135" y="440" width="75" height="220"/></g><g class="o1">${ORB(0,560,9,'')}</g><g class="o2">${ORB(0,600,9,'')}</g><g class="o3">${ORB(0,0,10,'')}</g><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- afvist:{auto:[600,4200,3800],a:15,t:'“I er kun mennesker som os”',steps:[['Folket vender ryggen til',15],['“Vor Herre ved det”',16],['Den klare overbringelse',17]],
-  svg:()=>`${STAGE(1)}<g class="lights">${ORB(700,170,8,'')}${ORB(800,140,8,'')}${ORB(900,170,8,'')}</g><polygon class="beam" points="800,150 520,800 1080,800" fill="url(#gShaft)"/><g class="crowd">${CROWD(780)}</g><rect class="red" width="1600" height="800" fill="#3a0d08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- varsel:{auto:[600,5400,3800],a:18,t:'Et dårligt varsel',steps:[['“Vi ser jer som et dårligt varsel”',18],['Trusler om stening',18],['“Jeres varsel er med jer selv”',19]],shake:{2:420},
-  svg:()=>`${STAGE(1)}<g class="flock">${[...Array(26)].map((_,k)=>BIRD(1700+(k%7)*90,110+(k*37)%240,2.2+(k%3)*.7,k*60)).join('')}</g><g class="crowd">${CROWD(790)}</g><g class="stones">${[0,1,2,3,4,5].map(k=>`<polygon class="stone" points="${300+k*200},${560-k%2*30} ${318+k*200},${548-k%2*30} ${334+k*200},${562-k%2*30} ${322+k*200},${578-k%2*30} ${304+k*200},${574-k%2*30}" style="--k:${k*80}ms"/>`).join('')}</g><rect class="red" width="1600" height="800" fill="#4a0e08"/><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- loeber:{auto:[600,4400],a:20,t:'Fra byens yderste ende',steps:[['Han kommer løbende',20],['“Mit folk, følg sendebudene!”',20]],
-  svg:()=>`${STAGE(1)}${SKY(30)}${CITYD(1)}<g class="runner"><g class="runbody">${RUNNER()}</g>${DUSTC(-40,660,'dR')}</g><text class="call" x="800" y="250" text-anchor="middle">يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ</text><rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- afguder:{auto:[600,3600,4000],a:22,three:1,t:'Afguder, der intet kan',steps:[['Ham, der skabte mig',22],['Guder ved siden af Ham?',23],['De kan intet hjælpe',23]],shake:{3:500},
-  svg:()=>`${STAGE()}<rect class="red" width="1600" height="800" fill="#3a0d08"/>${IDOL(330,250,0)}${IDOL(560,310,120)}${IDOL(1040,310,240)}${IDOL(1270,250,360)}${DUSTC(330,660,'d1')}${DUSTC(560,660,'d2')}${DUSTC(1040,660,'d3')}${DUSTC(1270,660,'d4')}<polygon class="shaft" points="770,0 830,0 900,660 700,660" fill="url(#gShaft)"/>${MAN(800,660,1.1,'hero')}<rect class="vigx" width="1600" height="800" fill="url(#gVig)"/>`},
- raab:{auto:[600,5000],a:29,three:1,t:'Ét eneste råb',steps:[['Ét eneste råb',29],['Slukket',29]],shake:{1:200},
-  svg:()=>`${STAGE(1)}${SKY(40)}${CITYD(1)}<rect class="flash" width="1600" height="800" fill="#fff6e0"/>${[0,1,2].map(k=>`<circle class="wave" cx="800" cy="150" r="40" style="--k:${k*240}ms"/>`).join('')}<rect class="dark" width="1600" height="800" fill="#000"/>`}
-};
+const SCN={}; // animationerne er fjernet
 const scFor=st=>st&&st.kind==='sec'?Object.entries(SCN).filter(([k,v])=>v.a>=S[st.k].a&&v.a<=S[st.k].b).map(([k])=>k):[];
 let sc=null,scKey='';
 const scCap=(X,st)=>st>0?X.steps[Math.min(st,X.steps.length)-1][1]:X.steps[0][1];
 // 3D-motoren (Three.js) hentes først, når en 3D-scene skal vises
-let S3P=null;const load3D=()=>S3P||(S3P=import('./scenes3d.js').catch(e=>{S3P=null;throw e}));
+let S3P=null;const load3D=()=>Promise.reject(0);
 const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
 // én fælles "scenespiller", brugt både på storskærmen og som forhåndsvisning på telefonen
 function scenePlayer(host,small,onShake){
@@ -934,7 +873,7 @@ function scenePlayer(host,small,onShake){
   P.show=(id,st,still)=>{const X=SCN[id];if(!X)return;
     if(P.id!==id||st<P.st){const back=(P.id===id&&st<P.st)||!!still;P.dispose();P.id=id;P.st=0;const tok=++P.tok;
       if(X.three&&hasGL){host.innerHTML='<div class="s3"></div>';const el=host.firstChild;
-        load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake,story:STORY});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
+        load3D().then(M=>{if(tok!==P.tok)return;P.ctrl=M.build(id,el,{small,onShake});if(P.ctrl&&P.want)P.ctrl.step(P.want,P.wantInstant);P.want=0}).catch(()=>{if(tok!==P.tok)return;P.svgMode(id);P.applySvg()});
         P.wantInstant=back;P.want=st;P.st=st;return}
       P.svgMode(id);if(still&&P.svg)P.svg.classList.add('thumb');if(!back&&st>0){P.st=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{P.st=st;P.applySvg()}));return}}
     if(P.ctrl){if(st>P.st)P.ctrl.step(st,false)}else if(X.three&&hasGL&&!P.svg){P.want=Math.max(P.want||0,st)}
@@ -1202,7 +1141,7 @@ const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!
 function applyState(d){if(!d||typeof d!=='object')return;const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
   const before=modeKey();
   applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(15,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
-  qv=d.qv&&typeof d.qv==='object'&&d.qv.s>=1&&d.qv.s<=114&&d.qv.a>=1&&d.qv.a<=286?{s:d.qv.s|0,a:d.qv.a|0,l:'da'}:null;
+  qv=null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(Number.isInteger(d.ws.p)&&d.ws.p>=0&&d.ws.p<PARTS.length)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
   wf=d.wf&&typeof d.wf==='object'&&typeof d.wf.w==='string'&&wfClean(d.wf.w)?{w:wfClean(d.wf.w).slice(0,60),m:typeof d.wf.m==='string'?d.wf.m.slice(0,160):''}:null;
@@ -1289,7 +1228,7 @@ function rRender(){
     const m=QD?QD.meta[qv.s-1]:null,t=QD?qText(qv.s,qv.a):null;
     h=head('Vises nu: perspektiv',m?`Sūrat ${m[1]}, āyah ${qv.a} (${qv.s}:${qv.a})`:'','<button class="lnk" data-r="qoff">Luk</button>')+
     `<main class="rm">${m?`<div class="card qcard"><p class="ar">${esc(QD.ar[qv.s-1][qv.a-1])}</p>${t.tr?`<p class="da">${esc(t.tr)}</p>`:''}</div>`:'<p class="tip">Henter …</p>'}
-    <div class="row2"><button data-r="search">Søg igen</button><button data-r="qoff">Tilbage til gennemgangen</button></div></main>
+    <div class="row2"><button data-r="qoff">Tilbage til gennemgangen</button></div></main>
     <footer class="rf"><button data-r="qv-">Forrige āyah</button><button class="pri" data-r="qv+">Næste āyah</button></footer>`;
     if(!QD)loadQ().then(rRender).catch(()=>{});
   }else if(ws){const P=PARTS[ws.p];
@@ -1331,12 +1270,12 @@ function rRender(){
   }else if(part<0){
     h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
     `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
-    <div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div></main>`;
+    <div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div></main>`;
   }else{
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?`<button class="chip" data-r="scp" aria-pressed="${!!sc}">Animationer</button>`:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="search">Søg i Quran</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
+    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?``:''}<button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
