@@ -172,6 +172,11 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .mins button small{display:block;font-size:14px;opacity:.7;margin-top:4px}
 .clockp{margin:8vh 0 0;text-align:center;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;color:var(--goldl)}
 .pbar{height:3px;border-radius:2px;background:rgba(239,230,207,.18);overflow:hidden;margin:18px 10%}
+.pzinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 14px}
+.pzinfo div{padding:12px 8px;border-radius:14px;border:1px solid rgba(226,199,126,.25);background:rgba(255,255,255,.04);text-align:center}
+.pzinfo span{display:block;font-size:12px;opacity:.7;margin-bottom:4px}
+.pzinfo b{font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;color:var(--cream)}
+.pzback p{margin:6px 0 0;font-size:17px;line-height:1.35}
 .pbar i{display:block;height:100%;background:var(--goldl);transform-origin:left}
 .rf{flex:none;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:rgba(10,30,22,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(226,199,126,.18)}
 .rf.three{grid-template-columns:1fr 1fr 1.6fr}
@@ -1241,7 +1246,11 @@ function rRender(){
     <p class="tip">Hvilken del er det i aften?</p><div class="seg" style="grid-template-columns:1fr 1fr">${PARTS.map((P,j)=>`<button data-wp="${j}" aria-pressed="${j===pp}">${P.name}</button>`).join('')}</div></main>
     <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="wsstart">Vis venteskærm</button></footer>`;
   }else if(pz){
-    h=head('Pause','Storskærmen viser nedtællingen')+`<main class="rm"><p class="clockp">${mmss(pz.end-Date.now())}</p><div class="pbar"><i></i></div></main>
+    {const st=steps[i],back=part<0||!st?'Startsiden':st.kind==='sec'?PARTS[part].name+', āyāt '+S[st.k].a+'–'+S[st.k].b+': '+S[st.k].t:PARTS[part].name+': '+(st.kind==='title'?'titel':rTitle(st));
+    h=head('Pause',`Slutter kl. ${kl(pz.end)}`)+`<main class="rm"><p class="clockp">${mmss(pz.end-Date.now())}</p><div class="pbar"><i></i></div>
+    <div class="pzinfo"><div><span>Klokken nu</span><b class="pznow">${kl(Date.now())}</b></div><div><span>Pausen slutter</span><b>kl. ${kl(pz.end)}</b></div><div><span>Valgt længde</span><b>${Math.round(pz.dur/60000)} min</b></div></div>
+    <div class="card pzback"><div class="ch"><span>Bagefter fortsætter I med</span></div><p>${esc(back)}</p></div></main>`}
+    h+=`
     <footer class="rf three"><button data-r="pz-">−1 min</button><button data-r="pz+">+1 min</button><button class="pri" data-r="pzoff">Afslut pause</button></footer>`;
   }else if(rec&&ri){
     h=head('Recitation',ri===1?'Istiʿādha vises':'Basmala vises','<button class="lnk" data-r="roff">Afslut</button>')+
@@ -1301,7 +1310,7 @@ function rRender(){
   const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
   rTick();
 }
-function rTick(){if(ws){const r=document.querySelector('#rc .clockp');if(r){const l=ws.at-Date.now();r.textContent=l>0?mmss(l):'0:00';r.classList.toggle('last',l<=60000)}return}if(!pz)return;const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
+function rTick(){if(ws){const r=document.querySelector('#rc .clockp');if(r){const l=ws.at-Date.now();r.textContent=l>0?mmss(l):'0:00';r.classList.toggle('last',l<=60000)}return}if(!pz)return;const nw=document.querySelector('#rc .pznow');if(nw)nw.textContent=kl(Date.now());const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
 if(REMOTE)setInterval(rTick,500);
 /* ---------- log (telefonen) ---------- */
 const LOGK='yasin-log';let LOG=[],confirmLog=0;try{LOG=JSON.parse(localStorage.getItem(LOGK)||'[]')}catch(e){LOG=[]}
