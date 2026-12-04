@@ -169,6 +169,7 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .nums button[aria-pressed=true]{background:var(--gold);color:var(--bind);border-color:var(--gold)}
 .mins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .mins button{aspect-ratio:1.15;border-radius:16px;border:1px solid rgba(226,199,126,.4);background:rgba(0,0,0,.25);font-size:28px;line-height:1}
+.mins button[aria-pressed=true]{background:var(--gold);color:var(--bind);border-color:var(--gold)}
 .mins button small{display:block;font-size:14px;opacity:.7;margin-top:4px}
 .clockp{margin:8vh 0 0;text-align:center;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;color:var(--goldl)}
 .pbar{height:3px;border-radius:2px;background:rgba(239,230,207,.18);overflow:hidden;margin:18px 10%}
@@ -1244,7 +1245,7 @@ function rRender(){
     h=head('Venteskærm','Vises indtil I går i gang. Du starter selv, når tiden er.','<button class="lnk" data-r="nopick">Fortryd</button>')+
     `<main class="rm"><p class="tip">Hvornår begynder I?</p><div class="mins">${['18:30','19:00','19:30','20:00','20:30','21:00'].map(x=>`<button data-wt="${x}" aria-pressed="${x===t}" style="aspect-ratio:auto;min-height:64px;font-size:22px">${x.replace(':','.')}</button>`).join('')}</div>
     <p class="tip">Hvilken del er det i aften?</p><div class="seg" style="grid-template-columns:1fr 1fr">${PARTS.map((P,j)=>`<button data-wp="${j}" aria-pressed="${j===pp}">${P.name}</button>`).join('')}</div></main>
-    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="wsstart">Vis venteskærm</button></footer>`;
+    <footer class="rf" style="grid-template-columns:1fr"><button class="pri" data-r="wsstart">Vis venteskærm, start kl. ${t.replace(':','.')}</button></footer>`;
   }else if(pz){
     {const st=steps[i],back=part<0||!st?'Startsiden':st.kind==='sec'?PARTS[part].name+', āyāt '+S[st.k].a+'–'+S[st.k].b+': '+S[st.k].t:PARTS[part].name+': '+(st.kind==='title'?'titel':rTitle(st));
     h=head('Pause',`Slutter kl. ${kl(pz.end)}`)+`<main class="rm"><p class="clockp">${mmss(pz.end-Date.now())}</p><div class="pbar"><i></i></div>
