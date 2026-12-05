@@ -220,6 +220,31 @@ body.nocur #net,.remote #net{opacity:0}
 .jump button small{opacity:.6;font-size:13px;min-width:4.6em}
 .jump button[aria-current=true]{border-color:var(--goldl);background:rgba(226,199,126,.14)}
 .jump h2{margin:8px 0 0;font-size:14px;font-weight:500;opacity:.75}
+.rm.enter{animation:rmIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rm.enter{animation:none}}
+#rc{-webkit-touch-callout:none}
+#rc button{transition:transform .12s ease,background-color .2s,opacity .2s}
+#rc button:active:not(:disabled){transform:scale(.96)}
+.rf.deck{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.tbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px!important;border:0!important;border-radius:14px!important;background:transparent!important;font-size:11.5px!important;color:rgba(239,230,207,.75)}
+.tbar button svg{width:25px;height:25px}
+.tbar button[aria-pressed=true]{color:var(--bind);background:var(--goldl)!important}
+.rf .nav{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.rf .nav button{min-height:68px}
+.rf .nav [data-r=prev]{display:grid;place-items:center}
+.rf .nav .pri{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px 12px}
+.rf .nav .pri small{font-size:13.5px;font-weight:400;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg.two{grid-template-columns:1fr 1fr;flex:none}
+.seg.two button{min-height:44px;font-size:16px;transition:background-color .25s,color .25s}
+.banner.soft{background:rgba(226,199,126,.1);border-color:rgba(226,199,126,.3)}
+#rc .card:not(.q){position:relative;padding:10px 14px 12px 64px;min-height:64px}
+#rc .card:not(.q) .ch{position:absolute;left:10px;top:12px;margin:0;flex-direction:column;align-items:flex-start;gap:4px}#rc .card:not(.q) .ch span{font-size:11px;max-width:48px;line-height:1.2}
+.vbtn{min-width:44px;height:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(226,199,126,.45);background:rgba(0,0,0,.25);color:var(--goldl)!important;font-size:15px!important}
+.vbtn[aria-pressed=true]{background:var(--goldl);color:var(--bind)!important}
+#rc .card .ar .w,#rc .card .da .w{padding:0 2px;border-radius:5px;transition:background-color .2s,color .2s}
+#rc .rm{gap:10px}
 .lnk.armed{color:#f2b8a8!important}
 .pz.last .clock{color:#a3271a}.pz.last .bar i{background:#a3271a}.pz.last .msg{color:#a3271a}
 #rc .clockp.last{color:#ff9a8a}
@@ -841,6 +866,10 @@ const DA={1:'Yā-Sīn.',2:'Ved den vise Quran,',3:'du er i sandhed blandt de uds
 81:'Er Han, der skabte himlene og jorden, ikke i stand til at skabe deres lige? Jo! Han er al‑Khallāq, al‑ʿAlīm.',
 82:'Hans befaling, når Han vil noget, er blot, at Han siger til det: “Vær!” – og det er.',
 83:'Så ophøjet er Han, i hvis hånd herredømmet over alting er, og til Ham vil I blive bragt tilbage.'};
+const ALN={1:'0',2:'0,3|1-2',3:'0-1|2-4|5-6',4:'0|1,3|2',5:'0-2|3|4',6:'0-4|5-6|9|10-11|7-8|13-14|15-16',7:'2|1,3-4|0|5|6-9|10-11|13|12',8:'0|1-2|4|5-6|3||7-8|9|10-11|12-16',9:'0-3|6|6|7|4-5|8|11-12|9-10|13-15|16-17|18|19',10:'0-3|4-5|6-9|10|11|11|15|13-14',11:'2|0-1|3-4|5|6|7-8|9|10-12||13-17|18-19|20-21,23|22',12:'0-1|2-3|4,7|5-6|8-10|11|12-15|16-20||21|21|22-24|25|26,28|27',13:'0-1|2|3-4|6|5|7|9-11|8',14:'0|1-2|4-5|3|6-10|11-14|15-17|18-20|21-22|24-25|23',15:'0-1|4|2-3|4|5|6-7|8|10,12-13|9||11||14|16|15',16:'0-1|2-3|4|5-6|11-12|7-10',17:'0|1-3|4|5,7|6',18:'0-1|2|3,5-8|4||9|11|10,12-13|14-17|18,24-26|22-23|19,21|20',19:'0-1|2-3|4-7||8-10|11-13||14|15-16|17-18|19-22',20:'0,5|1|3-4|2|6-7|8|9-10||11-12|13|14',21:'0|1-2|3|4-6|7|8-10|11',22:'0-2|3|4|5|6-7|8-9|11-13|14-18',23:'0-2|4-6|7|3|8|10-11|9|12-13|17|14,18|19|15-16|17|20,23|21-22,24-25',24:'2|0-1|3-6|8|7',25:'0|1|2-4|6-8',26:'0-2|3-4|5-6||7-8|9|9|10-11|12',27:'0|3-4|5|1-2|6-8|9-12|13',28:'|0,5|3-4,7|10|11-12|1|1-2||6|8|9|13,16-17|14-15|18-20',29:'0|1|2|5|3-4|7-8|9-10|11',30:'0|1-2|3|4||5,7|6,9-10||8|11-12|13|16-17|14-15',31:'0,2|1,3|4-5|7-9|10-11||6|13-14|18-19|15|16-17',32:'0|1||2-3|9-10|4-8'};
+const alnD=(n,j)=>{const g=(ALN[n]||'').split('|')[j];if(!g)return[];const r=[];g.split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let x=a;x<=(isNaN(b)?a:b);x++)r.push(x)});return r};
+const alnGroup=id=>{const m=id.match(/^([ad])(\d+)-(\d+)$/);if(!m)return[id];const n=+m[2],j=+m[3];let aj=j;if(m[1]==='d'){const L=(ALN[n]||'').split('|');aj=L.findIndex((_,k)=>alnD(n,k).includes(j));if(aj<0)return[id]}return['a'+n+'-'+aj,...alnD(n,aj).map(x=>'d'+n+'-'+x)]};
+
 // hele suraens forløb (āyāt 1–83). Afsnit med q = gennemgået i serien; resten vises som det, der venter.
 const S=[
  {a:1,b:4,t:'Ed ved den vise Quran',p:0,q:[['أَيِ: الْمُحْكَمُ الَّذِي لَا يَأْتِيهِ الْبَاطِلُ مِنْ بَيْنِ يَدَيْهِ وَلَا مِنْ خَلْفِهِ','Det vil sige: det fuldkomne, som falskhed ikke kan nå forfra eller bagfra.','Ibn Kathīr om āyah 2'],['أَيْ: عَلَىٰ مَنْهَجٍ وَدِينٍ قَوِيمٍ، وَشَرْعٍ مُسْتَقِيمٍ','Det vil sige: på en ret metode og en ret religion og en lige sharīʿah.','Ibn Kathīr om āyah 4']]},
@@ -1188,9 +1217,17 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let planP=-1,scp=false,scOpen='',pvId='',scAll=false,pvT=[],scDet='';const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let lpAt=0,lpT=0,selMean='',swX=0,swY=0,swOk=0,planP=-1,scp=false,scOpen='',pvId='',scAll=false,pvT=[],scDet='';const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
-const buzz=()=>{};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const IC={back:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+jump:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>',
+pz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+blk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M5 7l14 8" stroke-linecap="round"/></svg>',
+ws:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>',
+clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>'};
+const tbar=home=>`<nav class="tbar">${(home?[['pickws','ws','Venteskærm'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Sort skærm',blk],['clock','clock','Ur',tm.run]]:[['jump','jump','Gå til'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Sort skærm',blk],['clock','clock','Ur',tm.run]]).map(([r,ic,l,on])=>`<button data-r="${r}" aria-pressed="${!!on}">${IC[ic]}<span>${l}</span></button>`).join('')}</nav>`;
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
 function rSub(st){if(st.kind==='sec'){const x=S[st.k];return'Āyāt '+x.a+'–'+x.b}return st.kind==='title'?PARTS[st.p].sub:st.kind==='close'?'Afslutningsdu’ā og næste gang':'Slutnings-āyah'}
 function conTxt(){if(!room||!room.live)return'<span class="dot"></span><span class="warn">Forbinder …</span>';return Date.now()-lastBeat<20000?'<span class="dot on"></span>Storskærmen er forbundet':'<span class="dot"></span><span class="warn">Storskærmen svarer ikke</span>'}
@@ -1290,7 +1327,7 @@ function rRender(){
     `<main class="rm">${PAGES.map((g,j)=>`<section class="side"><h2>Side ${j+1}, āyāt ${g[0]}–${g[1]}</h2><div class="nums">${rng(g[0],g[1]).map(n=>`<button data-rs="${n}" aria-pressed="${n===cur}">${n}</button>`).join('')}</div></section>`).join('')}</main>`;
   }else if(pick==='word'){
     h=head('Ord i fokus','Skriv eventuelt en kort dansk betydning.','<button class="lnk" data-r="nopick">Fortryd</button>')+
-    `<main class="rm"><p class="wordv">${esc(selW)}</p><input id="mean" class="mean" maxlength="160" placeholder="Fx: med hovedet tvunget op" value="${esc(getMean(selW))}" aria-label="Dansk betydning"></main>
+    `<main class="rm"><p class="wordv">${esc(selW)}</p><input id="mean" class="mean" maxlength="160" placeholder="Fx: med hovedet tvunget op" value="${esc(getMean(selW)||selMean)}" aria-label="Dansk betydning"></main>
     <footer class="rf"${wf?'':' style="grid-template-columns:1fr"'}>${wf?'<button data-r="wfoff">Skjul ord</button>':''}<button class="pri" data-r="wfshow">Vis på storskærmen</button></footer>`;
   }else if(pick==='jump'&&part>=0){
     h=head('Gå til','Tryk på det, storskærmen skal vise nu.','<button class="lnk" data-r="nopick">Fortryd</button>')+
@@ -1302,26 +1339,27 @@ function rRender(){
   }else if(part<0){
     h=head('Sūrat Yā-Sīn','Vælg, hvad storskærmen skal vise')+
     `<main class="rm"><div class="big">${PARTS.map((P,j)=>`<button data-r="p${j}"><span class="ar">${P.big}</span>${P.name}<small>${P.sub}</small></button>`).join('')}</div>
-    <button class="planbtn" data-r="plan"><span>Aftenens forløb</span><small>Tjekliste fra venteskærm til slut</small></button><div class="chips"><button class="chip" data-r="pickws">Venteskærm</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div></main>`;
+    <button class="planbtn" data-r="plan"><span>Aftenens forløb</span><small>Tjekliste fra venteskærm til slut</small></button></main><footer class="rf deck">${tbar(1)}</footer>`;
   }else{
     const st=steps[i],nx=steps[i+1],sec=st.kind==='sec';
     const prog=`<div class="prog">${steps.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
     h=head(rTitle(st),rSub(st)+`, trin ${i+1} af ${steps.length}`,`<button class="lnk${menuArm?' armed':''}" data-r="menu">${menuArm?'Tryk igen: til start':'Oversigt'}</button>`,prog);
-    let m=`<div class="chips">${sec?`<button class="chip" data-r="q" aria-pressed="${qp}">De lærde${qs.length?' ('+qs.length+')':''}</button><button class="chip" data-r="hm" aria-pressed="${hm}">Fremhæv ord</button><button class="chip" data-r="wm" aria-pressed="${wm}">Ord i fokus</button>`:''}${sec?``:''}<button class="chip" data-r="plan">Forløb</button><button class="chip" data-r="jump">Gå til</button><button class="chip" data-r="pickrec">Recitation</button><button class="chip" data-r="pickpz">Pause</button><button class="chip" data-r="blk" aria-pressed="${blk}">Sort skærm</button><button class="chip" data-r="clock" aria-pressed="${tm.run}">Ur</button></div>`;
+    let m=sec?`<div class="seg two"><button data-r="tabA" aria-pressed="${!qp}">Āyāt</button><button data-r="tabQ" aria-pressed="${qp}">De lærde${qs.length?' · '+qs.length+' vises':''}</button></div>`:'';
     if(sec){
       const x=S[st.k],M=HL[key()]||{},cls=id=>M[id]?' s'+M[id]:'';
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
-      {const hs=scFor(st);if(sc){const X=SCN[sc.id];m+=`<div class="banner"><span>Animation på skærmen: <b>${esc(X.t)}</b>, trin ${sc.st} af ${X.steps.length}</span><button data-scd="${sc.id}">Åbn</button></div>`}else if(hs.length)m+=`<button class="scquick" data-scd="${hs[0]}"><span class="sthumb">${scThumb(hs[0],SCN[hs[0]].steps.length)}</span><span><small>Animation til afsnittet</small><b>${esc(SCN[hs[0]].t)}</b></span></button>`}
-      if(wm)m+=`<p class="tip">Tryk på et arabisk ord for at vise det stort på storskærmen.</p>`;
-      else if(hm)m+=`<div class="banner" style="background:rgba(0,0,0,.25)"><span>Tryk på et ord: det bliver markeret og rødt. Tryk igen for at fjerne.</span><button data-r="clr">Ryd alt</button></div>`;
-      else m+=`<p class="tip">${vis.length?'Kun de valgte āyāt står tydeligt på storskærmen.':'Tryk på en āyah for at sætte fokus på den. De andre bliver dæmpet.'}</p>`;
-      m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div role="button" tabindex="0" class="card" data-v="${n}" aria-pressed="${vis.includes(n)}"><div class="ch"><span>${vis.includes(n)?'I fokus':''}</span><b>${n}</b></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(DA[n],'d'+n)}</p></div>`).join('')+`</div>`;
-      if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
-      if(qp){m+=`<div class="banner" style="background:rgba(0,0,0,.25)"><span>De lærde: vælg, hvad der vises</span></div><div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(q[1],'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${esc(q[2])}</span><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('')}
+      const nh=Object.values(M).filter(Boolean).length;
+      if(!qp){
+        m+=nh?`<div class="banner soft"><span>${nh} ${nh===1?'ord er':'ord er'} markeret på skærmen</span><button data-r="clr">Ryd</button></div>`:`<p class="tip">Tryk på et ord for at markere det, så følger oversættelsen med. Hold fingeren på et arabisk ord for at vise det stort. Tryk på nummeret for at sætte fokus.</p>`;
+        m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div class="card" aria-pressed="${vis.includes(n)}"><div class="ch"><button class="vbtn" data-v="${n}" aria-pressed="${vis.includes(n)}" aria-label="Fokus på āyah ${n}">${n}</button><span>${vis.includes(n)?'I fokus':''}</span></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(DA[n],'d'+n)}</p></div>`).join('')+`</div>`;
+        if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
+      }else{
+        m+=`<div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(q[1],'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${esc(q[2])}</span><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('');
+      }
     }else if(st.kind==='close'){m+=`<p class="tip">Storskærmen viser kaffārat al‑majlis${nxon?' og “Næste gang”':''}.</p><button class="chip" data-r="nxon" aria-pressed="${nxon}" style="width:100%">${nxon?'“Næste gang” vises (tryk for at skjule)':'“Næste gang” er skjult (tryk for at vise)'}</button>${nxon?(nxdon?`<p class="tip">Dato på skærmen: ${esc(fmtNx(nxd||autoSat()))}</p><input id="nxd" class="dtin" type="datetime-local" value="${esc(nxd||autoSat())}" aria-label="Næste gang"><div class="row2"><button data-r="nxset">Brug denne dato</button><button data-r="nxdoff">Fjern dato</button></div>`:`<p class="tip">Ingen dato på skærmen.</p><button class="chip" data-r="nxdon" style="width:100%">Tilføj dato (forslag: ${esc(fmtNx(autoSat()))})</button>`):''}<button class="chip" data-r="log" style="width:100%">Se log fra i aften</button>`}
     else m+=`<p class="tip">Storskærmen viser ${st.kind==='title'?'titlen på '+PARTS[st.p].name.toLowerCase()+' (basmala tegnes først, første gang)':'afslutnings-āyah’en'}.</p>`;
-    m+=`<div class="nextc">Næste<b>${nx?esc(nx.kind==='sec'?S[nx.k].t+', āyāt '+S[nx.k].a+'–'+S[nx.k].b:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase()}</b></div>`;
-    h+=`<main class="rm${hm?' hlm':''}${wm?' wmode':''}">${m}</main><footer class="rf"><button data-r="prev" ${i>0?'':'disabled'}>Tilbage</button><button class="pri" data-r="next" ${nx?'':'disabled'}>Næste</button></footer>`;
+    const nxt=nx?(nx.kind==='sec'?S[nx.k].t:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase();
+    h+=`<main class="rm hlm">${m}</main><footer class="rf deck">${tbar()}<div class="nav"><button data-r="prev" ${i>0?'':'disabled'} aria-label="Tilbage">${IC.back}</button><button class="pri" data-r="next" ${nx?'':'disabled'}><span>Næste</span><small>${esc(nxt)}</small></button></div></footer>`;
   }
   if(wf&&!pick&&!rec&&!pz&&part>=0)h=h.replace(/(<main class="rm[^>]*>)/,`$1<div class="banner"><span>Vises stort: <b class="ar" style="font-size:20px;font-weight:400">${esc(wf.w)}</b></span><button data-r="wfoff">Skjul</button></div>`);
   if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen er sort</span><button data-r="blk">Vis igen</button></div>');
@@ -1330,7 +1368,7 @@ function rRender(){
   {const slot=rc.querySelector('.pvslot');if(slot){pvId=scDet;if(!PVP)PVP=scenePlayer(PVN,true);slot.replaceWith(PVN);if(PVP.id!==pvId){pvT.forEach(clearTimeout);pvT=[];PVP.show(pvId,SCN[pvId].steps.length,true)}}else if(PVP&&PVP.id){PVP.dispose()}}
   for(const [id,v] of keepIn){const x=document.getElementById(id);if(x&&v)x.value=v}
   if(pick==='search')runSearch();
-  const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;rKey=k;
+  const nm=rc.querySelector('.rm');if(nm&&k===rKey)nm.scrollTop=keep;else if(nm&&rKey!==undefined)nm.classList.add('enter');rKey=k;
   rTick();
 }
 function rTick(){if(ws){const r=document.querySelector('#rc .clockp');if(r){const l=ws.at-Date.now();r.textContent=l>0?mmss(l):'0:00';r.classList.toggle('last',l<=60000)}return}if(!pz)return;const nw=document.querySelector('#rc .pznow');if(nw)nw.textContent=kl(Date.now());const b=document.querySelector('#rc .pbar i');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(pz.end-Date.now())/pz.dur))})`}
@@ -1379,11 +1417,21 @@ function runSearch(){const box=$('sres'),inp=$('sq');if(!box||!inp)return;
   box.innerHTML=res.slice(0,40).map(([s,a])=>{const dt=qText(s,a).tr;if(!dt){let ar=QD.ar[s-1][a-1];if(ar.length>140)ar=ar.slice(0,140)+' …';return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b><span class="ar" style="display:block;direction:rtl;font-size:21px;line-height:1.8">${esc(ar)}</span></button>`}let t=esc(dt);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
 function rSend(){pick='';logTick();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut()})}catch(e){}rRender()}
 function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;sc=null;scp=false;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
+$('rc').addEventListener('pointerdown',e=>{const w=e.target.closest('.w');clearTimeout(lpT);if(!w||part<0||pick||!/^(a|qa)\d/.test(w.dataset.w))return;
+  lpT=setTimeout(()=>{const t=wfClean(w.textContent);if(!t)return;const g=w.dataset.w[0]==='a'?alnGroup(w.dataset.w).filter(x=>x[0]==='d'):[];
+    selMean=g.map(id=>{const m=id.match(/^d(\d+)-(\d+)$/);return(DA[m[1]].split(/\s+/).filter(Boolean)[+m[2]]||'')}).join(' ').replace(/[“”".,:;!?–]/g,'').trim();
+    selW=t;lpAt=Date.now();buzz();pick='word';rRender()},480)});
+['pointerup','pointercancel'].forEach(ev=>$('rc').addEventListener(ev,()=>clearTimeout(lpT)));
+$('rc').addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(lpT)});
+$('rc').addEventListener('touchstart',e=>{const t=e.touches[0];swX=t.clientX;swY=t.clientY;swOk=e.touches.length===1&&!!e.target.closest('.rm')&&part>=0&&!pick&&!rec&&!pz&&!ws},{passive:true});
+$('rc').addEventListener('touchend',e=>{if(!swOk)return;const t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;if(Math.abs(dx)>80&&Math.abs(dy)<45){clearTimeout(lpT);lpAt=Date.now();rStep(dx<0?1:-1)}},{passive:true});
+let wakeL=null;const wake=async()=>{try{if(REMOTE&&'wakeLock' in navigator&&!wakeL&&document.visibilityState==='visible'){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){}};
+document.addEventListener('visibilitychange',wake);$('rc').addEventListener('pointerup',wake);
 $('rc').addEventListener('click',e=>{
   const w=e.target.closest('.w');
-  if(wm&&w&&part>=0){const t=wfClean(w.textContent);if(t&&/^(a|qa)/.test(w.dataset.w)){selW=t;pick='word';rRender()}return}
-  if(hm&&w&&part>=0){const M=HL[key()]||(HL[key()]={});M[w.dataset.w]=M[w.dataset.w]===tool?0:tool;emitHL();rRender();return}
-  const v=e.target.closest('[data-v]');if(v&&!hm&&!wm){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
+  if(Date.now()-lpAt<800)return;
+  if(w&&part>=0&&!pick){const M=HL[key()]||(HL[key()]={}),on=M[w.dataset.w]!==tool;alnGroup(w.dataset.w).forEach(id=>{M[id]=on?tool:0});buzz();emitHL();rRender();return}
+  const v=e.target.closest('[data-v]');if(v){const n=+v.dataset.v;vis=vis.includes(n)?vis.filter(x=>x!==n):[...vis,n];rSend();return}
   const qi=e.target.closest('[data-qi]');if(qi){const j=+qi.dataset.qi;qs=qs.includes(j)?qs.filter(x=>x!==j):[...qs,j].sort();showQ=qs.length>0;rSend();return}
   const qr=e.target.closest('[data-qr]');if(qr){const [a,b]=qr.dataset.qr.split(':').map(Number);selQ={s:a,a:b};pick='qprev';rRender();return}
   const slb=e.target.closest('[data-sl]');if(slb){sl=slb.dataset.sl;rRender();return}
@@ -1406,6 +1454,7 @@ $('rc').addEventListener('click',e=>{
   const rs=e.target.closest('[data-rs]');if(rs){rec=Math.max(1,Math.min(83,+rs.dataset.rs));ri=1;pz=null;buzz();rSend();return}
   const pm=e.target.closest('[data-pm]');if(pm){const ms=+pm.dataset.pm*60000;pz={end:Date.now()+ms,dur:ms};buzz();rSend();return}
   const b=e.target.closest('button');if(!b||b.disabled)return;const r=b.dataset.r;if(!r)return;
+  if(r==='tabA'||r==='tabQ'){qp=r==='tabQ';rRender();return}
   if(r==='jump'){pick='jump';rRender();return}
   if(r==='plan'){planP=-1;pick='plan';rRender();return}
   if(r==='scp'){pick='scene';scDet='';rRender();return}
