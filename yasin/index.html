@@ -193,7 +193,10 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .codein{width:100%;min-height:72px;border-radius:16px;border:1px solid rgba(226,199,126,.5);background:rgba(0,0,0,.3);color:var(--cream);font:500 34px/1 Alegreya,serif;text-align:center;letter-spacing:.12em}
 .codein:focus{outline:2px solid var(--goldl);outline-offset:2px}
 .rf .pri:active,.big button:active,.card:active,.chip:active{transform:scale(.98)}
-#blk{position:fixed;inset:0;background:var(--bind) url(bg.jpg) center/cover;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:20;display:grid;place-items:center}
+#blk{position:fixed;inset:0;background:var(--bind) url(bg.jpg) center/cover;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6vh}
+#blk .rtx{position:relative;text-align:center;color:var(--goldl);opacity:0;transition:opacity 1.2s .7s}body.blk #blk .rtx{opacity:1}
+#blk .rt{font:400 min(3.4vw,52px)/1.2 Alegreya,serif;margin:0;color:#efe6cf}
+#blk .rs{font:400 min(1.6vw,24px) Alegreya,serif;margin:1.4vh 0 0;opacity:.7;letter-spacing:.03em;white-space:pre}
 #blk::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(226,199,126,.10),rgba(0,0,0,.35) 70%)}
 #blk .rest{position:relative;text-align:center;color:var(--goldl);opacity:.0;transform:translateY(8px);transition:opacity 1.2s .5s,transform 1.2s .5s}
 body.blk #blk{opacity:1}body.blk #blk .rest{opacity:.7;transform:none}
@@ -750,7 +753,7 @@ body.scon .cart{opacity:0}
 </defs></svg>
 <section id="ws" aria-live="polite"></section>
 <div id="clk" aria-hidden="true"></div>
-<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><i></i><i></i><i></i></div></div>
+<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><i></i><i></i><i></i></div><div class="rtx"><p class="rt"></p><p class="rs">Taleren uddyber</p></div></div>
 <button id="fs" type="button">Fuld skærm (F)</button>
 <div id="net" aria-live="polite"></div>
 <script>
@@ -969,7 +972,7 @@ function applyScene(){autoRun();if(REMOTE)return;const box=$('scn'),on=!!sc&&!!S
 const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[...Array(15)].map((_,j)=>j+1).filter(k=>st>=k).map(k=>' s'+k).join('')} c${st}" aria-hidden="true">${SCN[id].svg()}</svg>`;
 
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
-const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
+const setBlk=()=>{if(REMOTE)return;if(blk){const st=steps&&steps[i],t=rec?'Recitation':part>=0&&st?(st.kind==='sec'?S[st.k].t:PARTS[part].name):'Sūrat Yā-Sīn',r=!rec&&part>=0&&st&&st.kind==='sec'?'Āyāt '+S[st.k].a+'–'+S[st.k].b:'';const b=$('blk');b.querySelector('.rt').textContent=t;b.querySelector('.rs').textContent=(r?r+'  ·  ':'')+'Taleren uddyber'}document.body.classList.toggle('blk',blk)};
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
 const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
