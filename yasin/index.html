@@ -753,7 +753,7 @@ body.scon .cart{opacity:0}
 </defs></svg>
 <section id="ws" aria-live="polite"></section>
 <div id="clk" aria-hidden="true"></div>
-<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><i></i><i></i><i></i></div><div class="rtx"><p class="rt"></p><p class="rs">Taleren uddyber</p></div></div>
+<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><i></i><i></i><i></i></div><div class="rtx"><p class="rt">Taleren uddyber</p></div></div>
 <button id="fs" type="button">Fuld skærm (F)</button>
 <div id="net" aria-live="polite"></div>
 <script>
@@ -972,7 +972,7 @@ function applyScene(){autoRun();if(REMOTE)return;const box=$('scn'),on=!!sc&&!!S
 const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" class="scv thumb sc-${id}${[...Array(15)].map((_,j)=>j+1).filter(k=>st>=k).map(k=>' s'+k).join('')} c${st}" aria-hidden="true">${SCN[id].svg()}</svg>`;
 
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
-const setBlk=()=>{if(REMOTE)return;if(blk){const st=steps&&steps[i],t=rec?'Recitation':part>=0&&st?(st.kind==='sec'?S[st.k].t:PARTS[part].name):'Sūrat Yā-Sīn',r=!rec&&part>=0&&st&&st.kind==='sec'?'Āyāt '+S[st.k].a+'–'+S[st.k].b:'';const b=$('blk');b.querySelector('.rt').textContent=t;b.querySelector('.rs').textContent=(r?r+'  ·  ':'')+'Taleren uddyber'}document.body.classList.toggle('blk',blk)};
+const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
 const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
@@ -1258,7 +1258,7 @@ pz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8
 blk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M5 7l14 8" stroke-linecap="round"/></svg>',
 ws:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>',
 clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>'};
-const tbar=home=>`<nav class="tbar">${(home?[['pickws','ws','Venteskærm'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Hvileskærm',blk],['clock','clock','Ur',tm.run]]:[['jump','jump','Gå til'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Hvileskærm',blk],['clock','clock','Ur',tm.run]]).map(([r,ic,l,on])=>`<button data-r="${r}" aria-pressed="${!!on}">${IC[ic]}<span>${l}</span></button>`).join('')}</nav>`;
+const tbar=home=>`<nav class="tbar">${(home?[['pickws','ws','Venteskærm'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Fokus på taler',blk],['clock','clock','Ur',tm.run]]:[['jump','jump','Gå til'],['pickrec','rec','Recitation'],['pickpz','pz','Pause'],['blk','blk','Fokus på taler',blk],['clock','clock','Ur',tm.run]]).map(([r,ic,l,on])=>`<button data-r="${r}" aria-pressed="${!!on}">${IC[ic]}<span>${l}</span></button>`).join('')}</nav>`;
 function rTitle(st){if(st.kind==='title')return PARTS[st.p].name+': titel';if(st.kind==='end')return'Afslutning';if(st.kind==='close')return'Kaffārat al‑majlis';return S[st.k].t}
 function rSub(st){if(st.kind==='sec'){const x=S[st.k];return'Āyāt '+x.a+'–'+x.b}return st.kind==='title'?PARTS[st.p].sub:st.kind==='close'?'Afslutningsdu’ā og næste gang':'Slutnings-āyah'}
 function conTxt(){if(!room||!room.live)return'<span class="dot"></span><span class="warn">Forbinder …</span>';return Date.now()-lastBeat<20000?'<span class="dot on"></span>Storskærmen er forbundet':'<span class="dot"></span><span class="warn">Storskærmen svarer ikke</span>'}
@@ -1285,7 +1285,7 @@ function rRender(){
     g+=`<div class="pgrp"><h2>Åbning</h2>`+row('rec','2','Recitation','Istiʿādha, basmala og āyāt',rec?(ri?'Indledning vises':'Āyah '+rec+' vises'):'Vælg første āyah',rec?'c':had('rec')?'d':'')+`</div>`;
     g+=`<div class="pgrp"><h2>${esc(PARTS[P].name)}: gennemgang</h2>`+ST.map((st,j)=>st.kind==='close'?'':row('s'+j,String(3+j),...stx(st),'',sst(j))).join('')+`</div>`;
     g+=`<div class="pgrp"><h2>Undervejs</h2>`+row('pz','⏸','Pause','Nedtælling på storskærmen',pz?'Slutter kl. '+kl(pz.end):'Vælg længde',pz?'c':had('pz')?'d':'')+`</div>`;
-    const cj=ST.length-1;g+=`<div class="pgrp"><h2>Til sidst</h2>`+row('s'+cj,'★',...stx(ST[cj]),nxon?'“Næste gang” vises':'“Næste gang” er skjult',sst(cj))+row('blk','●','Efter oplægget','Hvileskærm',blk?'Hvileskærmen vises, tryk for at vende tilbage':'',blk?'c':'')+`</div>`;
+    const cj=ST.length-1;g+=`<div class="pgrp"><h2>Til sidst</h2>`+row('s'+cj,'★',...stx(ST[cj]),nxon?'“Næste gang” vises':'“Næste gang” er skjult',sst(cj))+row('blk','●','Efter oplægget','Fokus på taler',blk?'Storskærmen viser “Taleren uddyber”, tryk for at vende tilbage':'',blk?'c':'')+`</div>`;
     h=head('Aftenens forløb',`${done} af ${n} punkter klaret. Tryk på et punkt for at vise det.`,'<button class="lnk" data-r="nopick">Luk</button>')+
     `<main class="rm"><div class="seg" style="grid-template-columns:repeat(${PARTS.length},1fr);margin-bottom:6px">${PARTS.map((Q,j)=>`<button data-pp="${j}" aria-pressed="${j===P}">${Q.name}</button>`).join('')}</div><div class="plan">${g}</div></main>`;
   }else if(pick==='scene'&&part>=0){const here=scFor(steps[i]),ids=[...here,...Object.keys(SCN).filter(k=>scPart(k)===part&&!here.includes(k))];
@@ -1399,7 +1399,7 @@ function rRender(){
     h+=`<main class="rm hlm">${m}</main><footer class="rf deck">${tbar()}<div class="nav"><button data-r="prev" ${i>0?'':'disabled'} aria-label="Tilbage">${IC.back}</button><button class="pri" data-r="next" ${nx?'':'disabled'}><span>Næste</span><small>${esc(nxt)}</small></button></div></footer>`;
   }
   if(wf&&!pick&&!rec&&!pz&&part>=0)h=h.replace(/(<main class="rm[^>]*>)/,`$1<div class="banner"><span>Vises stort: <b class="ar" style="font-size:20px;font-weight:400">${esc(wf.w)}</b></span><button data-r="wfoff">Skjul</button></div>`);
-  if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen viser hvileskærm</span><button data-r="blk">Vis igen</button></div>');
+  if(blk)h=h.replace('<main class="rm','<main class="rm').replace(/(<main class="rm[^>]*>)/,'$1<div class="banner"><span>Storskærmen viser kun “Taleren uddyber”</span><button data-r="blk">Vis igen</button></div>');
   const keepIn=['mean','code','sq'].map(id=>{const x=document.getElementById(id);return x?[id,x.value]:null}).filter(Boolean);
   rc.innerHTML=h;
   {const slot=rc.querySelector('.pvslot');if(slot){pvId=scDet;if(!PVP)PVP=scenePlayer(PVN,true);slot.replaceWith(PVN);if(PVP.id!==pvId){pvT.forEach(clearTimeout);pvT=[];PVP.show(pvId,SCN[pvId].steps.length,true)}}else if(PVP&&PVP.id){PVP.dispose()}}
@@ -1413,7 +1413,7 @@ if(REMOTE)setInterval(rTick,500);
 /* ---------- log (telefonen) ---------- */
 const LOGK='yasin-log';let LOG=[],confirmLog=0;try{LOG=JSON.parse(localStorage.getItem(LOGK)||'[]')}catch(e){LOG=[]}
 const saveLog=()=>{try{localStorage.setItem(LOGK,JSON.stringify(LOG.slice(-400)))}catch(e){}};
-function curLabel(){if(blk)return['blk','Hvileskærm'];if(ws)return['ws','Venteskærm'];if(pz)return['pz','Pause'];if(rec)return['rec',ri?'Recitation: indledning':'Recitation fra āyah '+rec];
+function curLabel(){if(blk)return['blk','Fokus på taler'];if(ws)return['ws','Venteskærm'];if(pz)return['pz','Pause'];if(rec)return['rec',ri?'Recitation: indledning':'Recitation fra āyah '+rec];
   if(qv)return['qv','Perspektiv '+qv.s+':'+qv.a+(QD?' ('+QD.meta[qv.s-1][1]+')':'')];if(part<0)return['menu','Startside'];const st=steps[i];if(!st)return['menu','Startside'];
   if(st.kind==='sec'){const x=S[st.k];return['sec',PARTS[part].name+', āyāt '+x.a+'–'+x.b+': '+x.t+(qs.length?' (+ de lærde)':'')]}return[st.kind,PARTS[part].name+': '+(st.kind==='title'?'titel':rTitle(st))]}
 function logTick(){if(!REMOTE)return;const [k,l]=curLabel(),now=Date.now(),last=LOG[LOG.length-1];
