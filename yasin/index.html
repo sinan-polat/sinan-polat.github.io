@@ -66,6 +66,13 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 .thread .pg{position:absolute;top:-6px;width:1px;height:12px;background:rgba(239,230,207,.28)}
 .rec .head span{letter-spacing:.02em}
 .rec .rows .ar{font-size:1.25em}
+.rec .rows>div{animation:none}
+.rec .rows .ar .w{display:inline-block;animation:inkW .44s cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--k,0)*var(--st,60ms))}
+@keyframes inkW{0%{opacity:0;color:transparent;-webkit-text-stroke:1.3px var(--gold);transform:translateY(.1em)}50%{opacity:1;color:transparent;-webkit-text-stroke:1.3px var(--gold);transform:none}}
+.rec .rows .da .w{display:inline-block;animation:typeW .24s ease-out backwards;animation-delay:calc(var(--dd,300ms) + var(--k,0)*var(--ds,25ms))}
+@keyframes typeW{from{opacity:0;transform:translateY(.15em)}}
+.rec .rows .no .ro{animation:roIn .4s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes roIn{from{opacity:0;transform:scale(.6) rotate(-30deg)}}
 .pz{align-items:center;text-align:center;gap:2vh}
 .pz .ar{font:400 clamp(40px,4.4vw,90px)/1.4 Amiri,serif;color:var(--bind);margin:0}
 .pz .clock{font:400 clamp(64px,6.4vw,140px)/1 Alegreya,serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
@@ -705,7 +712,7 @@ body.scon .cart{opacity:0}
 .scgrp h2 small{opacity:.6;font-weight:400;margin-left:6px}
 @media(prefers-reduced-motion:reduce){.scv *{animation-duration:.01s!important;transition-duration:.01s!important}.scv{animation:none}#page.shake{animation:none}}
 
-@media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd{animation:none!important}.thread *,.grp{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd,.rec .rows .w,.rec .rows .ro{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
 </head>
@@ -1010,6 +1017,8 @@ function recView(){
     $('path').classList.add('off');return}
   el.classList.add('rec');
   el.innerHTML=`<p class="head"><span>Recitation</span>Āyah ${rec} af 83</p><div class="rows"><div class="da" data-n="${rec}">${wrap(DA[rec],'d'+rec)}</div><div class="no"><span class="ro"><span>${rec}</span></span></div><div class="ar" data-n="${rec}">${wrap(AY[rec],'a'+rec)}</div></div>`;
+  {const aw=el.querySelectorAll('.rows .ar .w'),dw=el.querySelectorAll('.rows .da .w'),st=Math.min(70,520/Math.max(1,aw.length)),ds=Math.min(28,260/Math.max(1,dw.length));
+   aw.forEach((w,k)=>w.style.setProperty('--k',k));dw.forEach((w,k)=>w.style.setProperty('--k',k));el.style.setProperty('--st',st+'ms');el.style.setProperty('--ds',ds+'ms');el.style.setProperty('--dd',Math.round(aw.length*st*.55+120)+'ms')}
   fit(54);initPath();const nav=$('path');nav.classList.remove('off');const pos=PX(rec);
   nav.querySelector('.past').style.width=pos+'%';const seg=nav.querySelector('.seg');seg.style.opacity=1;seg.style.left=pos+'%';seg.style.width='.6%';
   nav.querySelector('.light').style.left=pos+'%';
