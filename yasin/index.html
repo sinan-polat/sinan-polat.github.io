@@ -196,12 +196,14 @@ clip-path:polygon(50% 0,61% 28%,93% 20%,78% 50%,93% 80%,61% 72%,50% 100%,39% 72%
 #blk{position:fixed;inset:0;background:var(--bind) url(bg.jpg) center/cover;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:20;display:grid;place-items:center}
 #blk::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(226,199,126,.10),rgba(0,0,0,.35) 70%)}
 #blk .rest{position:relative;text-align:center;color:var(--goldl);opacity:.0;transform:translateY(8px);transition:opacity 1.2s .5s,transform 1.2s .5s}
-body.blk #blk{opacity:1}body.blk #blk .rest{opacity:.85;transform:none}
+body.blk #blk{opacity:1}body.blk #blk .rest{opacity:.7;transform:none}
 #blk .rest svg{width:min(9vw,120px);height:auto;display:block;margin:0 auto 2.2vh;animation:restB 6s ease-in-out infinite}
-#blk .rest .ar{font:400 min(5.4vw,78px)/1.4 Amiri,serif;direction:rtl;margin:0}
-#blk .rest .lt{font:400 min(1.5vw,22px) Alegreya,serif;letter-spacing:.06em;opacity:.6;margin:.6vh 0 0}
+#blk .rest{width:min(9vw,120px);height:min(9vw,120px)}#blk .rest svg{margin:0!important;position:relative;z-index:1;opacity:.5}
+#blk .rest i{position:absolute;left:50%;top:50%;width:100%;height:100%;margin:-50% 0 0 -50%;border:1px solid var(--goldl);border-radius:50%;opacity:0;animation:restW 7.5s ease-out infinite}
+#blk .rest i:nth-of-type(2){animation-delay:2.5s}#blk .rest i:nth-of-type(3){animation-delay:5s}
+@keyframes restW{0%{opacity:0;transform:scale(.6)}15%{opacity:.35}100%{opacity:0;transform:scale(4.2)}}
 @keyframes restB{0%,100%{opacity:.55;transform:rotate(0)}50%{opacity:1;transform:rotate(22.5deg)}}
-@media(prefers-reduced-motion:reduce){#blk .rest svg{animation:none}}
+@media(prefers-reduced-motion:reduce){#blk .rest svg,#blk .rest i{animation:none}}
 body.nocur,body.nocur *{cursor:none!important}
 #fs{position:fixed;right:1.2vw;bottom:1.2vh;z-index:6;font:14px Alegreya,serif;color:var(--cream);background:rgba(0,0,0,.35);border:1px solid rgba(226,199,126,.4);border-radius:999px;padding:6px 14px;cursor:pointer;transition:opacity .4s}
 body.nocur #fs,body.isfs #fs,.remote #fs{opacity:0;pointer-events:none}
@@ -748,7 +750,7 @@ body.scon .cart{opacity:0}
 </defs></svg>
 <section id="ws" aria-live="polite"></section>
 <div id="clk" aria-hidden="true"></div>
-<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><p class="ar">سُورَةُ يس</p><p class="lt">Sūrat Yā-Sīn</p></div></div>
+<div id="blk" aria-hidden="true"><div class="rest"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="12"/></g></svg><i></i><i></i><i></i></div></div>
 <button id="fs" type="button">Fuld skærm (F)</button>
 <div id="net" aria-live="polite"></div>
 <script>
