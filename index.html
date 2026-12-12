@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinan Polat – Digitalt design, UX og prototyper</title>
-<meta name="description" content="Prøv mine prototyper, se hvad en pilottest ændrede på Valg.dk, og byg dit eget animerede banner.">
+<title>Sinan Polat – Digital kommunikation, UX & AI</title>
+<meta name="description" content="Portfolio for Sinan Polat: multimediedesigner med fokus på digital kommunikation, UX, AI og formidling af komplekse offentlige data.">
 <!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Sinan Polat – Digitalt design, UX og prototyper">
-<meta property="og:description" content="Prøv mine prototyper, se hvad en pilottest ændrede på Valg.dk, og byg dit eget animerede banner.">
-<meta property="og:image" content="https://portfolio.sinanp.dk/MP4/sinan-polat-21-da.jpg">
+<meta property="og:title" content="Sinan Polat – Digital kommunikation, UX & AI">
+<meta property="og:description" content="Jeg gør komplekse offentlige data lette at finde og forstå.">
+<meta property="og:image" content="https://portfolio.sinanp.dk/img/og-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="810">
-<meta property="og:image:alt" content="Sinan Polat – Portfolio">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinan Polat – digital kommunikation, UX og AI. Portfolio med cases, materialer og motion.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/">
 <meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
-
-<link rel="stylesheet" href="/style.css?v=17">
-<link rel="stylesheet" href="/studio.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="alternate" hreflang="en" href="https://portfolio.sinanp.dk/en/">
+<link rel="stylesheet" href="/style.css?v=16">
 <link rel="stylesheet" href="/dot.css?v=5">
 <script>
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
-<link rel="alternate" hreflang="en" href="https://portfolio.sinanp.dk/en/">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -57,66 +58,82 @@
 </header>
 
 <main id="top">
- <section class="sp-hero sp-width" id="indhold">
-  <div class="sp-bio">
-   <p class="sp-tag sp-status"><i aria-hidden="true"></i>Ledig fra 1. februar 2027</p>
-   <h1>Jeg finder ud af,<br>hvor brugeren<br><em>går i stå.</em></h1>
-   <p class="sp-intro">Jeg er Sinan, multimediedesigner og studentermedhjælper hos KOMBIT. Jeg taler med brugerne, tegner i Figma og bruger AI til at bygge prototyper, vi kan teste sammen.</p>
-   <div class="sp-cta"><a class="button" href="#oversigt">Prøv mit arbejde <span aria-hidden="true">↓</span></a><button class="button ghost" type="button" data-viewer data-slug="cv" data-pages="1" data-pdf="/pdf/CV-Sinan-Polat.pdf" data-title="CV – Sinan Polat">Se mit CV</button></div>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="indhold">
+    <canvas class="hero-field" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="status reveal"><span class="pulse"></span>Ledig fra januar 2027 · Digital kommunikation, UX &amp; AI</p>
+        <h1 class="reveal">Jeg gør komplekse <span class="rotator" aria-live="polite"><span class="rotator-word">offentlige data</span></span> lette at finde og forstå.</h1>
+        <p class="lead reveal">Hej, jeg hedder Sinan 👋 Jeg er uddannet multimediedesigner og arbejder dér, hvor <strong>brugerindsigt</strong>, <strong>digital formidling</strong> og <strong>AI</strong> mødes.</p>
+        <p class="actions reveal">
+          <a class="button magnetic" href="#oversigt">Se mit arbejde <span aria-hidden="true">→</span></a>
+          <button class="button ghost magnetic" type="button" data-viewer data-slug="cv" data-pages="1" data-pdf="/pdf/CV-Sinan-Polat.pdf" data-title="CV – Sinan Polat">Se mit CV</button>
+        </p>
+        <dl class="quick-facts reveal" aria-label="Kort om mig">
+          <div><dt>Søger</dt><dd>Fuldtidsstilling i digital kommunikation, UX og AI</dd></div>
+          <div><dt>Nu</dt><dd>Studentermedhjælper i KOMBIT siden 2024</dd></div>
+          <div><dt>Uddannelse</dt><dd>PBA i Digital Konceptudvikling, jan. 2027</dd></div>
+          <div><dt>Styrker</dt><dd>Brugerindsigt · Formidling · AI</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual reveal" data-parallax>
+        <div class="portrait">
+          <img src="/img/sinan-portraet.jpg" alt="Portræt af Sinan Polat" width="600" height="600">
+        </div>
+        <span class="chip c1" data-depth="18">Figma</span>
+        <span class="chip c2" data-depth="-14">Brugerinterviews</span>
+        <span class="chip c3" data-depth="22">InDesign</span>
+        <span class="chip c4" data-depth="-20">Informationsarkitektur</span>
+        <svg class="scribble" viewBox="0 0 120 60" aria-hidden="true"><path d="M5 40c20-30 40-30 50-5s30 20 55-20"/><path d="M100 10l12 5-7 11"/></svg>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#oversigt" aria-label="Scroll ned"><span></span></a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-label="Kompetencer">
+    <div class="marquee-track">
+      <span>Brugerinterviews</span><span>Usability-test</span><span>Informationsarkitektur</span><span>Design Sprint</span><span>Personas &amp; brugerrejser</span><span>Wireframes</span><span>Prototyping i Figma</span><span>Datavisualisering</span><span>InDesign</span><span>HTML · CSS · JavaScript</span><span>Umbraco</span><span>Siteimprove</span><span>Tilgængelighed</span>
+    </div>
   </div>
-  <div class="sp-portrait">
-   <img fetchpriority="high" src="/img/sinan-1280.webp" alt="Sinan Polat" width="1280" height="960">
-   <svg viewBox="0 0 460 470" class="sp-curve" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-width="1.5"><path d="M313 2 403 68 493 134" opacity=".8"/>
-    <path class="sp-inkline" d="M-21 348C-6 507 486 314 444 145Q438 94 403 68Q379 50 326 58" stroke-width="3"/>
-    <circle cx="313" cy="2" r="5" fill="currentColor"/><circle cx="493" cy="134" r="5" fill="currentColor"/>
-    <rect x="396" y="61" width="14" height="14" fill="var(--bg)" stroke-width="3"/>
-    <circle cx="-21" cy="348" r="8" fill="currentColor"/></g>
-   </svg>
-   <button class="sp-play" type="button" aria-haspopup="dialog" aria-controls="sp-film">
-    <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff7850"/><path d="M13 10 23 16 13 22Z" fill="#15171c"/></svg>
-    Se min portfolio <small>0:21</small>
-   </button>
-  </div>
- </section>
- <dialog id="sp-film" aria-labelledby="sp-film-title">
-  <div><h2 id="sp-film-title">Tre idéer på 21 sekunder</h2><button autofocus type="button" aria-label="Luk video">×</button></div>
-  <video controls playsinline preload="none" poster="/MP4/sinan-polat-21-da.jpg" aria-labelledby="sp-film-title" aria-describedby="sp-film-text">
-   <source src="/MP4/sinan-polat-21-da.mp4" type="video/mp4">
-  </video>
-  <p id="sp-film-text">Filmen er uden lyd. En vælger kan sammenligne to valgår, Alma får det rigtige navn på sit skilt, og en prik finder plads i tre bannere.</p>
-  <div class="sp-film-links"><a href="/motion/#film">Se mine to andre film →</a><a href="/MP4/sinan-polat-21-da.mp4" download>Hent film ↓</a></div>
- </dialog>
- <section class="sp-width sp-block" id="oversigt" aria-labelledby="svTitle">
-  <h2 id="svTitle">Prøv mit arbejde<em>.</em></h2>
-  <div class="sp-projects"><a href="/cases/#valg" class="sp-project">
-   <div aria-hidden="true" class="sp-art sp-art-vote"><svg class="sp-seats" viewBox="0 0 400 240"><circle cx="127.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="130.57" cy="185.44" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="140.94" cy="165.09" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="157.09" cy="148.94" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="177.44" cy="138.57" r="8" fill="#17181b" style="--d:48ms"/><circle cx="200.00" cy="135.00" r="8" fill="#17181b" style="--d:60ms"/><circle cx="222.56" cy="138.57" r="8" fill="#17181b" style="--d:72ms"/><circle cx="242.91" cy="148.94" r="8" fill="#17181b" style="--d:84ms"/><circle cx="259.06" cy="165.09" r="8" fill="#c6beb1" style="--d:96ms"/><circle cx="269.43" cy="185.44" r="8" fill="#c6beb1" style="--d:108ms"/><circle cx="273.00" cy="208.00" r="8" fill="#c6beb1" style="--d:120ms"/><circle cx="106.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="108.73" cy="185.50" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="116.77" cy="164.32" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="129.64" cy="145.67" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="146.60" cy="130.64" r="8" fill="#ed572f" style="--d:48ms"/><circle cx="166.67" cy="120.11" r="8" fill="#ed572f" style="--d:60ms"/><circle cx="188.67" cy="114.69" r="8" fill="#17181b" style="--d:72ms"/><circle cx="211.33" cy="114.69" r="8" fill="#17181b" style="--d:84ms"/><circle cx="233.33" cy="120.11" r="8" fill="#17181b" style="--d:96ms"/><circle cx="253.40" cy="130.64" r="8" fill="#17181b" style="--d:108ms"/><circle cx="270.36" cy="145.67" r="8" fill="#c6beb1" style="--d:120ms"/><circle cx="283.23" cy="164.32" r="8" fill="#c6beb1" style="--d:132ms"/><circle cx="291.27" cy="185.50" r="8" fill="#c6beb1" style="--d:144ms"/><circle cx="294.00" cy="208.00" r="8" fill="#c6beb1" style="--d:156ms"/><circle cx="85.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="87.21" cy="185.56" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="93.75" cy="163.99" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="104.38" cy="144.11" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="118.68" cy="126.68" r="8" fill="#ed572f" style="--d:48ms"/><circle cx="136.11" cy="112.38" r="8" fill="#ed572f" style="--d:60ms"/><circle cx="155.99" cy="101.75" r="8" fill="#ed572f" style="--d:72ms"/><circle cx="177.56" cy="95.21" r="8" fill="#17181b" style="--d:84ms"/><circle cx="200.00" cy="93.00" r="8" fill="#17181b" style="--d:96ms"/><circle cx="222.44" cy="95.21" r="8" fill="#17181b" style="--d:108ms"/><circle cx="244.01" cy="101.75" r="8" fill="#17181b" style="--d:120ms"/><circle cx="263.89" cy="112.38" r="8" fill="#17181b" style="--d:132ms"/><circle cx="281.32" cy="126.68" r="8" fill="#c6beb1" style="--d:144ms"/><circle cx="295.62" cy="144.11" r="8" fill="#c6beb1" style="--d:156ms"/><circle cx="306.25" cy="163.99" r="8" fill="#c6beb1" style="--d:168ms"/><circle cx="312.79" cy="185.56" r="8" fill="#c6beb1" style="--d:180ms"/><circle cx="315.00" cy="208.00" r="8" fill="#c6beb1" style="--d:192ms"/><circle cx="64.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="65.85" cy="185.62" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="71.37" cy="163.84" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="80.39" cy="143.27" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="92.68" cy="124.47" r="8" fill="#ed572f" style="--d:48ms"/><circle cx="107.89" cy="107.94" r="8" fill="#ed572f" style="--d:60ms"/><circle cx="125.62" cy="94.15" r="8" fill="#ed572f" style="--d:72ms"/><circle cx="145.37" cy="83.45" r="8" fill="#ed572f" style="--d:84ms"/><circle cx="166.61" cy="76.16" r="8" fill="#17181b" style="--d:96ms"/><circle cx="188.77" cy="72.46" r="8" fill="#17181b" style="--d:108ms"/><circle cx="211.23" cy="72.46" r="8" fill="#17181b" style="--d:120ms"/><circle cx="233.39" cy="76.16" r="8" fill="#17181b" style="--d:132ms"/><circle cx="254.63" cy="83.45" r="8" fill="#17181b" style="--d:144ms"/><circle cx="274.38" cy="94.15" r="8" fill="#17181b" style="--d:156ms"/><circle cx="292.11" cy="107.94" r="8" fill="#17181b" style="--d:168ms"/><circle cx="307.32" cy="124.47" r="8" fill="#c6beb1" style="--d:180ms"/><circle cx="319.61" cy="143.27" r="8" fill="#c6beb1" style="--d:192ms"/><circle cx="328.63" cy="163.84" r="8" fill="#c6beb1" style="--d:204ms"/><circle cx="334.15" cy="185.62" r="8" fill="#c6beb1" style="--d:216ms"/><circle cx="336.00" cy="208.00" r="8" fill="#c6beb1" style="--d:228ms"/><circle cx="43.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="44.60" cy="185.66" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="49.36" cy="163.77" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="57.19" cy="142.78" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="67.92" cy="123.12" r="8" fill="#ed572f" style="--d:48ms"/><circle cx="81.35" cy="105.19" r="8" fill="#ed572f" style="--d:60ms"/><circle cx="97.19" cy="89.35" r="8" fill="#ed572f" style="--d:72ms"/><circle cx="115.12" cy="75.92" r="8" fill="#ed572f" style="--d:84ms"/><circle cx="134.78" cy="65.19" r="8" fill="#ed572f" style="--d:96ms"/><circle cx="155.77" cy="57.36" r="8" fill="#17181b" style="--d:108ms"/><circle cx="177.66" cy="52.60" r="8" fill="#17181b" style="--d:120ms"/><circle cx="200.00" cy="51.00" r="8" fill="#17181b" style="--d:132ms"/><circle cx="222.34" cy="52.60" r="8" fill="#17181b" style="--d:144ms"/><circle cx="244.23" cy="57.36" r="8" fill="#17181b" style="--d:156ms"/><circle cx="265.22" cy="65.19" r="8" fill="#17181b" style="--d:168ms"/><circle cx="284.88" cy="75.92" r="8" fill="#17181b" style="--d:180ms"/><circle cx="302.81" cy="89.35" r="8" fill="#17181b" style="--d:192ms"/><circle cx="318.65" cy="105.19" r="8" fill="#c6beb1" style="--d:204ms"/><circle cx="332.08" cy="123.12" r="8" fill="#c6beb1" style="--d:216ms"/><circle cx="342.81" cy="142.78" r="8" fill="#c6beb1" style="--d:228ms"/><circle cx="350.64" cy="163.77" r="8" fill="#c6beb1" style="--d:240ms"/><circle cx="355.40" cy="185.66" r="8" fill="#c6beb1" style="--d:252ms"/><circle cx="357.00" cy="208.00" r="8" fill="#c6beb1" style="--d:264ms"/><circle cx="22.00" cy="208.00" r="8" fill="#ed572f" style="--d:0ms"/><circle cx="23.40" cy="185.69" r="8" fill="#ed572f" style="--d:12ms"/><circle cx="27.59" cy="163.73" r="8" fill="#ed572f" style="--d:24ms"/><circle cx="34.50" cy="142.47" r="8" fill="#ed572f" style="--d:36ms"/><circle cx="44.02" cy="122.25" r="8" fill="#ed572f" style="--d:48ms"/><circle cx="55.99" cy="103.37" r="8" fill="#ed572f" style="--d:60ms"/><circle cx="70.24" cy="86.15" r="8" fill="#ed572f" style="--d:72ms"/><circle cx="86.54" cy="70.85" r="8" fill="#ed572f" style="--d:84ms"/><circle cx="104.62" cy="57.71" r="8" fill="#ed572f" style="--d:96ms"/><circle cx="124.21" cy="46.94" r="8" fill="#ed572f" style="--d:108ms"/><circle cx="144.99" cy="38.71" r="8" fill="#17181b" style="--d:120ms"/><circle cx="166.65" cy="33.15" r="8" fill="#17181b" style="--d:132ms"/><circle cx="188.82" cy="30.35" r="8" fill="#17181b" style="--d:144ms"/><circle cx="211.18" cy="30.35" r="8" fill="#17181b" style="--d:156ms"/><circle cx="233.35" cy="33.15" r="8" fill="#17181b" style="--d:168ms"/><circle cx="255.01" cy="38.71" r="8" fill="#17181b" style="--d:180ms"/><circle cx="275.79" cy="46.94" r="8" fill="#17181b" style="--d:192ms"/><circle cx="295.38" cy="57.71" r="8" fill="#17181b" style="--d:204ms"/><circle cx="313.46" cy="70.85" r="8" fill="#17181b" style="--d:216ms"/><circle cx="329.76" cy="86.15" r="8" fill="#c6beb1" style="--d:228ms"/><circle cx="344.01" cy="103.37" r="8" fill="#c6beb1" style="--d:240ms"/><circle cx="355.98" cy="122.25" r="8" fill="#c6beb1" style="--d:252ms"/><circle cx="365.50" cy="142.47" r="8" fill="#c6beb1" style="--d:264ms"/><circle cx="372.41" cy="163.73" r="8" fill="#c6beb1" style="--d:276ms"/><circle cx="376.60" cy="185.69" r="8" fill="#c6beb1" style="--d:288ms"/><circle cx="378.00" cy="208.00" r="8" fill="#c6beb1" style="--d:300ms"/><text x="200" y="205" text-anchor="middle">Ishøj</text></svg></div>
-   <span class="sp-tag">Valg.dk · Bachelorprojekt</span><h3>21 klik. Stadig intet svar.</h3>
-   <p>Se, hvorfor én deltager fik mig til at ændre måden, man sammenligner to valg på.</p><span class="sp-link">Prøv før og efter <span aria-hidden="true">→</span></span>
-  </a><a href="/cases/#navneskilt" class="sp-project">
-   <div aria-hidden="true" class="sp-art sp-art-badge"><div class="sp-pass">
-    <span class="sp-slot"></span>
-    <div class="sp-pass-brand">Forma<span>✳</span></div>
-    <div class="sp-pass-name">Alma<br><span class="sp-last">Jensen</span></div>
-    <div class="sp-pass-foot"><span>Deltager<br>№ 084</span><i></i></div>
-   </div></div>
-   <span class="sp-tag">Check-in · Eget koncept</span><h3>Det forkerte navneskilt</h3>
-   <p>Gæsten er tjekket ind, men printeren har et gammelt navn. Kan du rette det uden at starte forfra?</p><span class="sp-link">Ret navneskiltet <span aria-hidden="true">→</span></span>
-  </a><a href="/motion/#bannere" class="sp-project">
-   <div aria-hidden="true" class="sp-art sp-art-type"><svg class="sp-type" viewBox="0 0 400 250">
- <path d="M-25 210 C65 212 44 31 130 38 S184 229 283 211 Q332 206 365 102 T460 40" fill="none" stroke="#f78967" stroke-dasharray="4 5"/>
- <g transform="translate(22 0) rotate(-8 180 130)">
- <text y="121" x="6">Punktum</text><text y="138" x="6">Punktum</text><text y="155" x="6">Punktum</text>
- <circle fill="#ff774e" cx="316" cy="146" r="10"/>
- </g></svg></div>
-   <span class="sp-tag">Motion · HTML5</span><h3>Ét punktum i tre formater</h3>
-   <p>Skift format, skriv din egen overskrift og se, hvordan punktummet finder sin plads.</p><span class="sp-link">Byg dit eget banner <span aria-hidden="true">→</span></span>
-  </a></div>
- </section>
- <section class="sp-width sp-block">
-  <div class="sp-line"><h2>Mere fra mit bord<em>.</em></h2><a class="sp-link" href="/materialer/">Alle materialer <span aria-hidden="true">→</span></a></div>
-  <div class="sp-archive"><a href="/cases/#procad"><img width="260" height="164" loading="lazy" src="/work/procad/forside.jpg" alt=""><span class="sp-tag">Kundeprojekt · Web</span><h3>ProCAD <span aria-hidden="true">↗</span></h3></a><a href="/materialer/#folkemoedet"><img width="260" height="164" loading="lazy" src="/work/folkemoedet-2026/cover.jpg" alt=""><span class="sp-tag">KOMBIT · Kampagne</span><h3>Folkemødet 2026 <span aria-hidden="true">↗</span></h3></a><a href="/materialer/#tryk"><img width="260" height="164" loading="lazy" src="/work/danmarkskort-a1/thumb.jpg" alt=""><span class="sp-tag">KOMBIT · Grafisk design</span><h3>Plakater og tryksager <span aria-hidden="true">↗</span></h3></a><a href="/om/"><img width="260" height="164" loading="lazy" src="/img/sinan-arbejde.jpg" alt=""><span class="sp-tag">Baggrund og erfaring</span><h3>Om mig <span aria-hidden="true">↗</span></h3></a></div>
- </section>
+
+
+
+  <!-- ============ UDSTILLINGSVINDUE ============ -->
+  <section id="oversigt" class="section showcase" aria-labelledby="svTitle">
+    <div class="section-head">
+      <p class="eyebrow reveal">Overblik</p>
+      <h2 class="reveal" id="svTitle">Alt, jeg har lavet, på ét blik</h2>
+    </div>
+    <div class="sv-grid">
+      <a class="sv-tile reveal" href="/cases/#valg">
+        <span class="sv-img"><img src="/work/valg-prototype/version-b.jpg?v=3" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">Bachelorprojekt · UX</span><b>Valg.dk, gentænkt</b><span class="sv-text">Webprototype, der starter med spørgsmålet »Hvordan gik valget?«. Udviklet over 13 iterationer og testet med brugere.</span><span class="sv-go">Se casen →</span></span>
+      </a>
+      <a class="sv-tile reveal" href="/cases/#procad">
+        <span class="sv-img"><img src="/work/procad/forside.jpg" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">Kundeprojekt · Web</span><b>ProCAD</b><span class="sv-text">Hjemmeside til en CAD-tegner, hvor man sender sin fil og får en fast pris.</span><span class="sv-go">Se casen →</span></span>
+      </a>
+      <a class="sv-tile reveal" href="/materialer/#tryk">
+        <span class="sv-img"><img src="/work/danmarkskort-a1/thumb.jpg" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">Grafisk design · Tryk</span><b>Plakater og tryksager</b><span class="sv-text">A1-plakat, datablade, folder og rapporter, sat op til tryk.</span><span class="sv-go">Se trykket →</span></span>
+      </a>
+      <a class="sv-tile reveal" href="/materialer/#folkemoedet">
+        <span class="sv-img"><img src="/work/folkemoedet-2026/cover.jpg" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">KOMBIT · Kampagne</span><b>Folkemødet 2026</b><span class="sv-text">Kampagnekoncept: fra en liste over direktører til en invitation til debat.</span><span class="sv-go">Se kampagnen →</span></span>
+      </a>
+      <a class="sv-tile reveal" href="/motion/">
+        <span class="sv-img"><img src="/MP4/sinan-polat-logo-story-poster.jpg" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">Motion · 2 videoer</span><b>Ting, der bevæger sig</b><span class="sv-text">Logoanimation og en animeret fortælling om designprocessen.</span><span class="sv-go">Se videoerne →</span></span>
+      </a>
+      <a class="sv-tile reveal" href="/om/">
+        <span class="sv-img"><img src="/img/sinan-arbejde.jpg" alt="" loading="lazy"></span>
+        <span class="sv-body"><span class="sv-kicker">Om mig</span><b>Hvem er Sinan?</b><span class="sv-text">KOMBIT, principper, uddannelse og skoleopgaver med karakter.</span><span class="sv-go">Læs om mig →</span></span>
+      </a>
+    </div>
+  </section>
+
 </main>
 
 <!-- ============ KONTAKT ============ -->
@@ -126,7 +143,7 @@
       <div class="ct-intro">
         <p class="eyebrow">Kontakt</p>
         <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
-        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digitalt design, UX og udvikling af prototyper fra 1. februar 2027. Skriv eller ring, hvis vi skal tale om en opgave hos jer.</p>
+        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation, UX og AI og er ledig fra januar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
         <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
       </div>
@@ -170,7 +187,7 @@
 <div class="bot" id="bot">
   <div class="bot-panel" id="botPanel" hidden>
     <div class="bot-head">
-      <img src="/img/sinan-144.webp" alt="" width="36" height="36">
+      <img src="/img/sinan-portraet.jpg" alt="" width="36" height="36">
       <div><b>Spørg Sinan</b><span>svarer som regel med det samme</span></div>
       <button type="button" class="bot-x" aria-label="Luk chat">✕</button>
     </div>
@@ -178,13 +195,12 @@
     <div class="bot-chips"></div>
   </div>
   <button class="bot-btn" id="botBtn" type="button" aria-expanded="false" aria-controls="botPanel">
-    <img src="/img/sinan-144.webp" alt="" width="44" height="44"><span>Spørg mig</span>
+    <img src="/img/sinan-portraet.jpg" alt="" width="44" height="44"><span>Spørg mig</span>
   </button>
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=17" defer></script>
-<script src="/studio.js?v=1" defer></script>
+<script src="/script.js?v=16" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>

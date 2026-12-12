@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion – Sinan Polat</title>
-<meta name="description" content="Skriv din egen overskrift og prøv tre HTML5-bannere. Se to korte film med prikken fra mit logo.">
+<meta name="description" content="Logoanimation og en animeret fortælling om designprocessen.">
 <!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Motion – Sinan Polat">
-<meta property="og:description" content="Skriv din egen overskrift og prøv tre HTML5-bannere. Se to korte film med prikken fra mit logo.">
+<meta property="og:description" content="Logoanimation og en animeret fortælling om designprocessen.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/img/og-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sinan Polat – Portfolio">
+<meta property="og:image:alt" content="Sinan Polat – digital kommunikation, UX og AI. Portfolio med cases, materialer og motion.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/motion/">
 <meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
-
-<link rel="stylesheet" href="/style.css?v=17">
-<link rel="stylesheet" href="/studio.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/style.css?v=16">
 <link rel="stylesheet" href="/dot.css?v=5">
 <script>
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
-<link rel="alternate" hreflang="en" href="https://portfolio.sinanp.dk/en/motion/">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -39,12 +39,12 @@
   <nav class="nav" id="nav" aria-label="Hovedmenu">
     <a href="/cases/">Cases</a>
     <a href="/materialer/">Materialer</a>
-    <a class="active" aria-current="page" href="/motion/">Motion</a>
+    <a href="/motion/" class="active" aria-current="page">Motion</a>
     <a href="/om/">Om mig</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="header-tools">
-    <a class="lang-link" href="/en/motion/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
     <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Skift mellem lyst og mørkt tema">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -57,54 +57,58 @@
 </header>
 
 <main id="top">
- <div class="sp-width sp-page" id="indhold">
-  <section id="bannere">
-   <p class="sp-tag" id="motion">Motion / HTML5 · Eget koncept</p>
-   <h1>Ét punktum i <em>tre formater.</em></h1>
-   <p class="sp-intro">Hvor lander prikken, hvis teksten bliver længere? Skriv en ny overskrift og skift format. Jeg har ladet sidste bogstav bestemme, hvor animationen ender.</p>
-   <div class="sp-workshop">
-    <div class="sp-config">
-     <fieldset><legend>Vælg format</legend>
-      <div class="sp-switch"><button type="button" aria-pressed="true" data-format="300x250">300 × 250</button><button type="button" aria-pressed="false" data-format="728x90">728 × 90</button><button type="button" aria-pressed="false" data-format="320x100">320 × 100</button></div>
-     </fieldset>
-     <label for="sp-headline">Din overskrift</label>
-     <div class="sp-input"><input id="sp-headline" maxlength="28" value="Sæt punktum" autocomplete="off" spellcheck="false"><span id="sp-count"></span></div>
-     <label class="sp-route"><input id="sp-show" type="checkbox">Vis prikkens bane</label>
-     <button id="sp-run" type="button" class="button small">Afspil igen <span aria-hidden="true">↻</span></button>
-     <p class="sp-reduced" hidden>Du har valgt mindre bevægelse. Animationen kører kun, når du trykker på afspil.</p>
+  <!-- ============ MOTION ============ -->
+  <section id="motion" class="section motion-section page-top">
+    <div class="section-head">
+      <p class="eyebrow reveal">Motion</p>
+      <h1 class="reveal">Ting, der bevæger sig</h1>
+      <p class="lead small reveal">Videoerne kører uden lyd. Tryk på højttaleren for at høre dem.</p>
     </div>
-    <div class="sp-stage">
-     <div id="sp-canvas">
-      <a class="sp-ad" href="#film" data-format="300x250">
-       <span class="sp-sign">Sinan Polat</span>
-       <span class="sp-phrase"><span id="sp-word">Sæt punktum</span><span class="sp-stop" aria-hidden="true"></span></span>
-       <svg id="sp-path" aria-hidden="true"><path fill="none" stroke="#ff926e" stroke-width="1" stroke-dasharray="3 4"/></svg>
-       <span class="sp-ball" aria-hidden="true"></span>
-       <span class="sp-adcta">Se film <span aria-hidden="true">→</span></span>
-      </a>
-     </div>
-     <output id="sp-scale"></output>
+
+    <h2 class="vh">To videoer</h2>
+    <div class="motion compact-motion">
+      <article class="mcard reveal">
+        <figure class="mmedia wide16">
+          <video class="mvid" data-autoplay muted loop playsinline preload="none" poster="/MP4/sinan-polat-logo-story-poster.jpg" aria-label="Logoanimation: prikken i Sinan Polat vågner, retter det skæve l op og bliver til logoet igen">
+            <source src="/MP4/sinan-polat-logo-story.webm" type="video/webm">
+            <source src="/MP4/sinan-polat-logo-story.mp4" type="video/mp4">
+          </video>
+          <button class="msound" type="button" aria-pressed="false" aria-label="Slå lyd til">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+        </figure>
+        <div class="mbody">
+          <p class="kicker">Logoanimation · 7 sek.</p>
+          <h3>Prikken retter l'et op</h3>
+          <p>Punktummet i mit logo vågner, opdager at l'et står skævt, skubber det på plads og bliver til et almindeligt punktum igen.</p>
+          <p class="made">Lavet med Claude ud fra mit logo</p>
+        </div>
+      </article>
+
+      <article class="mcard reveal">
+        <figure class="mmedia wide16">
+          <video class="mvid" controls playsinline preload="none" poster="/MP4/sinan-polat-punktum-poster.jpg" aria-label="Animeret fortælling: prikken fra logoet rejser gennem Double Diamond-processen">
+            <source src="/MP4/sinan-polat-punktum.webm" type="video/webm">
+            <source src="/MP4/sinan-polat-punktum.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="mbody">
+          <p class="kicker">Animeret fortælling · 56 sek.</p>
+          <h3>Hvor andre sætter punktum</h3>
+          <p>Prikken rejser gennem Double Diamond: fra brugerinterviews og post-its over prototyper og plakater til en løsning, hvor svaret findes på under fem sekunder.</p>
+          <p class="made">Lavet med Claude ud fra mit logo og mine tre principper</p>
+        </div>
+      </article>
     </div>
-   </div>
-   <p class="sp-note">Jeg bruger samme HTML, CSS og JavaScript til alle formater. Koden måler teksten, beregner en ny kurve og flytter prikken hen til sidste bogstav. Bygget med ChatGPT.</p>
   </section>
-  <section class="sp-block" id="film"><h2>To korte film<em>.</em></h2>
-   <div class="motion compact-motion"><article class="mcard">
-    <figure class="mmedia wide16"><video class="mvid" controls playsinline preload="none" poster="/MP4/sinan-polat-logo-story-poster.jpg" aria-label="Prikken retter l’et op">
-     <source src="/MP4/sinan-polat-logo-story.webm" type="video/webm">
-     <source src="/MP4/sinan-polat-logo-story.mp4" type="video/mp4">
-    </video></figure>
-    <div class="mbody"><p class="kicker">Logoanimation · 7 sek.</p><h3>Prikken retter l’et op</h3><p>Punktummet i mit logo vågner, skubber det skæve l på plads og går tilbage til sit arbejde.</p><p class="made">Lavet med Claude ud fra mit logo.</p></div>
-   </article><article class="mcard">
-    <figure class="mmedia wide16"><video class="mvid" controls playsinline preload="none" poster="/MP4/sinan-polat-punktum-poster.jpg" aria-label="Hvor andre sætter punktum">
-     <source src="/MP4/sinan-polat-punktum.webm" type="video/webm">
-     <source src="/MP4/sinan-polat-punktum.mp4" type="video/mp4">
-    </video></figure>
-    <div class="mbody"><p class="kicker">Animeret fortælling · 56 sek.</p><h3>Hvor andre sætter punktum</h3><p>Prikken rejser gennem min designproces, fra brugerinterviews og gule sedler til prototyper og plakater.</p><p class="made">Lavet med Claude ud fra mit logo.</p></div>
-   </article></div>
+
+  <section class="section more-about">
+    <a class="more-about-link reveal" href="/om/">
+      <span class="eyebrow">Næste · Om mig</span>
+      <b>Hvem er jeg, og hvor kommer jeg fra?</b>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
   </section>
-  <div class="sp-more"><a class="more-about-link" href="/cases/"><span class="eyebrow">Cases · UX</span><b>Tilbage til de 21 klik</b><span class="arr" aria-hidden="true">→</span></a></div>
- </div>
 </main>
 
 <!-- ============ KONTAKT ============ -->
@@ -114,7 +118,7 @@
       <div class="ct-intro">
         <p class="eyebrow">Kontakt</p>
         <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
-        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digitalt design, UX og udvikling af prototyper fra 1. februar 2027. Skriv eller ring, hvis vi skal tale om en opgave hos jer.</p>
+        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation, UX og AI og er ledig fra januar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
         <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
       </div>
@@ -158,7 +162,7 @@
 <div class="bot" id="bot">
   <div class="bot-panel" id="botPanel" hidden>
     <div class="bot-head">
-      <img src="/img/sinan-144.webp" alt="" width="36" height="36">
+      <img src="/img/sinan-portraet.jpg" alt="" width="36" height="36">
       <div><b>Spørg Sinan</b><span>svarer som regel med det samme</span></div>
       <button type="button" class="bot-x" aria-label="Luk chat">✕</button>
     </div>
@@ -166,13 +170,12 @@
     <div class="bot-chips"></div>
   </div>
   <button class="bot-btn" id="botBtn" type="button" aria-expanded="false" aria-controls="botPanel">
-    <img src="/img/sinan-144.webp" alt="" width="44" height="44"><span>Spørg mig</span>
+    <img src="/img/sinan-portraet.jpg" alt="" width="44" height="44"><span>Spørg mig</span>
   </button>
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=17" defer></script>
-<script src="/studio.js?v=1" defer></script>
+<script src="/script.js?v=16" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>
