@@ -1,3 +1,8 @@
+/* Locally served variable fonts. See OFL files in /fonts/. */
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:normal;font-display:swap;src:url("/fonts/Fraunces.woff") format("woff")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:italic;font-display:swap;src:url("/fonts/FrauncesIt.woff") format("woff")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-style:normal;font-display:swap;src:url("/fonts/Instrument.woff") format("woff")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-style:normal;font-display:swap;src:url("/fonts/JetBrainsMono.woff") format("woff")}
 /* =========================================================
    Sinan Polat – portfolio
    ========================================================= */

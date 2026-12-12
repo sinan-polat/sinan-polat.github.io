@@ -32,17 +32,6 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-  /* ---------- Interne links: scroll blødt uden at ændre adressen (#top osv.) ---------- */
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href').slice(1);
-    const target = id === 'top' ? document.body : document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    if (id === 'top') scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  }));
-
   /* ---------- Scroll: progress-bar, header og aktiv menu ---------- */
   const bar = $('.progress'), header = $('.site-header');
   const sections = $$('main section[id], footer[id]');
@@ -72,75 +61,6 @@
     el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
     io.observe(el);
   });
-
-  /* ---------- Roterende ord i overskriften ---------- */
-  const words = EN ? ['public data', 'election results', 'welfare systems', 'rules and policies', 'data sheets'] : ['offentlige data', 'valgresultater', 'velfærdssystemer', 'regler og politikker', 'datablade'];
-  const word = $('.rotator-word');
-  let wi = 0;
-  if (word && !reduceMotion) setInterval(() => {
-    word.classList.add('out');
-    setTimeout(() => {
-      wi = (wi + 1) % words.length;
-      word.textContent = words[wi];
-      word.classList.remove('out'); word.classList.add('in');
-      requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove('in')));
-    }, 350);
-  }, 2600);
-
-  /* ---------- Hero: interaktivt "datafelt" af prikker ---------- */
-  const canvas = $('.hero-field');
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d');
-    const hero = $('.hero');
-    let w, h, dpr, dots = [], mouse = { x: -999, y: -999 }, raf = null, t0 = performance.now();
-    const GAP = 30;
-    const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dots = [];
-      for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push({ x, y });
-      draw(performance.now());
-    };
-    const color = () => getComputedStyle(root).getPropertyValue('--ink').trim();
-    const accent = () => getComputedStyle(root).getPropertyValue('--accent').trim();
-    function draw(now) {
-      const ink = color(), acc = accent();
-      ctx.clearRect(0, 0, w, h);
-      const t = (now - t0) / 1000;
-      for (const d of dots) {
-        const dx = d.x - mouse.x, dy = d.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const near = Math.max(0, 1 - dist / 150);
-        // en langsom bølge, så feltet føles levende
-        const wave = reduceMotion ? 0 : (Math.sin(d.x * 0.012 + t * 0.8) + Math.cos(d.y * 0.015 + t * 0.6)) * 0.25 + 0.5;
-        const r = 1 + near * 3.2 + wave * 0.5;
-        const push = near * 10;
-        const px = d.x + (dist ? dx / dist : 0) * push, py = d.y + (dist ? dy / dist : 0) * push;
-        ctx.globalAlpha = 0.08 + wave * 0.07 + near * 0.6;
-        ctx.fillStyle = near > 0.05 ? acc : ink;
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    let visible = true;
-    const loop = now => { draw(now); raf = visible && !reduceMotion ? requestAnimationFrame(loop) : null; };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && !reduceMotion) raf = requestAnimationFrame(loop); }).observe(hero);
-    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduceMotion) draw(performance.now()); });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
-    addEventListener('resize', resize);
-    resize();
-  }
-
-  /* ---------- Parallax på chips ved portrættet ---------- */
-  const pv = $('[data-parallax]');
-  if (pv && finePointer && !reduceMotion) {
-    $('.hero').addEventListener('pointermove', e => {
-      const cx = e.clientX / innerWidth - 0.5, cy = e.clientY / innerHeight - 0.5;
-      $$('.chip', pv).forEach(c => { const d = +c.dataset.depth; c.style.transform = `translate(${cx * d}px, ${cy * d}px)`; });
-    });
-  }
 
   /* ---------- Magnetiske knapper ---------- */
   if (finePointer && !reduceMotion) $$('.magnetic').forEach(b => {
@@ -325,22 +245,24 @@
 
   /* ---------- Mini-bot: "Spørg Sinan" ---------- */
   const qaEN = [
+    { q: 'What can I try?', a: 'See <a href="/en/cases/#valg">what I learnt from 21 clicks</a>, <a href="/en/cases/#navneskilt">fix a name badge</a> or <a href="/en/motion/#bannere">make a banner</a>.' },
     { q: 'Who are you?', a: 'I\'m Sinan Polat, a multimedia designer finishing my bachelor\'s degree in Digital Concept Development (January 2027). Since 2024 I\'ve worked as a student assistant and intern in the communications department at KOMBIT, the joint IT organisation of Denmark\'s 98 municipalities.' },
-    { q: 'What are you looking for?', a: 'A full-time role in UX and user research, ideally where complex content or data has to become useful for real people. I\'m available from January 2027.' },
-    { q: 'What is your bachelor project about?', a: 'Valg.dk, the official Danish election results site, in collaboration with KOMBIT. I researched how citizens, journalists, analysts and municipal staff find election data, and designed a new front page that starts with the question "How did [election] go in [area]?". Since the pilot test I have developed the prototype over 13 iterations. <a href="/cases/#valg">See the case (in Danish)</a>.' },
-    { q: 'Do you design websites too?', a: 'Yes. I\'m building a new website for ProCAD, a CAD draughtsman who makes drawings for metalworking: send your file, get a fixed price. Concept, UX and design are mine; the code is written together with Claude. <a href="/cases/#procad">See the case (in Danish)</a>.' },
+    { q: 'What are you looking for?', a: 'A full-time role in UX and user research, ideally where complex content or data has to become useful for real people. I\'m available from 1 February 2027.' },
+    { q: 'What is your bachelor project about?', a: 'Valg.dk, the official Danish election results site, in collaboration with KOMBIT. I researched how citizens, journalists, analysts and municipal staff find election data, and designed a new front page that starts with the question "How did [election] go in [area]?". Since the pilot test I have developed the prototype over 13 iterations. <a href="/en/cases/#valg">See the case</a>.' },
+    { q: 'Do you design websites too?', a: 'Yes. I\'m building a new website for ProCAD, a CAD draughtsman who makes drawings for metalworking: send your file, get a fixed price. Concept, UX and design are mine; the code is written together with Claude. <a href="/en/cases/#procad">See the case</a>.' },
     { q: 'Which tools do you use?', a: 'Figma for wireframes and prototypes, InDesign and Illustrator for print and layout, and HTML, CSS and JavaScript for the web.' },
     { q: 'Can I see your CV?', a: 'Of course! <a href="/pdf/CV-Sinan-Polat-EN.pdf" target="_blank" rel="noopener">Open my CV</a> or <a href="/pdf/CV-Sinan-Polat-EN.pdf" download="CV-Sinan-Polat-EN.pdf">download it as a PDF</a>.' },
     { q: 'How do I reach you?', a: 'Email <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> or call <a href="tel:+4550584245">+45 5058 4245</a>. I reply quickly 😊' }
   ];
   const qaDA = [
+    { q: 'Hvad kan jeg prøve?', a: 'Se <a href="/cases/#valg">hvad 21 klik lærte mig</a>, <a href="/cases/#navneskilt">red et navneskilt</a> eller <a href="/motion/#bannere">lav dit eget banner</a>.' },
     { q: 'Hvem er du?', a: 'Jeg hedder Sinan Polat og er multimediedesigner. Jeg er ved at afslutte min professionsbachelor i Digital Konceptudvikling og har arbejdet som studentermedhjælper og praktikant i KOMBITs kommunikationsafdeling.' },
-    { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra januar 2027.' },
+    { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra 1. februar 2027.' },
     { q: 'Hvad handler dit bachelorprojekt om?', a: 'Valg.dk som dataformidlingsplatform, i samarbejde med KOMBIT. Jeg har undersøgt, hvordan borgere, journalister, analytikere og kommunale medarbejdere finder valgdata. Den nye forside starter med spørgsmålet »Hvordan gik [valg] i [område]?«, og prototypen er udviklet over 13 iterationsrunder. <a href="/cases/#valg">Se det her</a>.' },
     { q: 'Hvad lavede du i praktikken?', a: 'Jeg lavede en WSJF-præsentation, der blev brugt i workshops med produktejere, og en skabelon til brugerevents i konceptet Brugerfokus. Senest har jeg lavet et kampagnekoncept til KOMBIT på Folkemødet 2026. <a href="/materialer/">Se materialerne her</a>.' },
     { q: 'Laver du også hjemmesider?', a: 'Ja. Jeg er ved at lave en ny hjemmeside til ProCAD, en CAD-tegner, der laver tegninger til metalbearbejdning. Man sender sin fil og får en fast pris. Koncept, UX og design er mine, koden er skrevet sammen med Claude. <a href="/cases/#procad">Se casen her</a>.' },
     { q: 'Hvilke værktøjer bruger du?', a: 'Figma til wireframes og prototyper, InDesign og Illustrator til tryk og layout, og HTML, CSS og JavaScript til web.' },
-    { q: 'Har du selv kodet siden?', a: 'Ikke alene 😄 Indhold, design og idéer er mine, men koden er skrevet sammen med Claude, en AI-assistent.' },
+    { q: 'Har du selv kodet siden?', a: 'Jeg bruger Claude og ChatGPT til designforslag, kode og interaktive demoer. På Valg.dk står jeg selv for brugerundersøgelserne, strukturen og designet i Figma.' },
     { q: 'Kan jeg se dit CV?', a: 'Selvfølgelig! <a href="/pdf/CV-Sinan-Polat.pdf" target="_blank" rel="noopener">Åbn mit CV her</a> eller <a href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">download det som PDF</a>.' },
     { q: 'Hvordan kontakter jeg dig?', a: 'Skriv til <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> eller ring på <a href="tel:+4550584245">5058 4245</a>. Jeg svarer hurtigt 😊' }
   ];
@@ -377,8 +299,13 @@
   };
   botBtn.addEventListener('click', () => toggleBot(true));
   // på små skærme: vis først botten efter toppen, og gem den ved kontaktsektionen
-  const botEl = $('#bot'), contactEl = $('#kontakt'), heroEl = $('.hero');
+  const botEl = $('#bot'), contactEl = $('#kontakt'), heroEl = $('.sp-hero');
   const tuck = () => {
+    const inDemo = innerWidth < 1500 && $$('.sp-console,.sp-workshop,.mmedia,.sp-art').some(el => {
+      const box = el.getBoundingClientRect();
+      return box.right > innerWidth - (innerWidth < 641 ? 78 : 177) && box.top < innerHeight && box.bottom > innerHeight - 106;
+    });
+    if (inDemo && botPanel.hidden && !botEl.contains(document.activeElement)) { botEl.classList.add('tucked'); return; }
     if (innerWidth > 640 || !botPanel.hidden) { botEl.classList.remove('tucked'); return; }
     const pastHero = scrollY > (heroEl ? heroEl.offsetHeight : 200) * .6;
     const atContact = contactEl.getBoundingClientRect().top < innerHeight * .85;
@@ -392,5 +319,5 @@
   console.log('Denne side er lavet af Sinan Polat i HTML, CSS og vanilla JavaScript.\nSkriv til sinanp2020@hotmail.com');
   /* ---------- Filter fra adressen (fx /materialer/#tryk) ---------- */
   const hashFilter = location.hash.slice(1);
-  if (hashFilter) { const fb = $(`.filters button[data-filter="${hashFilter}"]`); if (fb) fb.click(); }
+  if (/^[a-z-]+$/.test(hashFilter)) { const fb = $(`.filters button[data-filter="${hashFilter}"]`); if (fb) fb.click(); }
 })();

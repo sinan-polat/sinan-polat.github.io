@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cases – Sinan Polat</title>
-<meta name="description" content="To cases fra research til prototype: et nyt Valg.dk og en hjemmeside til CAD-tegneren ProCAD.">
+<meta name="description" content="Fra 21 klik i en pilottest til en ny sammenligning af valg. Prøv også check-in og se ProCAD.">
 <!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Cases – Sinan Polat">
-<meta property="og:description" content="To cases fra research til prototype: et nyt Valg.dk og en hjemmeside til CAD-tegneren ProCAD.">
+<meta property="og:description" content="Fra 21 klik i en pilottest til en ny sammenligning af valg. Prøv også check-in og se ProCAD.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/img/og-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sinan Polat – digital kommunikation, UX og AI. Portfolio med cases, materialer og motion.">
+<meta property="og:image:alt" content="Sinan Polat – Portfolio">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/cases/">
 <meta name="theme-color" content="#F5F2EC">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/style.css?v=16">
+
+<link rel="stylesheet" href="/style.css?v=17">
+<link rel="stylesheet" href="/studio.css?v=1">
 <link rel="stylesheet" href="/dot.css?v=5">
 <script>
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
+<link rel="alternate" hreflang="en" href="https://portfolio.sinanp.dk/en/cases/">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -37,14 +37,14 @@
 <header class="site-header">
   <a class="brand" href="/" aria-label="Sinan Polat – forside">Sinan Polat<span class="dot"></span></a>
   <nav class="nav" id="nav" aria-label="Hovedmenu">
-    <a href="/cases/" class="active" aria-current="page">Cases</a>
+    <a class="active" aria-current="page" href="/cases/">Cases</a>
     <a href="/materialer/">Materialer</a>
     <a href="/motion/">Motion</a>
     <a href="/om/">Om mig</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <div class="header-tools">
-    <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    <a class="lang-link" href="/en/cases/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
     <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Skift mellem lyst og mørkt tema">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -57,72 +57,87 @@
 </header>
 
 <main id="top">
-  <section id="cases" class="section cases page-top">
-    <div class="section-head page-head">
-      <p class="eyebrow reveal">Cases</p>
-      <h1 class="reveal">To cases, fra research til noget, man kan klikke på</h1>
-      <p class="lead small reveal">Et bachelorprojekt og en hjemmeside til en kunde. Begge kan prøves direkte.</p>
+ <div class="sp-width sp-page" id="indhold">
+  <h1 class="vh">Cases og prototyper</h1>
+  <nav class="sp-jump" id="cases" aria-label="Gå til case"><a href="#valg">01 &nbsp; Valg.dk</a><a href="#navneskilt">02 &nbsp; Check-in</a><a href="#procad">03 &nbsp; ProCAD</a></nav>
+  <section id="valg" class="sp-case">
+   <div class="sp-copy">
+    <p class="sp-tag">01 / Valg.dk · KOMBIT · Bachelorprojekt</p>
+    <h2>21 klik.<br><em>Stadig intet svar.</em></h2>
+    <p>I min pilottest brugte en deltager 128 sekunder på ét spørgsmål. Fik det største parti i Ishøj flere eller færre mandater end ved sidste kommunalvalg?</p><p>Jeg havde bygget en knap til at sammenligne to kommuner. Deltageren ville sammenligne <strong>den samme kommune over tid</strong>. Selv med det rigtige klik var det umuligt.</p><p>Jeg ændrede version B, så man kan holde fast i kommunen og skifte valget. Prøv at vælge »Efter testen« og se, hvad der sker med mandaterne.</p>
+    <div class="sp-cta">
+     <a class="button small" target="_blank" rel="noopener" href="https://portfolio.sinanp.dk/valg-version-b/#/?do=sammenlign&amp;omr=ishoj&amp;valg=kv2025&amp;cm=tid&amp;valg2=kv2021">Åbn prototypen ↗</a>
+     <button class="button ghost small" type="button" data-viewer data-slug="valg-proces" data-pages="7" data-title="Valg.dk – fra pilot til prototype">Se processen</button>
     </div>
-    <h2 class="vh">To cases</h2>
-    <div class="concept proto reveal" id="valg">
-      <div class="concept-side">
-        <p class="kicker">Bachelorprojekt · Webprototype</p>
-        <h3 class="proto-title">Et nyt Valg.dk, der starter med spørgsmålet</h3>
-        <p class="proto-text">Fire brugergrupper deler i dag én indgang til Valg.dk. I version B er forsiden ét spørgsmål, man kan ændre: <em>»Hvordan gik Kommunalvalg 2025 i hele landet?«</em> Svaret står lige under i én sætning, med mandater og stemmer side om side og et kort, man kan zoome i.</p>
-        <p class="proto-text">Pilottesten 16. november viste, at version B var for tæt, og at søgefeltet ikke blev set. Siden har jeg udviklet prototypen over 13 iterationsrunder: søgefeltet står ved overskriften, man kan sammenligne samme kommune på tværs af valg, og Hent data viser ét trin ad gangen.</p>
-        <dl class="facts">
-          <div><dt>Min rolle</dt><dd>UX research, spørgeskema (71 svar), informationsarkitektur og Figma-prototype</dd></div>
-          <div><dt>Kode</dt><dd>Claude (AI) ud fra mit Figma-design</dd></div>
-          <div><dt>Udvikling</dt><dd>Version A: opgavekort · Version B: spørgsmålet · 13 iterationsrunder</dd></div>
-          <div><dt>Status</dt><dd>Tænke-højt-test 1. og 8. dec. · afleveres 18. dec. 2026</dd></div>
-        </dl>
-        <p class="card-actions">
-          <a class="button small" href="/valg-version-b/" target="_blank" rel="noopener">Prøv version B ↗</a>
-          <a class="button ghost small" href="/valg-version-a/" target="_blank" rel="noopener">Se version A ↗</a>
-          <button class="button ghost small" type="button" data-viewer data-slug="valg-proces" data-pages="7" data-title="Valg.dk: proces, pilottest og før og efter">Se processen</button>
-        </p>
-        <p class="mock-note">I samarbejde med KOMBIT. Prototype, ikke det officielle Valg.dk. Valgtal fra Danmarks Statistik, kandidater og afstemningsområder er opdigtede.</p>
-      </div>
-
-      <a class="browser proto-shot" href="/valg-version-b/#/?do=se&amp;omr=land&amp;valg=kv2025" target="_blank" rel="noopener" aria-label="Åbn version B af Valg.dk-prototypen i en ny fane">
-        <div class="browser-bar"><i></i><i></i><i></i><span>portfolio.sinanp.dk/<b>valg-version-b</b></span></div>
-        <div class="proto-frame">
-          <img src="/work/valg-prototype/version-b.jpg?v=3" alt="Version B af Valg.dk-prototypen: overskriften Hvordan gik Folketingsvalg 2026 i hele landet?, et søgefelt, mandater og stemmer pr. parti og et kort over Danmark" loading="lazy" width="1400" height="744">
-          <span class="proto-cta">Åbn prototypen ↗</span>
-        </div>
-      </a>
+   </div>
+   
+ <div class="sp-console" id="compare">
+  <div class="sp-switch" role="group" aria-label="Sammenligning i version B">
+   <button type="button" aria-pressed="true" data-mode="before">Før testen</button>
+   <button type="button" aria-pressed="false" data-mode="after">Efter testen</button>
+  </div>
+  <div class="sp-paper">
+   <h3 id="sp-question">To kommuner i 2025</h3>
+   <div class="sp-choices">
+    <label>Parti<select id="sp-party"><option value="A">A · Socialdemokratiet</option><option value="F">F · SF</option><option value="V">V · Venstre</option></select></label>
+    <label id="sp-place">Sammenlign med<select id="sp-town"><option>Greve</option><option>Albertslund</option></select></label>
+    <div hidden id="sp-fixed">Kommune<strong>Ishøj</strong></div>
+   </div>
+   <div class="sp-tag">Mandater</div>
+   <div class="sp-row"><div><span class="sp-label">Ishøj · 2025</span><b>7</b></div><div class="sp-units" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div><div class="sp-row"><div><span class="sp-label">Greve · 2025</span><b>5</b></div><div class="sp-units" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="sp-result" role="status">Her kan du skifte kommune. Året er låst, så opgaven kan ikke løses.</p>
+  <small>Forenklet model af version B med eksempeltal fra prototypen.</small>
+ </div>
+   <details class="sp-process"><summary>Min rolle, de to versioner og næste test</summary>
+    <div><div><p>Jeg stod for interviews, spørgeskemaet med 71 svar, informationsarkitektur og design i Figma. Jeg brugte Claude til at omsætte mit design til kode. Version A starter med opgaver, version B med et spørgsmål. Det var version B, jeg pilottestede.</p><p>De 21 klik er én observation fra pilottesten. For at måle, om ændringen hjælper, vil jeg give nye deltagere samme opgave og registrere, om de finder svaret uden hjælp.</p>
+     <a href="https://portfolio.sinanp.dk/valg-version-a/" target="_blank" rel="noopener">Version A ↗</a> &nbsp;
+     <a href="https://portfolio.sinanp.dk/valg-version-b/" target="_blank" rel="noopener">Version B ↗</a></div>
+     <a href="https://portfolio.sinanp.dk/valg-version-b/" target="_blank" rel="noopener"><img src="/work/valg-prototype/version-b.jpg?v=3" alt="Åbn version B med søgefelt og valgkort" loading="lazy" width="1400" height="744"></a>
     </div>
-
-    <div class="concept proto reveal" id="procad">
-      <div class="concept-side">
-        <p class="kicker">Kundeprojekt · Hjemmeside</p>
-        <h3 class="proto-title">ProCAD: send din fil, få en fast pris</h3>
-        <p class="proto-text">Ny hjemmeside til en CAD-tegner, der laver produktionsklare tegninger til smede og maskinfabrikker. Konkurrenternes sider er lange tekster uden cases og uden mulighed for at sende en fil. ProCAD starter derfor med kundens problem, viser før og efter og lader kunden sende sin skitse fra alle sider. En 3D-model af et bukket emne, man kan dreje, viser faget, før man har læst et ord.</p>
-        <dl class="facts">
-          <div><dt>Min rolle</dt><dd>Konkurrentanalyse, sitemap, wireframes og design</dd></div>
-          <div><dt>Kode</dt><dd>Astro og Tailwind, skrevet sammen med Claude</dd></div>
-          <div><dt>Leveret</dt><dd>Hjemmeside, designtokens, SEO-plan og lanceringstjekliste</dd></div>
-          <div><dt>Status</dt><dd>Ikke lanceret endnu, venter på ejerens fotos og cases</dd></div>
-        </dl>
-        <p class="card-actions"><a class="button small" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener">Se testversionen ↗</a></p>
-        <p class="mock-note">Fotos er midlertidige, og cases er eksempler, indtil ejeren leverer sine egne.</p>
-      </div>
-      <a class="browser proto-shot" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener" aria-label="Åbn testversionen af ProCADs hjemmeside i en ny fane">
-        <div class="browser-bar"><i></i><i></i><i></i><span>sprojekter.github.io/<b>procad.dk</b></span></div>
-        <div class="proto-frame">
-          <img src="/work/procad/forside.jpg" alt="Forsiden af ProCADs hjemmeside: overskriften Produktionsklare CAD-tegninger til metalbearbejdning og en 3D-model af et bukket metalemne" loading="lazy" width="1400" height="744">
-          <span class="proto-cta">Se testversionen ↗</span>
-        </div>
-      </a>
-    </div>
+   </details>
   </section>
-  <section class="section more-about">
-    <a class="more-about-link reveal" href="/materialer/">
-      <span class="eyebrow">Næste · Materialer</span>
-      <b>Kampagne, plakater og slides fra KOMBIT</b>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
+  <section id="navneskilt" class="sp-case">
+   <div class="sp-copy">
+    <p class="sp-tag">02 / Check-in · Eget koncept</p>
+    <h2>Rigtig gæst.<br><em>Forkert navn.</em></h2>
+    <p>Alma Hansen er allerede tjekket ind. Hun har rettet sit navn i tilmeldingen, men på skiltet står der stadig Alma Jensen. Bag hende vokser køen.</p>
+    <p>Jeg ville gøre det muligt for en frivillig at rette skiltet uden at oprette Alma igen. Derfor viser jeg, hvad der ligger i printerens kø, før man sender et nyt skilt til print.</p>
+    <p><strong>Prøv selv.</strong> Få navnet til at stemme, og udskriv ét nyt skilt. Du kan også afprøve, hvad der sker, hvis du sender det gamle navn til print.</p>
+    <small>Fiktivt event og opdigtede data. Demoen er bygget med ChatGPT og sender intet til en printer.</small>
+   </div>
+   <div class="sp-console sp-printer" data-step="start">
+    <div class="sp-register"><div><span class="sp-tag">Tilmelding / 084</span><strong>Alma Hansen</strong></div><span>✓ Tjekket ind</span></div>
+    <div class="sp-proof" aria-hidden="true"><div class="sp-pass">
+    <span class="sp-slot"></span>
+    <div class="sp-pass-brand">Forma<span>✳</span></div>
+    <div class="sp-pass-name">Alma<br><span class="sp-last">Jensen</span></div>
+    <div class="sp-pass-foot"><span>Deltager<br>№ 084</span><i></i></div>
+   </div></div>
+    <p class="sp-result" role="status">I printerens kø står der Alma Jensen.</p>
+    <div class="sp-cta">
+     <button class="button small" type="button" id="sp-sync">Hent nyt navn</button>
+     <button class="button ghost small" type="button" id="sp-print">Udskriv</button>
+     <button class="sp-restart" type="button" id="sp-reset">Start forfra</button>
+    </div>
+   </div>
   </section>
+  <section id="procad" class="sp-case">
+   <div class="sp-copy">
+    <p class="sp-tag">03 / ProCAD · Kundeprojekt</p>
+    <h2>Fra skitse til <em>fast pris.</em></h2>
+    <p>En smed har en tegning og mangler en pris. Hvorfor skal han først finde ud af, hvad ydelsen hedder? På ProCADs nye hjemmeside kan han sende sin skitse fra alle sider.</p>
+    <p>Jeg undersøgte konkurrenterne, tegnede sidens struktur og lavede wireframes og design. En drejelig 3D-model viser, hvad en produktionstegning kan blive til.</p>
+    <div class="sp-cta"><a class="button small" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener">Åbn testversion ↗</a></div>
+    <small>Astro og Tailwind med Claude. Hjemmesiden afventer ejerens egne fotos og cases. Dem, du ser nu, er eksempler.</small>
+   </div>
+   <a class="browser proto-shot" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener">
+    <div class="browser-bar"><i></i><i></i><i></i><span>sprojekter.github.io/<b>procad.dk</b></span></div>
+    <div class="proto-frame"><img src="/work/procad/forside.jpg" alt="ProCADs hjemmeside med en 3D-model af en bukket metalplade" loading="lazy" width="1400" height="744"><span class="proto-cta">Åbn testversion ↗</span></div>
+   </a>
+  </section>
+  <div class="sp-more"><a class="more-about-link" href="/motion/"><span class="eyebrow">Næste · Motion</span><b>Giv punktummet en ny opgave</b><span class="arr" aria-hidden="true">→</span></a></div>
+ </div>
 </main>
 
 <!-- ============ KONTAKT ============ -->
@@ -132,7 +147,7 @@
       <div class="ct-intro">
         <p class="eyebrow">Kontakt</p>
         <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
-        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation, UX og AI og er ledig fra januar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
+        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digitalt design, UX og udvikling af prototyper fra 1. februar 2027. Skriv eller ring, hvis vi skal tale om en opgave hos jer.</p>
         <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
       </div>
@@ -176,7 +191,7 @@
 <div class="bot" id="bot">
   <div class="bot-panel" id="botPanel" hidden>
     <div class="bot-head">
-      <img src="/img/sinan-portraet.jpg" alt="" width="36" height="36">
+      <img src="/img/sinan-144.webp" alt="" width="36" height="36">
       <div><b>Spørg Sinan</b><span>svarer som regel med det samme</span></div>
       <button type="button" class="bot-x" aria-label="Luk chat">✕</button>
     </div>
@@ -184,12 +199,13 @@
     <div class="bot-chips"></div>
   </div>
   <button class="bot-btn" id="botBtn" type="button" aria-expanded="false" aria-controls="botPanel">
-    <img src="/img/sinan-portraet.jpg" alt="" width="44" height="44"><span>Spørg mig</span>
+    <img src="/img/sinan-144.webp" alt="" width="44" height="44"><span>Spørg mig</span>
   </button>
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=16" defer></script>
+<script src="/script.js?v=17" defer></script>
+<script src="/studio.js?v=1" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>
