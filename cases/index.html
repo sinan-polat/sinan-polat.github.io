@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cases – Sinan Polat</title>
-<meta name="description" content="To cases fra research til prototype: et nyt Valg.dk og en hjemmeside til CAD-tegneren ProCAD.">
+<meta name="description" content="Fem projekter om UX, interaktion og design. Prøv Valg.dk, LYDØ, Folkemødet, ProCAD og en mobilprototype til Too Good To Go.">
 <!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Cases – Sinan Polat">
-<meta property="og:description" content="To cases fra research til prototype: et nyt Valg.dk og en hjemmeside til CAD-tegneren ProCAD.">
+<meta property="og:description" content="Fem projekter om UX, interaktion og design. Prøv Valg.dk, LYDØ, Folkemødet, ProCAD og en mobilprototype til Too Good To Go.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/img/og-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -29,6 +29,8 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
+<link rel="stylesheet" href="/projects.css?v=1">
+<script src="/projects.js?v=1" defer></script>
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -57,65 +59,53 @@
 </header>
 
 <main id="top">
-  <section id="cases" class="section cases page-top">
-    <div class="section-head page-head">
-      <p class="eyebrow reveal">Cases</p>
-      <h1 class="reveal">To cases, fra research til noget, man kan klikke på</h1>
-      <p class="lead small reveal">Et bachelorprojekt og en hjemmeside til en kunde. Begge kan prøves direkte.</p>
-    </div>
-    <h2 class="vh">To cases</h2>
-    <div class="concept proto reveal" id="valg">
-      <div class="concept-side">
-        <p class="kicker">Bachelorprojekt · Webprototype</p>
-        <h3 class="proto-title">Et nyt Valg.dk, der starter med spørgsmålet</h3>
-        <p class="proto-text">Fire brugergrupper deler i dag én indgang til Valg.dk. I version B er forsiden ét spørgsmål, man kan ændre: <em>»Hvordan gik Kommunalvalg 2025 i hele landet?«</em> Svaret står lige under i én sætning, med mandater og stemmer side om side og et kort, man kan zoome i.</p>
-        <p class="proto-text">Pilottesten 16. november viste, at version B var for tæt, og at søgefeltet ikke blev set. Siden har jeg udviklet prototypen over 13 iterationsrunder: søgefeltet står ved overskriften, man kan sammenligne samme kommune på tværs af valg, og Hent data viser ét trin ad gangen.</p>
-        <dl class="facts">
-          <div><dt>Min rolle</dt><dd>UX research, spørgeskema (71 svar), informationsarkitektur og Figma-prototype</dd></div>
-          <div><dt>Kode</dt><dd>Claude (AI) ud fra mit Figma-design</dd></div>
-          <div><dt>Udvikling</dt><dd>Version A: opgavekort · Version B: spørgsmålet · 13 iterationsrunder</dd></div>
-          <div><dt>Status</dt><dd>Tænke-højt-test 1. og 8. dec. · afleveres 18. dec. 2026</dd></div>
-        </dl>
-        <p class="card-actions">
-          <a class="button small" href="/valg-version-b/" target="_blank" rel="noopener">Prøv version B ↗</a>
-          <a class="button ghost small" href="/valg-version-a/" target="_blank" rel="noopener">Se version A ↗</a>
-          <button class="button ghost small" type="button" data-viewer data-slug="valg-proces" data-pages="7" data-title="Valg.dk: proces, pilottest og før og efter">Se processen</button>
-        </p>
-        <p class="mock-note">I samarbejde med KOMBIT. Prototype, ikke det officielle Valg.dk. Valgtal fra Danmarks Statistik, kandidater og afstemningsområder er opdigtede.</p>
-      </div>
-
-      <a class="browser proto-shot" href="/valg-version-b/#/?do=se&amp;omr=land&amp;valg=kv2025" target="_blank" rel="noopener" aria-label="Åbn version B af Valg.dk-prototypen i en ny fane">
-        <div class="browser-bar"><i></i><i></i><i></i><span>portfolio.sinanp.dk/<b>valg-version-b</b></span></div>
-        <div class="proto-frame">
-          <img src="/work/valg-prototype/version-b.jpg?v=3" alt="Version B af Valg.dk-prototypen: overskriften Hvordan gik Folketingsvalg 2026 i hele landet?, et søgefelt, mandater og stemmer pr. parti og et kort over Danmark" loading="lazy" width="1400" height="744">
-          <span class="proto-cta">Åbn prototypen ↗</span>
-        </div>
-      </a>
-    </div>
-
-    <div class="concept proto reveal" id="procad">
-      <div class="concept-side">
-        <p class="kicker">Kundeprojekt · Hjemmeside</p>
-        <h3 class="proto-title">ProCAD: send din fil, få en fast pris</h3>
-        <p class="proto-text">Ny hjemmeside til en CAD-tegner, der laver produktionsklare tegninger til smede og maskinfabrikker. Konkurrenternes sider er lange tekster uden cases og uden mulighed for at sende en fil. ProCAD starter derfor med kundens problem, viser før og efter og lader kunden sende sin skitse fra alle sider. En 3D-model af et bukket emne, man kan dreje, viser faget, før man har læst et ord.</p>
-        <dl class="facts">
-          <div><dt>Min rolle</dt><dd>Konkurrentanalyse, sitemap, wireframes og design</dd></div>
-          <div><dt>Kode</dt><dd>Astro og Tailwind, skrevet sammen med Claude</dd></div>
-          <div><dt>Leveret</dt><dd>Hjemmeside, designtokens, SEO-plan og lanceringstjekliste</dd></div>
-          <div><dt>Status</dt><dd>Ikke lanceret endnu, venter på ejerens fotos og cases</dd></div>
-        </dl>
-        <p class="card-actions"><a class="button small" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener">Se testversionen ↗</a></p>
-        <p class="mock-note">Fotos er midlertidige, og cases er eksempler, indtil ejeren leverer sine egne.</p>
-      </div>
-      <a class="browser proto-shot" href="https://sprojekter.github.io/procad.dk/" target="_blank" rel="noopener" aria-label="Åbn testversionen af ProCADs hjemmeside i en ny fane">
-        <div class="browser-bar"><i></i><i></i><i></i><span>sprojekter.github.io/<b>procad.dk</b></span></div>
-        <div class="proto-frame">
-          <img src="/work/procad/forside.jpg" alt="Forsiden af ProCADs hjemmeside: overskriften Produktionsklare CAD-tegninger til metalbearbejdning og en 3D-model af et bukket metalemne" loading="lazy" width="1400" height="744">
-          <span class="proto-cta">Se testversionen ↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
+  <div class="section page-top" id="indhold">
+<div class="section-head page-head"><p class="eyebrow">Cases</p><h1>Fra idé til interaktion</h1></div>
+<div class="sp"><nav class="case-list" aria-label="Vælg en case">
+<a href="#valg">Valg.dk</a><a href="#lydo">LYDØ H1</a><a href="#folk">Folkemødet</a><a href="#procad">ProCAD</a><a href="/cases/too-good-to-go/">Too Good To Go →</a></nav><section id="valg" class="page"><div class="bodygrid"><div>
+<div class="lab">01 / Valg.dk · Bachelorprojekt med KOMBIT</div><h2>“Hvilket år er jeg i?”</h2>
+<div class="copy"><p>En testperson skulle finde ud af, hvem der fik flest mandater i Ishøj i 2025, og hvad der havde ændret sig siden 2021. Opgaven tog 128 sekunder og 21 klik. Undervejs spurgte deltageren, hvilket år der blev vist.</p><p>Jeg delte valget op i tre trin og gav de to år hver sin kolonne. Nu står forskellen i den første sætning.</p>
+<p class="by"><b>Min rolle</b> · Brugerresearch, informationsarkitektur og Figma-design. Claude omsatte designet til kode.</p></div>
+<div class="ctas"><a class="primary" href="/valg-version-b/#/?do=sammenlign&amp;omr=ishoj&amp;valg=kv2025&amp;cm=tid&amp;valg2=kv2021">Prøv opgaven i Ishøj ↗</a><button type="button" class="pill" data-viewer data-pages="7" data-slug="valg-proces" data-title="Valg.dk · proces og pilottest">Se processen</button><a class="zoom" href="/valg-version-a/">Se version A ↗</a></div></div>
+<div class="case-demo"><div class="tools"><div class="switch" role="group" aria-label="Vis pilottest eller iteration"><button id="before" aria-pressed="false">Før testen</button><button id="after" aria-pressed="true">Efter · runde 10</button></div><button class="zoom" id="expand">Forstør ↗</button></div>
+<div class="stage"><div class="shot" id="comparison"><img loading="lazy" src="/work/valg-proces/7.jpg" alt="Udsnit af procesark 7. Sammenligning af Ishøj over to valg."></div></div><p class="caption" id="state" aria-live="polite">Efter pilottesten · To år står ved siden af hinanden. Eksempeldata fra designprocessen.</p></div>
+</div><div class="band"><div><b>71</b><span>svar på spørgeskemaet</span></div><div><b>13</b><span>iterationsrunder</span></div><div><b>1</b><span>observation fra pilottesten</span></div></div>
+<p class="note">Bachelorprototype i samarbejde med KOMBIT. Kandidater og afstemningsområder er opdigtede. Valg.dk, procesark 7, opgave T3. Skærmbillederne bruger eksempeldata. Tiden og antallet af klik gælder én deltager før ændringen. Der foreligger ingen tilsvarende eftermåling i procesarket.</p></section>
+<section id="lydo" class="page">
+<div class="intro"><div><div class="lab">02 / LYDØ H1 · Fiktivt produkt</div><h2>Skru ned for byen.</h2></div><div><p>Hvordan viser man støjreduktion i et banner? Her styrer én bevægelse både lyden, billedet og lydbølgen.</p><div class="ctas"><a class="pill" href="/bannere/lydo-h1/">Se alle fem formater ↗</a></div></div></div>
+<iframe id="ad" title="LYDØ H1 · Træk fra by til ro" src="/bannere/lydo-h1/ad/" loading="lazy"></iframe>
+<p class="by"><b>Prøv selv</b> · Slå lyd til i banneret, og træk fra By til Ro. Brug også piletasterne på skyderen. Lyden bliver skabt i browseren med Web Audio. Banneret er udviklet med AI, GSAP og Canvas.</p>
+<details class="process"><summary>Sådan hænger billede, bevægelse og lyd sammen</summary><p>Byen og søen ligger i hver sit billedlag. Skyderen fader fra det ene til det andet og ændrer samtidig hovedtelefonernes vinkel og lydbølgens udsving. En enkelt bevægelse viser, hvad støjreduktion gør.</p><p>Web Audio skaber trafik og rolige toner direkte i browseren. Lyd er et aktivt tilvalg. De smalle annonceformater bruger en knap, når der ikke er plads til skyderen.</p></details></section>
+<section id="folk" class="page"><div class="bodygrid"><div>
+<div class="lab">03 / KOMBIT · Folkemødet 2026</div><h2>Hvem kan jeg tale med om klima?</h2>
+<div class="copy"><p>I 2025 skulle gæsten kende direktørernes ansvarsområder for at vælge den rette person. I mit forslag til 2026 står emnet øverst på hvert kort. Under »Klima« står spørgsmålet, der kan åbne samtalen.</p>
+<p class="by"><b>Min rolle</b> · Koncept, art direction, billedvalg, layout og storyboard. Internt konceptforslag til KOMBIT.</p></div><div class="ctas"><a class="pill" href="/pdf/folkemoedet-2026-koncept.pdf">Se konceptet på 15 sider ↗</a><button class="zoom" data-viewer data-title="Plakater · 2025 og 2026" data-slug="folkemoedet-2026" data-pages="15" data-start="9" data-pdf="/pdf/folkemoedet-2026-koncept.pdf">Forstør sammenligningen</button></div></div>
+<div><div class="poster"><div class="pos"><img loading="lazy" src="/work/folkemoedet-2026/9.jpg" alt="Plakaten fra 2025 med seks direktørportrætter og ansvarsområder"></div><img loading="lazy" src="/work/folkemoedet-2026-plakat/1.jpg" alt="Forslaget til 2026 med seks debatemner"></div>
+<div class="row caption"><span>2025 · Overtaget design</span><span>2026 · Mit forslag</span></div></div></div>
+<div class="carousel"><div><div class="lab">LinkedIn · 8 sider i karrusellen</div><h3>Ét emne ad gangen</h3><p id="folktext" aria-live="polite">Tillid · Kan vi stadig stole på offentlig it?</p><div class="pag"><button id="prev" aria-label="Forrige opslag">←</button><span id="counter">02 / 08</span><button id="next" aria-label="Næste opslag">→</button></div></div><div style="display:contents" id="slides"><img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/1.jpg" alt="Tag debatten med os" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/2.jpg" alt="Tillid" >
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/3.jpg" alt="Drift" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/4.jpg" alt="Data" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/5.jpg" alt="Klima" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/6.jpg" alt="Arbejdsliv" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/7.jpg" alt="Sikkerhed" hidden>
+<img width="1080" height="1350" loading="lazy" src="/work/folkemoedet-2026-karrusel/8.jpg" alt="Find os på Folkemødet" hidden></div></div></section>
+<section id="procad" class="page"><div class="bodygrid"><div>
+<div class="lab">04 / ProCAD · Kundeprojekt</div><h2>En skitse er nok til at begynde.</h2><div class="copy"><p>En smed kan have en tegning på papir uden at vide, hvilket filformat værkstedet skal bruge. Derfor kan kunden vælge »Ved ikke« i tilbudsformularen og vedhæfte et foto.</p><p>På forsiden kan kunden folde et metalbeslag ud og se forbindelsen mellem et fladt stykke metal og det færdige emne.</p>
+<p class="by"><b>Min rolle</b> · Konkurrentanalyse, sitemap, wireframes og design. Udviklet med Claude i Astro og Tailwind. Testversion med midlertidige fotos og eksempelcases.</p></div>
+<div class="ctas"><a href="https://sprojekter.github.io/procad.dk/" class="primary">Åbn testversionen ↗</a><button class="zoom" id="screen">Se forsiden</button></div></div>
+<div><div class="tools case-demo"><div class="switch" role="group" aria-label="Vælg demo af ProCAD"><button id="mod" aria-pressed="true">Beslaget</button><button id="formDemo" aria-pressed="false">Tilbudsformularen</button></div></div><div id="foldDemo"><div class="art pc"><svg viewBox="0 0 440 320" role="img" aria-label="Illustration af et bukket metalbeslag"></svg></div>
+<label class="fold">Udfoldet<input id="angle" aria-label="Bukkevinkel" min="0" max="90" value="90" type="range">Bukket <output for="angle">90°</output></label>
+<p class="caption">Illustration til portfolioen · Forenklet model af beslaget fra ProCAD.</p></div>
+<div class="quoteDemo" hidden><div class="mini">Designskitse · Trin 1 af 2</div><h3>Få en fast pris</h3><fieldset><legend>Hvad skal du have lavet? <small>Valgfrit</small></legend><div class="options"><label><input type="radio" name="service" >Arbejdstegninger</label><label><input type="radio" name="service" >Filklargøring</label><label><input type="radio" name="service" >3D-modellering</label><label><input type="radio" name="service" >Teknisk dokumentation</label><label><input type="radio" name="service" checked>Ved ikke</label></div></fieldset><div class="slot"><b>Filer, skitse eller foto</b><span>En håndtegning kan være nok</span></div><p id="quoteHelp" aria-live="polite">Med »Ved ikke« kan kunden gå videre uden at kende fagudtrykkene.</p></div><p class="caption case-demo" id="disclaimer" hidden>Forenklet illustration af første trin. Du kan vælge ydelse. Ingen filer eller oplysninger bliver sendt.</p></div></div><p class="note">Leverancer · Hjemmeside, designvariabler, SEO-plan og tjekliste til lancering.</p></section>
+<a class="bag-feature" href="/cases/too-good-to-go/">
+    <div><div class="lab">05 &nbsp; Mobil UX · Adfærdsdesign</div>
+    <h2>Too Good To Go</h2>
+    <p>Posen er hentet. Hvad så? Vælg varer, find en opskrift og prøv en frivillig påmindelse.</p>
+    <span>Prøv mobilprototypen →</span></div>
+    <div class="phone-preview" aria-hidden="true"><div><strong>Min pose</strong><img loading="lazy" src="/cases/too-good-to-go/pose.svg" width="400" height="310" alt="" loading="lazy"><b>Hvad har du i posen?</b><small>Brød &nbsp; ✓ &nbsp; &nbsp; Tomat &nbsp; ✓</small></div></div>
+  </a>
+<dialog aria-labelledby="modalName"><div class="pag"><button id="back" aria-label="Forrige side">←</button><span id="modalName" aria-live="polite"></span><button id="forward" aria-label="Næste side">→</button><button id="close" aria-label="Luk visning">×</button></div><div id="view"></div></dialog></div></div>
   <section class="section more-about">
     <a class="more-about-link reveal" href="/materialer/">
       <span class="eyebrow">Næste · Materialer</span>
@@ -189,7 +179,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=16" defer></script>
+<script src="/script.js?v=17" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>

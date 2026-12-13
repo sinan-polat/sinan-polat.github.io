@@ -67,7 +67,9 @@ function travel(to, dur = .75) {
   G.killTweensOf(state, 'p');
   G.to(state, { p: to, duration: dur, ease: 'power2.inOut', onUpdate: apply });
 }
-slider.addEventListener('pointerdown', () => { if (G) G.killTweensOf(state, 'p'); hint && hint.kill(); });
+const stopHint = () => { if (G) G.killTweensOf(state, 'p'); hint && hint.kill(); };
+slider.addEventListener('pointerdown', stopHint);
+slider.addEventListener('keydown', stopHint);
 slider.addEventListener('input', () => set(+slider.value / 100));
 q('#change').addEventListener('click', () => {
   audio.whoosh(); travel(1, .7);

@@ -167,27 +167,36 @@
 
   /* ---------- Galleri: filtre ---------- */
   const cards = $$('.card');
-  // Når man skifter filter, vises de projekter, der er NYE i forhold til forrige filter, først.
-  // Så kan man tydeligt se, at der er kommet andre ting frem.
   const workCards = $$('#work .card');
-  let visibleBefore = new Set(workCards);
-  $$('.filters button').forEach(btn => btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    $$('.filters button').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); });
-    const nowVisible = new Set();
-    workCards.forEach((c, i) => {
-      const show = f === 'alle' || c.dataset.cat.split(' ').includes(f);
-      c.classList.toggle('hide', !show);
-      if (!show) return;
-      nowVisible.add(c);
-      const isNew = !visibleBefore.has(c);
-      // "Alle" bruger den oprindelige rækkefølge; andre filtre sætter nye projekter øverst
-      c.style.order = f === 'alle' ? '' : (isNew ? i - (c.classList.contains('wide') ? 2000 : 1000) : i);
-      c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-      c.style.animationDelay = (isNew && f !== 'alle') ? '0s' : '.08s';
+  const filters = $$('.filters button');
+  function selectFilter(f) {
+    const chosen=filters.find(b=>b.dataset.filter===f);
+    if (!chosen) return;
+    filters.forEach(b => {
+      b.classList.toggle('on', b===chosen);
+      b.setAttribute('aria-pressed',String(b===chosen));
     });
-    visibleBefore = nowVisible;
+    let count=0;
+    for(const c of workCards) {
+      const match=f==='alle'||c.dataset.cat.split(' ').includes(f);
+      c.classList.toggle('hide',!match);
+      if (match) count++;
+    }
+    const label=$('#work-title');
+    if(label) label.textContent=chosen.textContent+' · '+count+' projekter';
+  }
+  filters.forEach(b=>b.addEventListener('click',()=>{
+    selectFilter(b.dataset.filter);
+    history.replaceState(null,'',location.pathname+location.search+(b.dataset.filter==='alle'?'':'#'+b.dataset.filter));
   }));
+  function filterFromURL() {
+    const hash=location.hash.slice(1);
+    selectFilter(filters.some(b=>b.dataset.filter===hash)?hash:'alle');
+  }
+  if(filters.length) {
+    filterFromURL();
+    addEventListener('hashchange',filterFromURL);
+  }
 
   /* ---------- Galleri: lys der følger musen + 3D-tilt ---------- */
   if (finePointer && !reduceMotion) cards.forEach(c => {
@@ -210,13 +219,25 @@
   /* ---------- Viewer: blad i sider (JPG) + åbn/download PDF ---------- */
   const viewer = $('#viewer'), vImg = $('.viewer-img'), vThumbs = $('.viewer-thumbs');
   const vOpen = $('#viewerOpen'), vDown = $('#viewerDownload');
-  let vPages = [], vIdx = 0, lastFocus = null;
+  let vCard = null, vPages = [], vIdx = 0, lastFocus = null;
   const showPage = i => {
     vIdx = (i + vPages.length) % vPages.length;
     vImg.classList.add('loading');
     const src = vPages[vIdx];
+    if (vCard?.dataset.pair) {
+      const path='/pdf/'+(vIdx<2?vCard.dataset.slug:vCard.dataset.pair)+'.pdf';
+      vOpen.href=vDown.href=path;
+      vOpen.textContent=vIdx<2?'Åbn program ↗':'Åbn noteark ↗';
+      vDown.setAttribute('download',path.split('/').pop());
+    }
+    vImg.alt=$('.viewer-title').textContent+' · '+T('Side ','Page ')+(vIdx+1);
     const pre = new Image();
-    pre.onload = () => { vImg.src = src; vImg.classList.remove('loading'); };
+    pre.onload = () => { if(viewer.hidden || src!==vPages[vIdx]) return; vImg.src = src; vImg.classList.remove('loading'); };
+    pre.onerror = () => {
+      if(viewer.hidden || src!==vPages[vIdx]) return;
+      vImg.removeAttribute('src');vImg.classList.remove('loading');
+      vImg.alt=T('Billedet kunne ikke vises. Prøv originalen.','Image unavailable. Try opening the file.');
+    };
     pre.src = src;
     if (vPages[vIdx + 1]) new Image().src = vPages[vIdx + 1]; // forudindlæs næste side
     $('.viewer-count').textContent = vPages.length > 1 ? T(`Side ${vIdx + 1} af ${vPages.length}`, `Page ${vIdx + 1} of ${vPages.length}`) : '';
@@ -227,6 +248,8 @@
   const openViewer = card => {
     const slug = card.dataset.slug, n = +card.dataset.pages, pdf = card.dataset.pdf, svg = card.dataset.svg;
     vPages = svg ? [svg] : Array.from({ length: n }, (_, i) => `${document.body.dataset.base || ''}work/${slug}/${i + 1}.jpg`);
+    vCard=card;
+    if(card.dataset.pair) vPages=vPages.slice(0,2).concat([1,2].map(n=>'/work/'+card.dataset.pair+'/'+n+'.jpg'));
     const title = card.dataset.title || $('h3', card).textContent;
     $('.viewer-title').textContent = title;
     // beskrivelse og "Min rolle" fra kortet (i det kompakte galleri står de ikke på selve kortet)
@@ -249,7 +272,7 @@
     lastFocus = document.activeElement;
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
-    showPage(0);
+    showPage(Number(card.dataset.start||1)-1);
     $('#viewerClose').focus();
   };
   const closeViewer = () => {
@@ -334,13 +357,14 @@
     { q: 'How do I reach you?', a: 'Email <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> or call <a href="tel:+4550584245">+45 5058 4245</a>. I reply quickly 😊' }
   ];
   const qaDA = [
+    { q: 'Kan jeg prøve en mobilprototype?', a: 'Ja. I mit studieprojekt om Too Good To Go kan du vælge varer og prøve en frivillig påmindelse. <a href="/cases/too-good-to-go/">Prøv mobilprototypen</a>.' },
     { q: 'Hvem er du?', a: 'Jeg hedder Sinan Polat og er multimediedesigner. Jeg er ved at afslutte min professionsbachelor i Digital Konceptudvikling og har arbejdet som studentermedhjælper og praktikant i KOMBITs kommunikationsafdeling.' },
     { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra januar 2027.' },
     { q: 'Hvad handler dit bachelorprojekt om?', a: 'Valg.dk som dataformidlingsplatform, i samarbejde med KOMBIT. Jeg har undersøgt, hvordan borgere, journalister, analytikere og kommunale medarbejdere finder valgdata. Den nye forside starter med spørgsmålet »Hvordan gik [valg] i [område]?«, og prototypen er udviklet over 13 iterationsrunder. <a href="/cases/#valg">Se det her</a>.' },
     { q: 'Hvad lavede du i praktikken?', a: 'Jeg lavede en WSJF-præsentation, der blev brugt i workshops med produktejere, og en skabelon til brugerevents i konceptet Brugerfokus. Senest har jeg lavet et kampagnekoncept til KOMBIT på Folkemødet 2026. <a href="/materialer/">Se materialerne her</a>.' },
     { q: 'Laver du også hjemmesider?', a: 'Ja. Jeg er ved at lave en ny hjemmeside til ProCAD, en CAD-tegner, der laver tegninger til metalbearbejdning. Man sender sin fil og får en fast pris. Koncept, UX og design er mine, koden er skrevet sammen med Claude. <a href="/cases/#procad">Se casen her</a>.' },
     { q: 'Hvilke værktøjer bruger du?', a: 'Figma til wireframes og prototyper, InDesign og Illustrator til tryk og layout, og HTML, CSS og JavaScript til web.' },
-    { q: 'Har du selv kodet siden?', a: 'Ikke alene 😄 Indhold, design og idéer er mine, men koden er skrevet sammen med Claude, en AI-assistent.' },
+    { q: 'Har du selv kodet siden?', a: 'Ikke alene 😄 Indhold, design og idéer er mine, men jeg har brugt Claude og ChatGPT til kode og videreudvikling.' },
     { q: 'Kan jeg se dit CV?', a: 'Selvfølgelig! <a href="/pdf/CV-Sinan-Polat.pdf" target="_blank" rel="noopener">Åbn mit CV her</a> eller <a href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">download det som PDF</a>.' },
     { q: 'Hvordan kontakter jeg dig?', a: 'Skriv til <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> eller ring på <a href="tel:+4550584245">5058 4245</a>. Jeg svarer hurtigt 😊' }
   ];
@@ -390,7 +414,4 @@
   /* ---------- Hilsen til nysgerrige udviklere ---------- */
   console.log('%cHej udvikler 👋', 'font:600 20px Georgia;color:#E9532B');
   console.log('Denne side er lavet af Sinan Polat i HTML, CSS og vanilla JavaScript.\nSkriv til sinanp2020@hotmail.com');
-  /* ---------- Filter fra adressen (fx /materialer/#tryk) ---------- */
-  const hashFilter = location.hash.slice(1);
-  if (hashFilter) { const fb = $(`.filters button[data-filter="${hashFilter}"]`); if (fb) fb.click(); }
 })();

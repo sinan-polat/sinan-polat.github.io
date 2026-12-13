@@ -29,6 +29,7 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
+<link rel="stylesheet" href="/projects.css?v=1">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -78,6 +79,10 @@
     </div>
   </section>
 
+  <section class="section signature">
+    <div><p class="eyebrow">Visuel identitet · 7 sekunder</p><h2>Prikken retter l’et op</h2><p>Det orange punktum i mit logo opdager, at et bogstav står skævt. I en kort animation får prikken selv lov til at rette det. Lavet med Claude ud fra mit logo.</p><a href="/motion/">Se begge animationer →</a></div>
+    <video class="mvid" controls playsinline muted preload="none" poster="/MP4/sinan-polat-logo-story-poster.jpg" aria-label="Logoanimation. Det orange punktum skubber l’et på plads."><source src="/MP4/sinan-polat-logo-story.mp4" type="video/mp4"></video>
+  </section>
   <!-- ============ UDDANNELSE ============ -->
   <section id="uddannelse" class="section edu">
     <div class="section-head">
@@ -102,7 +107,7 @@
           </button>
           <div class="card-body">
             <p class="kicker">2. semester · Synopsis og fremlæggelse</p>
-            <h3>Fra surprise-bag til handling</h3>
+            <h3>Fra surprise-bag til handling</h3><a style="display:inline-block;margin-top:8px;font-size:15px" href="/cases/too-good-to-go/">Prøv mobilprototypen →</a>
             <p>Hvordan kan Too Good To Go bruge nudging efter købet til at reducere friktionen mellem den modtagne overskudsmad og brugerens faktiske brug af den, uden at ændre surprise-bag-modellen?</p>
             <p class="role"><b>Indsigt:</b> Problemet er ikke nødvendigvis viden, men overgangen fra intention til handling. Forslaget er tre diskrete nudges: opskrift, timing og feedback, placeret tæt på brugerens beslutningsøjeblik og altid lette at fravælge.</p>
             <ul class="tags"><li>Nudging</li><li>Thaler &amp; Sunstein</li><li>Kahneman</li><li>Münster</li><li>Etik</li></ul>
@@ -146,7 +151,7 @@
   <section class="section more-about">
     <a class="more-about-link reveal" href="/#oversigt">
       <span class="eyebrow">Tilbage til arbejdet</span>
-      <b>Se alt, jeg har lavet, på ét blik</b>
+      <b>Se mine udvalgte projekter</b>
       <span class="arr" aria-hidden="true">→</span>
     </a>
   </section>
@@ -216,7 +221,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=16" defer></script>
+<script src="/script.js?v=17" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>

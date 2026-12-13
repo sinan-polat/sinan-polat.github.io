@@ -29,6 +29,7 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
+<link rel="stylesheet" href="/projects.css?v=1">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -57,13 +58,14 @@
 </header>
 
 <main id="top">
+  <div id="indhold"></div>
   <!-- ============ ARBEJDE ============ -->
   <section id="arbejde" class="section work-section page-top">
     <div class="section-head row">
       <div>
         <p class="eyebrow reveal">Materialer</p>
-        <h1 class="reveal">Materialer fra KOMBIT</h1>
-        <p class="lead small reveal">En kampagne, plakater, datablade, rapporter og præsentationer. Klik på et projekt for at bladre i siderne og læse om min rolle.</p>
+        <h1 class="reveal">Grafisk design fra KOMBIT</h1>
+        <p class="lead small reveal">Fra mødeprogram til kampagne. Åbn en serie for at bladre i materialet og se, hvad jeg har bidraget med.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filtrer projekter">
         <button class="on" data-filter="alle" aria-pressed="true">Alle</button>
@@ -75,15 +77,47 @@
       </div>
     </div>
 
-    <h2 class="vh">Alle materialer</h2>
-    <div class="work compact" id="work">
-      <article class="card feature" id="folkemoedet" data-cat="event grafik" data-slug="folkemoedet-2026" data-pages="15" data-pdf="/pdf/folkemoedet-2026-koncept.pdf">
+    <h2 class="vh" id="work-title" aria-live="polite">Alle materialer</h2>
+    <div class="work series" id="work">
+<article class="card" data-cat="event tryk" data-slug="dubu-program" data-pages="4" data-pair="dubu-noteark" data-pdf="/pdf/dubu-program.pdf">
+        <button type="button" class="card-media series-art mint" aria-label="Se DUBU · Program og noteark"><img loading="lazy" src="/work/dubu-program/1.jpg" alt="DUBU-program med illustreret tidslinje"><img loading="lazy" src="/work/dubu-noteark/1.jpg" alt="Noteark med fem kompetencer"><span aria-hidden="true">＋</span></button>
+        <div class="card-body">
+          <p class="kicker">DUBU · Program og noteark</p><h3>Fra dagsorden til egne noter</h3><p>En tegnet rute forbinder dagens programpunkter. På notearket får deltageren plads til at omsætte mødet til egne handlinger.</p>
+          <p class="role"><b>Min rolle</b> · Layout, tidslinje, integration af illustrationer og plads til refleksion på notearket.</p><div class="series-links"><a href="/pdf/dubu-program.pdf">Program ↗</a><a href="/pdf/dubu-noteark.pdf">Noteark ↗</a></div>
+          <ul class="tags"><li>Event</li><li>Illustration</li><li>Wayfinding</li></ul>
+        </div>
+      </article>
+<article class="card" data-cat="tryk" data-slug="ai-politik" data-pages="12" data-pdf="/pdf/ai-politik.pdf">
+        <button type="button" class="card-media series-art rose" aria-label="Se AI-politik · Rapport"><img loading="lazy" src="/work/ai-politik/1.jpg" alt="AI-politikkens rapportforside"><img loading="lazy" src="/work/ai-politik/5.jpg" alt="Cirkeldiagram over principper"><span aria-hidden="true">＋</span></button>
+        <div class="card-body">
+          <p class="kicker">AI-politik · Rapport</p><h3>15 principper i én rapport</h3><p>Typografi, indholdsfortegnelse og et cirkeldiagram giver læseren flere indgange til de 15 principper.</p>
+          <p class="role"><b>Min rolle:</b> Rapportlayout i InDesign med forside, indholdsfortegnelse, typografisk hierarki og billedvalg, så et tungt policydokument bliver let at navigere i.</p>
+          <ul class="tags"><li>Rapport</li><li>Typografi</li><li>Navigation</li></ul>
+        </div>
+      </article>
+<article class="card" data-cat="data tryk" data-slug="flis-produktblade" data-pages="3" data-pdf="/pdf/flis-produktblade.pdf">
+        <button type="button" class="card-media series-art sand" aria-label="Se FLIS · Produktblade"><img loading="lazy" src="/work/flis-produktblade/1.jpg" alt="Ledelsestilsyn"><img loading="lazy" src="/work/flis-produktblade/2.jpg" alt="Momskontrol"><img loading="lazy" src="/work/flis-produktblade/3.jpg" alt="SDE"><span aria-hidden="true">＋</span></button>
+        <div class="card-body">
+          <p class="kicker">FLIS · Produktblade</p><h3>Tre produkter, én struktur</h3><p>Hvert produktblad stiller udfordring og løsning over for hinanden. Farverne skifter, mens læserækkefølgen går igen.</p>
+          <p class="role"><b>Min rolle:</b> Visuel fortælling fra problem til løsning til gevinst, farvekode pr. produkt, tydelige call-to-actions og kontaktmodul.</p>
+          <ul class="tags"><li>Storytelling</li><li>Produktkommunikation</li></ul>
+        </div>
+      </article>
+<article class="card" data-cat="tryk" data-slug="bdi-produktstrategi" data-pages="2" data-pdf="/pdf/bdi-produktstrategi.pdf">
+        <button type="button" class="card-media series-art blue" aria-label="Se Bibliotekernes Data og It · Folder"><img loading="lazy" src="/work/bdi-produktstrategi/1.jpg" alt="Ydersiden af BDI-folderen"><img loading="lazy" src="/work/bdi-produktstrategi/2.jpg" alt="Indersiden med strategimodel"><span aria-hidden="true">＋</span></button>
+        <div class="card-body">
+          <p class="kicker">Bibliotekernes Data og It · Folder</p><h3>Hvad ser man først, når man åbner folderen?</h3><p>Strategi, mission og vision er fordelt over tre fløje. Falsningen bestemmer, hvornår læseren ser hvert afsnit.</p>
+          <p class="role"><b>Min rolle:</b> Falsning og læserækkefølge, visualisering af strategimodellen, mission/vision-diagram og trykklargøring.</p>
+          <ul class="tags"><li>Folder</li><li>Informationsdesign</li><li>Tryk</li></ul>
+        </div>
+      </article>
+<article class="card feature" id="folkemoedet" data-cat="event grafik" data-slug="folkemoedet-2026" data-pages="15" data-pdf="/pdf/folkemoedet-2026-koncept.pdf">
         <button class="card-media" type="button" aria-label="Bladr i konceptforslaget Tag debatten med os">
           <img src="/work/folkemoedet-2026/cover.jpg" alt="A4-plakat og LinkedIn-karrusel fra kampagnen Tag debatten med os: KOMBIT på Folkemødet 2026" loading="lazy">
           <span class="badge">15 sider · PDF</span>
         </button>
         <div class="card-body">
-          <p class="kicker">Nyeste · KOMBIT · Folkemødet 2026</p>
+          <p class="kicker">Koncept · KOMBIT · Folkemødet 2026</p>
           <h3>Tag debatten med os</h3>
           <p>Kampagnekoncept til KOMBITs deltagelse på Folkemødet: seks direktører, seks emner og én uge på Bornholm. Jeg overtog designet fra 2025 og startede med spørgsmålet: Hvad skal materialet få folk til at gøre? Svaret blev at gå fra en liste over personer til en invitation til debat.</p>
           <p class="role"><b>Min rolle:</b> Koncept, art direction, billedvalg, layout af alle formater og storyboard til motion. Lavet som studentermedhjælper i kommunikationsafdelingen og præsenteret internt for ledelsen.</p>
@@ -93,40 +127,16 @@
             <li><b>Bygget på designguiden.</b> KOMBIT-rød, sandfarver, Inter Bold og &raquo;det femte element&laquo; fra logoet som tegn på en samtale.</li>
           </ul>
           <p class="card-actions">
-            <button class="button small" type="button" data-open-card>Bladr i konceptet</button>
+            <a class="button small" href="/cases/#folk">Se før og efter →</a><button class="button ghost small" type="button" data-open-card>Bladr i konceptet</button>
             <button class="button ghost small" type="button" data-viewer data-slug="folkemoedet-2026-karrusel" data-pages="8" data-pdf="/pdf/folkemoedet-2026-karrusel.pdf" data-title="LinkedIn-karrusel · Folkemødet 2026">LinkedIn-karrusel</button>
             <button class="button ghost small" type="button" data-viewer data-slug="folkemoedet-2026-plakat" data-pages="1" data-pdf="/pdf/folkemoedet-2026-plakat.pdf" data-title="A4-plakat · Folkemødet 2026">Plakat</button>
           </p>
           <ul class="tags"><li>Kampagnekoncept</li><li>Art direction</li><li>Brand</li></ul>
         </div>
       </article>
-      <article class="card" data-cat="data tryk" data-slug="danmarkskort-a1" data-pages="1" data-pdf="/pdf/danmarkskort-a1.pdf">
-        <button class="card-media" type="button" aria-label="Åbn Kommuner og regioner i Danmark">
-          <img src="/work/danmarkskort-a1/thumb.jpg" alt="A1-plakat med kort over Danmarks kommuner og regioner" loading="lazy">
-          <span class="badge">A1 · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>Kommuner og regioner i Danmark</h3>
-          <p>A1-plakat med alle 98 kommuner, fem farvekodede regioner og en infografik med antal borgere pr. region.</p>
-          <p class="role"><b>Min rolle:</b> Layout, datavisualisering og farvekodning. Fokus på læsbarhed på afstand og klargøring til storformatstryk.</p>
-          <ul class="tags"><li>Datavisualisering</li><li>Storformat</li><li>Farvesystem</li></ul>
-        </div>
-      </article>
-      <article class="card" data-cat="data tryk" data-slug="flis-produktblade" data-pages="3" data-pdf="/pdf/flis-produktblade.pdf">
-        <button class="card-media stack" type="button" aria-label="Åbn FLIS produktblade">
-          <img src="/work/flis-produktblade/thumb.jpg" alt="Produktblad for Automatiseret Ledelsestilsyn" loading="lazy">
-          <span class="badge">3 sider · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>Produktblade: Ledelsestilsyn, Momskontrol og SDE</h3>
-          <p>Tre produktblade, der stiller udfordringen i dag over for løsningen og gevinsterne for kommunen.</p>
-          <p class="role"><b>Min rolle:</b> Visuel fortælling fra problem til løsning til gevinst, farvekode pr. produkt, tydelige call-to-actions og kontaktmodul.</p>
-          <ul class="tags"><li>Storytelling</li><li>Produktkommunikation</li></ul>
-        </div>
-      </article>
-      <article class="card wide" data-cat="praes" data-slug="kombit-iceland" data-pages="25" data-pdf="/pdf/kombit-iceland.pdf">
+<article class="card small-art" data-start="8" data-cat="praes" data-slug="kombit-iceland" data-pages="25" data-pdf="/pdf/kombit-iceland.pdf">
         <button class="card-media stack" type="button" aria-label="Åbn præsentationen The digital journey of the 98 Danish municipalities">
-          <img src="/work/kombit-iceland/thumb.jpg" alt="Forsideslide: The digital journey of the 98 Danish municipalities" loading="lazy">
+          <img src="/work/kombit-iceland/8.jpg" alt="Tidslinjen fra den engelske præsentation på Island" loading="lazy">
           <span class="badge">25 slides · PDF</span>
         </button>
         <div class="card-body">
@@ -136,43 +146,7 @@
           <ul class="tags"><li>Præsentation</li><li>Diagrammer</li><li>Engelsk</li></ul>
         </div>
       </article>
-      <article class="card" data-cat="tryk" data-slug="ai-politik" data-pages="12" data-pdf="/pdf/ai-politik.pdf">
-        <button class="card-media stack" type="button" aria-label="Åbn Politik for anvendelse af AI">
-          <img src="/work/ai-politik/thumb.jpg" alt="Forside til KOMBITs Politik for anvendelse af AI 2025–2026" loading="lazy">
-          <span class="badge">12 sider · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>Politik for anvendelse af AI</h3>
-          <p>KOMBITs AI-politik 2025–2026 med 15 principper samlet i en tilgængelig rapport.</p>
-          <p class="role"><b>Min rolle:</b> Rapportlayout i InDesign med forside, indholdsfortegnelse, typografisk hierarki og billedvalg, så et tungt policydokument bliver let at navigere i.</p>
-          <ul class="tags"><li>Rapport</li><li>Typografi</li><li>Navigation</li></ul>
-        </div>
-      </article>
-      <article class="card" data-cat="event tryk" data-slug="dubu-program" data-pages="2" data-pdf="/pdf/dubu-program.pdf">
-        <button class="card-media stack" type="button" aria-label="Åbn DUBU program">
-          <img src="/work/dubu-program/thumb.jpg" alt="Program for DUBU ledernetværksmøde med stregillustrationer" loading="lazy">
-          <span class="badge">2 sider · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>DUBU ledernetværksmøde: program</h3>
-          <p>Dagsprogram, hvor stregillustrationer guider læseren gennem dagen, fra check-in over caféer til datadrevet ledelse.</p>
-          <p class="role"><b>Min rolle:</b> Layout og tidslinjestruktur for dagsprogrammet samt integration af illustrationerne i et samlet udtryk.</p>
-          <ul class="tags"><li>Event</li><li>Illustration</li><li>Wayfinding</li></ul>
-        </div>
-      </article>
-      <article class="card" data-cat="event" data-slug="dubu-noteark" data-pages="2" data-pdf="/pdf/dubu-noteark.pdf">
-        <button class="card-media stack" type="button" aria-label="Åbn DUBU noteark">
-          <img src="/work/dubu-noteark/thumb.jpg" alt="Noteark med fem nøglekompetencer og plads til action points" loading="lazy">
-          <span class="badge">2 sider · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>DUBU ledernetværksmøde: noteark</h3>
-          <p>Noteark med fem nøglekompetencer for digital ledelse (Røhl &amp; Crompvoets, 2024) og plads til egne action points.</p>
-          <p class="role"><b>Min rolle:</b> Layout, der understøtter facilitering, så deltagerne går fra passive tilhørere til aktive deltagere.</p>
-          <ul class="tags"><li>Facilitering</li><li>Event</li></ul>
-        </div>
-      </article>
-      <article class="card" data-cat="grafik" data-slug="digitalt-perspektiv" data-pages="1">
+<article class="card small-art" data-cat="grafik" data-slug="digitalt-perspektiv" data-pages="1">
         <button class="card-media" type="button" aria-label="Åbn Digitalt Perspektiv">
           <img src="/work/digitalt-perspektiv/thumb.jpg" alt="Rød grafik med teksten Digitalt Perspektiv i isometrisk perspektiv" loading="lazy">
           <span class="badge">Grafik</span>
@@ -184,22 +158,10 @@
           <ul class="tags"><li>Typografi</li><li>Illustration</li></ul>
         </div>
       </article>
-      <article class="card wide" data-cat="tryk" data-slug="bdi-produktstrategi" data-pages="2" data-pdf="/pdf/bdi-produktstrategi.pdf">
-        <button class="card-media stack" type="button" aria-label="Åbn Produktstrategi for Bibliotekernes Data og It">
-          <img src="/work/bdi-produktstrategi/thumb.jpg" alt="3-fløjet folder om produktstrategi for Bibliotekernes Data og It" loading="lazy">
-          <span class="badge">Folder · PDF</span>
-        </button>
-        <div class="card-body">
-          <h3>Produktstrategi for Bibliotekernes Data og It</h3>
-          <p>3-fløjet A5-folder i tværformat med rullefals. Indeholder en model over strategien, mission og vision og en QR-kode til hele produktstrategien.</p>
-          <p class="role"><b>Min rolle:</b> Falsning og læserækkefølge, visualisering af strategimodellen, mission/vision-diagram og trykklargøring.</p>
-          <ul class="tags"><li>Folder</li><li>Informationsdesign</li><li>Tryk</li></ul>
-        </div>
-      </article>
-      <article class="card" data-cat="grafik" data-slug="ky-aibot" data-pages="1" data-svg="/img/ky-aibot.svg">
+<article class="card small-art" data-cat="grafik" data-slug="ky-aibot" data-pages="1" data-svg="/img/ky-aibot.svg">
         <button class="card-media logo-media" type="button" aria-label="Åbn logo for KY AI-bot">
           <img src="/img/ky-aibot.svg" alt="Logo for KY AI-bot: en venlig robot og bogstaverne KY" loading="lazy">
-          <span class="badge">Logo · SVG</span>
+          <span class="chat-example">Hej, jeg er KY. Hvad vil du gerne finde?</span>
         </button>
         <div class="card-body">
           <h3>KY AI-bot</h3>
@@ -208,6 +170,7 @@
           <ul class="tags"><li>Logo</li><li>Ikon</li><li>AI</li></ul>
         </div>
       </article>
+
     </div>
   </section>
 
@@ -284,7 +247,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=16" defer></script>
+<script src="/script.js?v=17" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>
