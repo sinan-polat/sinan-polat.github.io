@@ -814,7 +814,49 @@ body.scon .cart{opacity:0}
 .pzinfo b{font-family:var(--ui);font-weight:600}
 @media (prefers-reduced-motion:reduce){#rc button:active:not(:disabled){transform:none}}
 </style>
+<style id="v3">
+/* ===== v3 · gennemgang efter prompten (dec. 2026) ===== */
+/* 1 · guld som tekst på pergament: mørkere bronze, så det når 4,8:1 (WCAG AA); guld som pynt er uændret */
+:root{--goldt:#7d5f16}
+.head span,.lrd h2,.title .gold,.pzc .pt,.intro .lab,.close .nx b,.qv .head span{color:var(--goldt)}
+/* 2 · sekundær tekst publikum skal kunne læse: mindst ca. 26 px ved 1080p */
+#ws .kick{font-size:clamp(18px,1.45vw,28px)}
+#ws .big{font-size:clamp(34px,3.4vw,68px)}
+#ws .sub{font-size:clamp(20px,1.6vw,32px);opacity:.78}
+#ws .src{font-size:clamp(18px,1.35vw,27px)}
+#ws .tr{font-size:clamp(22px,1.9vw,38px)}
+#ws .recap div{font-size:clamp(22px,1.8vw,36px)}
+#in.close .src{font-size:clamp(18px,1.35vw,27px)}
+#wf .wm{font-size:clamp(32px,3vw,60px)}
+.pzc .pt{font-size:clamp(18px,1.4vw,28px)}
+/* 3 · de lærde: kilden i sin egen linje, værket i kursiv */
+.who i,.lrdq i{font-style:italic}
+.lrd .rows .ar{font-size:1.36em}
+
+/* --- telefon --- */
+/* 4 · kun āyah-listens kort har nummer-kolonnen; recitation og pause får normal opstilling */
+#rc .card:not(.q){padding:12px 14px 14px;min-height:0}
+#rc .card:not(.q) .ch{position:static;flex-direction:row;align-items:center;gap:8px}
+#rc .card:not(.q) .ch span{font-size:12px;max-width:none}
+#rc .list .card{padding:10px 14px 12px 64px;min-height:64px}
+#rc .list .card .ch{position:absolute;left:10px;top:12px;flex-direction:column;align-items:flex-start;gap:4px}
+#rc .list .card .ch span{font-size:11px;max-width:48px;line-height:1.2}
+#rc .rec-card .ch,#rc .pzback .ch{display:flex;justify-content:space-between;margin-bottom:6px;font-family:var(--ui);font-size:12px;letter-spacing:.02em;opacity:.75}
+#rc .rec-card .ch b{font-weight:600}
+#rc .pzback .ch span{font-size:12px}
+/* 5 · topbjælke og bannere: ingen linjeskift i status og knapper */
+.rh .top>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rh .top{flex-wrap:nowrap}
+.rh .lnk{white-space:nowrap;flex:none}
+.banner span{min-width:0}
+.banner button{white-space:nowrap;flex:none}
+/* 6 · værktøjslinjen: ikoner på samme højde, også når en etiket fylder to linjer */
+.tbar button{justify-content:flex-start;min-height:64px!important;padding:7px 2px 4px!important;gap:3px}
+.tbar button svg{width:23px;height:23px}
+.tbar button span{min-height:2.3em;display:flex;align-items:flex-start;justify-content:center}
+</style>
 </head>
+
 
 <body>
 <div id="tools" role="toolbar" aria-label="Fremhæv"><span>Tryk på ord for at fremhæve</span><button class="x" data-c="1">Ryd (C)</button><button class="x" data-done="1">Færdig (E)</button></div>
@@ -1010,6 +1052,8 @@ const key=()=>part+'-'+i;
 let room=null,applying=false,focusN=0,lastKey='',vis=[];
 function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
 let TRX=(()=>{try{const o=JSON.parse(localStorage.getItem('yasin-rettelser'));if(o&&o.v&&typeof o.v==='object')return o}catch(e){}return{t:0,v:{}}})();
+const WORK={'Ibn Kathīr':'Tafsīr al-Qurʾān al-ʿAẓīm','al-Qurṭubī':'al-Jāmiʿ li-Aḥkām al-Qurʾān','al-Baghawī':'Maʿālim at-Tanzīl'};
+const srcW=t=>{const m=String(t).match(/^(Ibn Kathīr|al-Qurṭubī|al-Baghawī)(.*)$/);if(!m)return esc(t);let r=m[2].replace(/^,?\s*/,'');return esc(m[1])+', <i>'+WORK[m[1]]+'</i>'+(r?', '+esc(r):'')};
 const daT=n=>TRX.v['a'+n]||DA[n],qdT=(k,j,q)=>TRX.v['q'+k+'-'+j]||q[1],saveTRX=()=>{try{localStorage.setItem('yasin-rettelser',JSON.stringify(TRX))}catch(e){}};
 function takeTRX(o){if(!o||typeof o!=='object'||!o.v||typeof o.v!=='object'||!(+o.t>TRX.t))return false;const v={};for(const k of Object.keys(o.v))if(/^(a\d{1,2}|q\d{1,2}-\d{1,2})$/.test(k)&&typeof o.v[k]==='string')v[k]=o.v[k].slice(0,600);TRX={t:+o.t,v};saveTRX();return true}
 let rec=0,ri=0,nxd='',nxon=true,nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=null;const drawn=new Set();
@@ -1061,11 +1105,12 @@ function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(e
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p},{kind:'close',p}];
 
 function secHTML(k){
-  const x=S[k],ids=rng(x.a,x.b);
+  const x=S[k];let ids=rng(x.a,x.b);
+  if(showQ&&qs.length){const ref=[...new Set(qs.map(j=>x.q[j]&&+(String(x.q[j][2]).match(/āyah (\d+)/)||[])[1]).filter(n=>n>=x.a&&n<=x.b))].sort((a,b)=>a-b);if(ref.length)ids=ref}
   let h=`<p class="head"><span>Āyāt ${x.a}–${x.b}</span>${x.t}</p><div class="rows">`+
     ids.map((n,r)=>`<div class="da" data-n="${n}" style="--r:${r}">${wrap(daT(n),'d'+n)}</div><div class="no" data-n="${n}" style="--r:${r}" title="Fokus på āyah ${n}"><span class="ro"><span>${n}</span></span></div><div class="ar" data-n="${n}" style="--r:${r}">${wrap(AY[n],'a'+n)}</div>`).join('')+'</div>';
   if(showQ){
-    const rows=x.q.map((q,j)=>[q,j]).filter(o=>qs.includes(o[1])).map(([q,j])=>`<div class="da">${wrap(qdT(k,j,q),'qd'+j)}</div><div class="no"></div><div class="ar">${wrap(q[0],'qa'+j)}</div><div class="who">${q[2]}</div>`).join('');
+    const rows=x.q.map((q,j)=>[q,j]).filter(o=>qs.includes(o[1])).map(([q,j])=>`<div class="da">${wrap(qdT(k,j,q),'qd'+j)}</div><div class="no"></div><div class="ar">${wrap(q[0],'qa'+j)}</div><div class="who"><span>${srcW(q[2])}</span></div>`).join('');
     const img=x.img?`<img src="collar.jpg" alt="Skulptur: jernring om halsen og en stang under hagen, så hovedet tvinges op">`:'';
     h+=`<div class="lrd"><h2>De lærde</h2><div class="${img?'lrd-img':''}">${img}<div class="rows">${rows}</div></div></div>`;
   }
@@ -1195,7 +1240,7 @@ function wsSlides(p){
   const P=PARTS[p],prev=p>0?S.filter(x=>x.p===p-1):[],today=S.filter(x=>x.p===p);
   const a0=today[0].a,a1=today[today.length-1].b,pa=prev.length?prev[prev.length-1].b:0;
   const ay=(n,kick)=>`<p class="kick">${kick}</p><p class="ay">${wrapW(AY[n])}</p><p class="tr">${esc(daT(n))}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
-  const cal=(t,n)=>`<svg class="draw" viewBox="0 0 1600 360" role="img" aria-label="${t}"><text x="800" y="250" text-anchor="middle" font-size="190">${t}</text></svg><p class="tr" style="font-style:italic">${esc(DA[n])}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
+  const cal=(t,n)=>`<svg class="draw" viewBox="0 0 1600 360" role="img" aria-label="${t}"><text x="800" y="250" text-anchor="middle" font-size="190">${t}</text></svg><p class="tr" style="font-style:italic">${esc(daT(n))}</p><p class="src">Yā-Sīn, āyah ${n}</p>`;
   const sl=[`<svg class="draw" viewBox="0 0 1200 380" role="img" aria-label="يس"><text x="600" y="265" text-anchor="middle" font-size="250">يس</text></svg><p class="big">Velkommen til Sūrat Yā-Sīn</p><p class="sub">${P.name}: ${esc(P.sub)}</p>`,cal('وَالْقُرْآنِ الْحَكِيمِ',2)];
   if(prev.length){
     sl.push(`<p class="kick">Sidst gennemgik vi</p><div class="recap">${prev.map(x=>`<div><small>Āyāt ${x.a}–${x.b}</small>${esc(x.t)}</div>`).join('')}</div>`);
@@ -1345,7 +1390,7 @@ function rSub(st){if(st.kind==='sec'){const x=S[st.k];return'Āyāt '+x.a+'–'+
 function conTxt(){if(!room||!room.live)return'<span class="dot"></span><span class="warn">Forbinder …</span>';return Date.now()-lastBeat<20000?'<span class="dot on"></span>Storskærmen er forbundet':'<span class="dot"></span><span class="warn">Storskærmen svarer ikke</span>'}
 function rStatus(){const e=document.getElementById('rcon');if(e)e.innerHTML=conTxt()}
 function head(title,sub,right,prog){
-  const con=`<span id="rcon">${conTxt()}</span>`;right=(right||'')+(part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
+  const con=`<span id="rcon">${conTxt()}</span>`;right=(right||'')+(!right&&part<0&&!pick&&!rec&&!pz?'<button class="lnk" data-r="pickcode">Rumkode '+fmtCode(getCode())+'</button>':'');
   const tmh=(tm.run||tm.el>0)?`<span class="tm">${hms(tmEl())}</span>`:'';
   return `<header class="rh"><div class="top"><span>${con}${tmh}</span>${right||''}</div><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}${prog||''}</header>`;
 }
@@ -1472,7 +1517,7 @@ function rRender(){
         m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div class="card" aria-pressed="${vis.includes(n)}"><div class="ch"><button class="vbtn" data-v="${n}" aria-pressed="${vis.includes(n)}" aria-label="Fokus på āyah ${n}">${n}</button><button class="ebtn" data-ed="a${n}" aria-label="Ret oversættelse af āyah ${n}">${IC.edit}</button><span>${vis.includes(n)?'I fokus':''}</span></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(daT(n),'d'+n)}</p>${TRX.v['a'+n]?'<span class="edtag">Rettet</span>':''}</div>`).join('')+`</div>`;
         if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
       }else{
-        m+=`<div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(qdT(st.k,j,q),'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${esc(q[2])}${TRX.v['q'+st.k+'-'+j]?' · rettet':''}</span><button class="ebtn sm" data-ed="q${st.k}-${j}" aria-label="Ret oversættelse">${IC.edit}</button><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('');
+        m+=`<div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(qdT(st.k,j,q),'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${srcW(q[2])}${TRX.v['q'+st.k+'-'+j]?' · rettet':''}</span><button class="ebtn sm" data-ed="q${st.k}-${j}" aria-label="Ret oversættelse">${IC.edit}</button><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('');
       }
     }else if(st.kind==='close'){m+=`<p class="tip">Storskærmen viser kaffārat al‑majlis${nxon?' og “Næste gang”':''}.</p><button class="chip" data-r="nxon" aria-pressed="${nxon}" style="width:100%">${nxon?'“Næste gang” vises (tryk for at skjule)':'“Næste gang” er skjult (tryk for at vise)'}</button>${nxon?(nxdon?`<p class="tip">Dato på skærmen: ${esc(fmtNx(nxd||autoSat()))}</p><input id="nxd" class="dtin" type="datetime-local" value="${esc(nxd||autoSat())}" aria-label="Næste gang"><div class="row2"><button data-r="nxset">Brug denne dato</button><button data-r="nxdoff">Fjern dato</button></div>`:`<p class="tip">Ingen dato på skærmen.</p><button class="chip" data-r="nxdon" style="width:100%">Tilføj dato (forslag: ${esc(fmtNx(autoSat()))})</button>`):''}<button class="chip" data-r="log" style="width:100%">Se log fra i aften</button>`}
     else m+=`<p class="tip">Storskærmen viser ${st.kind==='title'?'titlen på '+PARTS[st.p].name.toLowerCase()+' (basmala tegnes først, første gang)':'afslutnings-āyah’en'}.</p>`;
