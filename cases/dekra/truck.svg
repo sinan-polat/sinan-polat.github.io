@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440" fill="#102d2b" aria-hidden="true">
-<defs>
+<style>#load,#mast{animation:lift 6s cubic-bezier(.65,0,.35,1) infinite}#mast{animation-name:mast}#beacon{animation:blink .62s steps(1) infinite}@keyframes lift{0%,18%,92%,100%{transform:translateY(0)}42%,70%{transform:translateY(-58px)}}@keyframes mast{0%,18%,92%,100%{transform:translateY(0)}42%,70%{transform:translateY(-32px)}}@keyframes blink{50%{fill:#ffe3a6}}@media (prefers-reduced-motion:reduce){#load,#mast,#beacon{animation:none}}</style><defs>
 <pattern id="rack" width="184" height="128" patternUnits="userSpaceOnUse"><path d="M0 0h184v128H0z" fill="#1e554e"/><path d="M8 16h78v97H8zM94 42h78v71H94z" fill="#38786a"/><path d="M41 16h14v38H41zM126 42h15v28h-15z" fill="#609687"/><path d="M0 118h184M180 0v128" stroke="#103e38" stroke-width="8"/></pattern>
 <g id="tyre"><circle r="41"/><circle r="30" fill="#305351"/><circle r="19" fill="#f3f4db"/><circle r="10" fill="#112d2b"/><path d="M0-29v8M-29 0h8M0 29v-8M29 0h-8" stroke="#6b8683" stroke-width="3"/></g>
 </defs>
@@ -7,7 +7,7 @@
 <g id="vehicle"><ellipse cx="273" cy="362" rx="240" ry="15" opacity=".28"/>
 <path d="M84 237l32-139h121l40 145" fill="#9adcc9" stroke="#112d2b" stroke-width="13"/>
 <path d="M98 226l25-119h24l-21 118m95-119h11l35 125h-10" fill="#e1fff1" opacity=".65"/>
-<path d="M102 95q0-12 16-12h122l9 21H98z"/><path d="M130 81V67q10-12 20 0v14" fill="#ff9f3b"/>
+<path d="M102 95q0-12 16-12h122l9 21H98z"/><path id="beacon" d="M130 81V67q10-12 20 0v14" fill="#ff9f3b"/>
 <path d="M127 173q0-13 18-8l13 55h53v20h-73z"/>
 <path d="M155 175l10-17h19l9 18 2 38 30 3 19 39h-29l-15-22h-48z" fill="#173835"/>
 <path d="M169 147v20h15v-10l11-2-5-21h-25z" fill="#bd714a"/><path d="M158 134h23v10h-12v10h-11z"/>
@@ -18,7 +18,7 @@
 <path d="M51 226h137l25 35h53l-17-48 38-15v113H52z"/>
 <path d="M34 238q0-12 12-12h132l29 52h47l26-25h34v69H50l-16-24z" fill="#ffb039"/>
 <path d="M34 283h147l15 23h104v19H50l-16-24z" fill="#e57923"/><path d="M57 247h60m-60 10h60m-60 10h60" stroke="#243a31" stroke-width="5"/>
-<path d="M296 57h22v254h-22zM322 62h7v249h-7z"/><path d="M303 69v202" stroke="#59847c" stroke-width="4"/>
+<path id="mast" d="M322 62h7v249h-7z"/><path d="M296 57h22v254h-22z"/><path d="M303 69v202" stroke="#59847c" stroke-width="4"/>
 <use href="#tyre" x="101" y="324"/><use href="#tyre" x="268" y="324"/>
 <g id="load"><path d="M319 251h20v73h170l-12 9H319z"/><path d="M345 300h155v10H345zm5 10h17v14h-17zm63 0h17v14h-17zm65 0h17v14h-17z" fill="#814934"/>
 <path d="M353 187h139v113H353z" fill="#f9da99"/><path d="M408 187h26v48h-26z" fill="#d29756"/><path d="M460 267v18m-14-18v18m-6-12 6-7 6 7m2 0 6-7 6 7" fill="none" stroke="#724933" stroke-width="3"/><path d="M367 263h42v22h-42z" fill="#fffbed"/><path d="M371 267h34v12h-34z" fill="#263e30" stroke="#fffbed" stroke-dasharray="3 4" stroke-width="4"/></g>
