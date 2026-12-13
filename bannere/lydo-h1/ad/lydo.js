@@ -90,80 +90,74 @@ q('#buy').addEventListener('click', () => {
 addEventListener('resize', () => wake(50));
 reduce.addEventListener('change', () => { state.energy = 1; set(state.p); });
 
-/* ---------- Lyd: byen og roen, syntetiseret live med Web Audio ---------- */
+/* ---------- Lyd: byen og roen, lavet live med Web Audio ----------
+   Byen er en dyb, lavfrekvent rumlen (ingen skarp hvæsen), som et filter lukker, når man trækker mod Ro.
+   Roen er ikke støj, men en blød akkord og enkelte rolige klokketoner. */
 const audio = {
   on: false, ac: null,
   mix() {}, tick() {}, whoosh() {},
   start() {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     const ac = this.ac = new AC(), now = ac.currentTime;
-    const noise = (kind, secs = 3) => {           // hvid, brun eller lyserød støj som loop
-      const b = ac.createBuffer(1, ac.sampleRate * secs, ac.sampleRate), d = b.getChannelData(0);
-      let last = 0, b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < d.length; i++) {
-        const w = Math.random() * 2 - 1;
-        if (kind === 'brown') { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
-        else if (kind === 'pink') { b0 = .997 * b0 + w * .029591; b1 = .985 * b1 + w * .032534; b2 = .95 * b2 + w * .048056; d[i] = (b0 + b1 + b2 + w * .1848) * .9; }
-        else d[i] = w;
-      }
-      const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.start(now); return s;
-    };
     const gain = v => { const g = ac.createGain(); g.gain.value = v; return g; };
     const filt = (type, f, Q = .7) => { const x = ac.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = Q; return x; };
-
+    const brown = () => {   // brun støj: næsten kun dybe frekvenser
+      const b = ac.createBuffer(2, ac.sampleRate * 4, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let last = 0; for (let i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; } }
+      const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.start(now); return s;
+    };
     const master = this.master = gain(0), comp = ac.createDynamicsCompressor(), an = this.an = ac.createAnalyser();
+    comp.threshold.value = -20; comp.ratio.value = 3;
     an.fftSize = 512; this.buf = new Uint8Array(an.fftSize);
     master.connect(comp).connect(an).connect(ac.destination);
 
-    // BYEN: brum + trafik, alt gennem ét lavpasfilter, som "støjreduktionen" lukker
-    const cityLP = this.cityLP = filt('lowpass', 7000), cityG = this.cityG = gain(.9);
+    // BYEN: dyb rumlen + biler, der glider forbi. Alt over 1,5 kHz er skåret væk fra start.
+    const cityLP = this.cityLP = filt('lowpass', 1800, .5), cityG = this.cityG = gain(.5);
     cityLP.connect(cityG).connect(master);
-    noise('brown').connect(gain(.55)).connect(cityLP);
-    const trafficBP = filt('bandpass', 700, .8), trafficG = gain(.05);
-    noise('white').connect(trafficBP).connect(trafficG).connect(cityLP);
-    const horn = gain(0); horn.connect(cityLP);
-    [392, 494].forEach(f => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(filt('lowpass', 1800)).connect(horn); o.start(now); });
-    // ROEN: vind og vand, der kommer frem, når byen forsvinder, og en blød akkord som "din musik"
-    const calmG = this.calmG = gain(0); calmG.connect(master);
-    const wind = gain(.22); noise('pink').connect(filt('bandpass', 420, .5)).connect(wind).connect(calmG);
-    const water = gain(.18), waterLFO = ac.createOscillator(), waterDepth = gain(.12);
-    waterLFO.frequency.value = .23; waterLFO.connect(waterDepth).connect(water.gain); waterLFO.start(now);
-    noise('brown').connect(filt('lowpass', 900)).connect(water).connect(calmG);
-    const padG = this.padG = gain(0), padLP = filt('lowpass', 1100);
-    padLP.connect(padG).connect(master);
-    [261.63, 329.63, 392, 523.25].forEach((f, i) => { const o = ac.createOscillator(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = (i - 1.5) * 4; o.connect(gain(.25)).connect(padLP); o.start(now); });
+    brown().connect(filt('lowpass', 2000, .5)).connect(gain(.8)).connect(cityLP);
+    const carBP = filt('bandpass', 320, .9), carG = gain(0);
+    brown().connect(carBP).connect(carG).connect(cityLP);
 
-    // Planlagte lyde: biler, der kører forbi, et dyt og fugle ved søen
+    // ROEN: en varm akkord (sinus), der ånder langsomt. Ingen støj.
+    const padG = this.padG = gain(0), padLP = filt('lowpass', 900, .4), breath = ac.createOscillator(), depth = gain(.25);
+    breath.frequency.value = .12; breath.connect(depth).connect(padG.gain); breath.start(now);
+    padLP.connect(padG).connect(master);
+    [130.81, 196.0, 246.94, 329.63, 392.0].forEach((f, i) => {   // Cmaj9 i et lavt, roligt leje
+      const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (i - 2) * 3;
+      o.connect(gain(i ? .16 : .22)).connect(padLP); o.start(now);
+    });
+    const chime = (f, at, g = .045) => {   // blød klokketone med langt henfald
+      const o = ac.createOscillator(), o2 = ac.createOscillator(), e = gain(0);
+      o.frequency.value = f; o2.frequency.value = f * 2; const g2 = gain(.18);
+      o.connect(e); o2.connect(g2).connect(e); e.connect(filt('lowpass', 2400)).connect(master);
+      e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(g, at + .02); e.gain.exponentialRampToValueAtTime(.0001, at + 2.4);
+      o.start(at); o2.start(at); o.stop(at + 2.5); o2.stop(at + 2.5);
+    };
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0];   // C-dur pentatonisk
     const sched = this.sched = () => {
       if (!this.on) return;
       const t = ac.currentTime, p = state.p;
-      if (p < .9) {   // bil forbi: op, ned og et lille dopplerfald
-        trafficG.gain.cancelScheduledValues(t); trafficG.gain.setTargetAtTime(.5, t, .5); trafficG.gain.setTargetAtTime(.05, t + 1.3, .6);
-        trafficBP.frequency.setValueAtTime(950, t); trafficBP.frequency.exponentialRampToValueAtTime(480, t + 2.2);
-        if (Math.random() < .22) { horn.gain.setValueAtTime(0, t + .6); horn.gain.linearRampToValueAtTime(.09, t + .63); horn.gain.setValueAtTime(.09, t + .9); horn.gain.linearRampToValueAtTime(0, t + .95); }
+      if (p < .7) {   // en bil glider forbi, dybt og blødt
+        carG.gain.cancelScheduledValues(t); carG.gain.setTargetAtTime(.55, t, .6); carG.gain.setTargetAtTime(0, t + 1.6, .7);
+        carBP.frequency.setValueAtTime(420, t); carBP.frequency.exponentialRampToValueAtTime(220, t + 2.4);
       }
-      if (p > .55) for (let k = 0, n = 2 + (Math.random() * 3 | 0); k < n; k++) {   // fuglekvidder
-        const o = ac.createOscillator(), g = gain(0), s = t + .2 + k * .16, f = 2600 + Math.random() * 1400;
-        o.frequency.setValueAtTime(f, s); o.frequency.exponentialRampToValueAtTime(f * 1.5, s + .05); o.frequency.exponentialRampToValueAtTime(f * .9, s + .11);
-        g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.035 * p, s + .02); g.gain.linearRampToValueAtTime(0, s + .12);
-        o.connect(g).connect(master); o.start(s); o.stop(s + .14);
-      }
-      this.timer = setTimeout(sched, 1800 + Math.random() * 2600);
+      if (p > .85 && Math.random() < .7) chime(notes[Math.random() * notes.length | 0], t + .1, .03 * p);
+      this.timer = setTimeout(sched, 2600 + Math.random() * 2200);
     };
     this.mix = p => {
       if (!this.ac) return;
-      const t = this.ac.currentTime, closed = Math.pow(1 - p, 2.2);
-      this.cityLP.frequency.setTargetAtTime(160 + 6800 * closed, t, .06);
-      this.cityG.gain.setTargetAtTime(.05 + .85 * (1 - p), t, .08);
-      this.calmG.gain.setTargetAtTime(Math.pow(p, 1.5) * .9, t, .1);
-      const s = Math.max(0, Math.min(1, (p - .6) / .4)); this.padG.gain.setTargetAtTime(s * s * (3 - 2 * s) * .09, t, .25);
+      const t = this.ac.currentTime;
+      this.cityLP.frequency.setTargetAtTime(110 + 1700 * Math.pow(1 - p, 2), t, .08);   // filteret lukker
+      this.cityG.gain.setTargetAtTime(.5 * Math.pow(1 - p, 1.6), t, .1);               // og byen forsvinder helt ved Ro
+      const s = Math.max(0, Math.min(1, (p - .35) / .65));
+      this.padG.gain.setTargetAtTime(.10 * s * s * (3 - 2 * s), t, .4);
     };
-    this.tick = f => { if (!this.on) return; const t = ac.currentTime, o = ac.createOscillator(), g = gain(0); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.08, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g).connect(master); o.start(t); o.stop(t + .1); };
-    this.whoosh = () => {   // "Dæmp byen": støj, der lukker sig fra lys til mørk
-      if (!this.on) return; const t = ac.currentTime, f = filt('lowpass', 7000, 2), g = gain(0), s = noise('white', 1);
-      f.frequency.setValueAtTime(7000, t); f.frequency.exponentialRampToValueAtTime(140, t + .75);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + .85);
-      s.connect(f).connect(g).connect(master); s.stop(t + .9);
+    this.tick = f => { if (this.on) chime(f > 1000 ? 659.25 : 392, ac.currentTime + .01, .05); };
+    this.whoosh = () => {   // "Dæmp byen": en blød tone, der falder til ro
+      if (!this.on) return; const t = ac.currentTime, o = ac.createOscillator(), e = gain(0);
+      o.type = 'sine'; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(131, t + .7);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.09, t + .05); e.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+      o.connect(e).connect(master); o.start(t); o.stop(t + 1.2);
     };
     return true;
   },
@@ -172,8 +166,8 @@ const audio = {
     this.on = v;
     const t = this.ac.currentTime;
     clearTimeout(this.timer);
-    if (v) { this.ac.resume(); this.master.gain.setTargetAtTime(.8, t, .25); this.mix(state.p); this.sched(); wake(); }
-    else { this.master.gain.setTargetAtTime(0, t, .12); setTimeout(() => { if (!this.on) this.ac.suspend(); }, 400); }
+    if (v) { this.ac.resume(); this.master.gain.setTargetAtTime(.55, t, .3); this.mix(state.p); this.sched(); wake(); }
+    else { this.master.gain.setTargetAtTime(0, t, .15); setTimeout(() => { if (!this.on) this.ac.suspend(); }, 500); }
     return true;
   }
 };
@@ -183,6 +177,7 @@ soundBtn.addEventListener('click', () => {
   soundBtn.setAttribute('aria-pressed', v);
   soundBtn.querySelector('.lbl').textContent = v ? 'Lyd til' : 'Lyd';
   if (audio.setOn(v) === false) { soundBtn.hidden = true; }
+  else if (v) audio.tick(600);
 });
 /* Stop lyden, når annoncen ikke kan ses (rullet væk eller fanen skjult) */
 const pause = hidden => { if (!audio.ac || soundBtn.getAttribute('aria-pressed') !== 'true') return; hidden ? audio.ac.suspend() : audio.ac.resume(); };
@@ -212,6 +207,7 @@ function intro() {
 // Rammen (#product) styres af GSAP, selve billedet (.ph) af skyderen, så de to aldrig kæmper om transform
 if (G) G.set('#product', { xPercent: -50, yPercent: -50 }); else product.style.transform = 'translate(-50%,-50%)';
 document.fonts && document.fonts.ready ? document.fonts.ready.then(intro) : intro();
-window.lydoDebug = () => ({ level: +state.level.toFixed(3), cutoff: audio.cityLP ? Math.round(audio.cityLP.frequency.value) : null, city: audio.cityG ? +audio.cityG.gain.value.toFixed(2) : null, calm: audio.calmG ? +audio.calmG.gain.value.toFixed(2) : null, state: audio.ac ? audio.ac.state : null });
+window.lydoAudio = audio;
+window.lydoDebug = () => ({ level: +state.level.toFixed(3), cutoff: audio.cityLP ? Math.round(audio.cityLP.frequency.value) : null, city: audio.cityG ? +audio.cityG.gain.value.toFixed(2) : null, calm: audio.padG ? +audio.padG.gain.value.toFixed(3) : null, state: audio.ac ? audio.ac.state : null });
 window.previewFrame = (p, t) => { if (G) G.globalTimeline.clear(); root.classList.remove('js-intro'); state.energy = 1; state.p = p; apply(); paint(t); };
 })();
