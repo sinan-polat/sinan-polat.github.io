@@ -29,8 +29,7 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/cases/too-good-to-go/pose.css?v=1">
-<script defer src="/cases/too-good-to-go/pose.js?v=1"></script>
+<link rel="stylesheet" href="/profile.css?v=1">
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -47,7 +46,7 @@
   </nav>
   <div class="header-tools">
     <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
-    <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
+    <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf?v=20261213" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Skift mellem lyst og mørkt tema">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -64,32 +63,22 @@
       <a class="bag-back" href="/cases/">← Alle cases</a>
       <p class="eyebrow">Too Good To Go · Mobil UX</p>
       <h1>Posen er hentet.<br>Hvad <em>så?</em></h1>
-      <p class="lead">Man kan godt ville redde mad og stadig stå med en pose brød og grønt uden at vide, hvad man skal lave til aften.</p>
-      <p>Jeg undersøgte, hvordan man kan hjælpe efter afhentning uden at fjerne overraskelsen ved købet. I prototypen vælger du selv, hvad du vil bruge, og hvornår.</p>
-      <a class="button bag-jump" href="#mobil">Prøv prototypen ↓</a>
+      <p class="lead">Fire skiver brød, tomater og lidt grønt. Hvad kan du nå at lave, inden du skal ud ad døren?</p>
+      <p>Jeg flyttede opskriftsforslagene til efter afhentning, hvor du kender posens indhold. Prøv at vælge brød og tomater, og følg opskriften på en brødsalat.</p>
+      <div class="bio-actions"><a class="button" href="app/">Åbn mobilprototypen →</a><a class="bio-contact" href="#greb">Se designvalgene ↓</a></div>
       <p class="bag-credit">Selvstændigt studieprojekt på Zealand. Konceptet er ikke udviklet for eller godkendt af Too Good To Go.</p>
     </div>
-    <div class="bag-stage" id="mobil">
-      <div class="bag-phone" role="region" aria-label="Interaktiv mobilprototype">
-        <div class="bag-top"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 2V7a4 4 0 0 1 8 0v3"/></svg> Min pose</span>
-        <button id="bag-reset" type="button" aria-label="Nulstil prototypen og fjern påmindelsen" title="Start forfra">↻</button></div>
-        <div id="bag-reminder" role="status" hidden></div>
-        <div id="bag-screen"><noscript>Slå JavaScript til for at prøve mobilprototypen. Du kan også læse opgaven herunder.</noscript></div>
-        <div id="bag-live" class="vh" aria-live="polite"></div>
-      </div>
-      <small>Interaktiv prototype · Prøv selv</small>
-    </div>
-  </section>
+    <div class="bag-stage" id="mobil"><iframe title="Prøv Min pose – interaktiv mobilprototype" src="app/" width="390" height="760"></iframe></div></section>
   <section class="section bag-notes" aria-labelledby="greb">
     <p class="eyebrow">Adfærdsdesign · Fra synopsis til skærm</p>
     <h2 id="greb">Tre valg efter afhentning</h2>
     <div class="bag-steps">
-      <article><span>01 / Inspiration</span><h3>Hvad er der i posen?</h3><p>Jeg fravalgte et filter ved køb. I stedet kan man efter afhentning markere én eller flere varer og få konkrete idéer med det samme.</p></article>
-      <article><span>02 / Timing</span><h3>Passer det lige nu?</h3><p>Man kan bede om en påmindelse, skifte tidspunkt eller vælge den fra. I demoen vises den kun på denne side. Der er ingen pushbeskeder.</p></article>
+      <article><span>01 / Inspiration</span><h3>Hvad er der i posen?</h3><p>Jeg fravalgte et filter ved køb. I stedet kan man efter afhentning vælge råvarer. Opskrifterne med flest valgte råvarer kommer først.</p></article>
+      <article><span>02 / Timing</span><h3>Passer det lige nu?</h3><p>Man kan bede om en påmindelse, skifte tidspunkt eller vælge den fra. I prototypen vises påmindelsen kun, mens den er åben. Der er ingen pushbeskeder.</p></article>
       <article><span>03 / Feedback</span><h3>Hvad fik du brugt?</h3><p>Man markerer selv varerne. Der er ingen point eller tabte serier, og man kan springe spørgsmålet over uden at forklare hvorfor.</p></article>
     </div>
     <div class="bag-method">
-      <div><h3>Mit bidrag</h3><p>Problemformulering, adfærdsanalyse og koncept med udgangspunkt i Thaler og Sunstein, Kahneman og Münster. Den interaktive videreudvikling er lavet med AI.</p></div>
+      <div><h3>Mit bidrag</h3><p>Problemformulering, adfærdsanalyse og koncept med udgangspunkt i Thaler og Sunstein, Kahneman og Münster. Jeg brugte AI til at udvikle prototypen og skabe madbillederne.</p></div>
       <div><h3>Det vil jeg teste</h3><p>Kan en deltager vælge en brugbar ret på under ét minut og fravælge en påmindelse uden hjælp? En opfølgning dagen efter skal vise, om maden faktisk blev brugt.</p></div>
     </div>
     <div class="card-actions"><a class="button small" href="/pdf/synopsis-nudging-fremlaeggelse.pdf">Se de 15 slides ↗</a><a class="button ghost small" href="/pdf/opgaveportfolio-2-semester.pdf">Læs opgaveportfolioen ↗</a></div>
@@ -106,8 +95,8 @@
         <p class="eyebrow">Kontakt</p>
         <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
         <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation, UX og AI og er ledig fra januar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
-        <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
-        <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
+        <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf?v=20261213" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf?v=20261213" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="ct-list" aria-label="Kontaktoplysninger">
         <li><button type="button" id="copyMail" data-mail="sinanp2020@hotmail.com"><span class="ct-k">E-mail</span><span class="ct-v">sinanp2020@hotmail.com</span><span class="ct-a"><span class="ct-a-fine">Kopiér</span><span class="ct-a-touch">Skriv</span></span></button></li>
@@ -162,7 +151,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=17" defer></script>
+<script src="/script.js?v=18" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>

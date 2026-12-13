@@ -247,7 +247,7 @@
   };
   const openViewer = card => {
     const slug = card.dataset.slug, n = +card.dataset.pages, pdf = card.dataset.pdf, svg = card.dataset.svg;
-    vPages = svg ? [svg] : Array.from({ length: n }, (_, i) => `${document.body.dataset.base || ''}work/${slug}/${i + 1}.jpg`);
+    vPages = svg ? [svg] : Array.from({ length: n }, (_, i) => `${document.body.dataset.base || ''}work/${slug}/${i + 1}.jpg${slug==="cv"||slug==="cv-en"?"?v=20261213":""}`);
     vCard=card;
     if(card.dataset.pair) vPages=vPages.slice(0,2).concat([1,2].map(n=>'/work/'+card.dataset.pair+'/'+n+'.jpg'));
     const title = card.dataset.title || $('h3', card).textContent;
@@ -262,7 +262,7 @@
     vImg.alt = card.dataset.title || $('img', card).alt;
     const file = pdf || svg || vPages[0];
     vOpen.href = file; vDown.href = file;
-    vDown.setAttribute('download', file.split('/').pop());
+    vDown.setAttribute('download', file.split('/').pop().split('?')[0]);
     vOpen.textContent = pdf ? T('Åbn PDF ↗', 'Open PDF ↗') : T('Åbn original ↗', 'Open original ↗');
     vDown.hidden = false;
     if (card.dataset.link) { vOpen.href = card.dataset.link; vOpen.textContent = card.dataset.linkLabel || T('Åbn ↗', 'Open ↗'); vDown.hidden = true; }
@@ -353,11 +353,11 @@
     { q: 'What is your bachelor project about?', a: 'Valg.dk, the official Danish election results site, in collaboration with KOMBIT. I researched how citizens, journalists, analysts and municipal staff find election data, and designed a new front page that starts with the question "How did [election] go in [area]?". Since the pilot test I have developed the prototype over 13 iterations. <a href="/cases/#valg">See the case (in Danish)</a>.' },
     { q: 'Do you design websites too?', a: 'Yes. I\'m building a new website for ProCAD, a CAD draughtsman who makes drawings for metalworking: send your file, get a fixed price. Concept, UX and design are mine; the code is written together with Claude. <a href="/cases/#procad">See the case (in Danish)</a>.' },
     { q: 'Which tools do you use?', a: 'Figma for wireframes and prototypes, InDesign and Illustrator for print and layout, and HTML, CSS and JavaScript for the web.' },
-    { q: 'Can I see your CV?', a: 'Of course! <a href="/pdf/CV-Sinan-Polat-EN.pdf" target="_blank" rel="noopener">Open my CV</a> or <a href="/pdf/CV-Sinan-Polat-EN.pdf" download="CV-Sinan-Polat-EN.pdf">download it as a PDF</a>.' },
+    { q: 'Can I see your CV?', a: 'Of course! <a href="/pdf/CV-Sinan-Polat-EN.pdf?v=20261213" target="_blank" rel="noopener">Open my CV</a> or <a href="/pdf/CV-Sinan-Polat-EN.pdf?v=20261213" download="CV-Sinan-Polat-EN.pdf">download it as a PDF</a>.' },
     { q: 'How do I reach you?', a: 'Email <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> or call <a href="tel:+4550584245">+45 5058 4245</a>. I reply quickly 😊' }
   ];
   const qaDA = [
-    { q: 'Kan jeg prøve en mobilprototype?', a: 'Ja. I mit studieprojekt om Too Good To Go kan du vælge varer og prøve en frivillig påmindelse. <a href="/cases/too-good-to-go/">Prøv mobilprototypen</a>.' },
+    { q: 'Kan jeg prøve en mobilprototype?', a: 'Ja. I mit studieprojekt om Too Good To Go kan du vælge råvarer, gemme opskrifter og følge en madlavningsguide. <a href="/cases/too-good-to-go/">Prøv mobilprototypen</a>.' },
     { q: 'Hvem er du?', a: 'Jeg hedder Sinan Polat og er multimediedesigner. Jeg er ved at afslutte min professionsbachelor i Digital Konceptudvikling og har arbejdet som studentermedhjælper og praktikant i KOMBITs kommunikationsafdeling.' },
     { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra januar 2027.' },
     { q: 'Hvad handler dit bachelorprojekt om?', a: 'Valg.dk som dataformidlingsplatform, i samarbejde med KOMBIT. Jeg har undersøgt, hvordan borgere, journalister, analytikere og kommunale medarbejdere finder valgdata. Den nye forside starter med spørgsmålet »Hvordan gik [valg] i [område]?«, og prototypen er udviklet over 13 iterationsrunder. <a href="/cases/#valg">Se det her</a>.' },
@@ -365,7 +365,7 @@
     { q: 'Laver du også hjemmesider?', a: 'Ja. Jeg er ved at lave en ny hjemmeside til ProCAD, en CAD-tegner, der laver tegninger til metalbearbejdning. Man sender sin fil og får en fast pris. Koncept, UX og design er mine, koden er skrevet sammen med Claude. <a href="/cases/#procad">Se casen her</a>.' },
     { q: 'Hvilke værktøjer bruger du?', a: 'Figma til wireframes og prototyper, InDesign og Illustrator til tryk og layout, og HTML, CSS og JavaScript til web.' },
     { q: 'Har du selv kodet siden?', a: 'Ikke alene 😄 Indhold, design og idéer er mine, men jeg har brugt Claude og ChatGPT til kode og videreudvikling.' },
-    { q: 'Kan jeg se dit CV?', a: 'Selvfølgelig! <a href="/pdf/CV-Sinan-Polat.pdf" target="_blank" rel="noopener">Åbn mit CV her</a> eller <a href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">download det som PDF</a>.' },
+    { q: 'Kan jeg se dit CV?', a: 'Selvfølgelig! <a href="/pdf/CV-Sinan-Polat.pdf?v=20261213" target="_blank" rel="noopener">Åbn mit CV her</a> eller <a href="/pdf/CV-Sinan-Polat.pdf?v=20261213" download="CV-Sinan-Polat.pdf">download det som PDF</a>.' },
     { q: 'Hvordan kontakter jeg dig?', a: 'Skriv til <a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a> eller ring på <a href="tel:+4550584245">5058 4245</a>. Jeg svarer hurtigt 😊' }
   ];
   const qa = EN ? qaEN : qaDA;

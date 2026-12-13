@@ -29,7 +29,7 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
-<link rel="stylesheet" href="/projects.css?v=1">
+<link rel="stylesheet" href="/projects.css?v=2">
 <script src="/projects.js?v=1" defer></script>
 </head>
 <body data-base="/">
@@ -47,7 +47,7 @@
   </nav>
   <div class="header-tools">
     <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
-    <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
+    <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf?v=20261213" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Skift mellem lyst og mørkt tema">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -101,9 +101,9 @@
 <a class="bag-feature" href="/cases/too-good-to-go/">
     <div><div class="lab">05 &nbsp; Mobil UX · Adfærdsdesign</div>
     <h2>Too Good To Go</h2>
-    <p>Posen er hentet. Hvad så? Vælg varer, find en opskrift og prøv en frivillig påmindelse.</p>
+    <p>Fra gårsdagens brød til en sprød tomatsalat. Vælg råvarer, gem en opskrift og prøv guiden trin for trin.</p>
     <span>Prøv mobilprototypen →</span></div>
-    <div class="phone-preview" aria-hidden="true"><div><strong>Min pose</strong><img loading="lazy" src="/cases/too-good-to-go/pose.svg" width="400" height="310" alt="" loading="lazy"><b>Hvad har du i posen?</b><small>Brød &nbsp; ✓ &nbsp; &nbsp; Tomat &nbsp; ✓</small></div></div>
+    <div class="meal-preview" aria-hidden="true"><img src="/cases/too-good-to-go/bag.webp" alt="" width="621" height="621" loading="lazy"><img src="/cases/too-good-to-go/salad.webp" alt="" width="621" height="621" loading="lazy"></div>
   </a>
 <dialog aria-labelledby="modalName"><div class="pag"><button id="back" aria-label="Forrige side">←</button><span id="modalName" aria-live="polite"></span><button id="forward" aria-label="Næste side">→</button><button id="close" aria-label="Luk visning">×</button></div><div id="view"></div></dialog></div></div>
   <section class="section more-about">
@@ -123,8 +123,8 @@
         <p class="eyebrow">Kontakt</p>
         <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
         <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation, UX og AI og er ledig fra januar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
-        <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
-        <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
+        <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf?v=20261213" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf?v=20261213" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="ct-list" aria-label="Kontaktoplysninger">
         <li><button type="button" id="copyMail" data-mail="sinanp2020@hotmail.com"><span class="ct-k">E-mail</span><span class="ct-v">sinanp2020@hotmail.com</span><span class="ct-a"><span class="ct-a-fine">Kopiér</span><span class="ct-a-touch">Skriv</span></span></button></li>
@@ -179,7 +179,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=17" defer></script>
+<script src="/script.js?v=18" defer></script>
 <script src="/dot.js?v=4" defer></script>
 </body>
 </html>
