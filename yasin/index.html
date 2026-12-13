@@ -734,7 +734,88 @@ body.scon .cart{opacity:0}
 @media(prefers-reduced-motion:reduce){#in,.rows>div,.lrd,.rec .rows .w,.rec .rows .ro{animation:none!important}.thread *,.grp{transition:none!important}}
 @media(max-width:700px){#page{left:2vw;right:2vw}.rows{grid-template-columns:1fr}.rows .no{justify-content:flex-start}.tag.pv,.tag.nx{display:none}}
 </style>
+<style id="v2">
+/* ===== v2 · finpudsning (dec. 2026) =====
+   Princip: samme mushaf-side på grønt bind, men tydeligere hierarki på afstand.
+   Den arabiske tekst er helten; dansk er tydelig, men underordnet; alt publikum skal læse er mindst ca. 26 px ved 1080p
+   (tvOS anbefaler min. 23 pt / standard 29 pt ved TV-afstand). Telefonen: systemskrift til betjening, Alegreya/Amiri til indhold. */
+
+/* --- storskærm: overskrifter og etiketter --- */
+.head{font-size:clamp(22px,2.05vw,42px);line-height:1.15;color:var(--bind)}
+.head span{font-size:.6em;letter-spacing:.05em;margin-bottom:.3em}
+.rows .ar{font-size:1.46em}
+.rows .da{color:#2f3d34}
+.rows>div{border-bottom-color:#d6c79f}
+.lrd{padding:1em 1.4em .5em;background:linear-gradient(#e9dcba,#e6d8b4);box-shadow:inset 0 2px 0 rgba(180,138,44,.5)}
+.lrd h2{font-size:clamp(17px,1.3vw,27px);letter-spacing:.04em;margin-bottom:.35em}
+.lrd .who{font-size:clamp(17px,1.3vw,27px);color:#55604f}
+.lrd .rows .da{font-size:1.1em;line-height:1.4}
+.pz .msg{font-size:clamp(20px,1.7vw,34px)}
+.acts{font-size:clamp(12px,.85vw,17px)}
+.tag{font-size:clamp(15px,1.2vw,25px)}
+.tag small{font-size:.66em;letter-spacing:.03em}
+.intro .lab{font-size:clamp(18px,1.4vw,28px)}
+
+/* --- storskærm: recitation som én centreret āyah (arabisk øverst, dansk under) --- */
+.rec{justify-content:center}
+.rec .head{display:none}
+.rec .rows{grid-template-columns:minmax(0,1fr);row-gap:.15em;text-align:center}
+.rec .rows>div{border-bottom:0!important;justify-content:center;padding:.05em 0}
+.rec .rows .no{order:-2;font-size:.95em;margin-bottom:.2em}
+.rec .rows .ar{order:-1;font-size:1.78em;line-height:1.85}
+.rec .rows .da{order:0;font-size:.8em;color:var(--soft);max-width:28em;margin:.2em auto 0;line-height:1.35}
+
+/* --- telefon: systemskrift til betjening, iOS-agtige flader --- */
+#rc{--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;--sep:rgba(226,199,126,.16)}
+.row2 button,.lrdq button,.rh .top,.rh p,.rh .lnk,.tip,.tipx,.seg button,.chip,.tbar button,.rf button,.ghost,.banner,.pzinfo span,.mins button,.nums button,.big button small,.card .ch,.side h2,.edl,.pnow,.plan h2,.plan .ptx small,.plan .ptx em,.planbtn small,.vbtn,.edtag,.codein,.pzback .ch,.clockp{font-family:var(--ui)}
+.rh{background:rgba(8,24,18,.78);backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px);border-bottom:.5px solid var(--sep)}
+.rh .top{font-size:13px;letter-spacing:-.005em}
+.rh .lnk{font-size:15px;font-weight:500}
+.rh h1{font-size:25px;letter-spacing:-.005em;margin-top:4px}
+.rh p{font-size:13.5px;opacity:.65;letter-spacing:-.005em}
+.prog{gap:3px}.prog i{height:3px}
+.rf{background:rgba(8,24,18,.84);backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px);border-top:.5px solid var(--sep)}
+.rf button{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.rf .pri{font-size:19px;font-weight:600}
+.rf .nav .pri small{font-family:var(--ui);font-size:12.5px;font-weight:400;opacity:.72;letter-spacing:0}
+.tbar{gap:2px}
+.tbar button{gap:4px;color:rgba(239,230,207,.62)}
+.tbar button svg{width:24px;height:24px}
+.tbar button span{font:500 10.5px/1.15 var(--ui);letter-spacing:.005em;text-align:center}
+.tbar button[aria-pressed=true]{background:rgba(226,199,126,.14)!important;color:var(--goldl)}
+.seg{background:rgba(118,118,128,.24);border-radius:10px;padding:3px;gap:2px}
+.seg button{min-height:40px;border-radius:8px;font-size:15px;font-weight:500;letter-spacing:-.01em;color:rgba(239,230,207,.85)}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--bind);box-shadow:0 3px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04)}
+.tip{font-size:13.5px;line-height:1.4;opacity:.62}
+.tipx{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 14px;border-radius:12px;background:rgba(226,199,126,.08);font-size:13.5px;line-height:1.35}
+.tipx p{margin:0;flex:1;opacity:.8}
+.tipx button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(226,199,126,.2);color:var(--goldl);font:600 13px var(--ui)}
+.banner{font-family:var(--ui);font-size:14px}
+.banner button{font:600 14px var(--ui)}
+/* kort: arabisk som helt, ingen stiplede linjer under hvert ord */
+.hlm .card .w{border-bottom:0}
+#rc .card{border-radius:16px}
+#rc .card .ar{font-size:28px;line-height:1.9}
+#rc .card .da{font-size:16.5px;color:rgba(239,230,207,.8)}
+#rc .card{box-shadow:none;border-color:rgba(239,230,207,.1)}
+#rc .card[aria-pressed=true]{border-color:var(--goldl);background:rgba(226,199,126,.1)}
+#rc .card .w{border-radius:6px}
+#rc .card .da{gap:0 4px}
+.row2 button,.lrdq button{font-weight:500}
+.vbtn{font-weight:600}
+.ebtn{border-color:transparent!important;opacity:.6}
+.ebtn:active{opacity:1}
+.card.q .who,.card .who{font-size:13px}
+.big button{border-radius:18px}
+.big button small{font-size:13.5px;opacity:.65}
+.chip{font-size:15px;font-weight:500}
+.nums button{font-size:17px;font-weight:500}
+.clockp{font-weight:300;letter-spacing:-.02em}
+.pzinfo b{font-family:var(--ui);font-weight:600}
+@media (prefers-reduced-motion:reduce){#rc button:active:not(:disabled){transform:none}}
+</style>
 </head>
+
 <body>
 <div id="tools" role="toolbar" aria-label="Fremhæv"><span>Tryk på ord for at fremhæve</span><button class="x" data-c="1">Ryd (C)</button><button class="x" data-done="1">Færdig (E)</button></div>
 <section id="rc" aria-label="Fjernbetjening"></section>
@@ -1248,7 +1329,7 @@ async function makeRoom(){
 }
 /* ---------- fjernbetjening (telefon) ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let edK='',lpAt=0,lpT=0,selMean='',swX=0,swY=0,swOk=0,planP=-1,scp=false,scOpen='',pvId='',scAll=false,pvT=[],scDet='';const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
+let tipOk=(()=>{try{return localStorage.getItem('yasin-tip1')==='1'}catch(e){return false}})(),edK='',lpAt=0,lpT=0,selMean='',swX=0,swY=0,swOk=0,planP=-1,scp=false,scOpen='',pvId='',scAll=false,pvT=[],scDet='';const scPart=id=>{const x=S.find(o=>SCN[id].a>=o.a&&SCN[id].a<=o.b);return x&&x.p!=null?x.p:-1};const PVN=document.createElement('div');PVN.className='pvbox';let PVP=null;qp=false,sq='',sl='no',selQ=null,wsTime='19:00',wsPart=PARTS.length-1,pick='',hm=false,wm=false,selW='',rKey='',menuArm=0,armT=0;
 const MEANK='yasin-ord';const getMean=w=>{try{return(JSON.parse(localStorage.getItem(MEANK)||'{}'))[w]||''}catch(e){return''}};const putMean=(w,m)=>{try{const o=JSON.parse(localStorage.getItem(MEANK)||'{}');o[w]=m;localStorage.setItem(MEANK,JSON.stringify(o))}catch(e){}};
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 const IC={edit:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',back:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -1387,7 +1468,7 @@ function rRender(){
       const wr=(t,id)=>t.split(/\s+/).filter(Boolean).map((w,j)=>`<span class="w${cls(id+'-'+j)}" data-w="${id}-${j}">${esc(w)}</span>`).join('');
       const nh=Object.values(M).filter(Boolean).length;
       if(!qp){
-        m+=nh?`<div class="banner soft"><span>${nh} ${nh===1?'ord er':'ord er'} markeret på skærmen</span><button data-r="clr">Ryd</button></div>`:`<p class="tip">Tryk på et ord for at markere det, så følger oversættelsen med. Hold fingeren på et arabisk ord for at vise det stort. Tryk på nummeret for at sætte fokus.</p>`;
+        m+=nh?`<div class="banner soft"><span>${nh} ${nh===1?'ord er':'ord er'} markeret på skærmen</span><button data-r="clr">Ryd</button></div>`:(tipOk?'':`<div class="tipx"><p>Tryk på et ord for at markere det. Hold fingeren på et arabisk ord for at vise det stort. Tryk på nummeret for fokus.</p><button data-r="tipok">Forstået</button></div>`);
         m+=`<div class="list${vis.length?' faded':''}">`+rng(x.a,x.b).map(n=>`<div class="card" aria-pressed="${vis.includes(n)}"><div class="ch"><button class="vbtn" data-v="${n}" aria-pressed="${vis.includes(n)}" aria-label="Fokus på āyah ${n}">${n}</button><button class="ebtn" data-ed="a${n}" aria-label="Ret oversættelse af āyah ${n}">${IC.edit}</button><span>${vis.includes(n)?'I fokus':''}</span></div><p class="ar">${wr(AY[n],'a'+n)}</p><p class="da">${wr(daT(n),'d'+n)}</p>${TRX.v['a'+n]?'<span class="edtag">Rettet</span>':''}</div>`).join('')+`</div>`;
         if(vis.length)m+=`<button class="ghost" data-r="all">Vis alle āyāt tydeligt igen</button>`;
       }else{
@@ -1496,6 +1577,7 @@ $('rc').addEventListener('click',e=>{
     const v=r==='edreset'?'':(t?t.value.replace(/\s+/g,' ').trim():'');if(!v||v===orig)delete TRX.v[edK];else TRX.v[edK]=v;
     if(isA){const M=HL[key()];if(M){for(const id of Object.keys(M))if(id.startsWith('d'+edK.slice(1)+'-')||id.startsWith('a'+edK.slice(1)+'-'))M[id]=0;emitHL()}}
     TRX.t=Date.now();saveTRX();edK='';buzz();rSend();return}
+  if(r==='tipok'){tipOk=true;try{localStorage.setItem('yasin-tip1','1')}catch(e){}rRender();return}
   if(r==='tabA'||r==='tabQ'){qp=r==='tabQ';rRender();return}
   if(r==='jump'){pick='jump';rRender();return}
   if(r==='plan'){planP=-1;pick='plan';rRender();return}
