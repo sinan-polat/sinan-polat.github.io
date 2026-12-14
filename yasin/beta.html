@@ -1075,6 +1075,7 @@ const key=()=>part+'-'+i;
 let room=null,applying=false,focusN=0,lastKey='',vis=[];
 function applyVis(){document.querySelectorAll('#in .rows [data-n]').forEach(el=>el.classList.toggle('dim',vis.length>0&&!vis.includes(+el.dataset.n)))}
 let ARK=(()=>{try{const o=JSON.parse(localStorage.getItem('yasin-arkiv'));if(o&&Array.isArray(o.v))return o}catch(e){}return{t:0,v:[0,1]}})();
+const nxAuto=st=>{if(!st)return'';const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];return PARTS[st.p+1]?PARTS[st.p+1].sub:nx?nx.t+', '+RG(nx.a,nx.b,0):''};
 const RG=(a,b,c)=>(c?'Ā':'ā')+(a===b?'yah '+a:'yāt '+a+'–'+b);
 const pOn=j=>!ARK.v.includes(j),saveARK=()=>{try{localStorage.setItem('yasin-arkiv',JSON.stringify(ARK))}catch(e){}};
 function takeARK(o){if(!o||!Array.isArray(o.v)||!(+o.t>ARK.t))return false;ARK={t:+o.t,v:o.v.filter(j=>Number.isInteger(j)&&j>=0&&j<9)};saveARK();return true}
@@ -1083,7 +1084,7 @@ const WORK={'Ibn Kathīr':'Tafsīr al-Qurʾān al-ʿAẓīm','al-Qurṭubī':'al
 const srcW=t=>{const m=String(t).match(/^(Ibn Kathīr|al-Qurṭubī|al-Baghawī)(.*)$/);if(!m)return esc(t);let r=m[2].replace(/^,?\s*/,'');return esc(m[1])+', <i>'+WORK[m[1]]+'</i>'+(r?', '+esc(r):'')};
 const daT=n=>TRX.v['a'+n]||DA[n],qdT=(k,j,q)=>TRX.v['q'+k+'-'+j]||q[1],saveTRX=()=>{try{localStorage.setItem('yasin-rettelser',JSON.stringify(TRX))}catch(e){}};
 function takeTRX(o){if(!o||typeof o!=='object'||!o.v||typeof o.v!=='object'||!(+o.t>TRX.t))return false;const v={};for(const k of Object.keys(o.v))if(/^(a\d{1,2}|q\d{1,2}-\d{1,2})$/.test(k)&&typeof o.v[k]==='string')v[k]=o.v[k].slice(0,600);TRX={t:+o.t,v};saveTRX();return true}
-let rec=0,ri=0,nxd='',nxon=true,nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=null;const drawn=new Set();
+let rec=0,ri=0,nxd='',nxon=false,NXT='',nxdon=false,pz=null,pzT=0,blk=false,wf=null,ws=null;const drawn=new Set();
 const wfClean=w=>String(w||'').replace(/[\u06D6-\u06DE]/g,'').trim();
 let wfKey='';
 function drawSVG(t,w,h,fs,cls){return `<svg class="draw go ${cls||''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t)}"><text x="${w/2}" y="${Math.round(h*0.68)}" text-anchor="middle" font-size="${fs}">${esc(t)}</text></svg>`}
@@ -1126,7 +1127,7 @@ const scThumb=(id,st)=>`<svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMi
 function applyWf(){if(REMOTE)return;const b=document.querySelector('#wf .box');const on=!!wf&&part>=0&&!pz&&!rec&&!blk&&!qv&&!ws&&!sc;if(on){const k=wf.w+'|'+wf.m;if(k!==wfKey){wfKey=k;const n=[...wf.w.replace(/[\u064B-\u065F\u0670]/g,'')].length;b.innerHTML=drawSVG(wf.w,1600,440,Math.round(Math.min(300,2600/Math.max(2,n))))+(wf.m?`<div class="rule"></div><p class="wm">${esc(wf.m)}</p>`:'')}}else wfKey='';document.body.classList.toggle('wfon',on)}
 const setBlk=()=>document.body.classList.toggle('blk',blk&&!REMOTE);
 function applyFocus(){}const REMOTE=location.hash==='#fjernbetjening';
-const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(e){}};
+const emitState=()=>{if(room&&!applying)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,NXT,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(e){}};
 const emitHL=()=>{if(room)try{room.emit('hl',{key:key(),map:HL[key()]||{}})}catch(e){}};
 function paint(){const m=HL[key()]||{};document.querySelectorAll('.w').forEach(el=>{el.classList.remove('s1','s2','s3');const v=m[el.dataset.w];if(v)el.classList.add('s'+v)})}
 const build=p=>[{kind:'title',p},...S.map((x,k)=>({x,k})).filter(o=>o.x.p===p).map(o=>({kind:'sec',k:o.k,p})),{kind:'end',p},{kind:'close',p}];
@@ -1323,7 +1324,7 @@ function showNow(vt){
   el.className=vt?'nointro':'';void el.offsetWidth;
   if(st.kind==='title'){const P=PARTS[st.p];el.classList.add('title');const first=!drawn.has(st.p);drawn.add(st.p);const fz=[...P.big].length>8?150:240;if(first)el.classList.add('withbas');el.innerHTML=`<div class="duo">${first?`<svg class="draw go bas" viewBox="0 0 1600 380" role="img" aria-label="بسم الله"><text x="800" y="250" text-anchor="middle" font-size="150">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text></svg>`:''}<svg class="draw name${first?' go':''}" viewBox="0 0 1200 380" role="img" aria-label="${P.big}"><text x="600" y="${fz>200?265:240}" text-anchor="middle" font-size="${fz}">${P.big}</text></svg></div><h1>Sūrat Yā-Sīn, ${P.name.toLowerCase()}</h1><p>${P.sub}</p>`}
   else if(st.kind==='close'){const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];el.classList.add('title','close');
-    el.innerHTML=`${drawSVG('سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ',1600,320,150,'')}<p class="full">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</p><p class="tr">Ophøjet er Du, o Allah, og al lovprisning tilhører Dig. Jeg vidner, at der ingen gud er undtagen Dig. Jeg beder Dig om tilgivelse og vender om til Dig.</p><p class="src">Kaffārat al‑majlis. Berettet af Abū Hurayrah, at‑Tirmidhī 3433 og Abū Dāwūd 4858</p>${nx&&nxon?`<p class="nx">Næste gang: <b>${PARTS[st.p+1]?esc(PARTS[st.p+1].sub):esc(nx.t)+', '+RG(nx.a,nx.b,0)}</b>${nxdon?', '+esc(fmtNx(nxd||autoSat())):''}</p>`:''}`}
+    el.innerHTML=`${drawSVG('سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ',1600,320,150,'')}<p class="full">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</p><p class="tr">Ophøjet er Du, o Allah, og al lovprisning tilhører Dig. Jeg vidner, at der ingen gud er undtagen Dig. Jeg beder Dig om tilgivelse og vender om til Dig.</p><p class="src">Kaffārat al‑majlis. Berettet af Abū Hurayrah, at‑Tirmidhī 3433 og Abū Dāwūd 4858</p>${nx&&nxon?`<p class="nx">Næste gang: <b>${NXT?esc(NXT):PARTS[st.p+1]?esc(PARTS[st.p+1].sub):esc(nx.t)+', '+RG(nx.a,nx.b,0)}</b>${nxdon?', '+esc(fmtNx(nxd||autoSat())):''}</p>`:''}`}
   else if(st.kind==='end'){const nx=S[S.map(x=>x.p).lastIndexOf(st.p)+1];el.classList.add('title');
     el.innerHTML=`${drawSVG(ENDS[st.p][0],1600,320,ENDS[st.p][2],'endd')}<h1 style="font-size:clamp(22px,2vw,40px)">${ENDS[st.p][1]}</h1>`}
   else{const same=lastKey===key();el.classList.toggle('still',same);el.innerHTML=secHTML(st.k);paint();applyFocus();applyVis();fit()}
@@ -1378,10 +1379,10 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',()=>{if(!REMOTE&&(part>=0||rec||pz))render()});
 const okKey=k=>typeof k==='string'&&/^-?\d+-\d+$/.test(k);
 const cleanMap=m=>{const o={};if(m&&typeof m==='object')for(const [a,v] of Object.entries(m))if(/^(a|d|qa|qd)\d+-\d+$/.test(a)&&[0,1,2,3].includes(v))o[a]=v;return o};
-const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!qv?'c'+nxd+nxon+nxdon+'|':'')+(ws?'ws'+ws.p:pz?'pz':rec?'r'+rec+'.'+ri:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(','));
-function applyState(d){if(!d||typeof d!=='object')return;if(!LAERDE){d={...d,showQ:false,qs:[]}}const trNew=takeTRX(d.tr)|takeARK(d.ark);const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
+const modeKey=()=>(steps[i]&&steps[i].kind==='close'&&part>=0&&!ws&&!pz&&!rec&&!qv?'c'+nxd+nxon+nxdon+NXT+'|':'')+(ws?'ws'+ws.p:pz?'pz':rec?'r'+rec+'.'+ri:qv?'q'+qv.s+':'+qv.a+qv.l:part<0?'menu':key()+'|'+qs.join(','));
+function applyState(d){if(!d||typeof d!=='object')return;if(REMOTE&&Date.now()-rLast<2000)return;if(!LAERDE){d={...d,showQ:false,qs:[]}}const trNew=takeTRX(d.tr)|takeARK(d.ark);const p=Number.isInteger(d.part)&&d.part>=0&&d.part<PARTS.length?d.part:-1;
   const before=modeKey();
-  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(15,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';nxon=d.nxon!==false;nxdon=d.nxdon===true;
+  applying=true;sc=d.sc&&typeof d.sc==='object'&&SCN[d.sc.id]?{id:d.sc.id,st:Math.max(0,Math.min(15,d.sc.st|0)),auto:!!d.sc.auto}:null;rec=Math.max(0,Math.min(83,d.rec|0));ri=rec&&[0,1,2].includes(d.ri)?d.ri:0;nxd=typeof d.nxd==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.nxd)?d.nxd:'';if('nxon' in d)nxon=d.nxon===true;if(typeof d.NXT==='string')NXT=d.NXT.slice(0,140);nxdon=d.nxdon===true;
   qv=null;
   if(d.tm&&typeof d.tm==='object'){const el=Math.max(0,Math.min(36e6,+d.tm.el||0));tm={run:!!d.tm.run,el,show:!!d.tm.show,goal:[0,30,45,60,90].includes(d.tm.goal)?d.tm.goal:0};tmT0=Date.now()-el}
   ws=d.ws&&typeof d.ws==='object'&&isFinite(d.ws.at)&&(Number.isInteger(d.ws.p)&&d.ws.p>=0&&d.ws.p<PARTS.length)?{at:+d.ws.at,p:d.ws.p}:null;blk=!!d.blk;setBlk();
@@ -1559,7 +1560,7 @@ function rRender(){
       }else{
         m+=`<div class="row2"><button data-r="qall">Vis alle</button><button data-r="qnone">Skjul alle</button></div>`+x.q.map((q,j)=>`<div class="card q${qs.includes(j)?' on':''}"><p class="ar">${wr(q[0],'qa'+j)}</p><p class="da">${wr(qdT(st.k,j,q),'qd'+j)}</p><div class="lrdq"><span class="who" style="margin:0">${srcW(q[2])}${TRX.v['q'+st.k+'-'+j]?' · rettet':''}</span><button class="ebtn sm" data-ed="q${st.k}-${j}" aria-label="Ret oversættelse">${IC.edit}</button><button data-qi="${j}" aria-pressed="${qs.includes(j)}">${qs.includes(j)?'Vises':'Vis'}</button></div></div>`).join('');
       }
-    }else if(st.kind==='close'){m+=`<p class="tip">Storskærmen viser kaffārat al‑majlis${nxon?' og “Næste gang”':''}.</p><button class="chip" data-r="nxon" aria-pressed="${nxon}" style="width:100%">${nxon?'“Næste gang” vises (tryk for at skjule)':'“Næste gang” er skjult (tryk for at vise)'}</button>${nxon?(nxdon?`<p class="tip">Dato på skærmen: ${esc(fmtNx(nxd||autoSat()))}</p><input id="nxd" class="dtin" type="datetime-local" value="${esc(nxd||autoSat())}" aria-label="Næste gang"><div class="row2"><button data-r="nxset">Brug denne dato</button><button data-r="nxdoff">Fjern dato</button></div>`:`<p class="tip">Ingen dato på skærmen.</p><button class="chip" data-r="nxdon" style="width:100%">Tilføj dato (forslag: ${esc(fmtNx(autoSat()))})</button>`):''}<button class="chip" data-r="log" style="width:100%">Se log fra i aften</button>`}
+    }else if(st.kind==='close'){m+=`<p class="tip">Storskærmen viser kaffārat al‑majlis${nxon?' og “Næste gang”':''}.</p><button class="chip" data-r="nxon" aria-pressed="${nxon}" style="width:100%">${nxon?'“Næste gang” vises (tryk for at skjule)':'“Næste gang” er skjult (tryk for at vise)'}</button>${nxon?`<p class="tip">Tekst på skærmen (tom = forslag)</p><input id="nxt" class="dtin" maxlength="140" value="${esc(NXT)}" placeholder="${esc(nxAuto(st))}" aria-label="Hvad er næste gang?"><div class="row2"><button data-r="nxtset">Vis teksten</button><button data-r="nxtclr">Brug forslag</button></div>`:''}${nxon?(nxdon?`<p class="tip">Dato på skærmen: ${esc(fmtNx(nxd||autoSat()))}</p><input id="nxd" class="dtin" type="datetime-local" value="${esc(nxd||autoSat())}" aria-label="Næste gang"><div class="row2"><button data-r="nxset">Brug denne dato</button><button data-r="nxdoff">Fjern dato</button></div>`:`<p class="tip">Ingen dato på skærmen.</p><button class="chip" data-r="nxdon" style="width:100%">Tilføj dato (forslag: ${esc(fmtNx(autoSat()))})</button>`):''}<button class="chip" data-r="log" style="width:100%">Se log fra i aften</button>`}
     else m+=`<p class="tip">Storskærmen viser ${st.kind==='title'?'titlen på '+PARTS[st.p].name.toLowerCase()+' (basmala tegnes først, første gang)':'afslutnings-āyah’en'}.</p>`;
     const nxt=nx?(nx.kind==='sec'?S[nx.k].t:rTitle(nx)):'Slut på '+PARTS[part].name.toLowerCase();
     h+=`<main class="rm hlm">${m}</main><footer class="rf deck">${tbar()}<div class="nav"><button data-r="prev" ${i>0?'':'disabled'} aria-label="Tilbage">${IC.back}</button><button class="pri" data-r="next" ${nx?'':'disabled'}><span>Næste</span><small>${esc(nxt)}</small></button></div></footer>`;
@@ -1618,7 +1619,8 @@ function runSearch(){const box=$('sres'),inp=$('sq');if(!box||!inp)return;
   if(!res.length){box.innerHTML='<p class="tip">Ingen resultater. Prøv et andet ord eller en henvisning som 2:153.</p>';return}
   const tks=AR_RE.test(q)?[]:normL(q).split(/\s+/).filter(t=>t.length>2);
   box.innerHTML=res.slice(0,40).map(([s,a])=>{const dt=qText(s,a).tr;if(!dt){let ar=QD.ar[s-1][a-1];if(ar.length>140)ar=ar.slice(0,140)+' …';return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b><span class="ar" style="display:block;direction:rtl;font-size:21px;line-height:1.8">${esc(ar)}</span></button>`}let t=esc(dt);if(t.length>200)t=t.slice(0,200)+' …';for(const k of tks){t=t.replace(new RegExp('('+k.replace(/[^\p{L}\p{N}]/gu,'').slice(0,Math.max(3,k.length-2))+'[\\p{L}]*)','giu'),'<mark>$1</mark>')}return `<button data-qr="${s}:${a}"><b>${esc(QD.meta[s-1][1])} ${s}:${a}</b>${t}</button>`}).join('')+(res.length>40?'<p class="tip">Viser de første 40. Gør søgningen mere præcis.</p>':'')}
-function rSend(){pick='';logTick();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(e){}rRender()}
+let rLast=0;
+function rSend(){rLast=Date.now();pick='';logTick();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,NXT,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(e){}rRender()}
 function rStep(d){const n=Math.max(0,Math.min(steps.length-1,i+d));if(n===i)return;i=n;sc=null;scp=false;qp=false;showQ=false;qs=[];focusN=0;vis=[];hm=false;wm=false;wf=null;buzz();rSend()}
 $('rc').addEventListener('pointerdown',e=>{const w=e.target.closest('.w');clearTimeout(lpT);if(!w||part<0||pick||!/^(a|qa)\d/.test(w.dataset.w))return;
   lpT=setTimeout(()=>{const t=wfClean(w.textContent);if(!t)return;const g=w.dataset.w[0]==='a'?alnGroup(w.dataset.w).filter(x=>x[0]==='d'):[];
@@ -1647,7 +1649,7 @@ $('rc').addEventListener('click',e=>{
   const sco=e.target.closest('[data-scopen]');if(sco){scOpen=sco.dataset.scopen;rRender();return}
   const scb=e.target.closest('[data-sc]');if(scb){const id=scb.dataset.sc,n=+scb.dataset.st;pvId=id;scDet=id;sc={id,st:n};wf=null;rSend();pick='scene';rRender();return}
   const edb=e.target.closest('[data-ed]');if(edb){edK=edb.dataset.ed;pick='edit';rRender();setTimeout(()=>{const t=$('edt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},250);return}
-  const akb=e.target.closest('[data-ark]');if(akb){const j=+akb.dataset.ark;ARK={t:Date.now(),v:pOn(j)?[...ARK.v,j]:ARK.v.filter(x=>x!==j)};if(ARK.v.length>=PARTS.length)ARK.v=ARK.v.filter(x=>x!==j);saveARK();buzz();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(err){}rRender();return}
+  const akb=e.target.closest('[data-ark]');if(akb){const j=+akb.dataset.ark;ARK={t:Date.now(),v:pOn(j)?[...ARK.v,j]:ARK.v.filter(x=>x!==j)};if(ARK.v.length>=PARTS.length)ARK.v=ARK.v.filter(x=>x!==j);saveARK();buzz();if(room)try{room.emit('state',{part,i,showQ,qs,focusN,vis,rec,ri,nxd,nxon,nxdon,NXT,sc,pz,blk,wf,ws,qv,tm:tmOut(),tr:TRX,ark:ARK})}catch(err){}rRender();return}
   const ppb=e.target.closest('[data-pp]');if(ppb){planP=+ppb.dataset.pp;rRender();return}
   const plb=e.target.closest('[data-pl]');if(plb){const id=plb.dataset.pl,P=planP>=0?planP:part>=0?part:wsPart;
     if(id==='ws'){if(ws){pick='';rRender()}else{wsPart=P;pick='ws';rRender()}return}
@@ -1705,6 +1707,8 @@ $('rc').addEventListener('click',e=>{
   if(r==='nxset'){const v=($('nxd').value||'');if(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)){nxd=v;nxdon=true;rSend()}return}
   if(r==='nxclr'){nxd='';rSend();return}
   if(r==='nxon'){nxon=!nxon;rSend();return}
+  if(r==='nxtset'){const t=$('nxt');NXT=t?t.value.replace(/\s+/g,' ').trim().slice(0,140):'';rSend();return}
+  if(r==='nxtclr'){NXT='';rSend();return}
   if(r==='nxdon'){nxdon=true;rSend();return}
   if(r==='nxdoff'){nxdon=false;rSend();return}
   if(r==='log'){pick='log';rRender();return}
@@ -1728,7 +1732,7 @@ $('rc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sq'){e
 let wl=null;const lock=async()=>{try{if(REMOTE&&navigator.wakeLock&&document.visibilityState==='visible')wl=await navigator.wakeLock.request('screen')}catch(e){}};
 if(REMOTE){lock();document.addEventListener('visibilitychange',lock)}
 const SAVEK='yasin-tilstand';
-function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,qs,vis,rec,ri,nxd,nxon,nxdon,sc,pz,blk,wf,ws,qv,tm:tmOut(),HL}))}catch(e){}}
+function saveState(){if(REMOTE)return;try{localStorage.setItem(SAVEK,JSON.stringify({t:Date.now(),part,i,showQ,qs,vis,rec,ri,nxd,nxon,nxdon,NXT,sc,pz,blk,wf,ws,qv,tm:tmOut(),HL}))}catch(e){}}
 if(REMOTE){document.body.classList.add('remote');rRender()}
 else{
   let sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEK)||'null')}catch(e){}
