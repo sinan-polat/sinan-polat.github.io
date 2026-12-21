@@ -125,7 +125,7 @@
       ctx.globalAlpha = 1;
     }
     let visible = true;
-    const loop = now => { draw(now); raf = visible && !reduceMotion ? requestAnimationFrame(loop) : null; };
+    const startField=performance.now(); const loop = now => { draw(now); raf = visible && !reduceMotion && now - startField < 4200 ? requestAnimationFrame(loop) : null; };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && !reduceMotion) raf = requestAnimationFrame(loop); }).observe(hero);
     hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduceMotion) draw(performance.now()); });
     hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
@@ -318,9 +318,9 @@
     else if (!v.paused) v.pause();
   });
   // reducer bevægelse: ingen autoplay, i stedet almindelige kontroller
-  if (reduceMotion) mvids.forEach(v => {
+  mvids.forEach(v => {
     if (!v.hasAttribute('data-autoplay')) return;
-    v.removeAttribute('data-autoplay'); v.controls = true; v.muted = false;
+    v.removeAttribute('data-autoplay'); v.controls = true; v.loop = false; v.muted = true;
     const btn = v.parentElement.querySelector('.msound'); if (btn) btn.remove();
   });
   const autoVids = mvids.filter(v => v.hasAttribute('data-autoplay'));
@@ -349,7 +349,7 @@
   /* ---------- Mini-bot: "Spørg Sinan" ---------- */
   const qaEN = [
     { q: 'Who are you?', a: 'I\'m Sinan Polat, a multimedia designer finishing my bachelor\'s degree in Digital Concept Development (January 2027). Since 2024 I\'ve worked as a student assistant and intern in the communications department at KOMBIT, the joint IT organisation of Denmark\'s 98 municipalities.' },
-    { q: 'What are you looking for?', a: 'A full-time role in UX and user research, ideally where complex content or data has to become useful for real people. I\'m available from January 2027.' },
+    { q: 'What are you looking for?', a: 'A full-time role in UX and user research, ideally where complex content or data has to become useful for real people. I\'m available from 1 February 2027.' },
     { q: 'What is your bachelor project about?', a: 'Valg.dk, the official Danish election results site, in collaboration with KOMBIT. I researched how citizens, journalists, analysts and municipal staff find election data, and designed a new front page that starts with the question "How did [election] go in [area]?". Since the pilot test I have developed the prototype over 13 iterations. <a href="/cases/#valg">See the case (in Danish)</a>.' },
     { q: 'Do you design websites too?', a: 'Yes. I\'m building a new website for ProCAD, a CAD draughtsman who makes drawings for metalworking: send your file, get a fixed price. Concept, UX and design are mine; the code is written together with Claude. <a href="/cases/#procad">See the case (in Danish)</a>.' },
     { q: 'Which tools do you use?', a: 'Figma for wireframes and prototypes, InDesign and Illustrator for print and layout, and HTML, CSS and JavaScript for the web.' },
@@ -359,7 +359,7 @@
   const qaDA = [
     { q: 'Kan jeg prøve en mobilprototype?', a: 'Ja. I mit studieprojekt om Too Good To Go kan du vælge råvarer, gemme opskrifter og følge en madlavningsguide. <a href="/cases/too-good-to-go/">Prøv mobilprototypen</a>.' },
     { q: 'Hvem er du?', a: 'Jeg hedder Sinan Polat og er multimediedesigner. Jeg er ved at afslutte min professionsbachelor i Digital Konceptudvikling og har arbejdet som studentermedhjælper og praktikant i KOMBITs kommunikationsafdeling.' },
-    { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra januar 2027.' },
+    { q: 'Hvad søger du?', a: 'En fuldtidsstilling inden for UX og brugerresearch, gerne hvor komplekst indhold eller data skal gøres brugbart for rigtige mennesker. Jeg er ledig fra 1. februar 2027.' },
     { q: 'Hvad handler dit bachelorprojekt om?', a: 'Valg.dk som dataformidlingsplatform, i samarbejde med KOMBIT. Jeg har undersøgt, hvordan borgere, journalister, analytikere og kommunale medarbejdere finder valgdata. Den nye forside starter med spørgsmålet »Hvordan gik [valg] i [område]?«, og prototypen er udviklet over 13 iterationsrunder. <a href="/cases/#valg">Se det her</a>.' },
     { q: 'Hvad lavede du i praktikken?', a: 'Jeg lavede en WSJF-præsentation, der blev brugt i workshops med produktejere, og en skabelon til brugerevents i konceptet Brugerfokus. Senest har jeg lavet et kampagnekoncept til KOMBIT på Folkemødet 2026. <a href="/materialer/">Se materialerne her</a>.' },
     { q: 'Laver du også hjemmesider?', a: 'Ja. Jeg er ved at lave en ny hjemmeside til ProCAD, en CAD-tegner, der laver tegninger til metalbearbejdning. Man sender sin fil og får en fast pris. Koncept, UX og design er mine, koden er skrevet sammen med Claude. <a href="/cases/#procad">Se casen her</a>.' },
@@ -415,3 +415,4 @@
   console.log('%cHej udvikler 👋', 'font:600 20px Georgia;color:#E9532B');
   console.log('Denne side er lavet af Sinan Polat i HTML, CSS og vanilla JavaScript.\nSkriv til sinanp2020@hotmail.com');
 })();
+
