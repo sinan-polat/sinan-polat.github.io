@@ -18,7 +18,7 @@
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/">
-<meta name="theme-color" content="#F5F2EC">
+<meta name="theme-color" content="#101114">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/dot.css?v=5">
 <script>
   /* Sæt tema før siden tegnes, så den ikke blinker */
-  (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  (function(){var t='dark';try{if(localStorage.getItem('tema')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name="theme-color"]').content='#F5F2EC';})();
 </script>
 <link rel="stylesheet" href="/projects.css?v=2">
 <script src="/projects.js?v=1" defer></script>
@@ -127,7 +127,7 @@
     <p style="color:#f3f5e9">Afspil to versioner af en 15-sekunders annonce, se testplanen og følg mailforløbet trin for trin.</p>
     <span style="color:#e1fb73">Prøv kampagnen →</span></div>
     <img style="width:100%;height:auto;margin:24px auto;border-radius:12px" alt="" src="/cases/dekra/truck.svg?v=2" width="540" height="440" loading="lazy">
-  </a><div class="links" id="shortcuts"><a class="textlink" href="/materialer/#tryk">Se grafisk design fra KOMBIT →</a><a class="textlink" href="/motion/">Se flere animationer →</a><a class="textlink" href="/om/">Om mig og min baggrund →</a></div></div>
+  </a><div class="links" id="shortcuts"><a class="textlink" href="/materialer/#tryk">Se grafisk design fra KOMBIT →</a><a class="textlink" href="/motion/#hikayahuset">Se filmen til Hikayahuset →</a><a class="textlink" href="/om/">Om mig og min baggrund →</a></div></div>
 </section>
 
 </main>

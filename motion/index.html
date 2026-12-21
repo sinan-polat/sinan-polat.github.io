@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion – Sinan Polat</title>
-<meta name="description" content="Et interaktivt HTML5-banner, en logoanimation og en animeret fortælling om designprocessen.">
+<meta name="description" content="Introfilm og plakat til Hikayahusets åbningsfest, et interaktivt banner og to logoanimationer.">
 <!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Motion – Sinan Polat">
-<meta property="og:description" content="Logoanimation og en animeret fortælling om designprocessen.">
+<meta property="og:description" content="Introfilm og plakat til Hikayahusets åbningsfest, et interaktivt banner og to logoanimationer.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/img/og-share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/motion/">
-<meta name="theme-color" content="#F5F2EC">
+<meta name="theme-color" content="#101114">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,29 @@
 <link rel="stylesheet" href="/dot.css?v=5">
 <script>
   /* Sæt tema før siden tegnes, så den ikke blinker */
-  (function(){try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  (function(){var t='dark';try{if(localStorage.getItem('tema')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name="theme-color"]').content='#F5F2EC';})();
 </script>
+<style>
+#hikayahuset{margin-bottom:24px;scroll-margin-top:12px}
+#hikayahuset .hika{background:linear-gradient(145deg,#c8dcdb,#e7e2cc 65%,#bcc5ac);overflow:hidden}
+#hikayahuset .mbody{justify-content:center;padding:clamp(24px,3vw,48px)}
+#hikayahuset h3{font-size:clamp(1.9rem,3.2vw,2.85rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:18px;text-wrap:balance}
+#hikayahuset .mbody p:not(.kicker){font-size:1.03rem;line-height:1.55}
+#hikayahuset .hik-links{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px}
+#hikayahuset .phone{width:min(48%,244px);border-radius:16px}
+#hikayahuset .phone video{object-fit:contain}
+#hikayahuset .print{width:min(44%,236px)}
+#hik-play{min-width:148px;justify-content:center}
+@media(max-width:600px){
+ #hikayahuset .hika{padding:22px 12px;gap:10px}
+ #hikayahuset .phone{width:59%;flex:none;border-width:3px}
+ #hikayahuset .print{width:36%;flex:none}
+ #hikayahuset .mbody{padding:20px}
+ #hikayahuset .hik-links{gap:10px 14px}
+ #hik-play{min-width:0;padding:13px 15px;font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){#hikayahuset .print{transition:none;transform:none}}
+</style>
 </head>
 <body data-base="/">
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -62,10 +83,43 @@
     <div class="section-head">
       <p class="eyebrow reveal">Motion</p>
       <h1 class="reveal">Ting, der bevæger sig</h1>
-      <p class="lead small reveal">Et interaktivt banner og to videoer. Prøv banneret med lyd, eller afspil de to animationer.</p>
+      <p class="lead small reveal">Se introfilmen til Hikayahusets åbningsfest, prøv et interaktivt banner med lyd, og se to animationer med mit logo.</p>
     </div>
 
     <h2 class="vh">Banner og videoer</h2>
+    <article id="hikayahuset" class="mcard mfeature">
+      <div class="mmedia hika">
+        <figure class="phone">
+          <video class="mvid" controls playsinline preload="none" poster="/MP4/hikayahuset-poster.jpg" width="720" height="1280" aria-label="Hikayahuset. Dronen stiger over huset, og titlen kommer til syne bag horisonten.">
+            <source src="/MP4/hikayahuset-web.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <a class="print" href="/img/hikayahuset-plakat-web.jpg" aria-label="Se Hikayahuset-plakaten i fuld størrelse"><img src="/img/hikayahuset-plakat-web.jpg" alt="Hikayahuset i landskabet med titlen bag horisonten"></a>
+      </div>
+      <div class="mbody">
+        <p class="kicker">Motion design · 14 sek.</p>
+        <h3>Åbningsfest i Hikayahuset</h3>
+        <p>Til åbningsfesten på opholdsstedet Hikayahuset lavede jeg en kort introfilm og en plakat.</p>
+        <p>Mens dronen stiger over huset, dukker navnet op bag horisonten. Jeg lod landskabet skjule en del af bogstaverne, så titlen får dybde. På plakaten har jeg fastholdt det øjeblik, hvor navnet bryder horisonten.</p>
+        <div class="hik-links">
+          <button type="button" class="button" id="hik-play">Afspil film <span aria-hidden="true">▶</span></button>
+          <a href="/img/hikayahuset-plakat-web.jpg" class="textlink">Se plakaten ↗</a>
+        </div>
+      </div>
+    </article>
+    <script>
+      (() => {
+        const video = document.querySelector('#hikayahuset video');
+        const button = document.querySelector('#hik-play');
+        const label = () => button.textContent = video.ended ? 'Se igen ↻' : video.paused ? 'Afspil film ▶' : 'Pause Ⅱ';
+        for (const event of ['play','pause','ended']) video.addEventListener(event,label);
+        button.onclick = () => {
+          if (!video.paused) return video.pause();
+          if (video.getBoundingClientRect().top < 70) video.scrollIntoView({block:'center'});
+          video.play().catch(() => {button.textContent='Prøv igen ▶'});
+        };
+      })();
+    </script>
     <div class="motion compact-motion">
       <article class="mcard mfeature reveal">
         <a class="mmedia" href="/bannere/lydo-h1/" aria-label="Prøv banneret Skru ned for byen">
