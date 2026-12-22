@@ -1,6 +1,6 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'andalus-refleksion-1'
+const cacheName=prefix+'andalus-refleksion-2'
 const files=[
   "app.js",
   "apple-touch-icon.png",

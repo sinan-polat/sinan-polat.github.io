@@ -50,8 +50,10 @@ const idState = 'ys2-state';
 function restore() {
   const old = load(idState, null, true),
     hash = location.hash.match(/^#del-([1-5])$/);
-  if (old && Date.now() - old.time < 43200000 && old.s && (old.s.p === -1 || deck(old.s.p)[old.s.i]))
-    s = { ...s, ...old.s, light: old.s.light || (old.s.night ? "blue" : "paper") };
+  if (old && Date.now() - old.time < 43200000 && old.s && (old.s.p === -1 || deck(old.s.p)[old.s.i])) {
+    const light = ['andalus', 'blue', 'paper'].includes(old.s.light) ? old.s.light : 'andalus';
+    s = { ...s, ...old.s, light, night: light !== 'paper' };
+  }
   if (hash && s.p !== Number(hash[1]) - 1) act(s, 'go:' + (+hash[1] - 1));
   const prev = load('yasin-rettelser', {}).v || {};
   s.edits = load(
@@ -137,17 +139,28 @@ function tick() {
   const ring = $('.remaining'), meter = $('#app .meter i');
   if (ring) ring.style.strokeDashoffset = 1-fraction;
   if (meter) meter.style.width = (100*fraction)+'%';
+  // Følg resttiden, også efter forlængelse, genindlæsning eller genforbindelse.
+  const closing = Boolean(s.pause && left <= 90000);
+  const surface = el.closest('.display, .phone');
+  const changed = surface.classList.contains('closing') !== closing;
+  if (changed) surface.classList.toggle('closing', closing);
   const final = left<=0 ? 2 : left<=60000 ? 1 : 0;
   const idx = final ? -10-final : readingStep(t,now);
   const caption = $('.timepiece .tag');
-  if (caption && s.wait && idx !== rotIndex) caption.textContent = final===2 ? "Start" : "Vi begynder om";
-  if ($('#rotating') && rotIndex !== idx) {
+  if (caption && (changed || idx !== rotIndex)) {
+    caption.textContent = s.wait ? (final === 2 ? 'Start' : 'Vi begynder om')
+      : final === 2 ? 'Pausen er slut' : closing ? 'Snart tilbage' : 'Pause';
+  }
+  if ($('#rotating') && (changed || rotIndex !== idx)) {
+    const newCard = rotIndex !== idx;
     rotIndex = idx;
     const message = final===2 ? (s.wait?'Vi begynder nu':'Vi fortsætter nu') :
-      final ? 'Sæt gerne telefonen på lydløs.' : s.wait ? 'Find en plads, og gør dig klar til at lytte.' : 'Tag et øjeblik til at tænke over spørgsmålet.';
+      final ? 'Sæt gerne telefonen på lydløs.' : s.wait ? 'Find en plads, og gør dig klar til at lytte.' : closing ? 'Pausen slutter snart. Kom gerne tilbage til din plads.' : 'Tag et øjeblik til at tænke over spørgsmålet.';
     if ($('.message').textContent !== message) $('.message').textContent = message;
-    $('#rotating').innerHTML = rotating(s, idx, final);
-    if (!remote) $('#stage').scrollTop = 0;
+    if (newCard) {
+      $('#rotating').innerHTML = rotating(s, idx, final);
+      if (!remote) $('#stage').scrollTop = 0;
+    }
     $('#rotating').classList.toggle('returning', !!final);
     document.querySelectorAll('.cycle').forEach(x=>x.hidden=!!final);
     fit();
