@@ -7,7 +7,7 @@
   /* Sæt tema før siden tegnes, så den ikke blinker */
   (function(){var t='dark';try{if(localStorage.getItem('tema')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name="theme-color"]').content='#F5F2EC';})();
 </script>
-<link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="case.css?v=3"><link rel="stylesheet" href="/dot.css?v=5"><link rel="stylesheet" href="/portfolio-26.css?v=1"></head>
+<link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="case.css?v=4"><link rel="stylesheet" href="/dot.css?v=5"><link rel="stylesheet" href="/portfolio-26.css?v=1"></head>
 <body data-base="/"><a class="skip" href="#indhold">Spring til indhold</a>
 <div class="progress" aria-hidden="true"></div><header class="site-header">
   <a class="brand" href="/" aria-label="Sinan Polat – forside">Sinan Polat<span class="dot"></span></a>
@@ -34,88 +34,45 @@
 <section class="duo dhero">
 <div><a class="small" href="/cases/">← Alle cases</a>
 <h1>Fra video <em>til kursushold</em></h1>
-<p class="intro">En lydløs annoncevideo i to versioner og et mailforløb, der skifter spor efter modtagerens klik. Lavet til DEKRAs truckkursus.</p>
-<p class="note">Selvstændigt koncept. Ingen kundeaftale eller kampagnedata. Kursusfakta fra dekra.dk, december 2026.</p>
+<p class="intro">15 sekunder, otte skud og to åbninger. Et kampagnekoncept til DEKRAs truckkursus, fra første skitse til mailen efter klikket.</p>
 <div class="opts" id="version" role="group" aria-label="Vælg annonceåbning"><button type="button" aria-pressed="true">A · Jobbet</button><button type="button" aria-pressed="false">B · Kurset</button></div>
 <p class="note" id="variant" aria-live="polite">A taler til den, der gerne vil arbejde på lager.</p>
-<p class="jump"><a class="next" href="#mail">Prøv mailforløbet ↓</a> <a class="next" href="#test">Se testplanen ↓</a></p></div>
-<div class="stage">
-<div id="ad" class="ad" role="img" aria-label="Annonce A: Gaffeltruck kører ind og løfter en palle. Teksten står i storyboardet nedenfor.">
-<svg class="scene" viewBox="0 0 1080 1920" aria-hidden="true" fill="#102d2b">
-<defs>
-<pattern id="rack" width="184" height="128" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)"><path d="M0 0h184v128H0z" fill="#1e554e"/><path d="M8 16h78v97H8zM94 42h78v71H94z" fill="#38786a"/><path d="M41 16h14v38H41zM126 42h15v28h-15z" fill="#609687"/><path d="M0 118h184M180 0v128" stroke="#103e38" stroke-width="8"/></pattern>
-<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f332d" stop-opacity=".96"/><stop offset=".62" stop-color="#0f332d" stop-opacity=".78"/><stop offset="1" stop-color="#0f332d" stop-opacity="0"/></linearGradient>
-<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#92c8a9"/><stop offset="1" stop-color="#6fa78a"/></linearGradient>
-<radialGradient id="glowG"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb448" stop-opacity=".55"/><stop offset="1" stop-color="#ffb448" stop-opacity="0"/></radialGradient>
-<pattern id="hatch" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h30v60H0z" fill="#e1fb73"/><path d="M30 0h30v60H30z" fill="#1d4d45"/></pattern>
-<g id="tyre"><circle r="41"/><circle r="30" fill="#305351"/><circle r="19" fill="#f3f4db"/><circle r="10" fill="#112d2b"/><path d="M0-29v8M-29 0h8M0 29v-8M29 0h-8M-20-20l6 6M20 20l-6-6M-20 20l6-6M20-20l-6 6" stroke="#6b8683" stroke-width="3"/></g>
-</defs>
-<g id="bg"><rect x="-240" y="0" width="1560" height="1230" fill="url(#rack)"/></g>
-<rect width="1080" height="1060" fill="url(#shade)"/>
-<rect y="1211" width="1080" height="709" fill="url(#floor)"/>
-<path d="M0 1350H1080M0 1398H1080" stroke="#639a82" stroke-width="5"/>
-<path id="lane" d="M-200 1384H1280" stroke="#faffca" stroke-width="13" stroke-dasharray="85 42"/>
-<path d="M0 1590h1080v44H0z" fill="url(#hatch)" opacity=".55"/>
-<g opacity=".9"><path d="M770 1742h360v178H770z" fill="#c9a46c"/><path d="M842 1742h40v64h-40z" fill="#a97f48"/><path d="M820 1660h250v82H820z" fill="#dcb77c"/><path d="M930 1660h36v40h-36z" fill="#b48a52"/><path d="M-60 1790h300v130H-60z" fill="#5e8f79"/><path d="M-60 1790h300v18H-60z" fill="#4c7a66"/></g>
-<g id="dust" fill="#e7f5e9"></g>
-<g id="veh"><g transform="translate(106 736) scale(1.6)">
-<ellipse cx="273" cy="362" rx="240" ry="15" fill="#0b2420" opacity=".3"/>
-<path d="M84 237l32-139h121l40 145" fill="#9adcc9" stroke="#112d2b" stroke-width="13"/>
-<path d="M98 226l25-119h24l-21 118m95-119h11l35 125h-10" fill="#e1fff1" opacity=".65"/>
-<path d="M102 95q0-12 16-12h122l9 21H98z"/>
-<circle id="glow" cx="140" cy="70" r="46" fill="url(#glowG)" opacity="0"/>
-<path id="beacon" d="M130 81V67q10-12 20 0v14" fill="#ff9f3b"/>
-<path d="M127 173q0-13 18-8l13 55h53v20h-73z"/>
-<path d="M155 175l10-17h19l9 18 2 38 30 3 19 39h-29l-15-22h-48z" fill="#173835"/>
-<path d="M169 147v20h15v-10l11-2-5-21h-25z" fill="#bd714a"/><path d="M158 134h23v10h-12v10h-11z"/>
-<path d="M153 137q1-23 21-23 17 0 21 19h8v6h-50z" fill="#ffb448"/>
-<path d="M165 162l-11 13-4 39h47l-7-46-8-5-1 35z" fill="#e2fb60"/>
-<path d="M154 201h40" stroke="white" stroke-width="5"/><path d="M174 176l15 15 37-6" fill="none" stroke="#143f38" stroke-width="14" stroke-linecap="round"/>
-<path d="M228 184l37 56m-47-44 20-20" stroke="#112d2b" stroke-width="8"/><circle cx="224" cy="185" r="7" fill="#d88a55"/>
-<path d="M51 226h137l25 35h53l-17-48 38-15v113H52z"/>
-<path d="M34 238q0-12 12-12h132l29 52h47l26-25h34v69H50l-16-24z" fill="#ffb039"/>
-<path d="M34 283h147l15 23h104v19H50l-16-24z" fill="#e57923"/><path d="M57 247h60m-60 10h60m-60 10h60" stroke="#243a31" stroke-width="5"/>
-<path id="mastIn" d="M322 62h7v249h-7z"/><path d="M296 57h22v254h-22z"/><path d="M303 69v202" stroke="#59847c" stroke-width="4"/>
-<g id="w1" transform="translate(101 324)"><use href="#tyre"/></g><g id="w2" transform="translate(268 324)"><use href="#tyre"/></g>
-<g id="load"><path d="M319 251h20v73h170l-12 9H319z"/><path d="M345 300h155v10H345zm5 10h17v14h-17zm63 0h17v14h-17zm65 0h17v14h-17z" fill="#814934"/>
-<path d="M353 187h139v113H353z" fill="#f9da99"/><path d="M408 187h26v48h-26z" fill="#d29756"/><path d="M460 267v18m-14-18v18m-6-12 6-7 6 7m2 0 6-7 6 7" fill="none" stroke="#724933" stroke-width="3"/><path d="M367 263h42v22h-42z" fill="#fffbed"/><path d="M371 267h34v12h-34z" fill="#263e30" stroke="#fffbed" stroke-dasharray="3 4" stroke-width="4"/></g>
-</g></g>
-</svg>
-<div class="tag" id="tagA">Lager og logistik</div>
-<div class="tag" id="tagB">AMU-kursus · Certifikat B</div>
-<div class="tag days" id="days"><span id="dayTxt">Dag 1 af 7</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="tag" id="tagE">Certifikat B</div>
-<div class="hl" id="hlA"><span>Vil du arbejde</span><span>på <b class="mk">lager?</b></span></div>
-<div class="hl" id="hlB"><span>Mangler du et</span><span><b class="mk">truckcertifikat?</b></span></div>
-<div class="hl" id="hlP"><span>Teori og</span><span>praktisk kørsel</span><span>på <b class="mk">7 dage.</b></span></div>
-<div class="hl" id="hlE"><span>Afslut med en</span><span>teoretisk og</span><span>praktisk prøve.</span></div>
-<div class="cert" id="cert"><small>Certifikat</small><b>Gaffeltruck B</b><i></i><i></i><i></i><span class="stamp" id="stamp">✓</span></div>
-<div class="end" id="end"><small>Gaffeltruckcertifikat B</small><b>Find dit<br>hold</b><ul><li>7 dage med teori og praksis</li><li>Ingen truckerfaring krævet</li><li>Hold flere steder i landet</li></ul><span class="go" id="go">→</span></div>
-<div class="safe" id="safe" hidden><i class="sz t">Profil og lyd · 14 %</i><i class="sz b">Tekst, knap og brugernavn · 35 %</i><i class="sz l"></i><i class="sz r"></i></div>
-</div>
-<div class="controls"><button type="button" id="play">Afspil</button><input id="seek" type="range" min="0" max="15" value="0" step=".05" aria-label="Position i sekunder"><output id="clock">0:00 / 0:15</output></div>
-<div class="segs" id="segs"><button type="button" style="flex:3">Åbning<small>0–3 s</small></button><button type="button" style="flex:7">Indhold<small>3–10 s</small></button><button type="button" style="flex:5">Handling<small>10–15 s</small></button></div>
-<div class="adtools"><button type="button" id="safeBtn" aria-pressed="false">Vis sikre zoner</button><a id="dl" href="video/dekra-truck-A.mp4" download>Hent MP4 · A ↓</a></div>
-</div>
+<dl class="facts"><div><dt>Rolle</dt><dd>Koncept, manus, animation, lyd og mailforløb</dd></div><div><dt>Formater</dt><dd>9:16 og 4:5</dd></div><div><dt>Status</dt><dd>Selvstændigt koncept. Ikke bestilt af DEKRA.</dd></div></dl></div>
+<div class="stage" id="stage"><div class="film"><video id="film" src="video/dekra-truck-A.mp4" poster="video/dekra-truck-A-poster.jpg" width="720" height="1280" playsinline muted preload="metadata" aria-label="Annoncefilm. Indholdet står i storyboardet nedenfor."></video>
+<div class="safe" id="safe" hidden><i class="sz t">Profil · 14 %</i><i class="sz b">Tekst og knap · 35 %</i><i class="sz l"></i><i class="sz r"></i></div>
+<button type="button" id="snd" class="snd" aria-pressed="false">Slå lyd til</button></div>
+<div class="wavebar"><button type="button" id="play" aria-label="Afspil">▶</button><div class="wave"><svg id="wave" viewBox="0 0 480 64" preserveAspectRatio="none" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="15" value="0" step=".05" aria-label="Position i sekunder"></div><output id="clock">0:00</output></div>
+<div class="adtools"><button type="button" id="safeBtn" aria-pressed="false">Vis sikre zoner</button><a id="dl" href="video/dekra-truck-A-1080.mp4" download>Hent MP4 · A ↓</a></div></div>
 </section>
 
-<section><span class="small">01 / Betalt annoncering · A/B-test</span><h2>De første tre sekunder</h2>
-<p>To åbninger i en lydløs video på 15 sekunder. Kun åbningen skifter. Illustrationen, budskabet og afslutningen er ens, så testen måler én ting. Vælg et klip for at se det i filmen.</p>
-<div class="trio" id="shots"><button type="button"><small>00–03 sek. · Åbning</small><b id="hook">Vil du arbejde på lager?</b>A taler til jobbet. B taler til certifikatet. Gaffeltrucken kører ind.</button><button type="button"><small>03–10 sek. · Indhold</small><b>Teori og praktisk kørsel på 7 dage.</b>Dagene tæller op, mens trucken løfter pallen.</button><button type="button"><small>10–15 sek. · Handling</small><b>Afslut med en prøve. Find dit hold.</b>Slutkortet samler løftet: ingen erfaring krævet, hold flere steder.</button></div>
-<div class="duo two">
-<div class="copy"><strong>Annoncens tekstfelter</strong>
-<dl><dt>Primær tekst</dt><dd>Vil du arbejde på lager? På syv dage får du teori og praktisk kørsel med gaffeltruck og selvkørende gaffelstabler. Kurset slutter med en teoretisk og praktisk prøve. Du behøver ingen erfaring med truck.</dd><dt>Overskrift</dt><dd>Truckcertifikat B på 7 dage</dd><dt>Knap</dt><dd>Tilmeld dig</dd></dl>
-<a class="next" href="https://www.dekra.dk/amu-kurser/gaffeltruck">Se kurset hos DEKRA ↗</a></div>
-<div class="copy"><strong>Lavet til Reels og Stories</strong><p>Al tekst ligger uden for de øverste 14 % og de nederste 35 % af billedet og holder 6 % afstand til siderne. Dér lægger platformen profil, tekst og knap ovenpå. Tryk <em>Vis sikre zoner</em> under filmen.</p><p>Filmen fortæller det hele uden lyd og uden undertekster, fordi mange ser den med lyden slået fra.</p></div>
-</div></section>
+<section><span class="small">01 / Storyboard</span><h2>Otte skud, ét budskab hver</h2>
+<p>Kun de første tre sekunder skifter mellem A og B. Tryk på et skud for at se det i filmen.</p>
+<div class="board" id="shots"><button type="button" data-v="0" data-t="0"><img src="skud/1.webp" width="432" height="768" loading="lazy" alt=""><small>Kun A · 0–3 s</small><b>Den tomme plads</b></button><button type="button" data-v="1" data-t="0"><img src="skud/2.webp" width="432" height="768" loading="lazy" alt=""><small>Kun B · 0–3 s</small><b>Det tomme certifikat</b></button><button type="button" data-v="0" data-t="3"><img src="skud/3.webp" width="432" height="768" loading="lazy" alt=""><small>3 s</small><b>Syv dage</b></button><button type="button" data-v="0" data-t="4.5"><img src="skud/4.webp" width="432" height="768" loading="lazy" alt=""><small>4,5 s</small><b>Tjek trucken</b></button><button type="button" data-v="0" data-t="6"><img src="skud/5.webp" width="432" height="768" loading="lazy" alt=""><small>6 s</small><b>Kør sikkert</b></button><button type="button" data-v="0" data-t="7.25"><img src="skud/6.webp" width="432" height="768" loading="lazy" alt=""><small>7,3 s</small><b>Flyt gods</b></button><button type="button" data-v="0" data-t="8.75"><img src="skud/7.webp" width="432" height="768" loading="lazy" alt=""><small>8,8 s</small><b>Styr stableren</b></button><button type="button" data-v="0" data-t="10"><img src="skud/8.webp" width="432" height="768" loading="lazy" alt=""><small>10 s</small><b>Prøven</b></button><button type="button" data-v="0" data-t="12"><img src="skud/9.webp" width="432" height="768" loading="lazy" alt=""><small>12 s</small><b>Find dit hold</b></button></div></section>
 
-<section id="test"><span class="small">CPA · Regneeksempel</span><h2>Ville du vælge flest klik?</h2>
+<section><span class="small">02 / Illustration</span><h2>Trucken er tegnet af få former</h2>
+<p>Hjul, mast og gafler er egne dele, så de kan bevæge sig hver for sig. Træk i skyderne.</p>
+<div class="lab"><div class="rig" id="rig" aria-hidden="true"><svg class="fill"></svg><svg class="wire"></svg><i id="split"></i></div>
+<div class="knobs"><label>Fra streg til farve<input type="range" id="kSplit" min="0" max="100" value="50"></label><label>Løft pallen<input type="range" id="kLift" min="0" max="330" value="60"></label><label>Kør<input type="range" id="kRoll" min="0" max="900" value="0"></label></div></div></section>
+
+<section><span class="small">03 / Lyd</span><h2>Hver bevægelse har sin lyd</h2>
+<p>Klippene ligger på takten i 120 slag i minuttet. Filmen kan forstås uden lyd, så den virker også i et feed på lydløs. Musik og effekter er lavet til filmen.</p>
+<div class="pads" id="pads"><button type="button" data-s="hjelm"><i aria-hidden="true">▶</i>Hjelmen lander</button><button type="button" data-s="kasse"><i aria-hidden="true">▶</i>En kasse falder</button><button type="button" data-s="horn"><i aria-hidden="true">▶</i>Hornet</button><button type="button" data-s="loeft"><i aria-hidden="true">▶</i>Pallen løftes</button><button type="button" data-s="kegle"><i aria-hidden="true">▶</i>Forbi keglen</button><button type="button" data-s="flueben"><i aria-hidden="true">▶</i>Fluebenet</button><button type="button" data-s="port"><i aria-hidden="true">▶</i>Porten</button></div></section>
+
+<section class="duo"><div><span class="small">04 / Proces</span><h2>Fra ét skud til otte</h2>
+<p>Mit første udkast var ét langt skud, hvor teksten næsten stod stille. Jeg klippede historien op, så hvert skud viser én ting, man lærer på kurset.</p>
+<p>Åbningerne fik også hver sin idé. A viser en plads, der mangler en fører. B viser et certifikat, der mangler et navn.</p></div>
+<div class="versus"><figure><video data-auto src="video/foerste-udkast.mp4" poster="video/foerste-udkast.jpg" width="480" height="854" muted loop playsinline preload="none" aria-label="Første udkast"></video><figcaption>Første udkast</figcaption></figure><figure><video data-auto src="video/dekra-truck-A.mp4" poster="skud/1.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Færdig film"></video><figcaption>Færdig film</figcaption></figure></div></section>
+
+<section class="duo feedsec"><div class="post"><div class="who"><i></i><div><b>Kursusudbyder</b><span>Annonce</span></div></div><p>Vil du arbejde på lager? På syv dage får du teori og praktisk kørsel med gaffeltruck og selvkørende gaffelstabler. Du behøver ingen erfaring med truck.</p><video data-auto src="video/feed-A.mp4" poster="skud/1.webp" width="640" height="800" muted loop playsinline preload="none" aria-label="Annoncen i feedformat"></video><div class="cta26"><b>Truckcertifikat B på 7 dage</b><span>Tilmeld dig</span></div></div>
+<div><span class="small">Feedformat · 4:5</span><h2>Samme film, klar til feedet</h2><p>Al vigtig tekst ligger i midten af billedet. Derfor kan filmen beskæres til 4:5 uden at miste noget, og platformens knapper dækker ikke budskabet i Reels og Stories.</p><a class="next" href="https://www.dekra.dk/amu-kurser/gaffeltruck">Se kurset hos DEKRA ↗</a></div></section>
+
+<section id="test"><span class="small">05 / Test · Regneeksempel</span><h2>Ville du vælge flest klik?</h2>
 <p>Jeg måler pris pr. tilmelding (CPA) ved samme budget, periode og en tilfældig 50/50-fordeling af målgruppen. Hvis én åbning giver billige klik, men få tilmeldinger, undersøger jeg sammen med Online Marketing, om annoncen lover noget andet, end kurset tilbyder.</p>
 <div class="calc"><div><strong>Fiktive tal · 3.000 kr. pr. version</strong><p>Træk i skyderen for at ændre antal tilmeldinger fra B.</p><label for="orders">Tilmeldinger fra B</label> <output id="qty">12</output><input id="orders" type="range" min="0" max="24" value="12"></div>
 <div aria-live="polite"><div class="stat">A · 300 klik · 10 tilmeldinger <b>300 kr. pr. tilmelding</b><span class="bar"><i id="barA"></i></span></div><div class="stat">B · 200 klik <b id="price"></b><span class="bar"><i id="barB"></i></span></div><p id="verdict"></p></div></div>
 <p class="note">Pris pr. tilmelding = annonceforbrug divideret med gennemførte tilmeldinger. Kortere bjælke er bedre. Før en beslutning ville jeg aftale testperiode og nødvendig stikprøve med teamet. Tallene dokumenterer ingen effekt.</p></section>
 
-<section id="mail"><span class="small">02 / E-mailmarketing · Forslag til ActiveCampaign</span><h2>Hvad sker der efter klikket?</h2>
+<section id="mail"><span class="small">06 / E-mailmarketing · Forslag til ActiveCampaign</span><h2>Hvad sker der efter klikket?</h2>
 <p>Kun interesserede, der har sagt ja til mails, kommer ind i forløbet. Efter to dage tjekker automationen først, om personen har meldt sig til et hold eller afmeldt mails. Derefter afgør klikket på holdlisten, hvilken mail der kommer næste gang.</p>
 <p><strong>Vælg, hvad modtageren gør, og følg vejen gennem forløbet.</strong></p>
 <div class="opts" id="flow" role="group" aria-label="Simulér modtagerens handling"><button type="button" aria-pressed="true">Start</button><button type="button">Klik på hold</button><button type="button">Intet klik</button><button type="button">Tilmeldt</button><button type="button">Afmeldt</button></div>
@@ -133,18 +90,16 @@
 </div>
 <p class="note">Interaktiv prototype. Der sendes ingen mails, og valgene gemmes ikke. Afsender, emnelinje og preheader er forslag.</p></section>
 
-<section><span class="small">03 / Redaktionelle idéer · Egne kanaler</span><h2>Tre kanaler, tre målgrupper</h2>
+<section><span class="small">07 / Redaktionelle idéer · Egne kanaler</span><h2>Tre kanaler, tre målgrupper</h2>
 <p>På de organiske kanaler ville jeg starte i de spørgsmål, kunderne allerede stiller, og lade en underviser eller en medarbejder i synshallen svare med et konkret eksempel.</p>
 <div class="trio brands"><article><small>Business · LinkedIn</small><b>I går kollega, i dag leder.</b><p>En underviser giver tre bud på, hvordan du åbner dit første teammøde. Karrusellen viser ét bud pr. slide.</p><a href="https://www.dekra.dk/business/for-virksomheder-og-ansatte">Se lederuddannelser ↗</a></article>
 <article><small>Care · Instagram</small><b>Hvordan begynder en god samtale i plejen?</b><p>To kolleger spiller samme situation på to måder i en kort video. Videoen slutter med spørgsmålet ”Hvad ændrede sig?”</p><a href="https://www.dekra.dk/care">Se SOSU-kurser ↗</a></article>
 <article><small>Bilsyn · Facebook</small><b>Hvor ligger dit aftagelige anhængertræk?</b><p>En medarbejder åbner et tomt bagagerum. Idéen kommer fra jeres egen FAQ: Har bilen et aftageligt træk, skal det med til synet.</p><a href="https://www.dekra.dk/bilsyn">Se FAQ om bilsyn ↗</a></article></div>
 <p><strong>Efter publicering</strong> ville jeg svare på de praktiske spørgsmål, flytte personlige henvendelser til en privat kanal og bruge gentagne spørgsmål som oplæg til næste uges indhold.</p></section>
 
-<section><span class="small">04 / Sådan er casen lavet</span><h2>Fra kursusside til prototype</h2>
-<ol class="steps"><li><b>Research</b>Kursussiden og FAQ'en på dekra.dk. Hvad lover kurset, og hvad spørger folk om?</li><li><b>Manus og storyboard</b>15 sekunder i tre dele. Kun åbningen skifter mellem A og B.</li><li><b>Illustration og animation</b>Tegnet og animeret i SVG og JavaScript, så filmen kan afspilles, spoles og hentes som MP4.</li><li><b>Mailforløb</b>Automationen bygget som klikbar prototype med emnelinjer og preheadere.</li></ol>
-<p>AI har været sparringspartner på idéer, tekstudkast og kode. Alle kursusfakta er tjekket mod dekra.dk. Forslaget er ikke bestilt eller godkendt af DEKRA.</p>
+<section><p class="note">AI har været sparringspartner på idéer, tekstudkast og kode. Kursusfakta er fra dekra.dk, december 2026. Tallene i testen er fiktive.</p>
 <a class="next" href="/cases/folkemoedet/">Se kampagnearbejdet for KOMBIT →</a></section>
-</main><script src="case.js?v=3"></script>
+</main><script src="film.js?v=1"></script><script src="case.js?v=4"></script>
 
 <!-- ============ KONTAKT ============ -->
 <footer id="kontakt" class="contact pro">
