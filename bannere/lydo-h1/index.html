@@ -2,70 +2,41 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
+<title>LYDØ H1 – Sinan Polat</title>
+<meta name="description" content="Skru ned for byen. Interaktiv annonce i fem formater med billede, bevægelse og lyd.">
+<meta name="delebillede" content="/bannere/lydo-h1/poster.jpg">
+<!-- faelles:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skru ned for byen · HTML5-banner – Sinan Polat</title>
-<meta name="description" content="Interaktivt HTML5-banner i fem formater med GSAP, Canvas og lyd lavet live med Web Audio.">
-<!-- Portfolio til arbejdsgivere: skal IKKE findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
+<!-- Til arbejdsgivere: skal ikke findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Skru ned for byen · HTML5-banner – Sinan Polat">
-<meta property="og:description" content="Interaktivt HTML5-banner i fem formater med GSAP, Canvas og lyd lavet live med Web Audio.">
+<meta property="og:title" content="LYDØ H1 – Sinan Polat">
+<meta property="og:description" content="Skru ned for byen. Interaktiv annonce i fem formater med billede, bevægelse og lyd.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/bannere/lydo-h1/poster.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="Sinan Polat – digital kommunikation og UX. Portfolio med cases, materialer og motion.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
-<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://portfolio.sinanp.dk/bannere/lydo-h1/">
-<meta name="theme-color" content="#101114">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2315171C'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' font-weight='700' fill='%23F5F2EC'>S</text><circle cx='48' cy='46' r='5' fill='%23E9532B'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/style.css?v=16">
-<link rel="stylesheet" href="/dot.css?v=5">
-<link rel="stylesheet" href="/bannere/lydo-h1/showcase.css?v=2">
-<script>
-  /* Sæt tema før siden tegnes, så den ikke blinker */
-  (function(){var t='dark';try{if(localStorage.getItem('tema')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name="theme-color"]').content='#F5F2EC';})();
-</script>
-<link rel="stylesheet" href="/portfolio-26.css?v=1"></head>
-<body data-base="/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23131416'/><text x='29' y='47' text-anchor='middle' font-family='Times New Roman,serif' font-size='46' font-weight='700' fill='%23fff'>S</text><circle cx='50' cy='43' r='6' fill='%23E9532B'/></svg>">
+
+<link rel="stylesheet" href="../../site.css?v=28">
+<script>let mode='dark';try{if(localStorage.getItem('polat')==='light')mode='light'}catch{}document.documentElement.dataset.theme=mode;document.querySelector('meta[name="theme-color"]').content=mode==='light'?'#f5f2ec':'#101114'</script>
+<script src="../../site.js?v=28" defer></script>
+<!-- /faelles:head -->
+<link rel="stylesheet" href="../../bannere/lydo-h1/showcase.css?v=3">
+<link rel="stylesheet" href="../../polat.css"><script defer src="../../indhold.js"></script><script defer src="../../polat.js"></script></head>
+<body>
+<!-- faelles:top -->
 <a class="skip" href="#indhold">Spring til indhold</a>
-<div class="progress" aria-hidden="true"></div>
-
-<header class="site-header">
-  <a class="brand" href="/" aria-label="Sinan Polat – forside">Sinan Polat<span class="dot"></span></a>
-  <nav class="nav" id="nav" aria-label="Hovedmenu">
-    <a href="/cases/">Cases</a>
-    <a href="/materialer/">Materialer</a>
-    <a href="/motion/" class="active">Motion</a>
-    <a href="/om/">Om mig</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-  <div class="header-tools">
-    <a class="lang-link" href="/en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
-    <a class="cv-link" href="/pdf/CV-Sinan-Polat.pdf?v=20261221" download="CV-Sinan-Polat.pdf"><span class="long">Download </span>CV <span aria-hidden="true">↓</span></a>
-    <button class="icon-btn" id="themeToggle" type="button" aria-label="Skift mellem lyst og mørkt tema">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-    </button>
-    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<main id="top" class="bn">
-  <section id="indhold" class="section page-top bn-top">
-    <div class="section-head bn-head">
-      <p class="eyebrow reveal">HTML5-banner · Rich media · Koncept</p>
-      <h1 class="reveal">Skru ned for byen</h1>
-      <p class="lead small reveal">Én interaktiv annonce i fem formater for de fiktive hovedtelefoner LYDØ H1. Billedskiftet viser forskellen mellem by og ro, også når lyden er slået fra. Slår man lyden til, hører man byen forsvinde.</p>
-    </div>
-
-    <div class="bn-stage reveal" id="stage">
+<header class="top"><div class="w">
+  <a class="brand" href="../../index.html" aria-label="Sinan Polat, forside">Sinan Polat<span class="dot"></span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Hovedmenu"><a href="../../cases/index.html" aria-current="page">Projekter</a><a href="../../materialer/index.html">Grafik</a><a href="../../motion/index.html">Film</a><a href="../../om/index.html">Om mig</a><a href="#kontakt">Kontakt</a></nav><div class="tools"><a class="sub" href="../../en/index.html" hreflang="en" lang="en">EN</a><a class="cv" href="../../pdf/CV-Sinan-Polat.pdf?v=20261222" target="_blank" rel="noopener">CV ↗</a><button class="theme" id="theme" type="button" aria-label="Skift mellem lyst og mørkt"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button></div>
+</div></header>
+<!-- /faelles:top -->
+<main id="indhold">
+<div class="w"><a class="back" href="../../cases/index.html">← Projekter</a>
+<div class="intro"><h1>Skru ned for byen</h1><p class="lead">Interaktiv annonce for hovedtelefonerne LYDØ H1. Man trækker fra By til Ro, og gaden bliver til en stille sø.</p><dl class="facts"><div><dt>Type</dt><dd>Selvvalgt koncept, fiktivt produkt</dd></div><div><dt>Min rolle</dt><dd>Idé, budskab, art direction og formater</dd></div><div><dt>Foto</dt><dd>AI-genereret efter min art direction</dd></div><div><dt>Kode og lyd</dt><dd>Bygget med ChatGPT og Claude</dd></div></dl></div></div><div class="w"><div class="bn-stage" id="stage">
       <div class="bn-tabs" role="tablist" aria-label="Vælg format">
         <button role="tab" aria-selected="true" data-w="1440" data-h="720" data-kind="desk" data-label="Topscroll · desktop" data-tip="Træk fra <b>By</b> til <b>Ro</b>, og slå lyden til i hjørnet.">Topscroll <small>1440×720</small></button>
         <button role="tab" aria-selected="false" tabindex="-1" data-w="390" data-h="675" data-kind="phone" data-label="Midscroll · mobil" data-tip="Træk fra <b>By</b> til <b>Ro</b>, og slå lyden til i hjørnet.">Midscroll <small>390×675</small></button>
@@ -82,181 +53,23 @@
         <p class="bn-now"><b id="fmt">Topscroll · desktop</b> <span id="dim">1440 × 720 px</span></p>
         <p class="bn-try" id="tip">Træk fra <b>By</b> til <b>Ro</b>, og slå lyden til i hjørnet.</p>
         <div class="bn-acts">
-          <button class="button ghost small" type="button" id="replay">↻ Afspil igen</button>
-          <a class="button small" href="ad/" target="_blank" rel="noopener">Åbn i fuld størrelse ↗</a>
+          <button class="btn alt" type="button" id="replay">↻ Afspil igen</button>
+          <a class="btn" href="ad/" target="_blank" rel="noopener">Åbn i fuld størrelse ↗</a>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="section bn-how">
-    <div class="bn-grid">
-      <article class="bn-card reveal">
-        <p class="kicker">Idéen</p>
-        <h2>Interaktionen er produktet</h2>
-        <p>Pendleren ser annoncen i toget med lyden slået fra. Derfor skal støjreduktion kunne ses og røres. Når man trækker fra By til Ro, glider gaden over i en sø, lydbølgen falder til ro, og hovedtelefonerne drejer med.</p>
-      </article>
-      <article class="bn-card reveal">
-        <p class="kicker">Formater</p>
-        <h2>Én kreativ, fem størrelser</h2>
-        <p>Den samme HTML-fil tilpasser sig formatet med CSS media queries ud fra billedforholdet. I de små formater er en skyder for fumlet, så den bliver til én knap: <b>Dæmp byen</b>. Topscroll og Midscroll holder kernebudskabet ude af mediets frizoner.</p>
-      </article>
-      <article class="bn-card reveal">
-        <p class="kicker">Lyd · Web Audio</p>
-        <h2>Lyd uden en eneste lydfil</h2>
-        <p>Byen er en dyb rumlen og biler, der glider forbi. Den går gennem et lavpasfilter, der lukker sig, når man trækker mod Ro, og så forsvinder den helt. Det er sådan støjreduktion lyder. Roen er ikke støj, men en blød akkord og enkelte klokketoner. Lyden starter kun, når brugeren selv slår den til, og den stopper, når annoncen ikke kan ses.</p>
-      </article>
-      <article class="bn-card reveal">
-        <p class="kicker">Animation · GSAP</p>
-        <h2>Bevægelse, der stopper igen</h2>
-        <p>En GSAP-tidslinje på cirka 2,5 sekunder bygger annoncen op. Derefter skubber den én gang til skyderen, så man kan se, at den kan trækkes. Lydbølgen tegnes i Canvas og kun, når noget bevæger sig. Ved »reducer bevægelse« står alt stille fra start.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section bn-spec">
-    <div class="bn-spec-grid">
-      <div class="reveal">
-        <p class="eyebrow">Klar til levering</p>
-        <h2 class="bn-h2">Det tekniske</h2>
-        <ul class="checks">
-          <li><b>clickTag.</b> Knappen Køb H1 åbner den adresse, annonceserveren sætter. I demoen viser den en besked i stedet.</li>
-          <li><b>Lette billeder til små formater.</b> Med srcset henter 300×250 billeder på 97 kB i stedet for 458 kB.</li>
-          <li><b>Font som udsnit.</b> Kun de tegn, annoncen bruger, i WOFF2: 38 kB i stedet for 60 kB.</li>
-          <li><b>Tastatur og touch.</b> Skyderen kan styres med piletaster, knapperne har fokusmarkering, og produktkortet er en rigtig dialog.</li>
-          <li><b>Ingen sporing.</b> Ingen cookies, ingen indsamling af data og ingen lyd uden et tryk.</li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <table class="bn-table">
-          <caption>Filvægt, komprimeret</caption>
-          <thead><tr><th scope="col">Del</th><th scope="col">Desktop</th><th scope="col">Små formater</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">HTML, CSS og JavaScript</th><td>10 kB</td><td>10 kB</td></tr>
-            <tr><th scope="row">GSAP <small>(ofte hostet af annonceserveren)</small></th><td>28 kB</td><td>28 kB</td></tr>
-            <tr><th scope="row">Font</th><td>38 kB</td><td>38 kB</td></tr>
-            <tr><th scope="row">Billeder</th><td>458 kB</td><td>97 kB</td></tr>
-            <tr><th scope="row">Lyd</th><td>0 kB</td><td>0 kB</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">I alt</th><td>534 kB</td><td>173 kB</td></tr></tfoot>
-        </table>
-        <p class="bn-note">Ved en rigtig kampagne afklares mål, maks. filvægt, frizoner, clickTag og tracking med mediet først.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bn-qa">
-    <div class="section-head">
-      <p class="eyebrow reveal">Test</p>
-      <h2 class="bn-h2 reveal">Testet i tre browsermotorer</h2>
-      <p class="lead small reveal">Alle fem formater er testet automatisk med Playwright i Chromium (Chrome og Edge), Firefox og WebKit (Safari), med touch i de små formater. Hver test trækker til Ro, slår lyden til og åbner produktkortet.</p>
-    </div>
-    <div class="bn-qa-wrap reveal">
-      <table class="bn-table bn-matrix">
-        <thead><tr><th scope="col">Format</th><th scope="col">Chromium</th><th scope="col">Firefox</th><th scope="col">WebKit</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Topscroll 1440×720</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Midscroll 390×675</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Display 300×250</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Wide 930×180</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Leaderboard 728×90</th><td>✓</td><td>✓</td><td>✓</td></tr>
-        </tbody>
-      </table>
-      <p class="bn-note">Layout, træk, knapper og produktkort virker i alle tre. Lyden er bekræftet i Chromium og WebKit. Firefox kunne ikke afspille lyd i testmiljøet uden lydkort. Ikke testet endnu: en fysisk telefon og en rigtig annonceserver.</p>
-      <figure class="bn-shots">
-        <img src="qa.jpg" alt="Skærmbilleder af annoncen i de fem formater fra testen i Chromium, Firefox og WebKit" loading="lazy">
-        <figcaption>Skærmbilleder fra den automatiske test</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section bn-ai">
-    <div class="bn-ai-box reveal">
-      <p class="eyebrow">AI i processen</p>
-      <h2 class="bn-h2">Hvad jeg lavede, og hvad AI lavede</h2>
-      <div class="bn-ai-cols">
-        <p><b>Mig:</b> Idéen om pendleren uden lyd, budskabet »Skru ned for byen«, valg af formater, art direction og alle beslutninger om, hvad der skulle med, og hvad der skulle ud.</p>
-        <p><b>Sammen med AI:</b> Fotomotiverne er genereret med AI. Første version af koden er lavet med ChatGPT. GSAP-animationen, lyden og testene er bygget med Claude. Jeg har styret, rettet og testet undervejs.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section more-about">
-    <a class="textlink" href="/cases/nyhedsbreve/produktnyheder/">Se LYDØ som produktmail →</a><a class="more-about-link reveal" href="/motion/">
-      <span class="eyebrow">Næste · Motion</span>
-      <b>Logoanimation og en animeret fortælling</b>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
-  </section>
+  </div><div class="w"><section class="say2"><h2>Kan forstås uden lyd</h2><div class="t"><p>Annoncen skal virke i et tog, hvor telefonen er på lydløs. Derfor viser billedet det samme, som man ville høre: Gaden glider over i en sø, lydbølgen falder til ro, og hovedtelefonerne drejer med. Lyden kommer kun, hvis man selv slår den til.</p></div></section></div><div class="w"><div class="pair"><figure><div class="fig"><img src="../../img/p/lydo-bred.webp" width="1800" height="900" alt="Annoncen på By med gade, billygter og store udsving i lydbølgen" loading=lazy></div><figcaption class="cap">By</figcaption></figure><figure><div class="fig"><img src="../../img/p/lydo-ro.webp" width="1800" height="900" alt="Annoncen på Ro med sø, solnedgang og en flad lydbølge" loading=lazy></div><figcaption class="cap">Ro</figcaption></figure></div></div><div class="w"><section class="say2"><h2>Fem formater, samme bevægelse</h2><div class="t"><p>Fra topscroll på 1440 pixels til leaderboard på 90. I displayformatet på 300 × 250 er en skyder svær at ramme med fingeren. Dér er den blevet til knappen »Dæmp byen«.</p><p>Hele annoncen kan styres med tastatur og står stille, hvis man har slået bevægelse fra.</p></div></section></div><div class="w"><a class="next" href="../../materialer/index.html"><span>Næste projekt</span><b>Grafisk design</b></a></div>
 </main>
-
-<!-- ============ KONTAKT ============ -->
-<footer id="kontakt" class="contact pro">
-  <div class="contact-inner">
-    <div class="ct-grid">
-      <div class="ct-intro">
-        <p class="eyebrow">Kontakt</p>
-        <h2 class="ct-title">Lad os gøre noget <em>komplekst</em> enkelt.</h2>
-        <p class="ct-lead">Jeg søger en fuldtidsstilling inden for digital kommunikation og UX og er ledig fra 1. februar 2027. Skriv, ring eller hent mit CV og min portfolio.</p>
-        <a class="button light ct-cv" href="/pdf/CV-Sinan-Polat.pdf?v=20261221" download="CV-Sinan-Polat.pdf">Download CV <span aria-hidden="true">↓</span></a>
-        <a class="button light ct-cv" href="/pdf/Portfolio-Sinan-Polat.pdf" download="Portfolio-Sinan-Polat.pdf">Download portfolio <span aria-hidden="true">↓</span></a>
-      </div>
-      <ul class="ct-list" aria-label="Kontaktoplysninger">
-        <li><button type="button" id="copyMail" data-mail="sinanp2020@hotmail.com"><span class="ct-k">E-mail</span><span class="ct-v">sinanp2020@hotmail.com</span><span class="ct-a"><span class="ct-a-fine">Kopiér</span><span class="ct-a-touch">Skriv</span></span></button></li>
-        <li><a href="tel:+4550584245"><span class="ct-k">Telefon</span><span class="ct-v">5058 4245</span><span class="ct-a">Ring</span></a></li>
-        <li><a href="https://www.linkedin.com/in/sinan-polat-sp" target="_blank" rel="noopener"><span class="ct-k">LinkedIn</span><span class="ct-v">sinan-polat-sp</span><span class="ct-a">↗</span></a></li>
-      </ul>
-    </div>
-    <div class="ct-bottom">
-      <a class="foot-brand" href="/">Sinan Polat<i></i></a>
-      <span>© 2026</span>
-      <span class="ct-note">Materialerne er produceret hos KOMBIT og vises med tilladelse.</span>
-    </div>
+<!-- faelles:fod -->
+<footer class="foot" id="kontakt"><div class="w">
+  <h2>Skriv <em>til mig</em><span class="dot"></span></h2>
+  <div class="g">
+    <div class="c"><a href="mailto:sinanp2020@hotmail.com">sinanp2020@hotmail.com</a><a href="tel:+4550584245">50 58 42 45</a><a href="https://www.linkedin.com/in/sinan-polat-sp" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="i"><p>Kokkedal, Nordsjælland</p><a class="btn" href="../../pdf/CV-Sinan-Polat.pdf?v=20261222" target="_blank" rel="noopener">Se CV</a></div>
   </div>
-</footer>
-
-<!-- ============ VIEWER (PDF-galleri) ============ -->
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
-  <div class="viewer-top">
-    <div>
-      <p class="viewer-title" id="viewerTitle"></p>
-      <p class="viewer-count"></p>
-      <p class="viewer-desc"></p>
-    </div>
-    <div class="viewer-actions">
-      <a class="vbtn" id="viewerOpen" target="_blank" rel="noopener">Åbn PDF ↗</a>
-      <a class="vbtn" id="viewerDownload" download>Download</a>
-      <button class="vbtn close" type="button" id="viewerClose" aria-label="Luk">✕</button>
-    </div>
-  </div>
-  <div class="viewer-stage">
-    <button class="vnav prev" type="button" aria-label="Forrige side">‹</button>
-    <img class="viewer-img" alt="">
-    <button class="vnav next" type="button" aria-label="Næste side">›</button>
-  </div>
-  <div class="viewer-thumbs"></div>
-</div>
-
-<!-- ============ MINI-BOT ============ -->
-<div class="bot" id="bot">
-  <div class="bot-panel" id="botPanel" hidden>
-    <div class="bot-head">
-      <img src="/img/sinan-portraet.jpg" alt="" width="36" height="36">
-      <div><b>Spørg Sinan</b><span>svarer som regel med det samme</span></div>
-      <button type="button" class="bot-x" aria-label="Luk chat">✕</button>
-    </div>
-    <div class="bot-log" aria-live="polite"></div>
-    <div class="bot-chips"></div>
-  </div>
-  <button class="bot-btn" id="botBtn" type="button" aria-expanded="false" aria-controls="botPanel">
-    <img src="/img/sinan-portraet.jpg" alt="" width="44" height="44"><span>Spørg mig</span>
-  </button>
-</div>
-
-<div class="toast" role="status" aria-live="polite"></div>
-<script src="/script.js?v=22" defer></script>
-<script src="/dot.js?v=4" defer></script>
-<script src="/bannere/lydo-h1/showcase.js?v=1" defer></script>
+  <div class="b"><span>© 2026 Sinan Polat</span><span>Materialer fra KOMBIT vises med tilladelse.</span></div>
+</div></footer>
+<!-- /faelles:fod -->
+<script src="../../bannere/lydo-h1/showcase.js?v=2" defer></script>
 </body>
 </html>
-
