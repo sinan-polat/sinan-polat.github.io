@@ -627,7 +627,7 @@ export function phone(s, u) {
         content(s, u) +
         '</div>';
     else body += '<div class="card center">' + content(s, u) + '</div>';
-    footer = (nx ? '<button class="ahead" aria-label="Se næste trin privat" data-a="open:ahead">' + icon('eye') +
+    footer = (nx ? '<button class="ahead" aria-label="Se næste ' + e(nx.t) + ' · kun på telefonen" data-a="open:ahead">' + icon('eye') +
       '<span>Se næste</span><strong>' + e(nx.t) + '</strong>' + icon('chevron-right') + '</button>' : '') +
       remoteTools() + nav(s, u);
   }
@@ -915,7 +915,7 @@ export function sheet(k, arg, s, u) {
         ['V', 'Venteskærm'],
         ['E / C', 'Markér ord / ryd'],
         ['F', 'Fuld skærm'],
-        ['N', 'Aftenlys eller pergament'],
+        ['N', 'Skift tema · Andalus, Pergament, Aftenlys'],
         ['T', 'Skjul eller vis betjening'],
         ['M', 'Oversigt'],
         ['Esc', 'Tilbage'],

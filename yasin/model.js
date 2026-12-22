@@ -159,8 +159,8 @@ export function act(s, action, data = {}, now = Date.now()) {
       s.dark = !s.dark;
       break;
     case 'night':
-      s.light = s.night ? 'paper' : 'blue';
-      s.night = !s.night;
+      s.light = s.light === 'andalus' ? 'paper' : s.light === 'paper' ? 'blue' : 'andalus';
+      s.night = s.light !== 'paper';
       break;
     case 'light':
       if (!['paper', 'blue', 'andalus'].includes(arg)) return;

@@ -1030,7 +1030,7 @@ pre {
 }
 #notice:not(:empty) {
   position: fixed;
-  bottom: calc(18px + var(--bottom));
+  top: calc(12px + var(--top));
   left: 50%;
   transform: translateX(-50%);
   background: #132d28;
@@ -2267,13 +2267,14 @@ button.token {
   #slide .timepiece .tag,.deadline {font-size:1.4vw}
 }
 #app .display.darkMode {
-  background:radial-gradient(ellipse at 50% 46%,#10382d,#07281f 72%,#062219);
-  color:#d5dfd3;--gold:#cab178;
+  background:radial-gradient(ellipse at 50% 46%,#09261f,#041913 72%,#031510);
+  color:#a7b9ac;--gold:#98865e;
 }
-#app .darkMode .pattern {opacity:.035}
-#app .darkMode #slide .rose {animation:none!important;filter:none;color:#c1a873}
-#app .darkMode header,#app .darkMode footer {background:#07261e;color:#b5c8bb}
-#app .darkMode header::after,#app .darkMode footer::before {opacity:.44}
+#app .darkMode::before {display:none}
+#app .darkMode .pattern {opacity:.021}
+#app .darkMode #slide .rose {animation:none!important;filter:none;color:#99875f}
+#app .darkMode header,#app .darkMode footer {background:#031510;color:#99ac9e}
+#app .darkMode header::after,#app .darkMode footer::before {opacity:.24}
 @media(max-height:700px) and (orientation:portrait){
   .interlude {gap:.4em}
   .interlude .message,.interlude .trail {display:none}
@@ -2291,3 +2292,24 @@ button.token {
   .display:is(.waitMode,.pauseMode) #stage {padding-block:3px}
   .display:is(.waitMode,.pauseMode) #slide {padding-block:0}
 }
+
+/* Sidste 90 sekunder af pausen. Teksten giver samme signal som farven. */
+#app .display.pauseMode.closing {
+  background:radial-gradient(ellipse at 21% 47%,#912e38,#671927 48%,#42101d 95%);
+  color:#fff9ed;
+  --gold:#ffe0a2;
+  --brass:#ffe0a2;
+}
+#app .pauseMode.closing::before {display:none}
+.pauseMode.closing .dial {color:#ffd69a}
+.pauseMode.closing .dial path:first-child {fill:#702030}
+.pauseMode.closing .dial path:nth-child(2) {fill:#edb272}
+.pauseMode.closing .remaining {stroke:#fff2c7}
+.pauseMode.closing .deadline,.pauseMode.closing .message {color:#ffede7}
+.pauseMode.closing footer,#app .phone.closing header {background:#470e1b}
+.phone.closing .card:has(.count),.phone.closing .remoteReading {
+  background:#731c2b;color:#fff9ed;--muted:#ffede7;--brass:#ffdc9c
+}
+.phone.closing .meter {background:#ffffff36}
+.phone.closing .meter i {background:#ffdf9a}
+.phone.closing .message {color:#fff3ec}
