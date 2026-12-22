@@ -1,13 +1,55 @@
-// Gemmer appens egne filer, så storskærm og telefon virker selv med dårligt net.
-// Forbindelsen til Supabase går altid direkte over nettet.
-const C='yasin-v38';
-const FILES=['./','index.html','config.js','supabase.js','qr.js','manifest.webmanifest','collar.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','fonts/fonts.css',
-'fonts/noto-naskh-arabic-arabic-wght-normal.woff2','fonts/amiri-arabic-400-normal.woff2','fonts/amiri-latin-400-normal.woff2','fonts/amiri-latin-ext-400-normal.woff2'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  // netværk først (så rettelser kommer med), cache som reserve
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
-});
+// Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
+const prefix='ys2:'+self.registration.scope+':'
+const cacheName=prefix+'andalus-refleksion-1'
+const files=[
+  "app.js",
+  "apple-touch-icon.png",
+  "config.js",
+  "content.js",
+  "design.css",
+  "fonts.css",
+  "fonts/amiri-arabic-400-normal.woff2",
+  "fonts/amiri-latin-400-normal.woff2",
+  "fonts/amiri-latin-ext-400-normal.woff2",
+  "fonts/inter-latin-ext-wght-normal.woff2",
+  "fonts/inter-latin-wght-normal.woff2",
+  "fonts/noto-naskh-arabic-arabic-wght-normal.woff2",
+  "fonts/source-serif-4-latin-ext-wght-normal.woff2",
+  "fonts/source-serif-4-latin-wght-normal.woff2",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable.png",
+  "index.html",
+  "lib/icons.js",
+  "lib/qr.js",
+  "lib/supabase.js",
+  "link.js",
+  "manifest.webmanifest",
+  "model.js",
+  "ornament.js",
+  "views.js"
+]
+const urls=new Set(files.map(path=>new URL(path,self.registration.scope).href))
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
+ const store=await caches.open(cacheName)
+ await store.addAll([...urls].map(url=>new Request(url,{cache:'reload'})))
+ })())
+})
+// Opdater først, når de gamle faner er lukket. Undgå skift midt i et oplæg.
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+ for(const key of await caches.keys()){
+ if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key)
+ }
+ await self.clients.claim()
+ })())
+})
+self.addEventListener('fetch',event=>{
+ const r=event.request,u=new URL(r.url)
+ if(r.method!=='GET'||!u.href.startsWith(self.registration.scope))return
+ u.search='';u.hash=''
+ if(u.href===self.registration.scope)u.pathname+='index.html'
+ if(!urls.has(u.href))return
+ event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(u.href))||fetch(r)))
+})
