@@ -1,6 +1,6 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'film-1'
+const cacheName=prefix+'film-2'
 const files=[
   "app.js",
   "apple-touch-icon.png",
@@ -9,10 +9,16 @@ const files=[
   "design.css",
   "film.css",
   "film.js",
+  "film/by-slukket.webp",
+  "film/by.webp",
   "film/hal.webp",
+  "film/hav.webp",
   "film/jord.webp",
   "film/maane.webp",
   "film/oase.webp",
+  "film/skib.webp",
+  "film/slette.webp",
+  "film/sol.webp",
   "film/vaeg.webp",
   "fonts.css",
   "fonts/amiri-arabic-400-normal.woff2",

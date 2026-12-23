@@ -43,12 +43,15 @@ export const rose =
   '</svg>';
 const logo = '<span class="logo">' + rose + 'Sūrat Yā-Sīn</span>';
 const stamp = '<div class="stamp">' + rose + '</div>';
-const ar = (t) => '<div class="ar" lang="ar" dir="rtl">' + e(t) + '</div>';
+// Stoptegn (waqf) hører til ordet før og må aldrig stå alene i starten af en linje.
+const waqf = /^[\u06D6-\u06DC]/;
+const bind = (t) => t.replace(/ (?=[\u06D6-\u06DC])/g, '\u00A0');
+const ar = (t) => '<div class="ar" lang="ar" dir="rtl">' + e(bind(t)) + '</div>';
 // Āyah-markør som i muṣḥaf: ۝ efterfulgt af arabiske cifre tegnes som en rund ornamenteret ring.
 const hindi = (n) => String(n).replace(/\d/g, (c) => '٠١٢٣٤٥٦٧٨٩'[c]);
 const mark = (n) => '<span class="end">\u06DD' + hindi(n) + '</span>';
 const ayah = (n) =>
-  '<div class="ar" lang="ar" dir="rtl">' + e(AY[n]) + ' ' + mark(n) + '</div>';
+  '<div class="ar" lang="ar" dir="rtl">' + e(bind(AY[n])) + '\u00A0' + mark(n) + '</div>';
 const tag = (t) => '<div class="tag">' + e(t) + '</div>';
 const clockTime = (t) =>
   new Date(t).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
@@ -170,20 +173,21 @@ function words(s, n, isAr, active) {
   const id = (isAr ? 'a' : 'd') + n + '-';
   const t = tokens(isAr ? AY[n] : da(s, n))
     .map((w, j) => {
+      const gap = !j ? '' : isAr && waqf.test(w) ? '\u00A0' : ' ';
       const k = id + j,
         v = s.marks[k],
         cl = 'token ' + (v ? 'color' + v : '');
-      return active
+      return gap + (active
         ? '<button class="' + cl + '" data-a="token:' + k + '" ' + press(v) + '>' + e(w) + '</button>'
-        : '<span class="' + cl + '">' + e(w) + '</span>';
+        : '<span class="' + cl + '">' + e(w) + '</span>');
     })
-    .join(' ');
+    .join('');
   return (
     '<div ' +
     (isAr ? 'class="ar" dir="rtl" lang="ar"' : 'class="da"') +
     '>' +
     t +
-    (isAr ? ' ' + mark(n) : '') +
+    (isAr ? '\u00A0' + mark(n) : '') +
     '</div>'
   );
 }

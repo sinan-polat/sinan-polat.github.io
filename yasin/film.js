@@ -3,11 +3,17 @@
 import { deck, stage, verse } from './model.js';
 const wall = 'vaeg';
 const byAyah = [
+  [13, 27, 'by'],
+  [28, 32, 'by-slukket'],
   [33, 33, 'jord'],
   [34, 36, 'oase'],
-  [37, 40, 'maane'],
+  [37, 38, 'sol'],
+  [39, 40, 'maane'],
+  [41, 42, 'skib'],
+  [43, 44, 'hav'],
+  [48, 54, 'slette'],
 ];
-const titles = [wall, wall, wall, 'oase', wall];
+const titles = [wall, 'by', 'by', 'oase', 'slette'];
 const ofAyah = (n) => byAyah.find(([a, b]) => n >= a && n <= b)?.[2] || wall;
 export function scene(s) {
   const x = verse(s);

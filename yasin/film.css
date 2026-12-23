@@ -13,6 +13,17 @@ html.film {background:#04110e}
 #scene [data-scene=oase] {--img:url(film/oase.webp);--read:linear-gradient(#0312129e,#031212b8)}
 #scene [data-scene=oase][data-mode=title] {--read:radial-gradient(ellipse 27% 19% at 50% 72%,#021110b0,#0211107a 45%,#02111000),radial-gradient(ellipse 34% 52% at 50% 50%,#031415a0,#03141500)}
 #scene [data-scene=maane] {--img:url(film/maane.webp);--read:linear-gradient(0deg,#03121ab8,#03121a7a 26%,#03121a00 58%)}
+#scene [data-scene=sol] {--img:url(film/sol.webp);--read:linear-gradient(#030f1540,#030f1599 60%,#030f1573)}
+#scene [data-scene=sol]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 56% 44% at 52% 46%,#030f15b0 30%,#030f1500)}
+#scene [data-scene=by] {--img:url(film/by.webp);--read:linear-gradient(#030f144d,#030f14a6 60%,#030f14a6)}
+#scene [data-scene=by][data-mode=title] {--read:radial-gradient(ellipse 34% 40% at 50% 56%,#030f14b8,#030f1400),linear-gradient(#030f1433,#030f1433)}
+/* Recitation står midt på skærmen: byens lys dæmpes, så intet lyspunkt kan forveksles med en prik. */
+#scene [data-scene=by]:is([data-mode=read],[data-mode=rec],[data-mode=word]) {--read:radial-gradient(ellipse 62% 48% at 50% 56%,#030f14eb 40%,#030f1480)}
+#scene [data-scene=by-slukket] {--img:url(film/by-slukket.webp);--read:linear-gradient(#03090c33,#03090c80 60%,#03090c80)}
+#scene [data-scene=skib] {--img:url(film/skib.webp);--read:linear-gradient(#03101373,#031013a6)}
+#scene [data-scene=hav] {--img:url(film/hav.webp);--read:linear-gradient(#020b0c59,#020b0c73)}
+#scene [data-scene=slette] {--img:url(film/slette.webp);--read:linear-gradient(#030b0b66,#030b0ba6)}
+#scene [data-scene=slette][data-mode=title] {--read:radial-gradient(ellipse 27% 20% at 50% 75%,#020a0ac4,#020a0a80 48%,#020a0a00),radial-gradient(ellipse 34% 40% at 50% 54%,#030b0b99,#030b0b00)}
 #scene [data-scene=jord] {--img:url(film/jord.webp);--read:linear-gradient(#030f0d8c,#030f0da8)}
 #scene [data-scene=jord]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 52% 46% at 52% 44%,#03110fb8,#03110f00)}
 
