@@ -1,5 +1,6 @@
 // Ét forløb, uanset om tastatur, klikker eller telefon styrer.
 import { AY, DA, ALN, PARTS, S } from './content.js';
+export const themes = ['andalus', 'film'];
 export const seq = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 export const sections = (p) => S.filter((x) => x.p === p);
 export const range = (x) => (x.a === x.b ? 'Āyah ' + x.a : 'Āyāt ' + x.a + '–' + x.b);
@@ -159,13 +160,13 @@ export function act(s, action, data = {}, now = Date.now()) {
       s.dark = !s.dark;
       break;
     case 'night':
-      s.light = s.light === 'andalus' ? 'paper' : s.light === 'paper' ? 'blue' : 'andalus';
-      s.night = s.light !== 'paper';
+      s.light = s.light === 'film' ? 'andalus' : 'film';
+      s.night = true;
       break;
     case 'light':
-      if (!['paper', 'blue', 'andalus'].includes(arg)) return;
+      if (!themes.includes(arg)) return;
       s.light = arg;
-      s.night = arg !== 'paper';
+      s.night = true;
       break;
     case 'next':
     case 'prev': {

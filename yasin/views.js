@@ -134,14 +134,14 @@ const parts = (s) =>
     : '') +
   '</div>';
 const lights = (s) => {
-  const active = s.light || (s.night ? 'blue' : 'paper');
-  return '<div class="lighting" role="group" aria-label="Baggrund til vers">' +
-    [['andalus','Andalus'],['paper','Pergament'],['blue','Aftenlys']].map(([key,label]) =>
+  const active = s.light === 'film' ? 'film' : 'andalus';
+  return '<div class="lighting" role="group" aria-label="Tema på storskærmen">' +
+    [['andalus','Andalus'],['film','Film']].map(([key,label]) =>
       btn('light:'+key,label,'',key,press(active===key))).join('') + '</div>';
 };
 const home = (s, u) =>
   '<div class="home' +
-  (u.still ? ' still' : '') + (s.light === 'blue' || (!s.light && s.night) ? ' moon' : '') +
+  (u.still ? ' still' : '') + (s.light === 'film' ? ' film' : '') +
   '">' +
   pattern +
   '<header>' +
@@ -439,13 +439,13 @@ export function display(s, u) {
   return (
     '<div class="display ' +
     (dim ? 'green ' : s.night ? 'green night ' : '') +
-    (s.light === 'andalus' ? 'andalus ' : '') + mode +
+    'andalus ' + (s.light === 'film' ? 'film ' : '') + mode +
     'Mode ' +
     (u.clean ? 'clean' : '') +
     (u.still ? ' still' : '') +
     '">' +
     pattern +
-    (dim ? (mode === 'title' ? stamp + sky : '') : s.night && s.light !== 'andalus' ? '<div class="halo">' + rose + '</div>' : '') +
+    (dim ? (mode === 'title' ? stamp + sky : '') : '') +
     '<header><button class="brand" data-a="open:plan" aria-label="Sūrat Yā-Sīn · Åbn oversigt">' +
     logo +
     '</button><div class="row">' +
@@ -915,7 +915,7 @@ export function sheet(k, arg, s, u) {
         ['V', 'Venteskærm'],
         ['E / C', 'Markér ord / ryd'],
         ['F', 'Fuld skærm'],
-        ['N', 'Skift tema · Andalus, Pergament, Aftenlys'],
+        ['N', 'Skift tema · Andalus eller Film'],
         ['T', 'Skjul eller vis betjening'],
         ['M', 'Oversigt'],
         ['Esc', 'Tilbage'],

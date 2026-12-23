@@ -1,0 +1,78 @@
+/* Temaet "Film". Bygger oven på Andalus og ændrer kun baggrund, lys og ornamentik. */
+html.film {background:#04110e}
+#scene {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#scene i {position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background:
+  linear-gradient(#020c0ad0,#020c0a00 15%),linear-gradient(0deg,#020b09f0,#020b0900 19%),
+  var(--read,linear-gradient(#0000,#0000)),var(--img) center/cover no-repeat,#04110e}
+#scene i.on {opacity:1}
+#scene i.now {transition:none}
+@media (prefers-reduced-motion:reduce) {#scene i {transition:none}}
+#scene [data-scene=''] {display:none}
+#scene [data-scene=hal] {--img:url(film/hal.webp);--read:radial-gradient(ellipse 36% 46% at 71% 50%,#021512b8,#02151200);background-position:0 0,0 0,0 0,left center}
+#scene [data-scene=vaeg] {--img:url(film/vaeg.webp);--read:linear-gradient(#02100d73,#02100d73)}
+#scene [data-scene=oase] {--img:url(film/oase.webp);--read:linear-gradient(#0312129e,#031212b8)}
+#scene [data-scene=oase][data-mode=title] {--read:radial-gradient(ellipse 27% 19% at 50% 72%,#021110b0,#0211107a 45%,#02111000),radial-gradient(ellipse 34% 52% at 50% 50%,#031415a0,#03141500)}
+#scene [data-scene=maane] {--img:url(film/maane.webp);--read:linear-gradient(0deg,#03121ab8,#03121a7a 26%,#03121a00 58%)}
+#scene [data-scene=jord] {--img:url(film/jord.webp);--read:linear-gradient(#030f0d8c,#030f0da8)}
+#scene [data-scene=jord]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 52% 46% at 52% 44%,#03110fb8,#03110f00)}
+
+/* Den tegnede baggrund viger for scenen. Pausens røde slutsignal og "Taleren uddyber" beholder deres egen flade. */
+.home.film,#app .display.film:not(.closing):not(.darkMode) {background:none}
+.film .pattern,.film .stamp,.film .sky,.film .halo,.home.film::before,#app .display.film::before,.home.film::after,.display.film::after {display:none}
+#app .film #stage {outline:0}
+.film>header,#app .film>footer {border-color:transparent}
+#app .film:not(.closing):not(.darkMode)>footer {background:none}
+.film>header::after,.film>footer::before {display:none}
+.film .brand,.film .logo {font-weight:480}
+.home.film .pairButton {background:#0b2a2399;border:1px solid #e8c88573;color:#f7e6c0;backdrop-filter:blur(14px)}
+
+/* Læseflade */
+.film #slide {text-shadow:0 1px 16px #000a}
+.film #slide .token[class*=color] {text-shadow:none}
+.film #slide .verse {border-color:#f3dcab2b}
+.film #slide .heading h1 {font-weight:440}
+#app .film #slide .ar {color:#fffaf0}
+#app .film #slide .verse .da,#app .film #slide .tr {color:#f3f1e7}
+#app .film #slide .token.color1 {color:#382600}
+#app .film #slide .token.color2 {color:#083e2b}
+#app .film #slide .token.color3 {color:#103553}
+#app .film #slide .number::before,#app .film #slide .number::after {background:#06151ab0;border-color:#e2bf7c9c}
+#app .film #slide .number[aria-pressed=true]::before,#app .film #slide .number[aria-pressed=true]::after {background:#ffdf98;border-color:#ffdf98}
+.film .progress i {height:3px;background:#ffffff4d}
+.film .progress .done {background:#96c8b3}
+.film .progress .now {background:#f1cf8e;box-shadow:0 0 12px #f1cf8e99}
+.film.titleMode #slide {text-shadow:0 2px 26px #000b,0 0 2px #0006}
+#app .film.titleMode #slide .ar:nth-child(2) {color:#f3d59b}
+#app .film.titleMode #slide .ar:nth-child(3) {color:#fff7e4}
+#app .film.titleMode #slide p {color:#f0e7d2}
+
+@media (min-width:760px) and (min-height:490px) {
+  .film:is(.titleMode,.readMode,.recMode) #slide {translate:0 -3.2vh}
+  .film.titleMode #slide .ar:nth-child(3) {font-size:2.9em;line-height:1.62}
+  .film.titleMode #slide h1 {font-size:1.42em;font-weight:440}
+  .film.titleMode #slide .divider {width:7em;margin:.35em auto .5em}
+}
+
+/* Startsiden. Buen er bygget ind i billedet, så tekst og menu følger billedets egne mål. */
+.lighting {grid-template-columns:1fr 1fr;width:min(100%,250px)}
+.lighting button.film:before {background:linear-gradient(#0b3a3f 35%,#e0a052 60%,#0c2019 64%);box-shadow:none}
+@media (min-width:760px) and (min-height:490px) and (min-aspect-ratio:13/10) {
+  .home.film {--u:max(100vw / 1920,100vh / 1080)}
+  .home.film main {grid-template-columns:calc(950 * var(--u) - 5vw) minmax(0,1fr);padding:0 8vw 0 0}
+  .home.film .hero {position:static;width:auto;container-type:normal;animation:none;transform:none}
+  .home.film .mihrab {display:none}
+  .home.film .hero>* {animation:none;opacity:1}
+  .home.film .hero .ar {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .home.film .hero h1,.home.film .hero .tag {position:fixed;left:calc(469 * var(--u));translate:-50% 0;white-space:pre;margin:0;transform:none}
+  .home.film .hero h1 {top:calc(50vh + 207 * var(--u));font:430 calc(58.6 * var(--u))/1.1 SourceText,Georgia,serif;color:#fbf0d6;letter-spacing:-.015em;text-shadow:0 2px 22px #000c}
+  .home.film .hero .tag {top:calc(50vh + 284 * var(--u));font-size:max(10px,calc(16.5 * var(--u)));letter-spacing:.26em;color:#e6c481}
+  .home.film .library {text-shadow:0 1px 14px #0009}
+  .home.film .parts>.tag {letter-spacing:.24em;color:#e6c481;padding-bottom:1.6rem}
+  .home.film .part {border-color:#f0d9a52e;font-weight:430;padding-block:clamp(12px,2.5vh,30px)}
+  .home.film .part .num {background:none;color:#e6c481}
+  .home.film summary {border-color:#f0d9a52e}
+  .home.film .lighting {background:#06201b8a;border-color:#e8c8853d;backdrop-filter:blur(14px)}
+}
+@media (max-width:759px),(max-height:489px),(max-aspect-ratio:13/10) {
+  #scene [data-scene=hal] {--img:url(film/vaeg.webp);--read:linear-gradient(#02100d59,#02100d59);background-position:0 0,0 0,0 0,center}
+}

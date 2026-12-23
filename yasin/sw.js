@@ -1,12 +1,19 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'andalus-refleksion-2'
+const cacheName=prefix+'film-1'
 const files=[
   "app.js",
   "apple-touch-icon.png",
   "config.js",
   "content.js",
   "design.css",
+  "film.css",
+  "film.js",
+  "film/hal.webp",
+  "film/jord.webp",
+  "film/maane.webp",
+  "film/oase.webp",
+  "film/vaeg.webp",
   "fonts.css",
   "fonts/amiri-arabic-400-normal.woff2",
   "fonts/amiri-latin-400-normal.woff2",

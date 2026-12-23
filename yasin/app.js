@@ -1,5 +1,6 @@
 import { AY, DA } from './content.js';
-import { act, readingStep, base, deck, duration, elapsed, info, stage, startAyah, tokens, verse } from './model.js';
+import { act, readingStep, base, deck, duration, elapsed, info, stage, startAyah, themes, tokens, verse } from './model.js';
+import { show } from './film.js';
 import { phone, display, rotating, sheet, search } from './views.js';
 import { openLink, roomCode } from './link.js';
 const $ = (q) => document.querySelector(q),
@@ -51,9 +52,10 @@ function restore() {
   const old = load(idState, null, true),
     hash = location.hash.match(/^#del-([1-5])$/);
   if (old && Date.now() - old.time < 43200000 && old.s && (old.s.p === -1 || deck(old.s.p)[old.s.i])) {
-    const light = ['andalus', 'blue', 'paper'].includes(old.s.light) ? old.s.light : 'andalus';
-    s = { ...s, ...old.s, light, night: light !== 'paper' };
+    s = { ...s, ...old.s };
   }
+  const light = load('ys2-tema', s.light);
+  Object.assign(s, { light: themes.includes(light) ? light : 'andalus', night: true });
   if (hash && s.p !== Number(hash[1]) - 1) act(s, 'go:' + (+hash[1] - 1));
   const prev = load('yasin-rettelser', {}).v || {};
   s.edits = load(
@@ -70,6 +72,7 @@ function restore() {
 if (!remote) restore();
 function persist() {
   save(idState, { s, time: Date.now() }, true);
+  save('ys2-tema', s.light);
   save('ys2-edits', s.edits);
   save('ys2-archive', s.hidden);
   const hash = s.p >= 0 ? '#del-' + (s.p + 1) : '';
@@ -179,6 +182,7 @@ function draw(keep = false) {
   lastKey = key;
   document.documentElement.style.setProperty('--clock', -(performance.now() / 1000).toFixed(2) + 's');
   app.innerHTML = remote ? phone(s, u) : display(s, u);
+  if (!remote) show(s, s.light === 'film');
   if (keep && $('#app main')) $('#app main').scrollTop = scroll;
   if (focus) app.querySelector('[data-a="' + CSS.escape(focus) + '"]')?.focus({ preventScroll: true });
   if (remote && !u.net.online && modal.open) dismiss();
