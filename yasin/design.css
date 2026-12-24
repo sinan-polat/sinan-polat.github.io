@@ -1545,6 +1545,13 @@ button.token {
   from {
     mask-position: 0% 0;
   }
+  99% {
+    mask-image: linear-gradient(270deg, #000 45%, transparent 55%);
+  }
+  /* Når teksten står der, slippes masken, så intet tegn og intet felt skæres i kanten. */
+  to {
+    mask-image: none;
+  }
 }
 /* Skillelinjen vokser ud fra midten */
 .divider .lineL,
