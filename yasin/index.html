@@ -10,6 +10,14 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="design.css" />
     <link rel="stylesheet" href="film.css" />
+    <script>
+      // Telefonen har sit eget udseende og er mørk fra første billede.
+      if (location.hash.startsWith('#fjernbetjening')) {
+        document.documentElement.classList.add('remote');
+        document.querySelector('[name=theme-color]').content = '#07211a';
+        document.write('<link rel="stylesheet" href="remote.css" />');
+      }
+    </script>
     <script src="config.js"></script>
     <script src="lib/supabase.js" defer></script>
     <script type="module" src="app.js"></script>

@@ -22,8 +22,11 @@ export function scene(s) {
   switch (stage(s)) {
     case 'home':
       return 'hal';
-    case 'dark':
-      return '';
+    case 'dark': {
+      // Taleren uddyber: rummet er det samme, men lyset dæmpes (se film.css).
+      const under = scene({ ...s, dark: false });
+      return under === 'hal' || living[under] ? wall : under;
+    }
     case 'wait':
       return 'gaard';
     case 'pause':

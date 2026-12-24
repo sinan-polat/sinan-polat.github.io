@@ -36,10 +36,6 @@ p {
 body {
   overflow: hidden;
 }
-body:has(.join) {
-  overflow: auto;
-  background: var(--forest);
-}
 h1,
 h2,
 h3,
@@ -202,8 +198,7 @@ footer,
   --brass: var(--gold);
 }
 .green .rose,
-.home .rose,
-.join .rose {
+.home .rose {
   color: var(--gold);
 }
 .stamp {
@@ -261,8 +256,7 @@ footer {
 .home footer .row {
   flex-wrap: wrap;
 }
-.home .hero,
-.join > div:first-child {
+.home .hero {
   position: relative;
   isolation: isolate;
   text-align: center;
@@ -451,6 +445,27 @@ button.token {
   touch-action: manipulation;
   -webkit-touch-callout: none;
 }
+.bound {
+  white-space: nowrap;
+}
+/* Et markeret ord på storskærmen. Feltet dækker hele ordet, også prikker, kasrah og tanwīn.
+   Polstring og kant tæller ikke med i linjens mål, så teksten flytter sig ikke. */
+#slide span.token:is(.color1, .color2, .color3) {
+  outline: calc(0.045em + 1px) solid var(--field);
+  outline-offset: -1px;
+}
+#slide .ar span.token:is(.color1, .color2, .color3) {
+  padding-block: 0.215em 0.255em;
+}
+.color1 {
+  --field: #f5d992;
+}
+.color2 {
+  --field: #c2e6cf;
+}
+.color3 {
+  --field: #c6e1fa;
+}
 .color1 {
   background: #f5d992;
   color: #382600;
@@ -524,25 +539,6 @@ button.token {
 }
 #slide .count {
   font-size: 2.6em;
-}
-.meter {
-  height: 4px;
-  border-radius: 8px;
-  background: #d7e3df;
-  max-width: 14em;
-  margin: 0.55em auto 1.15em;
-  overflow: hidden;
-}
-.meter i {
-  display: block;
-  background: var(--pine);
-  height: 100%;
-}
-.green .meter {
-  background: #ffffff33;
-}
-.green .meter i {
-  background: var(--gold);
 }
 .message {
   color: var(--muted);
@@ -646,206 +642,6 @@ button.token {
 .over {
   background: #ffe5cf;
   color: #8d2b00;
-}
-/* Telefon */
-body:has(.phone) {
-  background: #e5ebe5;
-}
-#app .phone,
-.join {
-  max-width: 590px;
-  margin: auto;
-  background: var(--paper);
-  box-shadow: 0 10px 80px #09291e12;
-}
-.phone {
-  --pad: clamp(14px, 4.5vw, 26px);
-}
-.phone header {
-  display: block;
-  padding-block: calc(var(--top) + 4px) 12px;
-  border: 0;
-}
-.phone .status,
-.phone .pickPart {
-  padding: 0;
-  font-size: 0.86rem;
-}
-.phone .status {
-  color: #176350;
-}
-.phone .pickPart {
-  flex-direction: row-reverse;
-}
-.phone h2 {
-  font-size: 1.68rem;
-}
-.phone main {
-  padding: 0 var(--pad) 24px;
-  scrollbar-width: thin;
-}
-.preview {
-  background: linear-gradient(112deg, var(--forest), #105345);
-  color: var(--paper);
-  border-radius: 19px;
-  padding: 20px;
-  margin-bottom: 8px;
-  position: relative;
-  overflow: hidden;
-}
-.preview .tag {
-  color: var(--gold);
-  font-size: 0.72rem;
-}
-.preview h1 {
-  margin: 10px 0 18px;
-  font-size: 1.7rem;
-  text-wrap: pretty;
-}
-.preview .progress {
-  width: 100%;
-  margin-bottom: 12px;
-}
-.preview small {
-  color: #d4e5dc;
-  font-size: 0.83rem;
-}
-.phone footer {
-  border-top: 1px solid var(--line);
-  display: block;
-  padding: 6px 12px calc(10px + var(--bottom));
-  background: #fffef9;
-  min-height: 0;
-}
-.phone footer nav {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1px;
-}
-.phone footer nav button {
-  flex-direction: column;
-  gap: 5px;
-  padding: 7px 0;
-  font-size: clamp(0.65rem, 2.9vw, 0.8rem);
-  min-height: 58px;
-  font-weight: 550;
-}
-.phone nav .ic {
-  width: 22px;
-  height: 22px;
-}
-.phone .navrow {
-  margin-top: 5px;
-}
-.phone .position,
-.phone .next strong {
-  display: none;
-}
-.phone footer button {
-  padding-inline: 11px;
-}
-.phone .navrow button,
-.phone footer .row button {
-  height: 54px;
-  flex: 1;
-  border: 1px solid var(--line);
-}
-.phone .navrow button:last-child,
-.phone footer .row button:last-child {
-  background: var(--pine);
-  color: white;
-  flex: 1.35;
-}
-.phone .next span {
-  color: white;
-}
-.phone .row button,
-.join .button {
-  flex: 1;
-  border-color: var(--line);
-}
-.phone .controls button {
-  font-size: 0.85rem;
-  padding: 6px;
-}
-.card,
-.phone .verse {
-  border: 1px solid var(--line);
-  background: #fffefa;
-  border-radius: 16px;
-  padding: 14px 16px 18px;
-  margin: 10px 0 14px;
-  overflow-wrap: anywhere;
-}
-.center {
-  text-align: center;
-}
-.card .ar,
-.phone .verse .ar {
-  font-size: 2rem;
-  margin: 0.2em 0;
-}
-.card .tr,
-.phone .da {
-  font:
-    400 1.22rem/1.45 SourceText,
-    Georgia,
-    serif;
-}
-.card h1 {
-  font-size: 1.57rem;
-}
-.card .count {
-  margin: 18px auto;
-}
-.phone .number {
-  font-size: 0.83rem;
-  padding: 6px 9px;
-}
-.phone .muted {
-  background: #e9ece7;
-}
-.phone .part {
-  font-size: 1.38rem;
-  padding: 18px 0;
-}
-.phone .part small {
-  font-size: 0.85rem;
-}
-.join {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  text-align: center;
-  background: radial-gradient(ellipse at top, #135449, var(--forest) 60%);
-  color: var(--paper);
-  padding: calc(10vh + var(--top)) 22px calc(32px + var(--bottom));
-  --line: #ffffff44;
-}
-.join .stamp .rose {
-  width: 460px;
-}
-.join h1 {
-  margin-top: 16px;
-  font-size: 2.3rem;
-}
-.join section {
-  margin: 48px auto 28px;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 25px;
-  border-radius: 22px;
-  --line: #cbd6ce;
-  position: relative;
-}
-.join section button:not(.primary) {
-  border-color: var(--line);
-}
-.join h3 {
-  margin-top: 0;
-}
-.join p {
-  margin: 12px 0;
 }
 #code,
 .code {
@@ -1290,51 +1086,8 @@ pre {
   .display footer .palette button {
     font-size: 0.79rem;
   }
-  .phone footer .navrow button {
-    padding-inline: 5px;
-    font-size: 0.85rem;
-    gap: 4px;
-  }
-  .phone .pickPart {
-    font-size: 0.8rem;
-  }
-  .phone h2 {
-    font-size: 1.35rem;
-  }
   .sheetBody button {
     padding-inline: 8px;
-  }
-  .phone .verse {
-    padding-inline: 12px;
-  }
-  .join section {
-    padding: 20px 14px;
-  }
-}
-@media (max-height: 540px) {
-  .phone header > .spread:nth-child(2) {
-    display: none;
-  }
-  .phone header {
-    min-height: auto;
-    padding-bottom: 0;
-  }
-  .phone footer {
-    display: flex;
-    gap: 4px;
-    padding-block: 2px;
-  }
-  .phone footer nav {
-    flex: 1;
-  }
-  .phone footer .navrow {
-    width: auto;
-    margin: 0;
-    flex: 1;
-  }
-  .phone footer .navrow button {
-    font-size: 13px;
-    padding: 5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1350,11 +1103,7 @@ button.token {
   min-height: 26px;
   vertical-align: baseline;
 }
-.phone .da button.token {
-  line-height: 1.55;
-}
-.display .navrow .next.single span,
-.phone .next strong {
+.display .navrow .next.single span {
   display: none;
 }
 .display .navrow .next.single strong {
@@ -1364,8 +1113,7 @@ button.token {
 .display .navrow .next.single {
   color: inherit;
 }
-.home .stamp .rose,
-.join .stamp .rose {
+.home .stamp .rose {
   opacity: 0.13;
 }
 .display .stamp .rose {
@@ -1376,12 +1124,6 @@ button.token {
 }
 .home .hero .stamp .rose {
   opacity: 0.22;
-}
-.join .stamp {
-  mask-image: radial-gradient(circle, #0003 24%, #000 65%);
-}
-.phone .card .rose {
-  color: var(--brass);
 }
 .display .stamp {
   mask-image: radial-gradient(circle, #000 20%, transparent 71%);
@@ -1438,39 +1180,8 @@ button.token {
     max-width: none;
     padding-inline: 12px;
   }
-  .phone footer .navrow:has(.single) button {
-    padding-inline: 4px;
-  }
-  .phone footer .navrow:has(.single) .prev {
-    font-size: 0;
-    max-width: 60px;
-  }
-  .phone footer .navrow:has(.single) .prev svg {
-    width: 22px;
-    height: 22px;
-  }
   #app .display.clean header {
     pointer-events: none;
-  }
-  .phone .controls button {
-    padding-inline: 5px;
-  }
-  .phone .verse {
-    margin: 8px 0;
-    padding-block: 8px 12px;
-  }
-  .phone .verse .ar {
-    margin: 0 0 0.1em;
-  }
-  .phone .preview {
-    padding: 16px 18px;
-    margin-bottom: 4px;
-  }
-  .phone .preview h1 {
-    margin: 6px 0 14px;
-  }
-  .phone .verse .spread {
-    margin-bottom: 4px;
   }
 }
 @media (max-width: 759px) {
@@ -1857,13 +1568,11 @@ button.token {
   text-shadow: 0 0 0.6em #edcd8c40;
 }
 /* Glimt i fremdriftsbjælken og nedtællingen */
-.progress .now,
-.meter i {
+.progress .now {
   position: relative;
   overflow: hidden;
 }
-.progress .now::after,
-.meter i::after {
+.progress .now::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -2008,8 +1717,6 @@ button.token {
 #slide .tr,
 #slide .verse .da,
 #rotating .tr,
-.card .tr,
-.phone .da,
 .nextTime {
   font-family: Amiri, SourceText, Georgia, serif;
   font-weight: 400;
@@ -2027,10 +1734,6 @@ button.token {
 }
 .green #slide .tr {
   color: #f3ecd9;
-}
-.card .tr,
-.phone .da {
-  font-size: 1.32rem;
 }
 /* Āyah-markøren */
 .ar .end {
@@ -2077,9 +1780,7 @@ button.token {
 }
 #slide .tr,
 #rotating .tr,
-#slide .verse .da,
-.card .tr,
-.phone .da {
+#slide .verse .da {
   word-spacing: -0.06em;
 }
 #slide .tr,
@@ -2112,10 +1813,10 @@ button.token {
 
 /* Andalus · jade, bladguld og elfenben */
 :root {--forest:#04382a;--pine:#09523d;--gold:#f2d394}
-.home:not(.moon),.display.green.andalus,.join {
+.home:not(.moon),.display.green.andalus {
   background:radial-gradient(ellipse at 29% 42%,#12593f,#053929 53%,#032a20 92%);
 }
-.home .pattern,.join .pattern {opacity:.115;animation:none;mask-image:linear-gradient(90deg,black,#0001 68%,#0007)}
+.home .pattern {opacity:.115;animation:none;mask-image:linear-gradient(90deg,black,#0001 68%,#0007)}
 .home::before,.display.green::before {animation:none}
 .home .hero {padding-top:6%;width:min(100%,62vh)}
 .home .hero .ar {font-size:17cqw;line-height:1.55;animation-iteration-count:1}
@@ -2143,31 +1844,6 @@ button.token {
 .night #slide .verse .da {color:#f4f4e9}
 .night #slide .verse .ar {color:#fff8e6}
 .night #slide .verse.muted .ar,.night #slide .verse.muted .da {opacity:.48}
-.join {position:relative;isolation:isolate;overflow:auto}
-.joinTitle {position:relative;isolation:isolate}
-.join section {box-shadow:0 8px 36px #001c174d;border:4px double #b68b49}
-.join .stamp {opacity:.5}
-#app .phone {background:#f6f5eb}
-.phone header {background:linear-gradient(115deg,#07543b,#032d22);color:#fffbea;padding-inline:var(--pad);border-bottom:2px solid #bca56a}
-.phone header .status,.phone header .pickPart {color:#f3dba7}
-.phone header .status::before {content:'';background:#8ee4b6;border-radius:50%;width:8px;height:8px}
-.phone header .timer {color:#12382d;background:#fff2ca}
-.phone main {padding-top:12px}
-.phone .preview {padding:12px 15px;border-radius:12px;background:#e1eee4;color:#113e2d;border-left:3px solid #bc934d}
-.phone .preview h1 {font-size:1.43rem;margin:6px 0 10px}
-.phone .preview .tag {font-size:.70rem;color:#355944}
-.phone .preview .progress {margin-bottom:7px}
-.phone .preview .progress i {background:#b4cabb}
-.phone .preview .progress .now {background:#94671b}
-.phone .preview .progress .done {background:#115441}
-.phone .controls button {padding:8px 12px;border:1px solid #aebfb4;background:#fffdf6}
-.phone .verse {border-radius:12px;box-shadow:0 3px 10px #123e2d08}
-.phone footer {box-shadow:0 -6px 16px #042c2010}
-.phone .ahead {width:100%;display:flex;gap:8px;color:#0c503b;background:#edf3e9;border-radius:10px;justify-content:flex-start;font-size:.81rem;min-height:44px}
-.ahead strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;text-align:right;font-weight:600}
-.ahead span,.ahead .ic {flex:none}
-.phone .navrow button:last-child {flex:1.55;background:#07523c}
-.phone .navrow button:active {transform:scale(.97)}
 @media(max-width:759px),(max-height:489px){
   .home .hero {width:min(66vw,300px);margin:16px auto 24px;padding-top:4%}
   .home .part {font-size:1.18rem;gap:15px}
@@ -2177,10 +1853,6 @@ button.token {
 @media(max-width:360px){
   .lighting button {font-size:.71rem;gap:3px}
   .lighting button:before {width:10px;height:10px}
-}
-@media(max-height:540px){
-  .phone .ahead {width:46px;padding:0;justify-content:center}
-  .phone .ahead span,.phone .ahead strong,.phone .ahead .ic:last-child {display:none}
 }
 @media(min-width:760px) and (max-width:1100px) and (orientation:portrait) {
   .home main {grid-template-columns:100%;gap:2vh;padding:2vh 12vw}
@@ -2193,13 +1865,6 @@ button.token {
   .display #slide .verse .ar {grid-column:2}
   .display #slide .verse .da {grid-row:2;grid-column:2}
   .display #slide .verse .number {grid-row:1;grid-column:1}
-}
-.phone .preview {margin-bottom:12px}
-.phone .controls {margin-bottom:12px}
-@media(min-height:541px) and (max-height:700px) {
-  .phone .preview {padding-block:7px}
-  .phone .preview h1 {font-size:1.1rem}
-  .phone h2 {font-size:1.31rem}
 }
 
 /* Venteskærm og pause · fast ur og en rolig læseflade */
@@ -2235,15 +1900,6 @@ button.token {
 .display footer .cycle {margin-right:1em;border-right:1px solid #eaca893d;padding-right:1em}
 .display:is(.waitMode,.pauseMode) footer .row {justify-content:center;width:100%;flex-wrap:wrap}
 .display .cycle button[aria-pressed=true] {color:#05281d;background:#f5d992}
-.remoteCycle .cycle {margin:12px auto}
-.remoteCycle button {flex:1;background:#e1ebe2;padding:6px;min-width:0;font-size:.81rem}
-.remoteReading {background:#063c2d;border-radius:16px;text-align:center;padding:20px 14px;color:#fffbef;--brass:#efcf90;--muted:#e5eee8}
-.remoteReading h1 {font-size:1.5rem}
-.remoteReading .thought,.remoteReading p {font:400 1.12rem/1.45 SourceText,serif;margin:8px 0}
-.remoteReading .trail {gap:5px}
-.remoteReading .trail i {width:5px;height:5px}
-.remoteReading .recap {font-size:.8rem}
-.phone header>small {color:#f9dd9e}
 @media(max-width:759px),(orientation:portrait){
   .interlude {grid-template-columns:minmax(0,1fr);gap:.9em}
   .timepiece {width:min(52vw,28vh)}
@@ -2306,10 +1962,4 @@ button.token {
 .pauseMode.closing .dial path:nth-child(2) {fill:#edb272}
 .pauseMode.closing .remaining {stroke:#fff2c7}
 .pauseMode.closing .deadline,.pauseMode.closing .message {color:#ffede7}
-.pauseMode.closing footer,#app .phone.closing header {background:#470e1b}
-.phone.closing .card:has(.count),.phone.closing .remoteReading {
-  background:#731c2b;color:#fff9ed;--muted:#ffede7;--brass:#ffdc9c
-}
-.phone.closing .meter {background:#ffffff36}
-.phone.closing .meter i {background:#ffdf9a}
-.phone.closing .message {color:#fff3ec}
+.pauseMode.closing footer {background:#470e1b}

@@ -50,10 +50,11 @@ const ar = (t) => '<div class="ar" lang="ar" dir="rtl">' + e(bind(t)) + '</div>'
 // Āyah-markør som i muṣḥaf: ۝ efterfulgt af arabiske cifre tegnes som en rund ornamenteret ring.
 const hindi = (n) => String(n).replace(/\d/g, (c) => '٠١٢٣٤٥٦٧٨٩'[c]);
 const mark = (n) => '<span class="end">\u06DD' + hindi(n) + '</span>';
-const ayah = (n) =>
+export const ayah = (n) =>
   '<div class="ar" lang="ar" dir="rtl">' + e(bind(AY[n])) + '\u00A0' + mark(n) + '</div>';
-const tag = (t) => '<div class="tag">' + e(t) + '</div>';
-const clockTime = (t) =>
+export const tag = (t) => '<div class="tag">' + e(t) + '</div>';
+const dot = '<span class="dot"> · </span>';
+export const clockTime = (t) =>
   new Date(t).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
 const fullDate = (v) =>
   new Date(v).toLocaleString('da-DK', {
@@ -74,13 +75,13 @@ export const btn = (a, t, ic = '', cl = '', attrs = '') =>
   icon(ic) +
   e(t) +
   '</button>';
-const ib = (a, t, i, cl = '') =>
+export const ib = (a, t, i, cl = '') =>
   btn(a, '', i, 'square ' + cl, 'title="' + e(t) + '" aria-label="' + e(t) + '"');
 const submit = (t) =>
   '<button class="primary" type="submit">' + e(t) + icon('arrow-right') + '</button>';
-const press = (b) => 'aria-pressed="' + !!b + '"';
+export const press = (b) => 'aria-pressed="' + !!b + '"';
 const disabled = (b) => (b ? 'disabled' : '');
-const list = (a, t, sub = '', ic = '', end = 'chevron-right') =>
+export const list = (a, t, sub = '', ic = '', end = 'chevron-right') =>
   '<button type="button" class="item" data-a="' +
   e(a) +
   '">' +
@@ -104,8 +105,8 @@ const progress = (s) =>
     .map((_, j) => '<i class="' + (j < s.i ? 'done' : j === s.i ? 'now' : '') + '"></i>')
     .join('') +
   '</div>';
-const partName = (p) => PARTS[p].sub.split(',')[0];
-const partRange = (p) => range({ a: sections(p)[0].a, b: sections(p).at(-1).b });
+export const partName = (p) => PARTS[p].sub.split(',')[0];
+export const partRange = (p) => range({ a: sections(p)[0].a, b: sections(p).at(-1).b });
 const partList = (s, old = false) =>
   PARTS.map((p, j) =>
     s.hidden.includes(j) !== old
@@ -122,7 +123,7 @@ const partList = (s, old = false) =>
         icon('arrow-right') +
         '</button>',
   ).join('');
-const parts = (s) =>
+export const parts = (s) =>
   '<div class="parts">' +
   tag('Vælg undervisningsdel') +
   partList(s) +
@@ -136,7 +137,7 @@ const parts = (s) =>
       '</details>'
     : '') +
   '</div>';
-const lights = (s) => {
+export const lights = (s) => {
   const active = s.light === 'film' ? 'film' : 'andalus';
   return '<div class="lighting" role="group" aria-label="Tema på storskærmen">' +
     [['andalus','Andalus'],['film','Film']].map(([key,label]) =>
@@ -169,55 +170,45 @@ const home = (s, u) =>
   '</div><a class="button" href="#fjernbetjening">' +
   icon('smartphone') +
   'Brug som fjernbetjening</a></footer></div>';
-function words(s, n, isAr, active) {
-  const id = (isAr ? 'a' : 'd') + n + '-';
-  const t = tokens(isAr ? AY[n] : da(s, n))
-    .map((w, j) => {
-      const gap = !j ? '' : isAr && waqf.test(w) ? '\u00A0' : ' ';
-      const k = id + j,
-        v = s.marks[k],
-        cl = 'token ' + (v ? 'color' + v : '');
-      return gap + (active
+export function words(s, n, isAr, active) {
+  const id = (isAr ? 'a' : 'd') + n + '-',
+    out = [];
+  tokens(isAr ? AY[n] : da(s, n)).forEach((w, j) => {
+    if (isAr && waqf.test(w)) {
+      // Stoptegnet er ikke et ord. Det bæres af det hårde mellemrum foran og følger altid ordet før.
+      out.push('<span class="bound">' + out.pop() + '<span class="token">\u00A0' + e(w) + '</span></span>');
+      return;
+    }
+    const k = id + j,
+      v = s.marks[k],
+      cl = 'token ' + (v ? 'color' + v : '');
+    out.push(
+      active
         ? '<button class="' + cl + '" data-a="token:' + k + '" ' + press(v) + '>' + e(w) + '</button>'
-        : '<span class="' + cl + '">' + e(w) + '</span>');
-    })
-    .join('');
+        : '<span class="' + cl + '">' + e(w) + '</span>',
+    );
+  });
   return (
     '<div ' +
     (isAr ? 'class="ar" dir="rtl" lang="ar"' : 'class="da"') +
     '>' +
-    t +
+    out.join(' ') +
     (isAr ? '\u00A0' + mark(n) : '') +
     '</div>'
   );
 }
-function rows(s, active, remote = false) {
+function rows(s, active) {
   const x = verse(s);
   return (
     '<div class="verses">' +
     seq(x.a, x.b)
       .map((n) => {
         const selected = s.focus.includes(n);
-        const num = btn(
-          'focus:' + n,
-          remote ? 'Āyah ' + n : n,
-          remote ? 'eye' : '',
-          'number',
-          press(selected) + ' aria-label="Fokus på āyah ' + n + '"',
-        );
         return (
           '<article class="verse ' +
           (s.focus.length && !selected ? 'muted' : '') +
           '">' +
-          (remote
-            ? '<div class="spread">' +
-              num +
-              '<div class="row">' +
-              ib('read:' + n, 'Vis kun āyah ' + n, 'maximize-2') +
-              ib('open:edit:' + n, 'Ret dansk tekst for āyah ' + n, 'pen-line') +
-              '</div>' +
-              '</div>'
-            : num) +
+          btn('focus:' + n, n, '', 'number', press(selected) + ' aria-label="Fokus på āyah ' + n + '"') +
           words(s, n, true, active) +
           words(s, n, false, active) +
           '</article>'
@@ -233,7 +224,7 @@ const introDA = [
   'Jeg søger tilflugt hos Allah mod den forstødte Satan.',
   'I Allahs navn, ar‑Raḥmān, ar‑Raḥīm.',
 ];
-function solo(s) {
+export function solo(s) {
   const n = s.rec || s.read;
   return (
     tag(s.intro ? info(s) : (s.rec ? 'Recitation' : 'Yā-Sīn') + '  ·  Āyah ' + n + ' af 83') +
@@ -243,7 +234,7 @@ function solo(s) {
     '</p>'
   );
 }
-function nextTitle(s) {
+export function nextTitle(s) {
   return PARTS[s.p + 1]?.sub || 'Paradisets folk og de skyldige, āyāt 55–67';
 }
 // Skift kun læsestof. Uret står stille på sin plads.
@@ -312,7 +303,7 @@ export function rotating(s, step, final) {
   const i=step%cards.length;
   return cards[i]()+'<div class="trail" aria-hidden="true">'+cards.map((_,j)=>'<i class="'+(j===i?'current':j<i?'past':'')+'"></i>').join('')+'</div>';
 }
-function content(s, u) {
+export function content(s, u) {
   const mode = stage(s),
     x = verse(s);
   switch (mode) {
@@ -349,9 +340,12 @@ function content(s, u) {
         divider +
         '<p class="tr">Ophøjet er Du, o Allah, og al lovprisning tilhører Dig. Jeg vidner, at der ingen gud er undtagen Dig. Jeg beder Dig om tilgivelse og vender om til Dig.</p><small>Berettet af Abū Hurayrah, at-Tirmidhī 3433 og Abū Dāwūd 4858</small>' +
         (s.next.on
-          ? '<div class="nextTime">Næste gang · ' +
+          ? '<div class="nextTime"><span class="label">Næste gang</span>' +
+            dot +
+            '<span>' +
             e(s.next.title || nextTitle(s)) +
-            (s.next.date ? ' · ' + e(fullDate(s.next.date)) : '') +
+            '</span>' +
+            (s.next.date ? dot + '<span class="when">' + e(fullDate(s.next.date)) + '</span>' : '') +
             '</div>'
           : '')
       );
@@ -386,7 +380,7 @@ function toolbar(u) {
     '</div>'
   );
 }
-function cycleButtons(s) {
+export function cycleButtons(s) {
   const frozen = (s.wait || s.pause).held != null;
   return '<span class="cycle">' + btn('hold',frozen?'Fortsæt skift':'Fasthold',frozen?'play':'pause','',press(frozen)) +
     btn('turn','Næste kort','arrow-right') + '</span>';
@@ -394,11 +388,11 @@ function cycleButtons(s) {
 function nav(s, u) {
   const [prev, next] = bounds(s),
     nx = deck(s.p)[s.i + 1];
-  if (u.mark && !u.remote) return toolbar(u);
+  if (u.mark) return toolbar(u);
   if (['pause', 'wait', 'dark', 'word'].includes(stage(s)))
     return (
       '<div class="row">' +
-      (!s.dark && !u.remote && (s.wait || s.pause) ? cycleButtons(s) : '') +
+      (!s.dark && (s.wait || s.pause) ? cycleButtons(s) : '') +
       (s.wait && !s.dark ? btn('go:' + s.wait.p, 'Start del ' + (s.wait.p + 1), 'play', 'gold') : '') +
       btn(
         'back',
@@ -477,7 +471,11 @@ export function pairing(u) {
       submit('Forbind') +
       '</form>'
     );
-  const leave = btn('leave', u.remote ? 'Skift rum' : 'Nulstil forbindelse', 'unlink');
+  const leave = btn(
+    'leave',
+    !u.remote ? 'Nulstil forbindelse' : t.online ? 'Afbryd forbindelsen' : 'Indtast ny kode',
+    'unlink',
+  );
   if (t.online) return '<h3>Forbundet</h3><p>Telefon og storskærm er synkroniseret.</p>' + leave;
   if (t.proof)
     return (
@@ -498,7 +496,7 @@ export function pairing(u) {
     );
   if (u.remote && t.denied)
     return (
-      '<p>Parringen blev afvist. Åbn “Forbind telefon” på storskærmen, og indtast koden igen.</p>' +
+      '<p>Storskærmen har afvist eller afbrudt forbindelsen. Åbn “Forbind telefon” på storskærmen, og indtast den nye kode.</p>' +
       leave
     );
   if (u.remote)
@@ -528,132 +526,6 @@ export function pairing(u) {
     '" target="_blank" rel="noopener">Åbn i en ny fane ' +
     icon('smartphone') +
     '</a>'
-  );
-}
-const remoteTools = () =>
-  '<nav aria-label="Genveje">' +
-  [
-    ['plan', 'list', 'Forløb'],
-    ['rec', 'book-open', 'Recitation'],
-    ['pause', 'pause', 'Pause'],
-    ['dark', 'eye-off', 'Taler'],
-    ['clock', 'timer', 'Ur'],
-  ]
-    .map(([a, i, l]) => btn(a === 'dark' ? a : 'open:' + a, l, i))
-    .join('') +
-  '</nav>';
-export function phone(s, u) {
-  if (!u.net.online || !u.received)
-    return (
-      '<main class="join">' + pattern + '<div class="joinTitle">' +
-      stamp +
-      logo +
-      '<h1>Fjernbetjening</h1></div><section>' +
-      pairing(u) +
-      '</section><a class="button" href="#">' +
-      icon('monitor') +
-      'Åbn præsentationen</a></main>'
-    );
-  const mode = stage(s),
-    x = verse(s),
-    nx = deck(s.p)[s.i + 1];
-  let body = '',
-    footer = '',
-    title = info(s),
-    sub = '';
-  if (mode === 'home') {
-    title = 'Fjernbetjening';
-    body =
-      parts(s) + lights(s) +
-      list('open:wait', 'Venteskærm', 'Velkomst og nedtælling', 'monitor') +
-      list('open:archive', 'Tilpas listen', '', 'settings-2');
-    footer = remoteTools();
-  } else if (mode === 'pause' || mode === 'wait') {
-    const wait = mode === 'wait',
-      p = wait ? s.wait.p : s.p;
-    sub = (wait ? 'Start kl. ' : 'Slut kl. ') + clockTime(wait ? s.wait.at : s.pause.end);
-    body =
-      '<div class="card center"><div class="count"></div><div class="meter"><i></i></div><div class="message"></div></div><div class="row">' +
-      btn(wait ? 'delay:-5' : 'adjust:-1', wait ? '5 min' : '1 min', 'minus') +
-      btn(wait ? 'delay:5' : 'adjust:1', wait ? '5 min' : '1 min', 'plus') +
-      '</div><div class="remoteCycle">' + cycleButtons(s) + '</div><div id="rotating" class="remoteReading"></div><h3>' +
-      (wait ? 'På programmet' : 'Efter pausen') +
-      '</h3><p>' +
-      e(wait ? PARTS[p].sub : info({ ...s, pause: null })) +
-      '</p>';
-    footer = nav(s, u);
-  } else if (mode === 'rec' || mode === 'read') {
-    title = s.rec ? 'Recitation' : 'Yā-Sīn';
-    body = '<div class="card center">' + solo(s) + '</div>';
-    const n = s.intro ? s.rec : (s.rec || s.read) + 1;
-    if (n <= 83)
-      body +=
-        '<div class="card">' +
-        tag(s.intro === 1 && n === 1 ? 'Næste · Basmala' : 'Næste · Āyah ' + n) +
-        ar(s.intro === 1 && n === 1 ? intro[2] : AY[n]) +
-        '</div>';
-    footer = nav(s, u);
-  } else if (mode === 'dark' || mode === 'word') {
-    body = '<div class="card center">' + content(s, u) + '</div>';
-    footer = nav(s, u);
-  } else {
-    title = x.t;
-    sub = PARTS[s.p].name + '   /   ' + (x.a ? range(x) : 'Trin ' + (s.i + 1));
-    body =
-      '<div class="preview">' +
-      tag(sub) +
-      '<h1>' +
-      e(title) +
-      '</h1>' +
-      progress(s) +
-      tag('Trin ' + (s.i+1) + ' af ' + deck(s.p).length) +
-      '</div>';
-    title = 'På storskærmen';
-    sub = '';
-    if (mode === 'verse') {
-      body +=
-        '<div class="spread controls">' +
-        btn('open:words', u.enlarge ? 'Vælg arabisk ord' : 'Markér ord', 'highlighter') +
-        btn('clear', 'Ryd', 'eraser') +
-        '</div>';
-      if (s.focus.length) body += btn('focus:0', 'Vis alle āyāt tydeligt', 'eye', 'wide');
-      body += rows(s, true, true);
-      body +=
-        '<small>Tryk på et ord for at markere det. Hold fingeren på et arabisk ord for at vise det stort.</small>';
-    } else if (mode === 'close')
-      body +=
-        list(
-          'open:schedule',
-          'Næste gang',
-          s.next.on ? s.next.title || nextTitle(s) : 'Skjult',
-          'calendar-days',
-        ) +
-        '<div class="card center">' +
-        content(s, u) +
-        '</div>';
-    else body += '<div class="card center">' + content(s, u) + '</div>';
-    footer = (nx ? '<button class="ahead" aria-label="Se næste ' + e(nx.t) + ' · kun på telefonen" data-a="open:ahead">' + icon('eye') +
-      '<span>Se næste</span><strong>' + e(nx.t) + '</strong>' + icon('chevron-right') + '</button>' : '') +
-      remoteTools() + nav(s, u);
-  }
-  return (
-    '<div class="phone"><header><div class="spread">' +
-    btn('open:pair', 'Forbundet', 'radio', 'status') +
-    timer +
-    ib('open:tools', 'Værktøjer', 'menu') +
-    '</div><div class="spread"><h2>' +
-    e(title) +
-    '</h2>' +
-    (!s.rec && !s.read && s.p >= 0 && !s.wait && !s.pause && !s.dark && !s.word
-      ? btn('open:plan', 'Del ' + (s.p + 1), 'chevron-down', 'pickPart')
-      : '') +
-    '</div>' +
-    (sub ? '<small>' + e(sub) + '</small>' : '') +
-    '</header><main>' +
-    body +
-    '</main><footer>' +
-    footer +
-    '</footer></div>'
   );
 }
 export function search(q, s) {
@@ -702,11 +574,9 @@ function plan(s, p) {
 export function sheet(k, arg, s, u) {
   const x = verse(s),
     p = arg !== undefined ? +arg : s.p >= 0 ? s.p : PARTS.findIndex((_, j) => !s.hidden.includes(j));
-  const remote = u.remote;
   const title = {
     pair: 'Forbind telefon',
     tools: 'Værktøjer',
-    ahead: 'Næste trin',
     help: 'Genveje',
     plan: 'Aftenens forløb',
     pause: 'Start pause',
@@ -716,7 +586,6 @@ export function sheet(k, arg, s, u) {
     search: 'Søg i Yā-Sīn',
     edit: 'Ret dansk tekst',
     word: 'Ord i fokus',
-    words: 'Markér ord',
     archive: 'Undervisningsdele',
     schedule: 'Næste gang',
     log: 'Undervisningslog',
@@ -733,17 +602,6 @@ export function sheet(k, arg, s, u) {
         '<p>Storskærmen beholder den aktuelle visning. En telefon skal godkendes igen.</p>' +
         btn('disconnect', 'Afbryd', 'unlink', 'primary');
       break;
-    case 'ahead': {
-      const next = deck(s.p)[s.i+1];
-      if (!next) break;
-      h = tag('Kun på telefonen · Trin ' + (s.i+2) + ' af ' + deck(s.p).length) +
-        '<h3>' + e(next.t) + '</h3>' +
-        (next.a ? seq(next.a,next.b).map(n =>
-          '<div class="card">' + ayah(n) + '<div class="tr">' + e(da(s,n)) + '</div></div>').join('')
-          : '<div class="card center">' + content({...s, i:s.i+1}, {...u, mark:false}) + '</div>') +
-        btn('dismiss','Tilbage til styring','arrow-left','wide primary');
-      break;
-    }
     case 'tools': {
       const items = [
         ['plan', 'Aftenens forløb', 'list-ordered'],
@@ -755,13 +613,12 @@ export function sheet(k, arg, s, u) {
         ['clock', 'Taletid', 'timer'],
         ['archive', 'Tilpas startsiden', 'settings-2'],
         ['log', 'Undervisningslog', 'history'],
-        ['pair', remote ? 'Forbindelse' : 'Forbind telefon', 'smartphone'],
+        ['pair', 'Forbind telefon', 'smartphone'],
       ];
-      if (!remote)
-        items.push(
-          ['help', 'Genveje', 'keyboard'],
-          ['clean', u.clean ? 'Vis betjening' : 'Skjul betjening', 'presentation'],
-        );
+      items.push(
+        ['help', 'Genveje', 'keyboard'],
+        ['clean', u.clean ? 'Vis betjening' : 'Skjul betjening', 'presentation'],
+      );
       if (s.p >= 0)
         items.push(['schedule', 'Næste gang', 'calendar-days'], ['go:-1', 'Til start', 'house']);
       h =
@@ -855,22 +712,6 @@ export function sheet(k, arg, s, u) {
         btn('edit:' + arg, 'Gendan original', 'rotate-ccw') +
         '</form>';
       break;
-    case 'words':
-      h =
-        '<p>Tryk på et ord for at slå markeringen til eller fra.</p>' +
-        [1, 2, 3]
-          .map((n) =>
-            btn(
-              'color:' + n,
-              ['', 'Guld', 'Grøn', 'Blå'][n],
-              u.color === n && !u.enlarge ? 'check' : '',
-              'wide color' + n,
-            ),
-          )
-          .join('') +
-        btn('enlarge', 'Vis næste ord stort', 'maximize-2', 'wide') +
-        btn('clear', 'Ryd markeringer', 'eraser', 'wide');
-      break;
     case 'word': {
       const word = tokens(AY[arg.slice(1).split('-')[0]])[+arg.split('-')[1]];
       h =
@@ -941,15 +782,15 @@ export function sheet(k, arg, s, u) {
       h = '<p>Den lokale log i denne browser slettes.</p>' + btn('reset', 'Ryd log', 'trash-2');
       break;
   }
-  return (
-    '<div class="sheetHead"><h2 id="modalHeading">' +
-    e(title) +
-    '</h2>' +
-    ib('dismiss', 'Luk', 'x') +
-    '</div><div class="sheetBody ' +
-    k +
-    '">' +
-    h +
-    '</div>'
-  );
+  return frame(title, k, h);
 }
+export const frame = (title, kind, body) =>
+  '<div class="sheetHead"><h2 id="modalHeading">' +
+  e(title) +
+  '</h2>' +
+  ib('dismiss', 'Luk', 'x') +
+  '</div><div class="sheetBody ' +
+  kind +
+  '">' +
+  body +
+  '</div>';

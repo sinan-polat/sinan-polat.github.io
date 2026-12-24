@@ -1,12 +1,13 @@
 import { AY, DA } from './content.js';
 import { act, readingStep, base, deck, duration, elapsed, info, stage, startAyah, themes, tokens, verse } from './model.js';
 import { show } from './film.js';
-import { phone, display, rotating, sheet, search } from './views.js';
-import { openLink, roomCode } from './link.js';
+import { display, rotating, sheet, search } from './views.js';
+import { openLink, roomCode, shelf } from './link.js';
 const $ = (q) => document.querySelector(q),
   app = $('#app'),
   modal = $('#sheet');
 const remote = /^#fjernbetjening(?:\/|$)/.test(location.hash);
+const hand = remote && (await import('./remote.js'));
 function load(key, fallback, session = false) {
   try {
     return JSON.parse((session ? sessionStorage : localStorage).getItem(key)) ?? fallback;
@@ -19,14 +20,16 @@ function save(key, v, session = false) {
     (session ? sessionStorage : localStorage).setItem(key, JSON.stringify(v));
   } catch {}
 }
-const stored = load(remote ? 'ys2-phone' : 'ys2-screen', null, true);
-const resumed = stored && Date.now() - stored.time < 43200000 ? stored.code : '';
+const fresh = (v) => v && Date.now() - v.time < 43200000;
+const stored = load(shelf(remote), null, !remote);
+const resumed = fresh(stored) ? stored.code : '';
 const codeFromHash = location.hash.match(/^#fjernbetjening\/(\d{6})$/)?.[1];
 let s = base();
 const u = {
   remote,
   net: {},
   received: false,
+  paired: false,
   code: remote ? codeFromHash || resumed : resumed || roomCode(),
   color: 1,
   mark: false,
@@ -36,7 +39,9 @@ const u = {
   meanings: load('yasin-ord', {}),
   now: () => Date.now() + (remote ? u.net.offset || 0 : 0),
 };
-let link,
+// Kun på telefonen: den tilstand, storskærmen sidst har bekræftet.
+let truth,
+  link,
   modalKey = '',
   arg,
   toastTimer,
@@ -51,7 +56,7 @@ const idState = 'ys2-state';
 function restore() {
   const old = load(idState, null, true),
     hash = location.hash.match(/^#del-([1-5])$/);
-  if (old && Date.now() - old.time < 43200000 && old.s && (old.s.p === -1 || deck(old.s.p)[old.s.i])) {
+  if (fresh(old) && old.s && (old.s.p === -1 || deck(old.s.p)[old.s.i])) {
     s = { ...s, ...old.s };
   }
   const light = load('ys2-tema', s.light);
@@ -70,6 +75,18 @@ function restore() {
   if (Array.isArray(hidden)) s.hidden = hidden.filter((n) => Number.isInteger(n) && n >= 0 && n < 5);
 }
 if (!remote) restore();
+else {
+  // Vis den seneste skærm med det samme, mens forbindelsen genoprettes.
+  const old = load('ys2-phone-state', null);
+  u.known = '';
+  u.paired = !!resumed && resumed === u.code;
+  u.tips = load('ys2-tips', 0) < 6;
+  if (u.paired && fresh(old) && old.code === u.code) {
+    s = truth = { ...s, ...old.s };
+    u.known = old.revision;
+    u.received = true;
+  }
+}
 function persist() {
   save(idState, { s, time: Date.now() }, true);
   save('ys2-tema', s.light);
@@ -179,6 +196,15 @@ function draw(keep = false) {
   const focus = document.activeElement?.matches(':focus-visible')
     ? document.activeElement?.dataset.a
     : null;
+  if (remote) {
+    u.paired = u.net.paired ?? u.paired;
+    if (!u.paired && modal.open) dismiss();
+    hand.paint(s, u);
+    if (u.received) record();
+    if (!$('#rotating')?.childNodes.length) rotIndex = -1;
+    tick();
+    return;
+  }
   if (stage(s) !== 'verse') u.mark = false;
   if (stage(s) === 'home') u.clean = false;
   // Indgangsanimationer kun ved nyt trin. Baggrundens bevægelse fortsætter uden hop.
@@ -186,17 +212,14 @@ function draw(keep = false) {
   u.still = key === lastKey;
   lastKey = key;
   document.documentElement.style.setProperty('--clock', -(performance.now() / 1000).toFixed(2) + 's');
-  app.innerHTML = remote ? phone(s, u) : display(s, u);
-  if (!remote) show(s, s.light === 'film');
+  app.innerHTML = display(s, u);
+  show(s, s.light === 'film');
   if (keep && $('#app main')) $('#app main').scrollTop = scroll;
   if (focus) app.querySelector('[data-a="' + CSS.escape(focus) + '"]')?.focus({ preventScroll: true });
-  if (remote && !u.net.online && modal.open) dismiss();
-  if (!remote) {
-    record();
-    fit();
-    persist();
-  } else if (u.received) record();
-  if (u.net.online && !remote && $('.pairButton')) $('.pairButton').lastChild.textContent = 'Forbundet';
+  record();
+  fit();
+  persist();
+  if (u.net.online && $('.pairButton')) $('.pairButton').lastChild.textContent = 'Forbundet';
   rotIndex = -1;
   tick();
 }
@@ -212,9 +235,12 @@ function open(k, value) {
     scroll = modal.scrollTop;
   modalKey = k;
   arg = value;
-  modal.innerHTML = sheet(k, arg, s, u);
+  modal.innerHTML = (hand ? hand.panel : sheet)(k, arg, s, u);
   if (k === 'pair' && !link) connect();
+  // Uden dette ville knappen bag arket få en fokusramme, når arket lukkes igen.
+  if (remote && !modal.open) document.activeElement?.blur();
   if (!modal.open) modal.showModal();
+  if (remote && !keep && !modal.querySelector('[autofocus]')) modal.focus();
   modal.scrollTop = keep ? scroll : 0;
   tick();
 }
@@ -225,6 +251,7 @@ modal.addEventListener('cancel', (e) => {
 modal.addEventListener('click', (ev) => {
   const r = modal.getBoundingClientRect();
   if (
+    Date.now() > suppress &&
     ev.target === modal &&
     (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)
   )
@@ -235,25 +262,38 @@ function updateUI(before) {
   if (!keep) {
     u.mark = false;
     u.enlarge = false;
-    if (['word', 'edit', 'words', 'ahead'].includes(modalKey)) dismiss();
+    if (['word', 'edit'].includes(modalKey)) dismiss();
   }
   draw(keep);
   if (['archive', 'clock', 'plan'].includes(modalKey)) open(modalKey, arg);
 }
-function apply(action, data) {
+function apply(list) {
   const before = stage(s) + s.p + '.' + s.i;
-  act(s, action, data);
+  for (const [action, data] of list) act(s, action, data);
+  updateUI(before);
+}
+// Telefonen viser straks det, storskærmen er på vej hen til: sidst bekræftede skærm plus de tryk, der er undervejs.
+function foresee() {
+  const before = stage(s) + s.p + '.' + s.i;
+  s = structuredClone(truth);
+  for (const c of link.waiting()) act(s, c.action, c.data, c.at);
   updateUI(before);
 }
 function dispatch(action, data = {}) {
   if (!['clock', 'archive'].includes(action.split(':')[0])) dismiss();
-  if (remote) {
-    if (!link?.command(action, data))
-      notice(u.net.pending ? 'Venter på bekræftelse …' : 'Forbindelsen er afbrudt.');
-  } else {
-    apply(action, data);
+  if (!remote) {
+    apply([[action, data]]);
     link?.push();
+    return;
   }
+  const now = u.now(),
+    then = structuredClone(s);
+  act(then, action, data, now);
+  if (JSON.stringify(then) === JSON.stringify(s)) return;
+  if (link?.command(action, data, now)) {
+    navigator.vibrate?.(9);
+    foresee();
+  } else notice('Der er ikke forbindelse til storskærmen endnu.');
 }
 function connect() {
   const code = u.code;
@@ -265,15 +305,17 @@ function connect() {
   link = openLink({
     remote,
     code,
+    known: u.known,
     snapshot: () => s,
     change(net) {
       if (code !== u.code) return;
       const prev = u.net;
       u.net = net;
-      const changed = ['proof', 'paired', 'online', 'live', 'ready', 'denied'].some(
+      const changed = ['proof', 'paired', 'online', 'weak', 'live', 'ready', 'denied'].some(
         (k) => net[k] !== prev[k],
       );
-      if (remote && changed) draw(true);
+      if (remote && net.online) u.lone = true; // Tabes kontakten herefter, siges det lige ud.
+      if (remote && changed) draw();
       if (!remote) {
         if (net.proof && net.proof !== prev.proof && modalKey !== 'pair') {
           link?.approve(false);
@@ -286,25 +328,34 @@ function connect() {
         if ($('.pairButton'))
           $('.pairButton').lastChild.textContent = net.online ? 'Forbundet' : 'Forbind telefon';
       }
-      if (remote && net.online && modalKey === 'pair' && changed) open('pair');
-      if (prev.online && !net.online && net.paired && !remote)
-        notice('Telefonen er offline. Brug tastaturet.');
+      if (remote && modalKey === 'pair' && changed) open('pair');
     },
-    receive(value) {
-      const before = stage(s) + s.p + '.' + s.i;
-      s = value;
+    receive(value, revision) {
+      truth = value;
       u.received = true;
-      updateUI(before);
+      save('ys2-phone-state', { s: truth, revision, code, time: Date.now() });
+      foresee();
     },
     onCommand: apply,
+    lost() {
+      foresee();
+      navigator.vibrate?.([30, 60, 30]);
+      notice('Storskærmen svarede ikke. Prøv igen.');
+    },
   });
+  if (remote)
+    setTimeout(() => {
+      u.lone = true;
+      draw();
+    }, 8000);
 }
 function resetLink(code) {
   link?.close();
   link = null;
   u.code = code;
   u.net = {};
-  u.received = false;
+  u.known = '';
+  u.received = u.paired = false;
   dismiss();
   draw(true);
   connect();
@@ -334,7 +385,7 @@ function choose(a) {
       link.approve(k === 'approve');
       return;
     case 'leave':
-      if (u.net.paired) open('leave');
+      if (remote ? u.net.online : u.net.paired) open('leave');
       else resetLink(remote ? '' : roomCode());
       return;
     case 'disconnect':
@@ -355,10 +406,9 @@ function choose(a) {
       draw(true);
       return;
     case 'enlarge':
-      dismiss();
-      u.enlarge = true;
+      u.enlarge = !u.enlarge;
       draw(true);
-      notice('Vælg et arabisk ord.');
+      if (u.enlarge) notice('Tryk på det arabiske ord, der skal vises stort.');
       return;
     case 'token':
       if (u.enlarge && v[0] === 'a') {
@@ -367,6 +417,7 @@ function choose(a) {
         return;
       }
       dispatch('mark:' + v + ':' + u.color);
+      if (u.tips) save('ys2-tips', load('ys2-tips', 0) + 1);
       return;
     case 'clean':
       dismiss();
@@ -448,6 +499,7 @@ document.addEventListener('submit', (ev) => {
 });
 document.addEventListener('input', (ev) => {
   if (ev.target.id === 'search') $('#results').innerHTML = search(ev.target.value, s);
+  if (ev.target.id === 'code' && /^\d{6}$/.test(ev.target.value.replace(/\s/g, ''))) ev.target.form.requestSubmit();
 });
 document.addEventListener('keydown', (ev) => {
   if (
@@ -491,10 +543,15 @@ app.addEventListener('pointerdown', (ev) => {
   if (!b) return;
   clearTimeout(pressTimer);
   pressTimer = setTimeout(() => {
-    suppress = Date.now() + 700;
+    suppress = Infinity; // Indtil fingeren slipper, så arket ikke lukkes af samme tryk.
+    navigator.vibrate?.(14);
     open('word', b.dataset.a.slice(6));
-  }, 550);
+  }, 480);
 });
+for (const event of ['pointerup', 'pointercancel'])
+  document.addEventListener(event, () => {
+    if (suppress === Infinity) suppress = Date.now() + 400;
+  });
 for (const event of ['pointerup', 'pointercancel', 'pointermove'])
   app.addEventListener(event, (ev) => {
     if (event !== 'pointermove' || Math.abs(ev.movementX) + Math.abs(ev.movementY) > 4)
@@ -503,7 +560,15 @@ for (const event of ['pointerup', 'pointercancel', 'pointermove'])
 app.addEventListener('contextmenu', (ev) => {
   if (ev.target.closest('.token')) ev.preventDefault();
 });
-app.addEventListener(
+if (remote) {
+  modal.tabIndex = -1;
+  hand.gestures({
+    step: dispatch,
+    cancelHold: () => clearTimeout(pressTimer),
+    swallowTap: () => (suppress = Date.now() + 80),
+    closeSheet: dismiss,
+  });
+} else app.addEventListener(
   'touchstart',
   (ev) => {
     swipe =
@@ -513,7 +578,7 @@ app.addEventListener(
   },
   { passive: true },
 );
-app.addEventListener(
+if (!remote) app.addEventListener(
   'touchend',
   (ev) => {
     if (!swipe || !ev.changedTouches[0] || modal.open || u.mark || (s.p < 0 && !s.rec && !s.read))
@@ -536,6 +601,7 @@ async function awake() {
   } catch {}
 }
 document.addEventListener('pointerup', awake);
+if (remote) awake();
 document.addEventListener('visibilitychange', awake);
 addEventListener('hashchange', () => location.reload());
 document.addEventListener('fullscreenchange', () => draw(true));

@@ -7,7 +7,7 @@ html.film {background:#04110e}
 #scene i::after {content:'';position:absolute;inset:0;background:linear-gradient(#020c0ad0,#020c0a00 15%),linear-gradient(0deg,#020b09f0,#020b0900 19%),var(--read,linear-gradient(#0000,#0000))}
 #scene i.on {opacity:1}
 #scene i.now {transition:none}
-@media (prefers-reduced-motion:reduce) {#scene i {transition:none}}
+@media (prefers-reduced-motion:reduce) {#scene i,#scene i::before {transition:none}}
 /* Usynlig dither på et par af 255 trin. Den fjerner striber i de mørke overgange på store skærme. */
 #scene::after {content:'';position:absolute;inset:0;background:url(data:image/webp;base64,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)}
 #scene [data-scene=''] {display:none}
@@ -31,12 +31,18 @@ html.film {background:#04110e}
 #scene [data-scene=jord] {--read:linear-gradient(#030f0d8c,#030f0da8)}
 #scene [data-scene=jord]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 52% 46% at 52% 44%,#03110fb8,#03110f00)}
 
-/* Den tegnede baggrund viger for scenen. "Taleren uddyber" beholder sin egen flade. */
-.home.film,#app .display.film:not(.darkMode),#app .display.film.pauseMode.closing {background:none}
+/* Taleren uddyber: lyset dæmpes i den scene, man er i, så blikket går til taleren. */
+#scene i::before {content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 70% at 50% 50%,#030d0bbf,#020807e8);opacity:0;transition:opacity .9s ease}
+#scene i[data-mode=dark]::before {opacity:1}
+#app .film.darkMode #slide .rose {width:2.5em;margin-bottom:.7em;color:#e8c88a;opacity:.62}
+#app .film.darkMode #slide h1 {font:400 1.16em/1.2 SourceText,Georgia,serif;letter-spacing:-.005em;color:#e9dfc8}
+
+/* Den tegnede baggrund viger for scenen. */
+.home.film,#app .display.andalus.film,#app .display.film.pauseMode.closing {background:none}
 .film .pattern,.film .stamp,.film .sky,.film .halo,.home.film::before,#app .display.film::before,.home.film::after,.display.film::after {display:none}
 #app .film #stage {outline:0}
 .film>header,#app .film>footer {border-color:transparent}
-#app .film:not(.darkMode)>footer,#app .film.pauseMode.closing>footer {background:none}
+#app .andalus.film>:is(header,footer),#app .film.pauseMode.closing>footer {background:none}
 .film>header::after,.film>footer::before {display:none}
 .film .brand,.film .logo {font-weight:480}
 .home.film .pairButton {background:#0b2a2399;border:1px solid #e8c88573;color:#f7e6c0;backdrop-filter:blur(14px)}
@@ -60,6 +66,12 @@ html.film {background:#04110e}
 #app .film.titleMode #slide .ar:nth-child(2) {color:#f3d59b}
 #app .film.titleMode #slide .ar:nth-child(3) {color:#fff7e4}
 #app .film.titleMode #slide p {color:#f0e7d2}
+
+/* Næste gang */
+#app .film .nextTime {display:grid;justify-items:center;gap:.3em;width:fit-content;max-width:100%;margin:1em auto 0;padding:.75em 0 0;border-top:1px solid #f0d9a54d;border-radius:0;background:none;color:#fff6e2;font:400 .82em/1.3 SourceText,Georgia,serif;letter-spacing:0;text-wrap:balance}
+.film .nextTime .dot {display:none}
+.film .nextTime .label {font:600 .56em/1.4 Inter;letter-spacing:.22em;text-transform:uppercase;color:#e8c88a}
+.film .nextTime .when {font:450 .74em/1.4 Inter;color:#dfe3d3}
 
 @media (min-width:760px) and (min-height:490px) {
   .film:is(.titleMode,.readMode,.recMode) #slide {translate:0 -3.2vh}
