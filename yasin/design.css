@@ -457,6 +457,23 @@ button.token {
 #slide .ar span.token:is(.color1, .color2, .color3) {
   padding-block: 0.215em 0.255em;
 }
+/* Den danske skrift har meget luft over og under sig. Dens felt ligger bag ordet, så linjernes felter ikke rører hinanden. */
+#slide .da span.token:is(.color1, .color2, .color3) {
+  position: relative;
+  z-index: 0;
+  background: none;
+  outline: 0;
+}
+#slide .da span.token:is(.color1, .color2, .color3)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0.23em 0;
+  border-radius: 0.16em;
+  background: var(--field);
+  outline: calc(0.045em + 1px) solid var(--field);
+  outline-offset: -1px;
+}
 .color1 {
   --field: #f5d992;
 }

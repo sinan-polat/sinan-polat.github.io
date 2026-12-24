@@ -1,6 +1,6 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'film-6'
+const cacheName=prefix+'film-7'
 // Store billeder til "Film" hentes først, når temaet bruges, og gemmes for sig.
 const storeName=prefix+'film-lager-3'
 const large=new URL('film/',self.registration.scope).href
