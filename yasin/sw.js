@@ -1,6 +1,9 @@
 // Samlet, versionsmærket kopi af præsentationen. Ingen ekstern trafik i cachen.
 const prefix='ys2:'+self.registration.scope+':'
-const cacheName=prefix+'film-2'
+const cacheName=prefix+'film-3'
+// Store billeder til "Film" hentes først, når temaet bruges, og gemmes for sig.
+const storeName=prefix+'film-lager-1'
+const large=new URL('film/',self.registration.scope).href
 const files=[
   "app.js",
   "apple-touch-icon.png",
@@ -11,6 +14,7 @@ const files=[
   "film.js",
   "film/by-slukket.webp",
   "film/by.webp",
+  "film/gaard.webp",
   "film/hal.webp",
   "film/hav.webp",
   "film/jord.webp",
@@ -19,6 +23,7 @@ const files=[
   "film/skib.webp",
   "film/slette.webp",
   "film/sol.webp",
+  "film/timeglas.webp",
   "film/vaeg.webp",
   "fonts.css",
   "fonts/amiri-arabic-400-normal.woff2",
@@ -37,6 +42,7 @@ const files=[
   "lib/qr.js",
   "lib/supabase.js",
   "link.js",
+  "live.js",
   "manifest.webmanifest",
   "model.js",
   "ornament.js",
@@ -53,7 +59,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
  for(const key of await caches.keys()){
- if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key)
+ if(key.startsWith(prefix)&&key!==cacheName&&key!==storeName)await caches.delete(key)
  }
  await self.clients.claim()
  })())
@@ -63,6 +69,16 @@ self.addEventListener('fetch',event=>{
  if(r.method!=='GET'||!u.href.startsWith(self.registration.scope))return
  u.search='';u.hash=''
  if(u.href===self.registration.scope)u.pathname+='index.html'
- if(!urls.has(u.href))return
+ if(!urls.has(u.href)){
+ if(u.href.startsWith(large+'4k/')||u.href.startsWith(large+'live/'))event.respondWith(keep(u.href))
+ return
+ }
  event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(u.href))||fetch(r)))
 })
+async function keep(url){
+ const store=await caches.open(storeName),hit=await store.match(url)
+ if(hit)return hit
+ const answer=await fetch(url)
+ if(answer.ok)await store.put(url,answer.clone())
+ return answer
+}

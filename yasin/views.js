@@ -277,6 +277,7 @@ function interlude(s) {
       ${tag(wait ? 'Vi begynder om' : 'Pause')}
       <div class="count"></div>
       <div class="deadline">${wait?'Start':'Tilbage'} kl. ${clockTime(deadline)}</div>
+      ${s.light === 'film' ? '<div class="cue"></div>' : ''}
     </div>
     <div id="rotating"></div>
     <div class="message" role="status"></div>

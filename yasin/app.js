@@ -153,6 +153,11 @@ function tick() {
   if (caption && (changed || idx !== rotIndex)) {
     caption.textContent = s.wait ? (final === 2 ? 'Start' : 'Vi begynder om')
       : final === 2 ? 'Pausen er slut' : closing ? 'Snart tilbage' : 'Pause';
+    // I "Film" er rummet selve uret. Én linje siger, hvad man skal holde øje med.
+    const cue = $('.cue');
+    if (cue) cue.textContent = final === 2 ? '' : s.wait
+      ? final ? 'Den sidste lampe er ved at blive tændt.' : 'Når den sidste lampe er tændt, begynder vi.'
+      : closing ? 'Sandet er næsten løbet ud.' : 'Når sandet er løbet ud, fortsætter vi.';
   }
   if ($('#rotating') && (changed || rotIndex !== idx)) {
     const newCard = rotIndex !== idx;

@@ -1,38 +1,42 @@
 /* Temaet "Film". Bygger oven på Andalus og ændrer kun baggrund, lys og ornamentik. */
 html.film {background:#04110e}
 #scene {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-#scene i {position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background:
-  linear-gradient(#020c0ad0,#020c0a00 15%),linear-gradient(0deg,#020b09f0,#020b0900 19%),
-  var(--read,linear-gradient(#0000,#0000)),var(--img) center/cover no-repeat,#04110e}
+#scene i {position:absolute;inset:0;opacity:0;transition:opacity .8s ease;background:#04110e}
+#scene img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Skærmens top og bund dæmpes til betjeningen. --read dæmper der, hvor scenens tekst står. */
+#scene i::after {content:'';position:absolute;inset:0;background:linear-gradient(#020c0ad0,#020c0a00 15%),linear-gradient(0deg,#020b09f0,#020b0900 19%),var(--read,linear-gradient(#0000,#0000))}
 #scene i.on {opacity:1}
 #scene i.now {transition:none}
 @media (prefers-reduced-motion:reduce) {#scene i {transition:none}}
+/* Usynlig dither på et par af 255 trin. Den fjerner striber i de mørke overgange på store skærme. */
+#scene::after {content:'';position:absolute;inset:0;background:url(data:image/webp;base64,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)}
 #scene [data-scene=''] {display:none}
-#scene [data-scene=hal] {--img:url(film/hal.webp);--read:radial-gradient(ellipse 36% 46% at 71% 50%,#021512b8,#02151200);background-position:0 0,0 0,0 0,left center}
-#scene [data-scene=vaeg] {--img:url(film/vaeg.webp);--read:linear-gradient(#02100d73,#02100d73)}
-#scene [data-scene=oase] {--img:url(film/oase.webp);--read:linear-gradient(#0312129e,#031212b8)}
+#scene [data-scene=hal] {--read:radial-gradient(ellipse 36% 46% at 71% 50%,#021512b8,#02151200)}
+#scene [data-scene=hal] img {object-position:left center}
+#scene [data-scene=vaeg] {--read:linear-gradient(#02100d73,#02100d73)}
+#scene [data-scene=oase] {--read:linear-gradient(#0312129e,#031212b8)}
 #scene [data-scene=oase][data-mode=title] {--read:radial-gradient(ellipse 27% 19% at 50% 72%,#021110b0,#0211107a 45%,#02111000),radial-gradient(ellipse 34% 52% at 50% 50%,#031415a0,#03141500)}
-#scene [data-scene=maane] {--img:url(film/maane.webp);--read:linear-gradient(0deg,#03121ab8,#03121a7a 26%,#03121a00 58%)}
-#scene [data-scene=sol] {--img:url(film/sol.webp);--read:linear-gradient(#030f1540,#030f1599 60%,#030f1573)}
+#scene [data-scene=maane] {--read:linear-gradient(0deg,#03121ab8,#03121a7a 26%,#03121a00 58%)}
+#scene [data-scene=sol] {--read:linear-gradient(#030f1540,#030f1599 60%,#030f1573)}
 #scene [data-scene=sol]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 56% 44% at 52% 46%,#030f15b0 30%,#030f1500)}
-#scene [data-scene=by] {--img:url(film/by.webp);--read:linear-gradient(#030f144d,#030f14a6 60%,#030f14a6)}
+#scene [data-scene=by] {--read:linear-gradient(#030f144d,#030f14a6 60%,#030f14a6)}
 #scene [data-scene=by][data-mode=title] {--read:radial-gradient(ellipse 34% 40% at 50% 56%,#030f14b8,#030f1400),linear-gradient(#030f1433,#030f1433)}
 /* Recitation står midt på skærmen: byens lys dæmpes, så intet lyspunkt kan forveksles med en prik. */
 #scene [data-scene=by]:is([data-mode=read],[data-mode=rec],[data-mode=word]) {--read:radial-gradient(ellipse 62% 48% at 50% 56%,#030f14eb 40%,#030f1480)}
-#scene [data-scene=by-slukket] {--img:url(film/by-slukket.webp);--read:linear-gradient(#03090c33,#03090c80 60%,#03090c80)}
-#scene [data-scene=skib] {--img:url(film/skib.webp);--read:linear-gradient(#03101373,#031013a6)}
-#scene [data-scene=hav] {--img:url(film/hav.webp);--read:linear-gradient(#020b0c59,#020b0c73)}
-#scene [data-scene=slette] {--img:url(film/slette.webp);--read:linear-gradient(#030b0b66,#030b0ba6)}
+#scene [data-scene=by-slukket] {--read:linear-gradient(#03090c33,#03090c80 60%,#03090c80)}
+#scene [data-scene=skib] {--read:linear-gradient(#03101373,#031013a6)}
+#scene [data-scene=hav] {--read:linear-gradient(#020b0c59,#020b0c73)}
+#scene [data-scene=slette] {--read:linear-gradient(#030b0b66,#030b0ba6)}
 #scene [data-scene=slette][data-mode=title] {--read:radial-gradient(ellipse 27% 20% at 50% 75%,#020a0ac4,#020a0a80 48%,#020a0a00),radial-gradient(ellipse 34% 40% at 50% 54%,#030b0b99,#030b0b00)}
-#scene [data-scene=jord] {--img:url(film/jord.webp);--read:linear-gradient(#030f0d8c,#030f0da8)}
+#scene [data-scene=jord] {--read:linear-gradient(#030f0d8c,#030f0da8)}
 #scene [data-scene=jord]:is([data-mode=read],[data-mode=rec]) {--read:radial-gradient(ellipse 52% 46% at 52% 44%,#03110fb8,#03110f00)}
 
-/* Den tegnede baggrund viger for scenen. Pausens røde slutsignal og "Taleren uddyber" beholder deres egen flade. */
-.home.film,#app .display.film:not(.closing):not(.darkMode) {background:none}
+/* Den tegnede baggrund viger for scenen. "Taleren uddyber" beholder sin egen flade. */
+.home.film,#app .display.film:not(.darkMode),#app .display.film.pauseMode.closing {background:none}
 .film .pattern,.film .stamp,.film .sky,.film .halo,.home.film::before,#app .display.film::before,.home.film::after,.display.film::after {display:none}
 #app .film #stage {outline:0}
 .film>header,#app .film>footer {border-color:transparent}
-#app .film:not(.closing):not(.darkMode)>footer {background:none}
+#app .film:not(.darkMode)>footer,#app .film.pauseMode.closing>footer {background:none}
 .film>header::after,.film>footer::before {display:none}
 .film .brand,.film .logo {font-weight:480}
 .home.film .pairButton {background:#0b2a2399;border:1px solid #e8c88573;color:#f7e6c0;backdrop-filter:blur(14px)}
@@ -84,6 +88,66 @@ html.film {background:#04110e}
   .home.film summary {border-color:#f0d9a52e}
   .home.film .lighting {background:#06201b8a;border-color:#e8c8853d;backdrop-filter:blur(14px)}
 }
-@media (max-width:759px),(max-height:489px),(max-aspect-ratio:13/10) {
-  #scene [data-scene=hal] {--img:url(film/vaeg.webp);--read:linear-gradient(#02100d59,#02100d59);background-position:0 0,0 0,0 0,center}
+
+/* Venteskærm og pause. Rummet er uret: ti lampepar tændes ét for ét, og sandet løber på sekundet.
+   Buen fylder venstre side, og teksten står alene på stenvæggen til højre. */
+html.film {--billede:min(91.74vw,191.2vh)}
+@media (max-aspect-ratio:155/100) {html.film {--billede:102.04vw}}
+#scene canvas {position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
+#scene canvas.on {opacity:1}
+#scene :is([data-scene=gaard],[data-scene=timeglas])::after {display:none}
+#scene :is([data-scene=gaard],[data-scene=timeglas]) img {inset:50% auto auto 0;translate:0 -50%;width:var(--billede);height:auto}
+.film .dial {display:none}
+.film:is(.waitMode,.pauseMode) {--gold:#f0cf8d;--brass:#f0cf8d;--ur:min(2.4vw,4.35vh)}
+#app .film:is(.waitMode,.pauseMode) #slide {height:calc(100% - 14px);padding:0;font-size:var(--ur);text-shadow:0 1px 18px #000c}
+/* Uret og beskeden har faste pladser og mål. Kun kortet imellem skifter og tilpasser sig. */
+.film .interlude {display:grid;grid-template:auto minmax(min-content,1fr) auto/minmax(0,1fr);height:100%;gap:0}
+.film .timepiece {display:grid;grid-template:auto auto auto/auto minmax(0,10.6em);place-content:center;align-items:center;justify-items:start;column-gap:.75em;aspect-ratio:auto;width:100%;margin:0;padding:0 0 .7em;border-bottom:1px solid #f0d9a533;font-size:var(--ur);text-align:left}
+#app .film #slide .timepiece .count {grid-area:1/1/4/2;font:380 3.9em/1 SourceText,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.025em;white-space:nowrap;margin:0;padding:.02em .2em .06em 0;border-right:1px solid #f0d9a540;color:#fff6e2}
+#app .film #slide .timepiece .count.long {font-size:3em}
+#app .film #slide .timepiece .tag {grid-area:1/2;align-self:end;font:560 .45em/1.2 Inter;letter-spacing:.24em;margin:0;color:#e8c88a}
+.film .deadline {grid-area:2/2;font:500 .74em/1.3 Inter;color:#fbf1da;margin:.3em 0 .25em}
+.film .cue {grid-area:3/2;align-self:start;font:400 .68em/1.32 SourceText,Georgia,serif;color:#dcd8c4;min-height:2.64em;margin:0;text-wrap:balance}
+.stille .cue {visibility:hidden}
+.film .interlude #rotating {padding:.5em 0 .8em;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#app .film #slide #rotating .tag {font-size:max(.45em,11px);letter-spacing:.2em;color:#e8c88a;margin:0 0 .8em}
+#app .film #slide #rotating .ar {font-size:1.58em;line-height:1.7}
+#app .film #slide #rotating .ar+h1 {margin-top:.1em}
+#app .film #slide #rotating .divider {width:0;margin:.2em}
+#app .film #slide #rotating .thought {font-size:1.05em;line-height:1.36;max-width:20em;margin:0;color:#fdf6e6}
+#app .film #slide #rotating .tr {font-size:.98em;line-height:1.4}
+.film .interlude .message {font:450 calc(var(--ur)*.56)/1.4 Inter;color:#d3dccf;padding-bottom:.4em}
+.film .interlude .trail {margin-top:1em}
+.film .trail i {width:max(5px,calc(var(--ur)*.13));height:max(5px,calc(var(--ur)*.13));border-color:#e6c98280}
+.film .trail i:only-child {display:none}
+.film .trail .current {outline:0;background:#ffdf92;border-color:#ffdf92}
+.film.closing .timepiece {border-color:#ffd9a040}
+#app .film.closing #slide .timepiece .count {color:#fff0dc}
+.film.closing :is(.deadline,.message) {color:#ffe9dc}
+.film.closing .cue {color:#ffd9c2}
+
+@media (min-aspect-ratio:21/20) {
+  #app .film:is(.waitMode,.pauseMode)>:is(header,#stage,footer) {padding-left:calc(var(--billede)*.468 + 3vw);padding-right:3.8vw}
+  /* Beskeden står under væggens guldliste, resten over den. */
+  .film .interlude {grid-template-rows:auto minmax(min-content,1fr) max(calc(var(--ur)*1.2),calc(50vh - .183*var(--billede) - clamp(72px,10vh,110px) - var(--bottom) - 7px))}
+  .film .interlude .message {align-self:center;padding:0}
+}
+@media (max-aspect-ratio:21/20) {
+  #scene :is([data-scene=gaard],[data-scene=timeglas]) img {inset:0;translate:0;width:100%;height:100%}
+  #scene :is([data-scene=gaard],[data-scene=timeglas])::after {display:block;background:linear-gradient(#020d0a99,#020d0ab8)}
+  #scene canvas {z-index:1;inset:auto;top:calc(var(--top) + 64px);left:50%;translate:-50% 0;height:38vh;width:33.8vh;mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000),linear-gradient(#0000,#000 3%,#000 97%,#0000);mask-composite:intersect}
+  .film:is(.waitMode,.pauseMode) {--ur:min(5.4vw,2.7vh)}
+  .film:is(.waitMode,.pauseMode) #stage {margin-top:38vh}
+}
+@media (max-width:559px) and (orientation:portrait) {
+  #scene canvas {height:36vh;width:32vh}
+  .film:is(.waitMode,.pauseMode) {--ur:min(5vw,2.4vh)}
+  .film:is(.waitMode,.pauseMode) #stage {margin-top:36vh}
+  .film .interlude .trail {display:none}
+  #app .film #slide .timepiece .count {font-size:3em}
+  #app .film #slide .timepiece .count.long {font-size:2.2em}
+}
+@media (max-height:489px) and (orientation:landscape) {
+  .film:is(.waitMode,.pauseMode) {--ur:min(2.1vw,4.4vh)}
+  .film .interlude :is(.message,.trail),.film footer .cycle:not([hidden]) {display:none}
 }
