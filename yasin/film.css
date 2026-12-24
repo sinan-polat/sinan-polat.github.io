@@ -130,7 +130,7 @@ html.film {--billede:min(91.74vw,191.2vh)}
   #app .film:is(.waitMode,.pauseMode)>:is(header,#stage,footer) {padding-left:calc(var(--billede)*.468 + 3vw);padding-right:3.8vw}
   /* Beskeden står under væggens guldliste, resten over den. */
   .film .interlude {grid-template-rows:auto minmax(min-content,1fr) max(calc(var(--ur)*1.2),calc(50vh - .183*var(--billede) - clamp(72px,10vh,110px) - var(--bottom) - 7px))}
-  .film .interlude .message {align-self:center;padding:0}
+  .film .interlude .message {align-self:stretch;display:grid;place-content:center;padding:0}
 }
 @media (max-aspect-ratio:21/20) {
   #scene :is([data-scene=gaard],[data-scene=timeglas]) img {inset:0;translate:0;width:100%;height:100%}

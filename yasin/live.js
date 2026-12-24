@@ -41,14 +41,14 @@ vec3 room(vec2 uv){
   vec3 c=dec(tex(tA,uv).rgb)*mix(1.4,1.,smoothstep(.44,.60,uv.x))+dec(tex(tM,uv).rgb)*uI[11], T=dec(tex(tT,uv).rgb);
   vec2 b=(uv-BOX.xy)/(BOX.zw-BOX.xy); vec2 e=smoothstep(vec2(0.),vec2(.03),b)*smoothstep(vec2(0.),vec2(.03),1.-b); float k=e.x*e.y;
   if(k>0.){
-    vec4 a=texture(w0,b),m=texture(w1,b),z=texture(w2,b); a*=a; m*=m; z*=z;
+    vec4 a=textureLod(w0,b,0.),m=textureLod(w1,b,0.),z=textureLod(w2,b,0.); a*=a; m*=m; z*=z;
     float s=dot(a,vec4(uI[0],uI[1],uI[2],uI[3]))+dot(m,vec4(uI[4],uI[5],uI[6],uI[7]))+dot(z.xyz,vec3(uI[8],uI[9],uI[10]));
     float w=dot(a,vec4(1.))+dot(m,vec4(1.))+dot(z.xyz,vec3(1.)); c+=T*mix(uMean,s/max(w,.2),k);
     ivec2 sz=textureSize(tK,0); int id=int(texelFetch(tK,clamp(ivec2(b*vec2(sz)),ivec2(0),sz-1),0).b*255./20.+.5); c+=dec(tex(tE,b).rgb)*uI[clamp(id,0,11)];
   } else c+=T*uMean;
   return c;
 }
-float wet(vec2 uv){vec2 b=(uv-BOX.xy)/(BOX.zw-BOX.xy); return b.x<0.||b.y<0.||b.x>1.||b.y>1.?0.:texture(tK,b).r;}
+float wet(vec2 uv){vec2 b=(uv-BOX.xy)/(BOX.zw-BOX.xy); return b.x<0.||b.y<0.||b.x>1.||b.y>1.?0.:textureLod(tK,b,0.).r;}
 // krusninger: få lange bølger og finere rislen, dæmpet i det fjerne, hvor de smelter sammen
 vec2 ripple(vec2 q, float d){
   vec2 n=vec2(0.); float foot=d*d*.00062;
@@ -64,7 +64,7 @@ void main(){
     vec3 r=s/ws*(1.+n.y*.045); r+=vec3(.02,.06,.075)*max(n.y,0.)*.012; c=mix(room(uv),r,w);
   } else c=room(uv);
   // stjerner i den del af himlen, der ses under buen
-  vec2 b=(uv-BOX.xy)/(BOX.zw-BOX.xy); float sk=texture(tK,b).g*step(0.,b.x)*step(b.x,1.)*step(0.,b.y)*step(b.y,1.);
+  vec2 b=(uv-BOX.xy)/(BOX.zw-BOX.xy); float sk=textureLod(tK,b,0.).g*step(0.,b.x)*step(b.x,1.)*step(0.,b.y)*step(b.y,1.);
   if(sk>.5){vec2 g=uv*vec2(1.7778,1.)*62., i=floor(g), f=fract(g)-.5; float r=h2(i+3.); if(r>.70){vec2 q=(vec2(h2(i+7.),h2(i+11.))-.5)*.7; float D=length(f-q)/62.*uRes.y/uView.w, S=max(.62,uRes.y/uView.w/1500.)*(.8+.5*h2(i+5.)); c+=vec3(.80,.90,1.)*exp(-D*D/(S*S))*pow((r-.70)/.30,3.)*(.75+.25*sin(uT*(1.3+3.*h2(i+13.))+r*90.))*.55*sk;}}
   float near=exp(-pow(length((uv-vec2(.25,.42))*vec2(1.7778,1.))/.46,2.)); if(near>.02) c+=vec3(1.,.62,.30)*motes(uv)*near*(.035+.075*uMean+.16*uI[11]);
   finish(c,uv);
@@ -72,7 +72,7 @@ void main(){
 
 /* ───────── timeglasset ───────── */
 const GLAS = HEAD + `
-uniform sampler2D tA,tV,tR,tB,tS,tH; uniform vec3 uL; uniform float uRed, ZN, HB, DD, EP, SB, uHt, uSt, uHb, uP, uRun; uniform vec4 uR[16];
+uniform sampler2D tA,tV,tR,tB,tS,tH; uniform vec3 uL; uniform float uRed, ZN, HB, DD, EP, SB, uHt, uSt, uHb, uRun; uniform vec4 uR[16];
 const vec4 BOX=vec4(.150,.20,.350,.90); const float F=.95833;
 vec3 crimson(vec3 a){return mix(a,dot(a,vec3(.25,.6,.15))*vec3(3.1,.17,.10),uRed);}
 float Ri(float z){float t=clamp(abs(z-ZN)/HB,0.,1.)*63.; int i=int(min(t,62.)); float f=t-float(i); return mix(uR[i/4][i%4],uR[(i+1)/4][(i+1)%4],f);}
@@ -213,13 +213,14 @@ const SCENES = {
       mem.p = mem.warm ? mem.p + (p - mem.p) * 0.08 : p;
       const f = clamp(mem.p) * (G.ht.length - 1), i = Math.min(G.ht.length - 2, Math.floor(f)), k = f - i, at = (a) => a[i] + (a[i + 1] - a[i]) * k;
       // De sidste 90 sekunder skifter lyset til rødt. Når pausen er slut, vender det varme lys tilbage.
-      const red = left <= 0 ? 0 : smooth(93, 87, left), end = left <= 0 ? 1 : 0;
+      // Lidt af det varme bliver tilbage i det røde, så guldet stadig er guld.
+      const red = left <= 0 ? 0 : 0.84 * smooth(93, 87, left), end = left <= 0 ? 1 : 0;
       mem.red = mem.warm ? mem.red + (red - mem.red) * 0.05 : red;
       mem.end = mem.warm ? mem.end + (end - mem.end) * 0.04 : end;
-      const pulse = left < 60 && left > 0 ? 0.13 * Math.sin((t * Math.PI * 2) / 4) : 0;
-      gl.uniform3f(P.u('uL'), 1 - 0.15 * mem.red, (1 - 0.93 * mem.red) * (1 + 0.25 * mem.end) * (1 + 0.025 * wobble(t, 2)), mem.red * (1.05 + pulse + 0.03 * wobble(t, 7)));
-      gl.uniform1f(P.u('uRed'), mem.red);
-      for (const [n, v] of [['ZN', G.ZN], ['HB', G.HB], ['DD', G.D], ['EP', G.EP], ['SB', G.SB], ['uHt', at(G.ht)], ['uSt', at(G.st)], ['uHb', at(G.hb)], ['uP', mem.p], ['uRun', left > 0 && mem.p < 0.999 ? 1 : 0]]) gl.uniform1f(P.u(n), v);
+      const pulse = left < 60 && left > 0 ? 0.12 * Math.sin((t * Math.PI * 2) / 4) : 0, glow = mem.red * (1 + pulse);
+      gl.uniform3f(P.u('uL'), 1 - 0.15 * glow, (1 - 0.93 * glow) * (1 + 0.25 * mem.end) * (1 + 0.025 * wobble(t, 2)), glow * (1.08 + 0.03 * wobble(t, 7)));
+      gl.uniform1f(P.u('uRed'), glow);
+      for (const [n, v] of [['ZN', G.ZN], ['HB', G.HB], ['DD', G.D], ['EP', G.EP], ['SB', G.SB], ['uHt', at(G.ht)], ['uSt', at(G.st)], ['uHb', at(G.hb)], ['uRun', left > 0 && mem.p < 0.999 ? 1 : 0]]) gl.uniform1f(P.u(n), v);
       gl.uniform4fv(P.u('uR[0]'), mem.R);
       return { gain: 1.5, text: 0.62 };
     },
