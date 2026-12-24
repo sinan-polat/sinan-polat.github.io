@@ -153,3 +153,10 @@ h1,h2,.next b,.foot h2,.brand{letter-spacing:-.021em}
 #detail.enlarged img{cursor:zoom-out;max-width:none;max-height:none;width:max(100%,min(220vw,2000px))}
 @media(max-width:700px){#detail .frame,#detail img{max-height:62dvh}.tag:before{inset:-8px 0}}
 @media(max-width:380px){.top .tools{gap:2px}}
+
+/* ---------- Fra side til side: billedet følger med (se overgang.js) ---------- */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:top}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+::view-transition-group(motiv){animation-duration:.46s;animation-timing-function:cubic-bezier(.3,.8,.25,1);overflow:clip}
+::view-transition-old(motiv),::view-transition-new(motiv){height:100%;object-fit:cover;animation-duration:.3s}

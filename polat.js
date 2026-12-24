@@ -18,7 +18,7 @@ if(filter){
  const tx=el('span','');tx.className='tx';let k=el('span',p.type);k.className='kind';tx.append(el('h2',p.titel),k,el('p',p.tekst));a.append(st,tx);gallery.prepend(a)
  }
  const extra=document.querySelector('#flere')
- const groups={valg:'Web',procad:'Web',folk:'Grafik',tryk:'Grafik',hika:'Film',lydo:'Film',nyhedsbreve:'Grafik','too-good-to-go':'Web',dekra:'Film'}
+ const groups={valg:'Web',procad:'Web',folk:'Grafik',tryk:'Grafik',hika:'Film',lydo:'Film',danmark:'Grafik',nyhedsbreve:'Grafik','too-good-to-go':'Web',dekra:'Film'}
  const items=[...gallery.children,...extra.querySelectorAll('li')]
  const label=i=>i.dataset.fag||groups[i.id||i.querySelector('a').pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop()]
  for(const name of new Set(['Alle',...items.map(label).filter(Boolean)])){
