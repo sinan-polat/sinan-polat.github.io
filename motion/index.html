@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Film og motion – Sinan Polat</title>
-<meta name="description" content="Introfilm til Hikayahuset, annoncevideo, interaktiv annonce og logoanimation.">
-<meta name="delebillede" content="/MP4/hikayahuset-poster.jpg">
+<meta name="description" content="Den lille fyr og andre 3D-animationer fra Blender, introfilm til Hikayahuset, annoncevideo, interaktiv annonce og logoanimation.">
+<meta name="delebillede" content="/MP4/lille-fyr.jpg">
 <!-- faelles:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Til arbejdsgivere: skal ikke findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Film og motion – Sinan Polat">
-<meta property="og:description" content="Introfilm til Hikayahuset, annoncevideo, interaktiv annonce og logoanimation.">
-<meta property="og:image" content="https://portfolio.sinanp.dk/MP4/hikayahuset-poster.jpg">
+<meta property="og:description" content="Den lille fyr og andre 3D-animationer fra Blender, introfilm til Hikayahuset, annoncevideo, interaktiv annonce og logoanimation.">
+<meta property="og:image" content="https://portfolio.sinanp.dk/MP4/lille-fyr.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://portfolio.sinanp.dk/motion/">
@@ -36,7 +36,8 @@
 .picker [aria-pressed=true]{color:var(--bg);background:var(--ink)}
 #filmvalg{font-size:.98rem}
 @media(max-width:850px){.filmshow{grid-template-columns:1fr;gap:20px}.cinema.vertical{aspect-ratio:4/5}.cinema.square{aspect-ratio:1}}
-</style></head>
+</style>
+<link rel="preload" as="image" href="../img/lf/bred-slukket.webp" media="not all and (max-width:900px) and (orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="../img/lf/hoej-slukket.webp" media="(max-width:900px) and (orientation:portrait)" fetchpriority="high"><link rel="stylesheet" href="lille-fyr.css"><link rel="stylesheet" href="ret-vinkel.css"><script defer src="lille-fyr.js"></script><script defer src="ret-vinkel.js"></script></head>
 <body>
 <!-- faelles:top -->
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -47,7 +48,30 @@
 </div></header>
 <!-- /faelles:top -->
 <main id="indhold">
-<div class="w"><div class="intro"><h1>Film og motion</h1></div>
+<section class="lf" id="den-lille-fyr" aria-labelledby="lf-titel">
+<div class="lf-film" id="lf-film"><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.currentScript.parentNode.classList.add('moerk')</script>
+<picture class="lf-bag"><source media="(max-width:900px) and (orientation:portrait)" srcset="../img/lf/hoej-taendt.webp"><img src="../img/lf/bred-taendt.webp" width="1920" height="804" alt=""></picture><picture class="lf-bag lf-moerk"><source media="(max-width:900px) and (orientation:portrait)" srcset="../img/lf/hoej-slukket.webp"><img src="../img/lf/bred-slukket.webp" width="1920" height="804" alt=""></picture>
+<video hidden playsinline preload="none" width="1920" height="804" aria-label="Den lille fyr, 3D-animationsfilm med lyd"></video>
+<div class="lf-skilt"><p class="label">Film og motion</p><h1 id="lf-titel">Den lille fyr</h1><p class="lf-linje">Selv det mindste lys kan vise vej.</p>
+<a class="lf-start" href="../MP4/lille-fyr.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.9v16.2c0 1 1 1.5 1.8 1l13.4-8.1c.8-.5.8-1.6 0-2.1L6.8 2.9C6 2.4 5 3 5 3.9z"/></svg><b>Se filmen</b><small>55 sek. med lyd</small></a></div></div>
+<div class="w"><div class="lf-om"><p class="t">Et lille fyrtårn vil gerne lyse som det store, men der kommer kun et »plip«. Så går det store fyr ud midt i en storm, og en båd er på vej mod skærene.</p>
+<div><div class="picker" role="group" aria-label="Vælg film" hidden><button type="button" aria-pressed="true" data-lf="../MP4/lille-fyr.mp4" data-lille="../MP4/lille-fyr-m.mp4" data-navn="Den lille fyr, 3D-animationsfilm med lyd" data-info="55 sekunder med lyd. Ingen replikker.">Filmen</button><button type="button" aria-pressed="false" data-lf="../MP4/lille-fyr-lavet.mp4" data-navn="Sådan er Den lille fyr lavet, film med lyd" data-info="21 sekunder med lyd. Titlens toner, skuespillet og stormen, lag for lag.">Sådan er den lavet</button></div>
+<p class="muted" id="lf-info" aria-live="polite">55 sekunder med lyd. Ingen replikker.</p>
+<p class="muted">3D-animation, selvvalgt projekt. Jeg gav opgaven, målet og rammerne. Claude fandt på historien og byggede figuren, verden, musikken og lyden. Orkester: VSCO 2 Community Edition, Versilian Studios.</p></div></div>
+<div class="lf-scener"><a href="../MP4/lille-fyr.mp4#t=8.2" data-t="8.2" aria-label="Se filmen fra et lille plip"><i><img src="../img/lf/plip.webp" width="960" height="540" alt="" loading="lazy"></i><span>Et lille plip</span></a><a href="../MP4/lille-fyr.mp4#t=24.6" data-t="24.6" aria-label="Se filmen fra han samler mod"><i><img src="../img/lf/mod.webp" width="960" height="540" alt="" loading="lazy"></i><span>Han samler mod</span></a><a href="../MP4/lille-fyr.mp4#t=35.2" data-t="35.2" aria-label="Se filmen fra lyset over havet"><i><img src="../img/lf/lys.webp" width="960" height="540" alt="" loading="lazy"></i><span>Lyset over havet</span></a><a href="../MP4/lille-fyr.mp4#t=47.4" data-t="47.4" aria-label="Se filmen fra næste morgen"><i><img src="../img/lf/morgen.webp" width="960" height="540" alt="" loading="lazy"></i><span>Næste morgen</span></a></div></div>
+</section>
+<div class="w">
+<section class="rv" id="ret-vinkel" aria-labelledby="rv-titel">
+<div class="rv-film" id="rv-film">
+<video controls playsinline preload="none" poster="../img/rv/by.webp" src="../MP4/ret-vinkel.mp4" width="1920" height="1080" aria-label="Ret vinkel, 3D-animation med lyd"></video>
+<button class="rv-start" type="button" hidden aria-label="Afspil Ret vinkel, 28 sekunder med lyd"><img class="rv-lag" src="../img/rv/by.webp" width="2560" height="1440" alt=""><img class="rv-lag rv-kort" src="../img/rv/titel.webp" width="1920" height="1080" alt="" decoding="async"><span class="rv-bold"><img src="../img/rv/bold.webp" width="300" height="300" alt=""><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.9v16.2c0 1 1 1.5 1.8 1l13.4-8.1c.8-.5.8-1.6 0-2.1L6.8 2.9C6 2.4 5 3 5 3.9z"/></svg></span><img class="rv-mur" src="../img/rv/mur.webp" width="524" height="132" alt=""><span class="rv-tid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>28 sek. med lyd</span></button>
+</div>
+<div class="rv-om"><div><p class="label">3D-animation · Selvvalgt projekt</p><h2 id="rv-titel">Ret <em>vinkel</em></h2></div>
+<div><p class="t">Et punktum triller gennem en hvid by, mens solen går ned og lamperne tændes. Nede fra gaden ligner byen en labyrint. Lige oppefra giver den mening.</p>
+<div class="picker" role="group" aria-label="Vælg film" hidden><button type="button" aria-pressed="true" data-rv="../MP4/ret-vinkel.mp4" data-navn="Ret vinkel, 3D-animation med lyd" data-info="28 sekunder med lyd.">Filmen</button><button type="button" aria-pressed="false" data-rv="../MP4/ret-vinkel-lavet.mp4" data-navn="Sådan er Ret vinkel lavet, film uden lyd" data-info="19 sekunder uden lyd. Vejen gennem bogstaverne, kameraet og lyset, lag for lag.">Sådan er den lavet</button></div>
+<p class="muted" id="rv-info" aria-live="polite">28 sekunder med lyd.</p><p class="muted">Jeg gav opgaven og rammerne. Idé og film er lavet med Claude i Blender.</p></div></div>
+<div class="rv-trin"><a href="../MP4/ret-vinkel.mp4#t=5" data-t="5" aria-label="Se filmen fra 0 grader, nede fra gaden"><img src="../img/rv/vinkel-0.webp" width="1280" height="720" alt="" loading="lazy"><span><b>0°</b> Fra gaden</span></a><a href="../MP4/ret-vinkel.mp4#t=10.4" data-t="10.4" aria-label="Se filmen fra 30 grader, på vej op"><img src="../img/rv/vinkel-30.webp" width="1280" height="720" alt="" loading="lazy"><span><b>30°</b> På vej op</span></a><a href="../MP4/ret-vinkel.mp4#t=17.8" data-t="17.8" aria-label="Se filmen fra 90 grader, lige oppefra"><img src="../img/rv/vinkel-90.webp" width="1280" height="720" alt="" loading="lazy"><span><b>90°</b> Lige oppefra</span></a></div>
+</section>
 <section class="filmshow" id="koncepter" aria-label="Tre selvstændige filmkoncepter">
 <div class="cinema"><video id="screen" controls playsinline preload="none" src="../MP4/samlet.mp4" poster="../MP4/samlet.jpg" aria-label="Tre film i deres formater"></video></div>
 <div><p class="label">Konceptforslag · Sinan Polat</p><h2>Tre idéer <em>i bevægelse</em></h2>
@@ -56,7 +80,7 @@
 <script>
 (()=>{
 const clips=[['samlet','Overblik','De tre film vist på skærme i deres omgivelser. 28 sek.'],['igen','Igen','En dåse smelter og bliver til en ny. 16 sek.'],['loop','Igen · loop','En ubrudt cyklus til infoskærme. 12 sek.'],['audika','Kun én gang','En sætning mister sine konsonanter ved middagsbordet. Se med lyd. 28 sek.'],['biblo','0,00','En kvittering for bøger bliver til et bogmærke. 17 sek.']]
-const v=document.querySelector('#screen'),bar=document.querySelector('.picker'),info=document.querySelector('#filmvalg')
+const v=document.querySelector('#screen'),bar=document.querySelector('#koncepter .picker'),info=document.querySelector('#filmvalg')
 info.textContent=clips[0][2]
 for(const [id,title,desc] of clips){
 const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',id==='samlet');bar.append(b)
