@@ -42,16 +42,20 @@ export function ikon(n, s = 24) {
 
 // ---------- tekst med arabisk i
 const ARX = /[\u0600-\u06ff\u200d](?:[\u0600-\u06ff\u200d\s:…–!]*[\u0600-\u06ff\u200d])?/g
-/** WebKit forskyder en linje, der slutter på et vokaltegn; et usynligt tegn til sidst holder den på plads */
-export const Z = (t) => /[\u064b-\u0652\u0670]$/.test(t) ? t + '\u200c' : t
+/** WebKit forskyder en linje, der slutter på et vokaltegn (eller på lām-alif, hvor vokalen tegnes til sidst); et usynligt tegn til sidst holder den på plads */
+export const Z = (t) => /(?:[\u064b-\u0652\u0670]|\u0644[\u064b-\u0652\u0670]*[\u0622\u0623\u0625\u0627\u0671])$/.test(t) ? t + '\u200c' : t
 /** dansk tekst, hvor arabiske stumper får den rigtige skrift; ⟦arabisk¦kilde⟧ bliver et klikbart citat */
 // korte arabiske led (fx كَتَبَ – يَكْتُبُ) deles ikke over to linjer
 const kortAr = (s) => s.replace(/[\u064b-\u0652\u0670]/g, '').length <= 27
 export function tx(s, paaKilde) {
   const ud = []
-  for (const del of String(s || '').split(/(⟦[^⟧]*⟧)/)) {
+  // navne som az-Zamakhsharī deles ikke ved bindestregen
+  for (const del of String(s || '').replace(/(^|[^\p{L}])((?:wa-|bi-|li-)?[Aa][dhnrlstzṣṭḍẓ]{1,2}-)(?=[\p{L}ʿʾ])/gu, '$1$2\u2060').split(/(⟦[^⟧]*⟧)/)) {
     const m = /^⟦(.*)¦(.*)⟧$/.exec(del)
-    if (m) { ud.push(h((m[2] && m[2] !== 'own' && paaKilde ? 'button.ari' : 'span.ari') + (kortAr(m[1]) ? '.hel' : ''), { lang: 'ar', dir: 'rtl', st: 'color:var(--omr,var(--tint))', onclick: m[2] && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2]) } : null }, Z(m[1]))); continue }
+    if (m) { // et span og ikke en knap, så lange citater kan brydes over flere linjer
+      const aabn = m[2] && m[2] !== 'own' && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2]) } : null
+      ud.push(h('span.ari' + (kortAr(m[1]) ? '.hel' : ''), { lang: 'ar', dir: 'rtl', st: 'color:var(--omr,var(--tint))', role: aabn && 'button', tabindex: aabn && '0', onclick: aabn, onkeydown: aabn && ((e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aabn(e) } }) }, Z(m[1]))); continue
+    }
     let i = 0
     for (const a of del.matchAll(ARX)) {
       ud.push(del.slice(i, a.index)); i = a.index + a[0].length
@@ -62,6 +66,8 @@ export function tx(s, paaKilde) {
   }
   return ud
 }
+/** en forklaring uden danske ord skal læses fra højre */
+export const arab = (s) => /[a-zæøå]/i.test(s) ? '' : '.arab'
 /** arabisk tekst; [ ] markerer målordet */
 export function ar(s, o = {}) {
   const e = h('span.ar', { lang: 'ar', dir: 'rtl', kl: o.kl, st: o.s ? `--s:${o.s}px` : null })
@@ -230,7 +236,7 @@ export function laesOp(s, knap, fart = .82) {
   if (knap) { knap.classList.add('igang'); u.onend = u.onerror = () => knap.classList.remove('igang') } speechSynthesis.speak(u)
 }
 /** mønster: ottetakkede stjerner, der mødes i spidserne, over en blød farve */
-export const FARVER = { ord: ['#0D1F5E', '#2450CF', '#6C93FF'], fiqh: ['#04352A', '#0F7A55', '#54CF9C'], snak: ['#6B2408', '#D05A14', '#FFB066'], bro: ['#2A1263', '#6D3FCB', '#B797FF'], nahw: ['#141B5C', '#3D4CC0', '#8B98FF'], sarf: ['#04363F', '#0C7C8C', '#5FD3E2'], balagha: ['#5A0E2E', '#B52C60', '#FF8FB4'], laes: ['#3D2806', '#94661A', '#EFC46B'] }
+export const FARVER = { ord: ['#0D1F5E', '#2450CF', '#6C93FF'], fiqh: ['#04352A', '#0F7A55', '#54CF9C'], snak: ['#6E1430', '#C44F14', '#FFB46A'], bro: ['#2A1263', '#6D3FCB', '#B797FF'], nahw: ['#141B5C', '#3D4CC0', '#8B98FF'], sarf: ['#04363F', '#0C7C8C', '#5FD3E2'], balagha: ['#5A0E2E', '#B52C60', '#FF8FB4'], laes: ['#3D2806', '#94661A', '#EFC46B'] }
 export function moenster(c, omr) {
   const tegn = () => {
     const b = c.clientWidth, H = c.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!b) return

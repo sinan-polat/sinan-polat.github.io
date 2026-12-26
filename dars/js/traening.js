@@ -1,5 +1,5 @@
 // Selve træningen: hvad kommer nu, hvordan ser det ud, og hvad betyder svaret.
-import { h, ar, tx, Z, ikon, flyt, fjeder, vent, tik, fuld, ark, rens, bland, fartmaaler, laesOp, harStemme, ring, toast, vokal, RO } from './ui.js'
+import { h, ar, tx, arab, Z, ikon, flyt, fjeder, vent, tik, fuld, ark, rens, bland, fartmaaler, laesOp, harStemme, ring, toast, vokal, RO } from './ui.js'
 import { L, bedoem, forhaandsvis, kender, forfalden, dagNr, iso, taelTid, svag, taelDag, gem, sync, stribe, GRAENSE } from './lager.js'
 import { D, OMR, kildeChip, kildeArk, flagKnap, lydKnap, maerker, erKoran, ordArk } from './data.js'
 import { husk } from './fsrs.js'
@@ -112,7 +112,7 @@ export function koer(koe, o = {}) {
 // ---------- opgavetyper
 const bundknap = (t, paa, kl) => h('button.stor.tryk', { kl, onclick: paa }, t)
 function dom(ok, x, tekst, rigtigt) {
-  return h('div.dom', { kl: ok ? 'ja' : 'nej', role: 'status' }, h('div.hd', ikon(ok ? 'ja' : 'luk', 22), ok ? 'Rigtigt' : 'Ikke helt'), !ok && rigtigt ? h('p', rigtigt) : null, tekst ? h('p', tx(tekst, kildeArk)) : null, h('div.rad', x.r ? kildeChip(x.r) : null, x.id && (D.kort[x.id] || D.opg[x.id]) ? null : null))
+  return h('div.dom', { kl: ok ? 'ja' : 'nej', role: 'status' }, h('div.hd', ikon(ok ? 'ja' : 'luk', 22), ok ? 'Rigtigt' : 'Ikke helt'), !ok && rigtigt ? h('p', rigtigt) : null, tekst ? h('p' + arab(tekst), tx(tekst, kildeArk)) : null, h('div.rad', x.r ? kildeChip(x.r) : null, x.id && (D.kort[x.id] || D.opg[x.id]) ? null : null))
 }
 async function visDom(krop, d) { krop.append(d); flyt(d, { transform: 'translate3d(0,24px,0)', opacity: 0 }, { transform: 'none', opacity: 1 }, { k: 320, d: 28 }); await vent(60); d.scrollIntoView({ block: 'nearest', behavior: RO.matches ? 'auto' : 'smooth' }) }
 const omrSt = (x) => `--omr:var(--${x.omr || x.spor || (x.id && D.kort[x.id]?.o) || 'ord'})`
@@ -177,7 +177,7 @@ export function bygOp(x, kt) {
 function nyOp(x, kt) {
   const k = D.kort[x.id], krop = h('div.krop'), hk = h('div.hk.vist', { st: omrSt(x) + ';flex:none;min-height:100%' }, h('div', { st: 'display:flex;justify-content:space-between;align-items:center' }, h('span.chip.omr', 'Nyt: ' + OMR[k.o][0].toLowerCase()), h('span', { st: 'display:flex;gap:8px' }, flagKnap(x.id))),
     h('div.for', { st: 'padding:18px 0 4px' }, ar(k.a, { kl: k.a.length > 34 ? 'lang' : k.a.length > 20 ? 'mel' : '' }), h('div.da1', tx(k.d)), h('div', { st: 'padding-top:8px' }, lydKnap(k.a))),
-    h('div.eks', ar(k.x), h('div.da', k.y)), k.n ? h('p.no', tx(k.n, kildeArk)) : null, h('div.foden', kildeChip(k.r), maerker(k)))
+    h('div.eks', ar(k.x), h('div.da', k.y)), k.n ? h('p.no' + arab(k.n), tx(k.n, kildeArk)) : null, h('div.foden', kildeChip(k.r), maerker(k)))
   krop.append(hk)
   return h('div.op', krop, h('div.bund', { st: 'display:grid;grid-template-columns:1fr 1.35fr;gap:10px' }, bundknap('Kender jeg', () => { tik(); kender(x.id); taelDag(true, false); kt.naeste() }, 'graa'), bundknap('Lær det', () => { tik(); kt.laer(x); kt.naeste() })))
 }
@@ -189,7 +189,7 @@ function kortOp(x, kt) {
   const vis = bundknap('Vis svar', () => aabn()); bund.append(vis); hk.addEventListener('click', () => aabn())
   function aabn() {
     if (vist) return; vist = true; tik(); hk.classList.add('vist'); const y0 = forside.getBoundingClientRect().top
-    const bag = h('div', { st: 'display:contents' }, bagside), nye = [bagside, h('div', { st: 'padding-top:6px' }, lydKnap(k.a)), h('div.eks', ar(k.x), h('div.da', k.y)), k.n ? h('p.no', tx(k.n, kildeArk)) : null, h('div.foden', kildeChip(k.r), maerker(k), flagLille(x.id))].filter(Boolean)
+    const bag = h('div', { st: 'display:contents' }, bagside), nye = [bagside, h('div', { st: 'padding-top:6px' }, lydKnap(k.a)), h('div.eks', ar(k.x), h('div.da', k.y)), k.n ? h('p.no' + arab(k.n), tx(k.n, kildeArk)) : null, h('div.foden', kildeChip(k.r), maerker(k), flagLille(x.id))].filter(Boolean)
     hk.style.overflowY = 'auto'; fo.style.justifyContent = 'flex-start'; fo.style.paddingTop = '14px'; fo.append(...nye)
     const y1 = forside.getBoundingClientRect().top; flyt(forside, { transform: `translate3d(0,${y0 - y1}px,0)` }, { transform: 'none' }, { k: 280, d: 30 })
     nye.forEach((e, i) => flyt(e, { opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }, { k: 260, d: 30, vent: 40 + i * 35 }))

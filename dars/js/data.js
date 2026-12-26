@@ -1,14 +1,14 @@
 // Indholdet og det, man kan slå op om hvert ord: kilde, rod, hyppighed.
-import { h, ar, tx, ark, ikon, rens, laesOp, harStemme, tik, toast, vokal } from './ui.js'
+import { h, ar, tx, arab, ark, ikon, rens, laesOp, harStemme, tik, toast, vokal } from './ui.js'
 import { L, erFlag, flag, kender, dagNr, gem } from './lager.js'
 import { husk } from './fsrs.js'
-export const D = { kort: {}, saet: [], lek: [], opg: {}, kilder: {}, drill: null, sarf: null, laes: null }
+export const D = { kort: {}, saet: [], lek: [], opg: {}, kilder: {}, drill: null, sarf: null, laes: [] }
 const V = document.documentElement.dataset.v || '1'
 export const hentFil = (n) => fetch(`data/${n}.json?v=${V}`).then((r) => { if (!r.ok) throw new Error(n); return r.json() })
 export async function indlaes() {
-  const [o, l, k] = await Promise.all(['ord', 'lektioner', 'kilder'].map(hentFil))
-  D.kort = o.kort; D.saet = o.saet; D.lek = l; D.kilder = k
-  for (const x of l) for (const p of x.o) D.opg[p.id] = { ...p, lek: x.id, spor: x.spor }
+  const [o, l, k, r] = await Promise.all(['ord', 'lektioner', 'kilder', 'laes'].map(hentFil))
+  D.kort = o.kort; D.saet = o.saet; D.lek = l; D.kilder = k; D.laes = r
+  for (const x of [...l, ...r]) for (const p of x.o) D.opg[p.id] = { ...p, lek: x.id, spor: x.spor }
 }
 export const OMR = {
   ord: ['Ordforråd', 'و'], bro: ['Bindeord og vendinger', 'ث'], fiqh: ['Fiqh-sprog', 'ف'], snak: ['Hverdagssnak', 'ح'],
@@ -47,7 +47,7 @@ export function kortIndhold(id, o = {}) {
   const k = D.kort[id]
   return [
     h('div', { st: 'display:grid;justify-items:center;gap:4px;padding:6px 0 2px;text-align:center' }, ar(k.a, { s: k.a.length > 26 ? 34 : 44 }), h('div', { st: 'font-size:21px;line-height:27px;font-weight:600;text-wrap:balance' }, tx(k.d)), h('div', { st: 'padding-top:10px;display:flex;gap:10px' }, lydKnap(k.a), flagKnap(id))),
-    h('div.matn', { st: 'margin-top:16px' }, ar(k.x, { s: 28 }), h('div.da', k.y), k.n ? h('p.no', { st: 'font-size:16px;line-height:1.48;padding-top:10px' }, tx(k.n, kildeArk)) : null, h('div', { st: 'display:flex;flex-wrap:wrap;gap:8px;margin-top:14px' }, h('span', { st: 'display:contents' }, kildeChip(k.r)), maerker(k))),
+    h('div.matn', { st: 'margin-top:16px' }, ar(k.x, { s: 28 }), h('div.da', k.y), k.n ? h('p.no' + arab(k.n), { st: 'font-size:16px;line-height:1.48;padding-top:10px' }, tx(k.n, kildeArk)) : null, h('div', { st: 'display:flex;flex-wrap:wrap;gap:8px;margin-top:14px' }, h('span', { st: 'display:contents' }, kildeChip(k.r)), maerker(k))),
   ]
 }
 export function ordArk(id, o = {}) {
