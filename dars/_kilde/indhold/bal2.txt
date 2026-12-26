@@ -1,0 +1,134 @@
+@lesson b08 | Sammenligningen | التَّشْبِيهُ
+@maal Du kan finde de fire dele i en sammenligning.
+@matn التَّشْبِيهُ الدَّلَالَةُ عَلَى مُشَارَكَةِ أَمْرٍ لِأَمْرٍ فِي مَعْنًى | Tashbīh er at vise, at én ting deler en egenskab med en anden. | talk:1/126
+@matn وَالنَّظَرُ هَهُنَا فِي أَرْكَانِهِ، وَهِيَ طَرَفَاهُ وَوَجْهُهُ وَأَدَاتُهُ | Man ser på dens dele: de to sider, det fælles og ordet, der binder. | talk:1/127
+@p Tag sætningen زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ, «Zayd er som løven i mod»:
+@tab Del ; Navn ; I sætningen / Det, der sammenlignes ; الْمُشَبَّهُ ; [زَيْدٌ] / Det, det ligner ; الْمُشَبَّهُ بِهِ ; [الْأَسَدُ] / Ordet, der binder ; الْأَدَاةُ ; [كَـ] / Det fælles ; وَجْهُ الشَّبَهِ ; [الشَّجَاعَةُ]
+@p De to sider skal altid kunne findes. Bindeordet og det fælles må gerne mangle. Bindeordet kan være كَـ, كَأَنَّ, مِثْلُ eller et verbum som يُشْبِهُ. Efter كَـ kommer det, man ligner. Efter كَأَنَّ kommer det, der sammenlignes.
+@ex الْمُؤْمِنُ لِلْمُؤْمِنِ [كَالْبُنْيَانِ] يَشُدُّ بَعْضُهُ بَعْضًا | Den ene troende er for den anden som en bygning: den ene del holder den anden oppe. | B2446 | Alle fire dele er her. Det fælles er يَشُدُّ بَعْضُهُ بَعْضًا, og Profeten ﷺ viste det ved at flette fingrene.
+@ex حَتَّى عَادَ [كَالْعُرْجُونِ] الْقَدِيمِ | … indtil den bliver som den gamle daddelstilk. | Q36:39 | Månen. Det fælles er ikke sagt. Az-Zamakhsharī finder tre ting: {{kash:4/17|وَإِذَا قَدُمَ دَقَّ وَانْحَنَى وَاصْفَرَّ}}. Den gamle stilk er tynd, krum og gul.
+? mc | Hvad er الْمُشَبَّهُ بِهِ? | الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ | *الْبُنْيَانُ ; الْمُؤْمِنُ ; الْكَافُ ; يَشُدُّ | Det, der står efter كَـ. | B2446
+? tap | Tryk på de to ord, der er الْمُشَبَّهُ بِهِ | كَأَنَّهُمْ [جَرَادٌ] [مُنْتَشِرٌ] | Efter كَأَنَّ kommer først det, der sammenlignes (هُمْ), og så det, det ligner. | Q54:7 | … som var de spredte græshopper.
+? mc | Hvad er det fælles? | حَتَّى عَادَ كَالْعُرْجُونِ الْقَدِيمِ | *Tynd, krum og gul ; Stor og rund ; Kold og hård ; Høj og grøn | Tre lighedspunkter i ét billede. | Q36:39
+? mc | Hvilken del er udeladt? | الْعِلْمُ كَالنُّورِ | *Det fælles, وَجْهُ الشَّبَهِ ; Bindeordet, الْأَدَاةُ ; Det, der sammenlignes ; Det, det ligner | «Viden er som lys.» I hvad? At vise vej. | -
+? mc | Hvilken sætning siger det samme? | كَأَنَّ زَيْدًا أَسَدٌ | *زَيْدٌ كَالْأَسَدِ ; الْأَسَدُ كَزَيْدٍ ; كَأَنَّ الْأَسَدَ زَيْدٌ ; زَيْدٌ مَعَ الْأَسَدِ | كَأَنَّ er stærkere end كَـ, fordi eftertrykket fra إِنَّ ligger i den. | -
+#kort bl-tashbih | مُشَبَّهٌ، مُشَبَّهٌ بِهِ، أَدَاةٌ، وَجْهُ الشَّبَهِ | sammenligningens fire dele | الْمُؤْمِنُ لِلْمُؤْمِنِ [كَالْبُنْيَانِ] يَشُدُّ بَعْضُهُ بَعْضًا | Den ene troende er for den anden som en bygning: den ene del holder den anden oppe. | B2446 | De to første skal kunne findes. De to sidste må gerne mangle.
+
+@lesson b09 | Fra «som en løve» til «en løve» | مَرَاتِبُ التَّشْبِيهِ
+@maal Du kan sige, hvor stærk en sammenligning er, og læse et billede som en hel scene.
+@matn وَأَعْلَى مَرَاتِبِ التَّشْبِيهِ فِي قُوَّةِ الْمُبَالَغَةِ … حَذْفُ وَجْهِهِ وَأَدَاتِهِ | Den stærkeste sammenligning er den, hvor både det fælles og bindeordet er udeladt. | talk:1/147
+@p Jo mindre der står mellem de to sider, des tættere kommer de på hinanden. Til sidst siger man ikke «ligner», men «er»:
+@tab Sætning ; Navn / زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ ; مُرْسَلٌ مُفَصَّلٌ / زَيْدٌ كَالْأَسَدِ ; مُرْسَلٌ مُجْمَلٌ / زَيْدٌ أَسَدٌ فِي الشَّجَاعَةِ ; مُؤَكَّدٌ مُفَصَّلٌ / زَيْدٌ أَسَدٌ ; بَلِيغٌ
+@ex هُنَّ [لِبَاسٌ] لَكُمْ وَأَنْتُمْ لِبَاسٌ لَهُنَّ | De er en klædning for jer, og I er en klædning for dem. | Q2:187 | تَشْبِيهٌ بَلِيغٌ. Fordi det fælles ikke er sagt, er der plads til mere end én tanke: nærhed, dække og beskyttelse.
+@ex الدُّنْيَا [سِجْنُ] الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ | Denne verden er den troendes fængsel og den vantros have. | M2956 | To gange بَلِيغٌ i fem ord.
+@h Når billedet er en hel scene
+@p I تَشْبِيهُ التَّمْثِيلِ er det fælles ikke én egenskab, men et forløb. Så må du ikke standse ved ét ord. Du skal se det hele for dig.
+@ex مَثَلُ الَّذِينَ حُمِّلُوا التَّوْرَاةَ ثُمَّ لَمْ يَحْمِلُوهَا كَمَثَلِ [الْحِمَارِ] يَحْمِلُ أَسْفَارًا | De, der fik Tawrāh pålagt og så ikke bar den, er som et æsel, der bærer bøger. | Q62:5 | Ikke bare «dum som et æsel». al-Qazwīnī: {{talk:1/135|حِرْمَانُ الِانْتِفَاعِ بِأَبْلَغِ نَافِعٍ مَعَ تَحَمُّلِ التَّعَبِ}}. Man slæber på det mest gavnlige og får intet ud af det.
+? mc | Hvilken er stærkest? | - | *زَيْدٌ أَسَدٌ ; زَيْدٌ كَالْأَسَدِ ; زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ ; زَيْدٌ أَسَدٌ فِي الشَّجَاعَةِ | Hverken bindeord eller det fælles: بَلِيغٌ. | -
+? mc | Hvad er udeladt? | وَهِيَ [تَمُرُّ مَرَّ السَّحَابِ] | *Bindeordet: de går, som skyerne går ; Det, der sammenlignes ; Det, det ligner ; Ingenting | al-Qazwīnī bruger netop dette vers som eksempel på مُؤَكَّدٌ. | Q27:88
+? mc | Hvad er det fælles i billedet? | مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ | *Lidt, der gives fra sig, bliver til meget ; Noget småt, der er let at miste ; Noget grønt, der visner ; Noget, man spiser hver dag | Kornet forsvinder i jorden og kommer igen som syv aks. Et forløb: تَمْثِيلٌ. | Q2:261
+? tap | Tryk på det ord, den troende sammenlignes med | الْمُؤْمِنُ [مِرْآةُ] الْمُؤْمِنِ | Uden bindeord: بَلِيغٌ. Et spejl viser dig fejlen, stille og kun til dig selv. | D4918 | Den troende er den troendes spejl.
+? mc | Hvad slags tashbīh? | الدُّنْيَا [سِجْنُ الْمُؤْمِنِ] | *بَلِيغٌ ; مُرْسَلٌ مُفَصَّلٌ ; مُرْسَلٌ مُجْمَلٌ ; Det er ikke tashbīh | Begge sider er nævnt, men hverken bindeord eller det fælles. | M2956
+#kort bl-baligh | تَشْبِيهٌ بَلِيغٌ | sammenligning uden «som» og uden det fælles | الدُّنْيَا [سِجْنُ الْمُؤْمِنِ] وَجَنَّةُ الْكَافِرِ | Denne verden er den troendes fængsel og den vantros have. | M2956 | Begge sider er stadig nævnt. Fjerner du den ene, har du istiʿāra.
+#kort bl-tamthil | تَشْبِيهُ التَّمْثِيلِ | sammenligning med en hel scene | مَثَلُ الَّذِينَ حُمِّلُوا التَّوْرَاةَ ثُمَّ لَمْ يَحْمِلُوهَا [كَمَثَلِ الْحِمَارِ] يَحْمِلُ أَسْفَارًا | De, der fik Tawrāh pålagt og så ikke bar den, er som et æsel, der bærer bøger. | Q62:5 | Det fælles er hele forløbet.
+
+@lesson b10 | Lånet | الِاسْتِعَارَةُ
+@maal Du kan høre, at et ord er lånt, og sige, hvad det er lånt til.
+@matn ثُمَّ يَسْتَعْمِلُهُ الشَّاعِرُ أَوْ غَيْرُ الشَّاعِرِ فِي غَيْرِ ذَلِكَ الْأَصْلِ، وَيَنْقُلُهُ إِلَيْهِ نَقْلًا غَيْرَ لَازِمٍ، فَيَكُونُ هُنَاكَ كَالْعَارِيَةِ | (Et ord har sin kendte grundbetydning.) Så bruger en digter eller en anden det til noget andet og flytter det derhen for en tid. Dér er det som et lån. | asr:1/30
+@p Istiʿāra er en sammenligning, hvor den ene side er væk. رَأَيْتُ أَسَدًا يَرْمِي: «jeg så en løve skyde med bue». Løver skyder ikke, så det må være en modig mand. Ordet, der afslører lånet, hedder قَرِينَةٌ.
+@tab Slags ; Hvad er væk? ; Eksempel / تَصْرِيحِيَّةٌ ; det, der sammenlignes ; إِلَى [النُّورِ] / مَكْنِيَّةٌ ; det, det ligner ; [جَنَاحَ] الذُّلِّ
+@ex رُوَيْدَكَ يَا أَنْجَشَةُ، لَا تَكْسِرِ [الْقَوَارِيرَ] | Langsomt, Anjasha! Knus ikke glassene. | B6211 | Anjasha sang for kamelerne, så de satte farten op med kvinderne på ryggen. Qatāda forklarer lånet: {{B6211|يَعْنِي ضَعَفَةَ النِّسَاءِ}}. Kvinderne er ikke nævnt: taṣrīḥiyya.
+@ex وَاخْفِضْ لَهُمَا [جَنَاحَ] الذُّلِّ مِنَ الرَّحْمَةِ | Sænk ydmyghedens vinge for dem af barmhjertighed. | Q17:24 | Ydmygheden er som en fugl, der sænker vingen. Fuglen er ikke nævnt, kun vingen: makniyya.
+@ex [وَاشْتَعَلَ] الرَّأْسُ شَيْبًا | Og hovedet er blusset op i hvidt hår. | Q19:4 | Az-Zamakhsharī: {{kash:3/4|شَبَّهَ الشَّيْبَ بِشُوَاظِ النَّارِ فِي بَيَاضِهِ وَإِنَارَتِهِ وَانْتِشَارِهِ فِي الشَّعْرِ}}. Hvidt hår er som en flamme i farve, i lys og i den måde, det breder sig på.
+? mc | Hvad er lånt her? | لِتُخْرِجَ النَّاسَ مِنَ [الظُّلُمَاتِ] إِلَى [النُّورِ] | *Mørket for vildfarelse, lyset for retledning ; Menneskene for englene ; Bogen for Profeten ; Natten for dagen | Az-Zamakhsharī: {{kash:2/537|وَالظُّلُمَاتُ وَالنُّورُ: اسْتِعَارَتَانِ لِلضَّلَالِ وَالْهُدَى}}. | Q14:1
+? mc | Hvad afslører, at أَسَدًا er lånt? | رَأَيْتُ أَسَدًا يَرْمِي | *يَرْمِي ; رَأَيْتُ ; Tanwīn på أَسَدًا ; Ingenting | الْقَرِينَةُ: en løve skyder ikke med bue. | -
+? tap | Tryk på det verbum, der er lånt | وَآيَةٌ لَهُمُ اللَّيْلُ [نَسْلَخُ] مِنْهُ النَّهَارَ | سَلَخَ er at flå skindet af et dyr. Dagslyset trækkes af natten, og mørket ligger tilbage. | Q36:37 | Og et tegn for dem er natten: Vi trækker dagen af den.
+? mc | Taṣrīḥiyya eller makniyya? | وَإِذَا الْمَنِيَّةُ أَنْشَبَتْ أَظْفَارَهَا | *Makniyya: rovdyret mangler, kun kløerne er der ; Taṣrīḥiyya: døden mangler ; Tashbīh: begge er nævnt ; Ingen af dem | «Når døden slår kløerne i.» Et vers af Abū Dhuʾayb al-Hudhalī, som al-Qazwīnī bruger. | -
+? mc | Hvilken sætning er istiʿāra og ikke tashbīh? | - | *سَأَلْتُ بَحْرًا فَأَجَابَنِي ; الْعَالِمُ بَحْرٌ ; الْعَالِمُ كَالْبَحْرِ ; كَأَنَّ الْعَالِمَ بَحْرٌ | Kun her er den lærde slet ikke nævnt. «Jeg spurgte et hav, og det svarede.» | -
+#kort bl-istiara | الِاسْتِعَارَةُ | lån: sammenligning, hvor den ene side er væk | وَاخْفِضْ لَهُمَا [جَنَاحَ الذُّلِّ] مِنَ الرَّحْمَةِ | Sænk ydmyghedens vinge for dem af barmhjertighed. | Q17:24 | Taṣrīḥiyya: billedet står der. Makniyya: kun noget, der hører til billedet, står der.
+
+@lesson b11 | Ordet uden for sin plads | الْمَجَازُ الْمُرْسَلُ وَالْعَقْلِيُّ
+@maal Du kan sige, hvilken forbindelse der gør, at ét ord kan stå for et andet.
+@matn الْحَقِيقَةُ الْكَلِمَةُ الْمُسْتَعْمَلَةُ فِيمَا وُضِعَتْ لَهُ | Ḥaqīqa er et ord, der bruges om det, det er sat til at betyde. | talk:1/147
+@matn وَالْمَجَازُ مُرْسَلٌ إِنْ كَانَتِ الْعَلَاقَةُ غَيْرَ الْمُشَابَهَةِ، وَإِلَّا فَاسْتِعَارَةٌ | Majāz er mursal, når forbindelsen er en anden end lighed. Ellers er det istiʿāra. | talk:1/148
+@tab Forbindelse ; Eksempel ; Der menes / Del for helhed ; فَتَحْرِيرُ [رَقَبَةٍ] ; et menneske / Helhed for del ; يَجْعَلُونَ [أَصَابِعَهُمْ] ; det yderste af dem / Sted for folk ; فَلْيَدْعُ [نَادِيَهُ] ; folkene der / Det, der var ; وَآتُوا [الْيَتَامَى] ; de nu voksne / Det, der bliver ; أَعْصِرُ [خَمْرًا] ; druerne
+@p Hver gang er der noget at vinde. At de stikker fingrene i ørerne og ikke bare spidserne, viser, hvor bange de er. Az-Zamakhsharī: {{kash:1/84|فَفِي ذِكْرِ الْأَصَابِعِ مِنَ الْمُبَالَغَةِ مَا لَيْسَ فِي ذِكْرِ الْأَنَامِلِ}}.
+@ex إِنِّي أَرَانِي أَعْصِرُ [خَمْرًا] | Jeg så mig selv presse vin. | Q12:36 | Man presser druer. Vinen er det, de bliver til.
+@h Når handlingen gives til en anden
+@p I مَجَازٌ عَقْلِيٌّ er hvert ord på sin plads, men handlingen hører egentlig til en anden: tiden, stedet eller årsagen.
+@ex فَمَا رَبِحَتْ [تِجَارَتُهُمْ] | Deres handel gav ingen gevinst. | Q2:16 | Handlen tjener ikke noget, det gør folk: {{talk:1/18|فَمَا رَبِحُوا فِي تِجَارَتِهِمْ}}.
+@p Vær klar over, at de lærde ikke er enige om at bruge ordet majāz om Koranen. Az-Zarkashī skriver, at flertallet gør det, men at en gruppe afviste det: {{burh:2/255|وَالْجُمْهُورُ عَلَى الْوُقُوعِ وَأَنْكَرَهُ جَمَاعَةٌ}}. Det betyder mest i versene om Allahs egenskaber. Dér skal du ikke bruge reglerne her på egen hånd, men spørge din sheikh.
+? mc | Hvilken forbindelse? | وَآتُوا [الْيَتَامَى] أَمْوَالَهُمْ | *Det, de var ; Det, de bliver ; En del af dem ; Stedet, de bor | De får først deres formue, når de er voksne, og så er de ikke længere forældreløse børn. | Q4:2
+? mc | Hvad menes der? | فَلْيَدْعُ [نَادِيَهُ] | *Folkene, der sidder i hans råd ; Rådets bygning ; Hans egen stemme ; Hans familie alene | نَادٍ er stedet, hvor man mødes. Man kalder på folk, ikke på et sted. | Q96:17
+? mc | Mursal eller istiʿāra? | فَتَحْرِيرُ [رَقَبَةٍ] مُؤْمِنَةٍ | *Mursal: halsen er en del af mennesket ; Istiʿāra: halsen ligner et menneske ; Ḥaqīqa: det er kun halsen ; Mursal: halsen er et sted | Forbindelsen er del og helhed, ikke lighed. | Q4:92
+? tap | Tryk på det ord, der nævner følgen i stedet for årsagen | وَيُنَزِّلُ لَكُمْ مِنَ السَّمَاءِ [رِزْقًا] | Det er regnen, der falder. Føden kommer af den. | Q40:13 | Og Han sender føde ned til jer fra himlen.
+? mc | Hvad er der sket her? | نَهَارُهُ صَائِمٌ | *Handlingen er givet til tiden: manden faster, ikke dagen ; Dagen sammenlignes med en mand ; En del står for helheden ; Ingenting, det er ḥaqīqa | مَجَازٌ عَقْلِيٌّ. Hele dagen er fyldt af hans faste. | talk:1/16
+#kort bl-mursal | مَجَازٌ مُرْسَلٌ | et ord for et andet; forbindelsen er ikke lighed | إِنِّي أَرَانِي أَعْصِرُ [خَمْرًا] | Jeg så mig selv presse vin. | Q12:36 | Del for helhed, helhed for del, sted for folk, det der var, det der bliver.
+#kort bl-aqli | مَجَازٌ عَقْلِيٌّ | handlingen gives til tiden, stedet eller årsagen | فَمَا [رَبِحَتْ تِجَارَتُهُمْ] | Deres handel gav ingen gevinst. | Q2:16 | نَهَارُهُ صَائِمٌ: det er manden, der faster.
+
+@lesson b12 | At sige det uden at sige det | الْكِنَايَةُ
+@maal Du kan høre, hvad et udtryk peger på, og forklare, hvorfor det betyder noget i fiqh.
+@matn الْكِنَايَةُ لَفْظٌ أُرِيدَ بِهِ لَازِمُ مَعْنَاهُ مَعَ جَوَازِ إِرَادَتِهِ مَعَهُ | Kināya er et udtryk, hvor man mener det, der følger af betydningen, mens betydningen selv også kan være sand. | talk:1/166
+@p Araberne sagde om en gæstfri mand: كَثِيرُ الرَّمَادِ, «han har meget aske». Af aske følger ild, af ild følger mad, og af mad følger gæster. Han kan godt have aske, men det er ikke det, man vil sige. I majāz er den første betydning udelukket. I kināya er den ikke.
+@tab Udtryk ; Det, man vil sige / كَثِيرُ الرَّمَادِ ; gæstfri / طَوِيلُ النِّجَادِ (langt sværdbælte) ; høj / عَرِيضُ الْقَفَا (bred nakke) ; tungnem
+@ex وَيَوْمَ [يَعَضُّ] الظَّالِمُ عَلَى يَدَيْهِ | Den dag, hvor den uretfærdige bider sig i hænderne. | Q25:27 | Az-Zamakhsharī nævner det blandt {{kash:3/276|كِنَايَاتٌ عَنِ الْغَيْظِ وَالْحَسْرَةِ}}, udtryk for vrede og fortrydelse.
+@ex وَالْيَدُ [الْعُلْيَا] الْمُنْفِقَةُ وَالسُّفْلَى السَّائِلَةُ | Den øverste hånd er den, der giver, og den nederste er den, der beder. | M1033 | Først siger hadithen: {{M1033|الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى}}. Så forklarer den selv sin kināya.
+@h Blufærdighed, og en uenighed i fiqh
+@p Koranen omtaler samliv med ord som «berøre» og «komme til». Ibn ʿAbbās sagde, som al-Kāsānī gengiver det: {{bad:2/115|لَكِنَّ اللَّهَ تَعَالَى حَيِيٌّ كَرِيمٌ يَكْنِي بِمَا شَاءَ}}. Allah er blufærdig og gavmild og antyder det med de ord, Han vil.
+@p Derfor er det ikke ligegyldigt, hvordan man læser أَوْ لَامَسْتُمُ النِّسَاءَ. Ḥanafīerne læser det som samliv, og så bryder en berøring ikke wuḍūʾ: {{bad:1/30|أَنَّ الْمُرَادَ مِنَ اللَّمْسِ الْجِمَاعُ}}. Ash-Shāfiʿī læser ordet efter dets første betydning, og så bryder den wuḍūʾ.
+? mc | Hvad vil man sige om ham? | كَثِيرُ الرَّمَادِ | *Han er gæstfri ; Han er fattig ; Han er snavset ; Han er gammel | Aske, ild, mad, gæster. | talk:1/168
+? tap | Tryk på de to ord, der peger på skibet | وَحَمَلْنَاهُ عَلَى ذَاتِ [أَلْوَاحٍ] [وَدُسُرٍ] | «Noget med planker og nagler.» Ordet سَفِينَةٌ er ikke nævnt. | Q54:13 | Og Vi bar ham på noget med planker og nagler.
+? mc | Hvad er forskellen på majāz og kināya? | - | *I kināya kan ordene også være sande, som de står ; I kināya er der altid et «som» ; Kināya findes kun i digte ; I majāz er der ingen forbindelse | مَعَ جَوَازِ إِرَادَتِهِ مَعَهُ. | -
+? mc | Hvad peger det på? | مَا الْمَسِيحُ ابْنُ مَرْيَمَ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ وَأُمُّهُ صِدِّيقَةٌ [كَانَا يَأْكُلَانِ الطَّعَامَ] | *At de havde behov som andre mennesker og ikke var guder ; At de var gæstfri ; At de var rige ; At de levede længe | Az-Zamakhsharī: den, der må have mad, er skabt og sat sammen som alle andre. | Q5:75
+? mc | Hvorfor bryder en berøring ikke wuḍūʾ hos ḥanafīerne? | أَوْ [لَامَسْتُمُ] النِّسَاءَ | *De læser ordet som samliv ; De læser det som et håndtryk ; Verset er ophævet ; Verset gælder kun rejsende | al-Kāsānī støtter sig til Ibn ʿAbbās' forklaring. | Q4:43
+#kort bl-kinaya | الْكِنَايَةُ | at pege på noget uden at nævne det | وَيَوْمَ [يَعَضُّ الظَّالِمُ عَلَى يَدَيْهِ] | Den dag, hvor den uretfærdige bider sig i hænderne. | Q25:27 | Den første betydning kan også være sand. Det er forskellen på majāz.
+
+@lesson b13 | Modsætninger | الطِّبَاقُ وَالْمُقَابَلَةُ
+@maal Du kan finde modsætningerne i et vers og sige, om det er ṭibāq eller muqābala.
+@matn وَهُوَ عِلْمٌ يُعْرَفُ بِهِ وُجُوهُ تَحْسِينِ الْكَلَامِ بَعْدَ رِعَايَةِ الْمُطَابَقَةِ وَوُضُوحِ الدَّلَالَةِ | (Badīʿ) er den videnskab, der viser, hvordan talen gøres smuk, efter at den passer til situationen og er klar. | talk:1/171
+@matn وَهِيَ الْجَمْعُ بَيْنَ مُتَضَادَّيْنِ | (Ṭibāq) er at samle to modsætninger. | talk:1/171
+@p Læg mærke til ordet «efter». Pynten kommer sidst. Men en modsætning er mere end pynt: man ser en ting klarest ved siden af det modsatte.
+@tab Navn ; Hvad det er / طِبَاقُ الْإِيجَابِ ; to modsatte ord / طِبَاقُ السَّلْبِ ; samme ord, bekræftet og nægtet / مُقَابَلَةٌ ; to eller flere ord, og så deres modsætninger i samme rækkefølge
+@ex وَتَحْسَبُهُمْ [أَيْقَاظًا] وَهُمْ [رُقُودٌ] | Du ville tro, at de var vågne, men de sov. | Q18:18 | Ṭibāq mellem to navneord.
+@ex فَلْيَضْحَكُوا [قَلِيلًا] وَلْيَبْكُوا [كَثِيرًا] | Lad dem le lidt, og lad dem græde meget. | Q9:82 | Muqābala: le og lidt, over for græde og meget.
+@ex فَأَمَّا مَنْ [أَعْطَى] وَاتَّقَى وَصَدَّقَ بِالْحُسْنَى … وَأَمَّا مَنْ [بَخِلَ] وَاسْتَغْنَى وَكَذَّبَ بِالْحُسْنَى | Den, der giver, vogter sig og tror på det bedste … og den, der er nærig, mener at klare sig selv og kalder det bedste for løgn. | Q92:5-10 | Tre over for tre. Og løfterne passer til: لِلْيُسْرَى og لِلْعُسْرَى.
+? tap | Tryk på de to modsætninger | [وَتُعِزُّ] مَنْ تَشَاءُ [وَتُذِلُّ] مَنْ تَشَاءُ | Ṭibāq mellem to verber. | Q3:26 | Du ophøjer, hvem Du vil, og Du ydmyger, hvem Du vil.
+? mc | Hvilken slags? | هَلْ يَسْتَوِي الَّذِينَ [يَعْلَمُونَ] وَالَّذِينَ [لَا يَعْلَمُونَ] | *طِبَاقُ السَّلْبِ ; طِبَاقُ الْإِيجَابِ ; مُقَابَلَةٌ ; جِنَاسٌ | Det samme verbum, først bekræftet og så nægtet. | Q39:9
+? mc | Hvor mange modsatte par er der? | وَيُحِلُّ لَهُمُ الطَّيِّبَاتِ وَيُحَرِّمُ عَلَيْهِمُ الْخَبَائِثَ | *Tre: verbet, præpositionen og navneordet ; Et: verbet ; To: verberne og «dem» ; Ingen | يُحِلُّ – يُحَرِّمُ, لَهُمْ – عَلَيْهِمْ, الطَّيِّبَاتُ – الْخَبَائِثُ. لِـ er til gavn, عَلَى er en byrde. | Q7:157
+? mc | Hvad står over for خَلَفًا? | أَعْطِ مُنْفِقًا خَلَفًا … أَعْطِ مُمْسِكًا تَلَفًا | *تَلَفًا ; مُنْفِقًا ; مُمْسِكًا ; أَعْطِ | «Erstatning» over for «tab». Og مُنْفِقًا står over for مُمْسِكًا. Muqābala med rim. | B1442
+? mc | Hvorfor er اسْتَغْنَى det modsatte af اتَّقَى? | وَأَمَّا مَنْ بَخِلَ [وَاسْتَغْنَى] | *Den, der mener at klare sig uden Allah, vogter sig ikke ; Rigdom er altid ond ; De to ord har samme rod ; Det er kun for klangens skyld | al-Qazwīnī: {{talk:1/173|كَأَنَّهُ مُسْتَغْنٍ عَنْهُ فَلَمْ يَتَّقِ}}. | Q92:8
+#kort bl-tibaq | طِبَاقٌ · مُقَابَلَةٌ | to modsætninger · flere over for flere | فَلْيَضْحَكُوا [قَلِيلًا] وَلْيَبْكُوا [كَثِيرًا] | Lad dem le lidt, og lad dem græde meget. | Q9:82 | طِبَاقُ السَّلْبِ er samme ord, bekræftet og nægtet: يَعْلَمُونَ – لَا يَعْلَمُونَ.
+
+@lesson b14 | Klangen | الْجِنَاسُ وَالسَّجْعُ
+@maal Du kan genkende ordspil og rim i prosa og sige, hvornår det er godt.
+@matn الْجِنَاسُ بَيْنَ اللَّفْظَيْنِ، وَهُوَ تَشَابُهُهُمَا فِي اللَّفْظِ | Jinās mellem to ord er, at de ligner hinanden i lyd. | talk:1/193
+@matn وَمِنْهُ السَّجْعُ، قِيلَ: وَهُوَ تَوَاطُؤُ الْفَاصِلَتَيْنِ مِنَ النَّثْرِ عَلَى حَرْفٍ وَاحِدٍ | Til badīʿ hører også sajʿ. Det siges at være, at to led i prosa ender på samme bogstav. | talk:1/200
+@p Er de to ord helt ens i lyd, men forskellige i betydning, hedder det جِنَاسٌ تَامٌّ. Er der en lille forskel, er det غَيْرُ تَامٍّ. Mange lærebøger siger نَاقِصٌ.
+@ex وَيَوْمَ تَقُومُ [السَّاعَةُ] يُقْسِمُ الْمُجْرِمُونَ مَا لَبِثُوا غَيْرَ [سَاعَةٍ] | Den dag Timen kommer, sværger forbryderne på, at de ikke blev der mere end en time. | Q30:55 | Tāmm: den første er dommedag, den anden er et kort øjeblik.
+@ex وَجِئْتُكَ مِنْ [سَبَإٍ] [بِنَبَإٍ] يَقِينٍ | Jeg kommer til dig fra Sabaʾ med en sikker nyhed. | Q27:22 | Ét bogstav til forskel. Hærfuglen taler smukt og siger det vigtigste samtidig.
+@ex أَفْشُوا [السَّلَامَ] وَأَطْعِمُوا [الطَّعَامَ] وَصِلُوا [الْأَرْحَامَ] | Udbred salām, giv mad, og hold slægtsbåndene. | I3251 | Sajʿ i korte led. Sådan er det let at huske, og det var noget af det første, Profeten ﷺ sagde i Medina.
+@p Om Koranen siger man ikke sajʿ, men فَوَاصِلُ: {{talk:1/201|وَلَا يُقَالُ فِي الْقُرْآنِ أَسْجَاعٌ بَلْ يُقَالُ فَوَاصِلُ}}. Det er af respekt, og fordi ordet blev brugt om spåmændenes rim.
+@p Hvornår er klang god? Når meningen selv har kaldt på den. al-Jurjānī: {{asr:1/11|لَا تَجِدُ تَجْنِيسًا مَقْبُولًا، وَلَا سَجْعًا حَسَنًا، حَتَّى يَكُونَ الْمَعْنَى هُوَ الَّذِي طَلَبَهُ وَاسْتَدْعَاهُ}}.
+? mc | Hvad betyder den anden سَاعَةٍ? | وَيَوْمَ تَقُومُ السَّاعَةُ يُقْسِمُ الْمُجْرِمُونَ مَا لَبِثُوا غَيْرَ [سَاعَةٍ] | *Et kort øjeblik ; Dommedag ; Et ur ; Et år | Samme lyd, to betydninger: جِنَاسٌ تَامٌّ. | Q30:55
+? tap | Tryk på de to ord, der ligner hinanden i lyd | وَهُمْ [يَنْهَوْنَ] عَنْهُ [وَيَنْأَوْنَ] عَنْهُ | نَهَى er at forbyde, نَأَى er at holde sig væk. Kun hāʾ og hamza er til forskel. | Q6:26 | De forbyder (andre) den og holder sig selv væk fra den.
+? mc | Hvad kalder man rimene i Koranen? | - | *فَوَاصِلُ ; أَسْجَاعٌ ; قَوَافٍ ; أَوْزَانٌ | Ental er فَاصِلَةٌ. قَافِيَةٌ hører til digte. | -
+? mc | Hvad slags jinās? | مِنْ سَبَإٍ بِنَبَإٍ يَقِينٍ | *Ikke tāmm: ét bogstav er anderledes ; Tāmm: de er helt ens ; Det er ṭibāq ; Det er kināya | Sīn over for nūn. Mange lærebøger kalder det نَاقِصٌ. al-Qazwīnī bruger kun det ord, når der mangler et bogstav i det ene. | Q27:22
+? mc | Hvornår er sajʿ godt ifølge al-Jurjānī? | حَتَّى يَكُونَ الْمَعْنَى هُوَ الَّذِي طَلَبَهُ وَاسْتَدْعَاهُ | *Når meningen selv har brug for det ; Når hvert ord rimer ; Når sætningen er lang ; Når ordene er sjældne | Kommer rimet først og meningen bagefter, kan man høre det. | asr:1/11
+#kort bl-jinas | جِنَاسٌ | to ord, der lyder ens og betyder noget forskelligt | وَجِئْتُكَ مِنْ [سَبَإٍ بِنَبَإٍ] يَقِينٍ | Jeg kommer til dig fra Sabaʾ med en sikker nyhed. | Q27:22 | تَامٌّ: helt ens. غَيْرُ تَامٍّ: en lille forskel.
+#kort bl-saj | سَجْعٌ · فَاصِلَةٌ | rim i prosa · versenes slutninger i Koranen | أَفْشُوا [السَّلَامَ] وَأَطْعِمُوا [الطَّعَامَ] وَصِلُوا الْأَرْحَامَ | Udbred salām, giv mad, og hold slægtsbåndene. | I3251 | Om Koranen siger man فَوَاصِلُ.
+
+@lesson b15 | Skiftet: læs al-Fātiḥa igen | الِالْتِفَاتُ
+@maal Du kan læse al-Fātiḥa og se det, du har lært i nahw og balagha.
+@matn وَالْمَشْهُورُ أَنَّ الِالْتِفَاتَ هُوَ التَّعْبِيرُ عَنْ مَعْنًى بِطَرِيقٍ مِنَ الثَّلَاثَةِ بَعْدَ التَّعْبِيرِ عَنْهُ بِآخَرَ مِنْهَا | Det kendte er, at iltifāt er at udtrykke noget på en af de tre måder («jeg», «du», «han»), efter at man har udtrykt det på en anden. | talk:1/43
+@p De første vers i al-Fātiḥa taler om Allah: Herre, Nåderig, Dommens dags Ejer. Så skifter det pludselig: «Dig».
+@ex مَالِكِ يَوْمِ الدِّينِ [إِيَّاكَ] نَعْبُدُ | Dommens dags Ejer. Kun Dig tilbeder vi. | Q1:4-5 | Az-Zamakhsharī: et skift {{kash:1/14|كَانَ ذَلِكَ أَحْسَنَ تَطْرِيَةً لِنَشَاطِ السَّامِعِ، وَإِيقَاظًا لِلْإِصْغَاءِ إِلَيْهِ}}. Det vækker den, der lytter. Og her er der mere: når man har hørt, hvem Han er, kan man ikke længere tale om Ham. Man må tale til Ham.
+@ex حَتَّى إِذَا كُنْتُمْ فِي الْفُلْكِ وَجَرَيْنَ [بِهِمْ] بِرِيحٍ طَيِّبَةٍ | Når I så er på skibene, og de sejler af sted med dem i en god vind … | Q10:22 | Fra «I» til «dem». Az-Zarkashī: {{burh:3/329|كَأَنَّهُ يَذْكُرُ لِغَيْرِهِمْ حَالَهُمْ لِيُتَعَجَّبَ مِنْهَا}}, som om Han nu fortæller andre om dem, så de kan undres.
+@h Al-Fātiḥa, linje for linje
+@tab Ordene ; Det, du nu kan se / [الْحَمْدُ] لِلَّهِ ; navneordssætning: altid sådan, ikke kun nu / [إِيَّاكَ] نَعْبُدُ ; fremrykning: kun Dig / [اهْدِنَا] ; befaling i form, bøn i mening / [الصِّرَاطَ] الْمُسْتَقِيمَ ; istiʿāra: vejen står for dīn / أَنْعَمْتَ – [الْمَغْضُوبِ] ; gaven siges at komme fra Ham, vreden siges uden at nævne nogen
+@p Om det første siger az-Zamakhsharī, at rafʿ i الْحَمْدُ er valgt {{kash:1/9|لِلدَّلَالَةِ عَلَى ثَبَاتِ الْمَعْنَى وَاسْتِقْرَارِهِ}}, for at vise, at meningen står fast. Om det sidste skriver az-Zarkashī, at passiven også er iltifāt: {{burh:3/325|فَإِنَّ الْمَعْنَى: غَيْرِ الَّذِينَ غَضِبْتَ عَلَيْهِمْ}}.
+? mc | Hvad er skiftet i al-Fātiḥa? | مَالِكِ يَوْمِ الدِّينِ [إِيَّاكَ] نَعْبُدُ | *Fra «Han» til «Du» ; Fra «Du» til «Han» ; Fra «vi» til «jeg» ; Fra «I» til «dem» | مِنَ الْغَيْبَةِ إِلَى الْخِطَابِ. | Q1:4-5
+? mc | Hvad er skiftet her? | إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ فَصَلِّ [لِرَبِّكَ] وَانْحَرْ | *Fra «Vi» til «din Herre» ; Fra «du» til «ham» ; Fra «Vi» til «jeg» ; Der er intet skifte | Uden skifte ville der stå لَنَا, «til Os». «Din Herre» giver grunden til at bede. | Q108:1-2
+? tap | Tryk på det ord, hvor «I» bliver til «dem» | حَتَّى إِذَا كُنْتُمْ فِي الْفُلْكِ وَجَرَيْنَ [بِهِمْ] بِرِيحٍ طَيِّبَةٍ | Uden skifte ville der stå بِكُمْ. | Q10:22 | Når I så er på skibene, og de sejler af sted med dem i en god vind …
+? mc | Hvad er اهْدِنَا? | [اهْدِنَا] الصِّرَاطَ الْمُسْتَقِيمَ | *En befaling i form, en bøn i mening ; Et udsagn i form, en befaling i mening ; Et spørgsmål ; Et ønske om det umulige | Den svage beder den Mægtige: دُعَاءٌ. | Q1:6
+? mc | Hvorfor الْحَمْدُ لِلَّهِ og ikke أَحْمَدُ اللَّهَ? | [الْحَمْدُ] لِلَّهِ | *Det er sandt altid, ikke kun når jeg siger det ; Det er kortere ; Verber må ikke stå først ; Så er det en befaling | Et verbum fortæller om noget, der sker. Navneordssætningen står fast. | Q1:2
+#kort bl-iltifat | الِالْتِفَاتُ | skifte mellem jeg, du og han | مَالِكِ يَوْمِ الدِّينِ [إِيَّاكَ] نَعْبُدُ | Dommens dags Ejer. Kun Dig tilbeder vi. | Q1:4-5 | Det vækker den, der lytter, og hvert skifte har sin egen grund.

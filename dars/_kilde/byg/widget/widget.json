@@ -1,0 +1,22 @@
+{
+ "name": "Dagens ord",
+ "prompt": "En lille widget med dagens ord fra min arabisk-app Dars Yawmi til hjemmeskærmen: ordet med vokaler, betydningen på dansk, et eksempel og kilden.",
+ "hosts": [
+  "portfolio.sinanp.dk"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 720
+  }
+ ]
+}

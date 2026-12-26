@@ -1,0 +1,115 @@
+@lesson b01 | Det rette ord på det rette sted | الْبَلَاغَةُ
+@maal Du kan sige med egne ord, hvad balagha er, og hvad de tre videnskaber undersøger.
+@matn وَالْبَلَاغَةُ فِي الْكَلَامِ: مُطَابَقَتُهُ لِمُقْتَضَى الْحَالِ مَعَ فَصَاحَتِهِ | Balagha i tale er, at den passer til det, situationen kræver, og samtidig er klar og korrekt. | talk:1/7
+@matn وَلِكُلِّ كَلِمَةٍ مَعَ صَاحِبَتِهَا مَقَامٌ | Hvert ord har, sammen med det ord det står hos, sin egen plads. | talk:1/7
+@p Nahw spørger: er det rigtigt? Balagha spørger: hvorfor netop sådan? To sætninger kan begge være rigtigt arabisk, og alligevel passer kun den ene.
+@p Se på to vers, der næsten er ens. I det første står der مِنْ إِمْلَاقٍ: forældrene er allerede fattige, og derfor nævnes deres egen forsørgelse først. I det andet står der خَشْيَةَ إِمْلَاقٍ: de frygter, at børnene vil gøre dem fattige, og derfor nævnes børnenes først.
+@ex وَلَا تَقْتُلُوا أَوْلَادَكُمْ مِنْ إِمْلَاقٍ نَحْنُ [نَرْزُقُكُمْ] وَإِيَّاهُمْ | Dræb ikke jeres børn på grund af fattigdom. Vi forsørger jer og dem. | Q6:151 | «Jer» først. Det er deres egen nød, der trykker.
+@ex وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ نَحْنُ [نَرْزُقُهُمْ] وَإِيَّاكُمْ | Dræb ikke jeres børn af frygt for fattigdom. Vi forsørger dem og jer. | Q17:31 | al-Qazwīnī forklarer byttet i al-Īḍāḥ: {{idah:1/114|فَإِنَّ الْخَشْيَةَ إِنَّمَا تَكُونُ مِمَّا لَمْ يَقَعْ}}. Man frygter kun det, der ikke er sket endnu.
+@h De tre videnskaber
+@tab Videnskab ; Spørgsmålet / الْمَعَانِي ; Passer sætningens bygning til situationen? / الْبَيَانُ ; Hvilket billede siger det klarest? / الْبَدِيعُ ; Hvad gør talen smuk, når resten er på plads?
+? mc | Hvad er forskellen på nahw og balagha? | - | *Nahw spørger, om det er rigtigt. Balagha spørger, om det passer her ; Nahw er til Koranen. Balagha er til digte ; Nahw handler om ord. Balagha handler om bogstaver ; Nahw er for begyndere. Balagha er det samme for øvede | مُطَابَقَةُ الْكَلَامِ لِمُقْتَضَى الْحَالِ: at talen passer til det, situationen kræver. | -
+? mc | Hvorfor kommer «jer» før «dem»? | وَلَا تَقْتُلُوا أَوْلَادَكُمْ مِنْ إِمْلَاقٍ نَحْنُ [نَرْزُقُكُمْ وَإِيَّاهُمْ] | *Forældrene er allerede fattige ; Forældrene er vigtigere end børnene ; Nahw kræver den rækkefølge ; Versene skal rime | مِنْ إِمْلَاقٍ: på grund af en fattigdom, der er her nu. | Q6:151
+? mc | Hvilken videnskab hører en sammenligning til? | زَيْدٌ كَالْأَسَدِ | *الْبَيَانُ ; الْمَعَانِي ; الْبَدِيعُ ; النَّحْوُ | Bayān er at sige den samme mening på forskellige måder, nogle klarere end andre. | -
+? mc | Hvad betyder مَقَامٌ her? | وَلِكُلِّ كَلِمَةٍ مَعَ صَاحِبَتِهَا [مَقَامٌ] | *Den plads og situation, ordet passer til ; Ordets rod ; Ordets endelse ; Ordets høje alder | Også tit i hverdagen: لِكُلِّ مَقَامٍ مَقَالٌ, «hver situation har sin tale». | talk:1/7
+? mc | Kan en sætning være فَصِيحٌ uden at være بَلِيغٌ? | كُلُّ بَلِيغٍ فَصِيحٌ وَلَا عَكْسَ | *Ja, den kan være klar og korrekt og alligevel ikke passe ; Nej, de to ord betyder det samme ; Ja, hvis den har en fejl i nahw ; Nej, for så er den ikke arabisk | «Alt, der er balīgh, er faṣīḥ, men ikke omvendt.» | talk:1/9
+#kort bl-balagha | الْبَلَاغَةُ | at sige det sådan, som situationen kræver | [وَالْبَلَاغَةُ] فِي الْكَلَامِ: مُطَابَقَتُهُ لِمُقْتَضَى الْحَالِ مَعَ فَصَاحَتِهِ | Balagha i tale er, at den passer til det, situationen kræver, og samtidig er klar og korrekt. | talk:1/7 | Maʿānī: passer bygningen? Bayān: hvilket billede? Badīʿ: hvad gør det smukt?
+
+@lesson b02 | Fortæller du, eller beder du? | الْخَبَرُ وَالْإِنْشَاءُ
+@maal Du kan dele al tale i to og finde den egentlige hensigt bag et udsagn.
+@matn الْكَلَامُ إِمَّا خَبَرٌ أَوْ إِنْشَاءٌ | Tale er enten khabar eller inshāʾ. | talk:1/10
+@p Et خَبَرٌ fortæller noget, og man kan spørge, om det passer. Et إِنْشَاءٌ sker i det øjeblik, man siger det: en befaling, et spørgsmål, et ønske. «Er det sandt?» giver ingen mening her.
+@tab Inshāʾ, der beder om noget ; Eksempel / أَمْرٌ, befaling ; [أَقِمِ] الصَّلَاةَ / نَهْيٌ, forbud ; [لَا] تُشْرِكْ بِاللَّهِ / اسْتِفْهَامٌ, spørgsmål ; [هَلْ] جَاءَ زَيْدٌ / تَمَنٍّ, ønske ; [لَيْتَ] الشَّبَابَ يَعُودُ / نِدَاءٌ, kald ; [يَا] أَيُّهَا النَّاسُ
+@p Et udsagn giver normalt en oplysning. Men når man taler til Allah, ved Han det jo allerede. Så må man lede efter en anden hensigt: at vise sin svaghed, at klage sin sorg, at bede om nåde.
+@ex قَالَ رَبِّ إِنِّي [وَهَنَ الْعَظْمُ] مِنِّي | Han sagde: «Min Herre, mine knogler er blevet svage.» | Q19:4 | Formen er khabar. Hensigten er at vise svaghed og nød, ikke at oplyse.
+@ex قَالَتْ رَبِّ إِنِّي [وَضَعْتُهَا أُنْثَى] | Hun sagde: «Min Herre, jeg har født en pige.» | Q3:36 | Az-Zamakhsharī: {{kash:1/356|قَالَتْهُ تَحَسُّرًا عَلَى مَا رَأَتْ مِنْ خَيْبَةِ رَجَائِهَا}}. Hun sagde det af skuffelse, for hun havde håbet på en dreng, der kunne tjene i Bayt al-Maqdis.
+@p Skellet bruges også i fiqh. Ordet بِعْتُ er datid og ligner et udsagn. Men siger to det i en handel, er det inshāʾ: salget sker, mens man siger det. Sådan står det hos al-Qudūrī: {{qud|الْبَيْعُ يَنْعَقِدُ بِالْإِيجَابِ وَالْقَبُولِ إِذَا كَانَا بِلَفْظِ الْمَاضِي}}.
+? mc | Khabar eller inshāʾ, når sælgeren siger det midt i handlen? | بِعْتُكَ هَذَا الْكِتَابَ | *Inshāʾ: salget sker, idet han siger det ; Khabar: han fortæller om et gammelt salg ; Khabar: verbet er datid ; Inshāʾ: det er et spørgsmål | Datid bruges, fordi den viser, at sagen er afgjort. | -
+? tap | Tryk på det ord, der gør sætningen til et ønske | قَالَ يَا [لَيْتَ] قَوْمِي يَعْلَمُونَ | لَيْتَ er تَمَنٍّ. يَا er her kun til at vække opmærksomhed. | Q36:26 | Han sagde: «Bare mit folk vidste det!»
+? mc | Hvad er hensigten? | رَبِّ إِنِّي وَهَنَ الْعَظْمُ مِنِّي | *At vise sin svaghed ; At give en oplysning ; At bebrejde ; At stille et spørgsmål | Allah ved det allerede. Zakariyyāʾ lægger sin svaghed frem, før han beder. | Q19:4
+? mc | Hvilken slags er det? | [لَا] تُشْرِكْ بِاللَّهِ | *Nahy, et forbud ; Nafy, en nægtelse ; Tamannī, et ønske ; Khabar, et udsagn | Verbet har sukūn efter لَا. Uden forbud ville der stå لَا تُشْرِكُ, og så var det khabar. | Q31:13
+? mc | Hvilken sætning er khabar? | - | *سَافَرَ أَخِي أَمْسِ ; سَافِرْ يَا أَخِي ; مَتَى تُسَافِرُ؟ ; لَيْتَنِي أُسَافِرُ | Kun her kan man spørge: passer det? | -
+#kort bl-khabar | خَبَرٌ ↔ إِنْشَاءٌ | udsagn ↔ befaling, spørgsmål, ønske | الْكَلَامُ إِمَّا [خَبَرٌ أَوْ إِنْشَاءٌ] | Tale er enten khabar eller inshāʾ. | talk:1/10 | Prøven: kan man spørge, om det er sandt? Så er det khabar.
+
+@lesson b03 | Så meget eftertryk, som der er brug for | أَضْرُبُ الْخَبَرِ
+@maal Du kan forklare, hvorfor der nogle gange kommer et lām efter إِنَّ.
+@matn فَإِنْ كَانَ خَالِيَ الذِّهْنِ مِنَ الْحُكْمِ وَالتَّرَدُّدِ فِيهِ اسْتُغْنِيَ عَنْ مُؤَكِّدَاتِ الْحُكْمِ، وَإِنْ كَانَ مُتَرَدِّدًا فِيهِ طَالِبًا لَهُ حَسُنَ تَقْوِيَتُهُ بِمُؤَكِّدٍ | Har tilhøreren slet ikke tænkt på sagen, er der ikke brug for eftertryk. Er han i tvivl og vil vide det, er det godt at styrke udsagnet med ét. | talk:1/13
+@matn وَإِنْ كَانَ مُنْكِرًا وَجَبَ تَوْكِيدُهُ بِحَسَبِ الْإِنْكَارِ | Benægter han det, skal det bekræftes, og det så stærkt, som han benægter. | talk:1/13
+@p al-Jurjānī fortæller, at filosoffen al-Kindī kom til sproglærden Abū al-ʿAbbās og sagde: {{dal:1/266|إِنِّي لَأَجِدُ فِي كَلَامِ الْعَرَبِ حَشْوًا}}, «jeg finder fyld i arabernes tale». De siger jo det samme på tre måder! Svaret var, at det netop ikke er det samme:
+@tab Sætning ; Den svarer … / عَبْدُ اللَّهِ قَائِمٌ ; ingen: den oplyser / إِنَّ عَبْدَ اللَّهِ قَائِمٌ ; én, der spørger / إِنَّ عَبْدَ اللَّهِ لَقَائِمٌ ; én, der benægter
+@p Eftertryk får man blandt andet med إِنَّ, lām foran ordet, قَدْ, en ed, nūn på verbet og gentagelse.
+@ex فَقَالُوا إِنَّا إِلَيْكُمْ [مُرْسَلُونَ] | De sagde: «Vi er sendt til jer.» | Q36:14 | Første gang: kun إِنَّ.
+@ex قَالُوا رَبُّنَا يَعْلَمُ إِنَّا إِلَيْكُمْ [لَمُرْسَلُونَ] | De sagde: «Vor Herre ved, at vi i sandhed er sendt til jer.» | Q36:16 | Nu er de blevet kaldt løgnere. Derfor إِنَّ og lām, og om رَبُّنَا يَعْلَمُ siger az-Zamakhsharī: {{kash:4/9|جَارٍ مَجْرَى الْقَسَمِ فِي التَّوْكِيدِ}}, det virker som en ed.
+? mc | Hvad svarer sætningen på? | إِنَّ عَبْدَ اللَّهِ قَائِمٌ | *Et spørgsmål fra én, der er i tvivl ; En benægtelse ; Ingenting ; En befaling | Abū al-ʿAbbās: جَوَابٌ عَنْ سُؤَالِ سَائِلٍ. | dal:1/266
+? tap | Tryk på de to ord, der giver eftertryk | قَالُوا [تَاللَّهِ] [لَقَدْ] آثَرَكَ اللَّهُ عَلَيْنَا | En ed, og derefter lām og قَدْ. Brødrene har benægtet det i årevis og må nu sige det stærkt. | Q12:91 | De sagde: «Ved Allah, Allah har i sandhed foretrukket dig frem for os.»
+? mc | Din ven ved intet om sagen. Hvad siger du? | - | *سَافَرَ زَيْدٌ ; إِنَّ زَيْدًا لَمُسَافِرٌ ; وَاللَّهِ لَقَدْ سَافَرَ زَيْدٌ ; إِنَّ زَيْدًا قَدْ سَافَرَ | Han er خَالِي الذِّهْنِ. Eftertryk ville få ham til at undre sig: hvorfor sværger du? | -
+? mc | Han siger: «Det passer ikke!» Hvad svarer du? | - | *وَاللَّهِ لَقَدْ سَافَرَ زَيْدٌ ; سَافَرَ زَيْدٌ ; زَيْدٌ سَافَرَ ; هَلْ سَافَرَ زَيْدٌ؟ | Han er مُنْكِرٌ, så du skal bekræfte lige så stærkt, som han benægter. | -
+? mc | Hvorfor er der mere eftertryk anden gang? | إِنَّا إِلَيْكُمْ [لَمُرْسَلُونَ] | *Folket havde kaldt dem løgnere ; Der var kommet en tredje til ; De talte til Allah ; Verset skulle rime | 36:15 er benægtelsen: {{Q36:15|إِنْ أَنْتُمْ إِلَّا تَكْذِبُونَ}}. | Q36:16
+#kort bl-adrub | إِنَّ … لَـ | to eftertryk: svar til den, der benægter | وَإِنْ كَانَ مُنْكِرًا وَجَبَ [تَوْكِيدُهُ بِحَسَبِ الْإِنْكَارِ] | Benægter han det, skal det bekræftes så stærkt, som han benægter. | talk:1/13 | Ved han intet: intet eftertryk. Er han i tvivl: ét. Benægter han: flere.
+
+@lesson b04 | Når et spørgsmål ikke spørger | خُرُوجُ الِاسْتِفْهَامِ وَالْأَمْرِ عَنْ ظَاهِرِهِمَا
+@maal Du kan sige, hvad et spørgsmål eller en befaling i Koranen egentlig gør.
+@matn ثُمَّ إِنَّ هَذِهِ الْكَلِمَاتِ كَثِيرًا مَا تُسْتَعْمَلُ فِي غَيْرِ الِاسْتِفْهَامِ | Disse spørgeord bruges tit til andet end at spørge. | talk:1/83
+@p Allah spørger ikke for at få noget at vide. Så spørg dig selv: hvad vil spørgsmålet have mig til at indse?
+@tab Spørgsmålet … ; Eksempel / får dig til at indrømme (تَقْرِيرٌ) ; [أَلَمْ] نَشْرَحْ لَكَ صَدْرَكَ / afviser (إِنْكَارٌ) ; [أَغَيْرَ] اللَّهِ تَدْعُونَ / undrer sig (تَعَجُّبٌ) ; [مَا] لِيَ لَا أَرَى الْهُدْهُدَ / viser, at de er på vildspor ; [فَأَيْنَ] تَذْهَبُونَ
+@p En befaling kan også andet end at befale. Formen er den samme, men situationen er en anden.
+@tab Befalingen … ; Eksempel / truer (تَهْدِيدٌ) ; [اعْمَلُوا] مَا شِئْتُمْ / viser, at de ikke kan (تَعْجِيزٌ) ; [فَأْتُوا] بِسُورَةٍ مِنْ مِثْلِهِ / tillader (إِبَاحَةٌ) ; وَإِذَا حَلَلْتُمْ [فَاصْطَادُوا] / beder (دُعَاءٌ) ; رَبِّ [اغْفِرْ] لِي
+@p Derfor er det ikke nok at kende formen, når man udleder en regel. De fleste i uṣūl al-fiqh siger, at en befaling gør noget til pligt, medmindre noget viser andet. Andre siger, at den kun beder om handlingen, og at tegnene afgør, hvor stærkt. Begge må altså læse tegnene i sammenhængen.
+@ex [أَلَيْسَ] اللَّهُ بِكَافٍ عَبْدَهُ | Er Allah ikke nok for sin tjener? | Q39:36 | al-Qazwīnī: {{talk:1/84|اللَّهُ كَافٍ، وَنَفْيُ النَّفْيِ إِثْبَاتٌ}}. Allah er nok, for den, der nægter en nægtelse, bekræfter.
+@ex [هَلْ] جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ | Er lønnen for at gøre godt andet end godt? | Q55:60 | هَلْ … إِلَّا betyder det samme som مَا … إِلَّا: den er intet andet.
+? mc | Hvad gør spørgsmålet? | [أَلَمْ] نَشْرَحْ لَكَ صَدْرَكَ | *Får ham til at bekræfte gaven ; Spørger, om det er sket ; Truer ham ; Undrer sig | Meningen er: Vi har udvidet dit bryst. Derfor følger datid efter: {{Q94:2|وَوَضَعْنَا عَنْكَ وِزْرَكَ}}. | Q94:1
+? mc | Hvad gør befalingen? | وَإِذَا حَلَلْتُمْ [فَاصْطَادُوا] | *Den tillader ; Den påbyder ; Den truer ; Den beder | Jagt var forbudt i iḥrām. En befaling efter et forbud løfter her forbuddet. | Q5:2
+? mc | Hvad gør befalingen? | [ذُقْ] إِنَّكَ أَنْتَ الْعَزِيزُ الْكَرِيمُ | *Den håner ham ; Den ærer ham ; Den tillader ham noget ; Den beder for ham | Han kaldte sig mægtig og ædel. Nu får han ordene at smage. | Q44:49
+? tap | Tryk på det ord, der viser undren | وَتَفَقَّدَ الطَّيْرَ فَقَالَ [مَا] لِيَ لَا أَرَى الْهُدْهُدَ | Sulaymān spørger ikke om sig selv. Han undrer sig over, at fuglen mangler. | Q27:20 | Han så fuglene efter og sagde: «Hvorfor ser jeg ikke hærfuglen?»
+? mc | Hvad betyder verset? | [أَغَيْرَ] اللَّهِ تَدْعُونَ | *I burde ikke påkalde andre end Allah ; Jeg vil gerne vide, hvem I påkalder ; I må gerne påkalde andre ; I påkalder kun Allah | إِنْكَارٌ. Hamza står lige foran det, der afvises: غَيْرَ اللَّهِ. | Q6:40
+#kort bl-istifham | اسْتِفْهَامٌ إِنْكَارِيٌّ | et spørgsmål, der afviser | [أَغَيْرَ اللَّهِ] تَدْعُونَ | Er det andre end Allah, I påkalder? | Q6:40 | Det modsatte er تَقْرِيرِيٌّ: أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ.
+
+@lesson b05 | Hvad kommer først? | التَّقْدِيمُ وَالتَّأْخِيرُ
+@maal Du kan forklare, hvad der sker med meningen, når et ord rykker frem.
+@matn هُوَ بَابٌ كَثِيرُ الْفَوَائِدِ، جَمُّ الْمَحَاسِنِ، وَاسِعُ التَّصَرُّفِ، بَعِيدُ الْغَايَةِ | Det er et kapitel med mange gevinster og megen skønhed, bredt i sin brug og langt i sit sigte. | dal:1/134
+@matn وَالتَّخْصِيصُ لَازِمٌ لِلتَّقْدِيمِ غَالِبًا | Fremrykning betyder som regel «kun». | talk:1/65
+@p نَعْبُدُكَ er «vi tilbeder Dig», og andre er ikke udelukket. إِيَّاكَ نَعْبُدُ er «kun Dig». Det «kun» er ikke et ord, men en plads i sætningen.
+@p Andre gange er det afgørende, hvad der ikke er rykket frem. Om Koranen står der لَا رَيْبَ فِيهِ og ikke لَا فِيهِ رَيْبٌ. Az-Zamakhsharī spørger hvorfor og svarer: ellers ville man forstå, at tvivlen så lå i en anden bog. Om Paradisets vin er det netop den slags forskel, der menes:
+@ex لَا [فِيهَا] غَوْلٌ وَلَا هُمْ عَنْهَا يُنْزَفُونَ | I den er der intet, der skader, og de mister ikke forstanden af den. | Q37:47 | Underforstået: det er der i verdens vin. {{kash:1/34|لَيْسَ فِيهَا مَا فِي غَيْرِهَا مِنْ هَذَا الْعَيْبِ}}.
+@ex [لِلَّهِ] الْأَمْرُ مِنْ قَبْلُ وَمِنْ بَعْدُ | Afgørelsen er kun hos Allah, både før og efter. | Q30:4 | Khabar foran en bestemt mubtadaʾ.
+@p Der er også andre grunde: at det vigtigste for tilhøreren skal først, eller at slutningen skal klinge med de andre vers.
+? mc | Hvem siger man det til? | زَيْدًا عَرَفْتُ | *Én, der tror, du kender en anden ; Én, der intet ved ; Én, der selv kender Zayd ; Én, der ikke tror, du kender nogen | «Zayd er det, jeg kender.» Han tog fejl af personen, ikke af handlingen. | talk:1/65
+? tap | Tryk på de to ord, der er rykket frem | [وَإِلَى] [اللَّهِ] تُرْجَعُ الْأُمُورُ | Normal rækkefølge ville være تُرْجَعُ الْأُمُورُ إِلَى اللَّهِ. | Q2:210 | Kun til Allah føres alle sager tilbage.
+? mc | Hvad ville لَا فِيهِ رَيْبٌ antyde? | لَا رَيْبَ [فِيهِ] | *At der er tvivl i en anden bog ; At der er tvivl i denne bog ; At bogen er uden fejl ; At ingen har læst den | Derfor står فِيهِ på sin almindelige plads. | Q2:2
+? mc | Hvorfor står مُوسَى til sidst? | فَأَوْجَسَ فِي نَفْسِهِ خِيفَةً [مُوسَى] | *For klangen: versene omkring ender på ā ; Fordi han er objekt ; Fordi verbet er passivt ; Fordi han er mindre vigtig | رِعَايَةُ الْفَاصِلَةِ. al-Qazwīnī bruger netop dette vers. | Q20:67
+? mc | Hvad betyder det? | رَبَّنَا [عَلَيْكَ] تَوَكَّلْنَا | *Vor Herre, kun til Dig sætter vi vor lid ; Vor Herre, vi sætter også vor lid til Dig ; Vor Herre, sæt Din lid til os ; Vor Herre, vi har mistet vor lid | عَلَيْكَ er rykket frem foran sit verbum. | Q60:4
+#kort bl-taqdim | التَّقْدِيمُ يُفِيدُ التَّخْصِيصَ | det, der rykker frem, får et «kun» | [إِيَّاكَ] نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ | Kun Dig tilbeder vi, og kun Dig beder vi om hjælp. | Q1:5 | Som regel. Det kan også være for vigtighed eller klang.
+
+@lesson b06 | Fire måder at sige «kun» på | الْقَصْرُ
+@maal Du kan pege på det, en sætning begrænser til.
+@p Qaṣr er at binde én ting til en anden, så alt andet falder væk.
+@matn الْقَصْرُ حَقِيقِيٌّ وَغَيْرُ حَقِيقِيٍّ | Qaṣr er enten virkelig eller ikke virkelig. | talk:1/67
+@p Virkelig: der er slet intet andet. Ikke virkelig: der er kun ikke det, tilhøreren troede. al-Qazwīnī nævner fire måder at gøre det på:
+@tab Måde ; Eksempel / مَا … إِلَّا ; وَمَا مُحَمَّدٌ إِلَّا [رَسُولٌ] / إِنَّمَا ; إِنَّمَا الْأَعْمَالُ [بِالنِّيَّاتِ] / Fremrykning ; [إِيَّاكَ] نَعْبُدُ / لَا eller بَلْ ; زَيْدٌ [شَاعِرٌ] لَا كَاتِبٌ
+@p Efter إِنَّمَا og efter إِلَّا er det altid det sidste, der begrænses til. Bytter du rundt, skifter meningen.
+@ex إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ [الْعُلَمَاءُ] | Af Hans tjenere er det kun de vidende, der (virkelig) frygter Allah. | Q35:28 | Stod الْعُلَمَاءُ før اللَّهَ, ville det betyde: «de vidende frygter kun Allah». al-Qazwīnī viser forskellen i {{idah:1/129|قَصْرَ خَشْيَةِ اللَّهِ عَلَى الْعُلَمَاءِ}}.
+@ex وَمَا مُحَمَّدٌ إِلَّا [رَسُولٌ] قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ | Muḥammad er kun et sendebud. Før ham er sendebudene gået bort. | Q3:144 | Ikke virkelig qaṣr, for han var jo også meget andet. Men han var ikke udødelig. De kunne ikke bære tanken om hans død, og derfor tales der til dem, som om de nægtede den: {{talk:1/73|نُزِّلَ اسْتِعْظَامُهُمْ هَلَاكَهُ مَنْزِلَةَ إِنْكَارِهِمْ إِيَّاهُ}}.
+? mc | Hvad betyder det? | مَا ضَرَبَ زَيْدًا إِلَّا عَمْرٌو | *Kun ʿAmr slog Zayd ; ʿAmr slog kun Zayd ; Zayd slog kun ʿAmr ; Hverken Zayd eller ʿAmr slog | Det sidste, عَمْرٌو, er det, der begrænses til. Endelserne viser, hvem der slog. | -
+? tap | Tryk på det ord, der begrænses til | إِنَّمَا الْمُؤْمِنُونَ [إِخْوَةٌ] | De troende er intet andet for hinanden end brødre. | Q49:10 | De troende er kun brødre.
+? mc | Hvilken måde er brugt? | [لَكُمْ] دِينُكُمْ وَلِيَ دِينِ | *Fremrykning af khabar ; إِنَّمَا ; Nægtelse og إِلَّا ; لَا mellem to ord | «Jeres dīn er jeres (og ikke min), og min er min.» | Q109:6
+? mc | Hvad begrænser hadithen? | إِنَّمَا الْأَعْمَالُ [بِالنِّيَّاتِ] | *Handlinger afhænger kun af hensigten ; Kun handlinger har en hensigt ; Hensigten er kun en handling ; Kun gode handlinger tæller | Det sidste efter إِنَّمَا. Hvad der er underforstået, om det er gyldigheden eller belønningen, er de lærde uenige om. | B1
+? mc | Sig: «Ingen andre end Zayd kom.» | - | *مَا جَاءَ إِلَّا زَيْدٌ ; مَا زَيْدٌ إِلَّا جَاءَ ; مَا جَاءَ زَيْدٌ ; إِلَّا زَيْدٌ مَا جَاءَ | زَيْدٌ er fāʿil, for sætningen er ufuldstændig før إِلَّا. | -
+#kort bl-qasr | مَا … إِلَّا · إِنَّمَا | kun; intet andet end | إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ [الْعُلَمَاءُ] | Af Hans tjenere er det kun de vidende, der (virkelig) frygter Allah. | Q35:28 | Det sidste er det, der begrænses til.
+
+@lesson b07 | Få ord, mange ord | الْإِيجَازُ وَالْإِطْنَابُ
+@maal Du kan finde det, der er udeladt, og sige, hvorfor noget er sagt længere end nødvendigt.
+@matn الْمَقْبُولُ مِنْ طُرُقِ التَّعْبِيرِ عَنِ الْمُرَادِ: تَأْدِيَةُ أَصْلِهِ بِلَفْظٍ مُسَاوٍ لَهُ، أَوْ نَاقِصٍ عَنْهُ وَافٍ، أَوْ زَائِدٍ عَلَيْهِ لِفَائِدَةٍ | De gode måder at udtrykke noget på er med lige så mange ord som meningen, med færre, der alligevel rækker, eller med flere, der giver noget ekstra. | talk:1/112
+@h Færre ord
+@ex وَلَكُمْ فِي [الْقِصَاصِ] حَيَاةٌ | I gengældelsen er der liv for jer. | Q2:179 | {{talk:1/113|فَإِنَّ مَعْنَاهُ كَثِيرٌ وَلَفْظُهُ يَسِيرٌ}}. Ved en mand, at han selv mister livet, lader han være med at dræbe, og to liv er reddet.
+@p Araberne havde selv et kort ord om det samme: {{talk:1/113|الْقَتْلُ أَنْفَى لِلْقَتْلِ}}, «drab er det bedste værn mod drab». al-Qazwīnī viser, hvor meget mere verset siger: det nævner målet, livet. Det gentager ikke noget. Og det taler om den retfærdige gengældelse, ikke om ethvert drab.
+@ex وَاسْأَلِ [الْقَرْيَةَ] الَّتِي كُنَّا فِيهَا | Spørg byen, vi var i. | Q12:82 | إِيجَازُ الْحَذْفِ: أَهْلَ («folkene i») er udeladt, for ingen er i tvivl.
+@h Flere ord
+@ex قَالَ هِيَ عَصَايَ [أَتَوَكَّأُ عَلَيْهَا] وَأَهُشُّ بِهَا عَلَى غَنَمِي | Han sagde: «Det er min stav. Jeg støtter mig til den og slår blade ned med den til mine får.» | Q20:18 | Spørgsmålet var kun, hvad han havde i hånden. Men {{talk:1/22|بَسْطُ الْكَلَامِ حَيْثُ الْإِصْغَاءُ مَطْلُوبٌ}}: man taler længe, når man gerne vil blive hørt lidt længere.
+@ex حَافِظُوا عَلَى الصَّلَوَاتِ [وَالصَّلَاةِ] الْوُسْطَى | Pas på bønnerne og på den midterste bøn. | Q2:238 | Den midterste er allerede en af bønnerne. Den nævnes igen for at vise dens særlige rang.
+@p Flere ord uden gevinst hedder تَطْوِيلٌ eller حَشْوٌ, og det er en fejl. Forskellen på iṭnāb og snak er, om noget går tabt, når du fjerner ordene.
+? mc | Hvad er udeladt? | وَاسْأَلِ [الْقَرْيَةَ] | *أَهْلَ ; بَابَ ; عَنْ ; رَبَّ | Man spørger folkene i byen, ikke murene. | Q12:82
+? mc | Hvad er udeladt efter سَفِينَةٍ? | وَكَانَ وَرَاءَهُمْ مَلِكٌ يَأْخُذُ كُلَّ [سَفِينَةٍ] غَصْبًا | *صَالِحَةٍ, «sund og hel» ; مَعِيبَةٍ, «med skade» ; صَغِيرَةٍ, «lille» ; غَارِقَةٍ, «sunket» | Khiḍr lavede en skade på skibet, netop for at kongen skulle lade det være. | Q18:79
+? mc | Hvorfor nævnes den midterste bøn for sig? | حَافِظُوا عَلَى الصَّلَوَاتِ [وَالصَّلَاةِ الْوُسْطَى] | *For at fremhæve den ; Fordi den ikke er en bøn ; Fordi man tit glemmer nahw ; For at gøre sætningen kort | ذِكْرُ الْخَاصِّ بَعْدَ الْعَامِّ: det særlige efter det almene. | Q2:238
+? mc | Hvad gør gentagelsen? | كَلَّا سَوْفَ تَعْلَمُونَ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ | *Den gør advarslen stærkere ; Den retter en fejl ; Den giver to forskellige oplysninger ; Den udfylder rytmen | ثُمَّ viser, at den anden advarsel er endnu stærkere end den første, siger al-Qazwīnī. | Q102:3-4
+? tap | Tryk på det ord, der forklarer, hvad der skal udvides | قَالَ رَبِّ اشْرَحْ لِي [صَدْرِي] | اشْرَحْ لِي alene ville vække spørgsmålet «hvad?». Svaret kommer så bagefter og sætter sig bedre fast. | Q20:25 | Han sagde: «Min Herre, udvid mit bryst for mig.»
+#kort bl-ijaz | إِيجَازٌ ↔ إِطْنَابٌ | få ord, der rækker ↔ flere ord med gevinst | وَلَكُمْ فِي [الْقِصَاصِ حَيَاةٌ] | I gengældelsen er der liv for jer. | Q2:179 | Fjern ordene i tankerne. Går noget tabt, var det iṭnāb og ikke snak.

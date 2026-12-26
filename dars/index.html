@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da" data-v="97ba70e3">
+<html lang="da" data-v="3a7b9978">
 <head>
 <meta charset="utf-8">
 <title>Dars Yawmi</title>
@@ -18,11 +18,13 @@
 // På iPhone får appen på hjemmeskærmen sit eget, tomme lager. Derfor står koden til fremgangen efter # i adressen, når den lægges på. Den del af en adresse sendes aldrig til serveren.
 try {
   var k = (/[#&]k=([0-9A-HJKMNP-TV-Z]{16})(?![0-9A-Z])/.exec(location.hash) || [])[1], n = 'dars.v1.m', m = JSON.parse(localStorage.getItem(n) || '{}')
+  var o = (/[#&]o=([a-z]-[a-z0-9-]+)/.exec(location.hash) || [])[1]
   if (k) window.medKode = k
+  if (o) window.visOrd = o
   if ((/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !navigator.standalone) {
     if (!m.kode) { m.kode = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return '0123456789ABCDEFGHJKMNPQRSTVWXYZ'[x % 32] }).join(''); localStorage.setItem(n, JSON.stringify(m)) }
     document.querySelector('[rel=manifest]').href = 'iphone.webmanifest'; history.replaceState(null, '', '#k=' + m.kode)
-  } else if (k) history.replaceState(null, '', location.pathname)
+  } else if (k || o) history.replaceState(null, '', location.pathname)
 } catch (e) { }
 </script>
 <link rel="apple-touch-icon" href="ikon/180.png">

@@ -32,10 +32,13 @@ const pust = (byg, o) => { const p = byg(); p.byg = byg; tik(); return stakke[nu
 const tilbage = () => stakke[nu].pop()
 
 // ---------- i dag
-const fro = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296 }
+/** Hvert ord i et område kommer én gang, før noget kommer igen. Widgetten på hjemmeskærmen regner på samme måde, så de to altid viser det samme ord. */
+const UGE = ['ord', 'fiqh', 'snak', 'bro', 'ord', 'fiqh', 'ord'], START = { ord: 51, fiqh: 40, snak: 49, bro: 24 }, sfd = (a, b) => b ? sfd(b, a % b) : a
+const egnet = (a) => a.length <= 26 && !/(^| )ج( |$)|[↔·+a-zA-Z]/.test(a)
 export function dagensOrd(n = dagNr()) {
-  const omr = ['ord', 'fiqh', 'snak', 'bro', 'ord', 'fiqh', 'ord'][((n % 7) + 7) % 7], l = Object.keys(D.kort).filter((i) => D.kort[i].o === omr && D.kort[i].a.length <= 26 && !/ج|↔|·/.test(D.kort[i].a.replace(/[^ ج↔·]/g, '').replace(/\S*ج\S+|\S+ج\S*/g, '')))
-  return l[Math.floor(fro(n) * l.length)] || Object.keys(D.kort)[0]
+  const r = ((n % 7) + 7) % 7, o = UGE[r], l = Object.keys(D.kort).filter((i) => D.kort[i].o === o && egnet(D.kort[i].a)), m = l.length, tal = (u) => u.filter((x) => x === o).length
+  let trin = Math.round(m * .618); while (sfd(trin, m) > 1) trin++
+  return l[(((n - r) / 7 * tal(UGE) + tal(UGE.slice(0, r))) * trin + START[o]) % m]
 }
 const naesteLek = (spor) => D.lek.find((l) => l.spor === spor && !L.l[l.id])
 const naesteLaes = () => D.laes.find((t) => !L.l[t.id])
@@ -245,6 +248,10 @@ document.addEventListener('touchstart', () => { }, { passive: true }); document.
 let sidsteDag = dagNr(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dagNr() !== sidsteDag) { sidsteDag = dagNr(); opdater() } navigator.clearAppBadge?.().catch(() => { }); friske() } })
 const rolig = () => !document.querySelector('.fuld,.ark') && stakke[nu].s.length < 2, friske = () => hentNyt().then((ny) => { if (ny) { udseende(); if (rolig()) opdater() } })
 if (medKode()) medbragt(medKode()); else sync().then(friske)
+// et tryk på widgetten åbner det ord, den viser (#o=…, se index.html)
+const fraWidget = (id) => { if (!D.kort[id] || document.querySelector('.fuld')) return; while (lukOeverste()); if (nu) fane(0); const e = stakke[0].s.length < 2 && id === dagensOrd() && stakke[0].oeverst.querySelector('.helt'); if (e) udfold(e, id); else ordArk(id) }
+if (window.visOrd) fraWidget(window.visOrd)
+addEventListener('hashchange', () => { const m = /[#&]o=([a-z]-[a-z0-9-]+)/.exec(location.hash); if (m) { history.replaceState(null, '', location.pathname); adresse(); fraWidget(m[1]) } })
  if (M.besked && Notification?.permission === 'granted') slaaTil().catch(() => { })
 // en ny udgave hentes i baggrunden og tages i brug, når appen lægges væk eller åbnes igen, aldrig midt i en lektion
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

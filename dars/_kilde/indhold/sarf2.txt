@@ -1,0 +1,188 @@
+@lesson s10 | Handlingen som navneord | الْمَصْدَرُ
+@maal Du kan danne masdar til alle lange verber og gætte godt på de korte.
+@matn الْمَصْدَرُ مَا دَلَّ عَلَى الْحَدَثِ لَا غَيْرُ. | Masdar er det, der kun angiver selve handlingen og intet andet. | mift
+@matn مَصَادِرُ الْأَفْعَالِ الثُّلَاثِيَّةِ كَثِيرَةٌ لَا تُعْرَفُ إِلَّا بِالسَّمَاعِ وَالرُّجُوعِ إِلَى كُتُبِ اللُّغَةِ | De treradikalede verbers masdarer er mange og kendes kun ved at høre dem og slå op i ordbøgerne. | nahw:2/234
+@p Lær derfor altid tre ting på én gang: كَتَبَ – يَكْتُبُ – كِتَابَةٌ. Men betydningen giver tit et hint om mønstret.
+@tab Betydning ; Mønster ; Eksempel / Håndværk og hverv ; فِعَالَةٌ ; [تِجَارَةٌ] / Sygdom ; فُعَالٌ ; [صُدَاعٌ] / Uro og bevægelse ; فَعَلَانٌ ; [غَلَيَانٌ] / Farve ; فُعْلَةٌ ; [حُمْرَةٌ]
+@p De lange verber følger faste regler. Begynder verbet med hamzat al-waṣl, får tredje bogstav kasra, og der kommer alif før det sidste: اجْتَمَعَ – اجْتِمَاعٌ. Begynder det med tāʾ, får bogstavet før det sidste ḍamma: تَعَلَّمَ – تَعَلُّمٌ.
+@p To små mønstre er gode at kende: فَعْلَةٌ er én gang (ضَرْبَةٌ, et slag), og فِعْلَةٌ er måden (جِلْسَةٌ, måden at sidde på).
+@ex فَإِذَا نُفِخَ فِي الصُّورِ [نَفْخَةٌ] وَاحِدَةٌ | Når der blæses i hornet med ét eneste pust. | Q69:13 | اسْمُ الْمَرَّةِ. وَاحِدَةٌ understreger det, vægten allerede siger.
+@ex فَإِذَا قَتَلْتُمْ فَأَحْسِنُوا [الْقِتْلَةَ] | Når I dræber, så gør det på den bedste måde. | M1955 | اسْمُ الْهَيْئَةِ: qāf har kasra. Det handler om måden. Hadithen fortsætter med slagtning.
+? mc | Hvad er masdar? | انْتَظَرَ | *انْتِظَارٌ ; تَنْظِيرٌ ; نَظَرٌ ; مُنَاظَرَةٌ | Hamzat al-waṣl: kasra på tredje bogstav og alif før det sidste. | -
+? mc | Hvad er masdar? | تَوَكَّلَ | *تَوَكُّلٌ ; تَوْكِيلٌ ; وَكَالَةٌ ; اتِّكَالٌ | Begynder med tāʾ: ḍamma før det sidste bogstav. | -
+? mc | Hvad betyder جِلْسَةٌ? | جَلَسَ جِلْسَةَ الْعَالِمِ | *Måden, han sad på ; At han sad én gang ; Stedet, han sad ; Den, der sad | فِعْلَةٌ med kasra er اسْمُ الْهَيْئَةِ. جَلْسَةٌ med fatḥa er én gang. | -
+? tap | Tryk på de tre masdarer efter بِـ | إِنَّ اللَّهَ يَأْمُرُ [بِالْعَدْلِ] [وَالْإِحْسَانِ] [وَإِيتَاءِ] ذِي الْقُرْبَى | عَدْلٌ er form I og skal læres. إِحْسَانٌ og إِيتَاءٌ er begge form IV: إِفْعَالٌ. | Q16:90 | Allah befaler retfærdighed, at gøre godt og at give til de nære.
+? mc | Hvilket mønster passer til et hverv? | - | *فِعَالَةٌ som تِجَارَةٌ ; فُعَالٌ som صُدَاعٌ ; فُعْلَةٌ som حُمْرَةٌ ; فَعَلَانٌ som غَلَيَانٌ | Også إِمَامَةٌ, خِلَافَةٌ og زِرَاعَةٌ. | nahw:2/234
+#kort s-masdar | مَصْدَرٌ ج مَصَادِرُ | handlingen som navneord | الْمَصْدَرُ [مَا دَلَّ عَلَى الْحَدَثِ لَا غَيْرُ] | Masdar er det, der kun angiver selve handlingen. | mift | Lær datid, nutid og masdar sammen: كَتَبَ – يَكْتُبُ – كِتَابَةٌ.
+#kort s-marra | فَعْلَةٌ ↔ فِعْلَةٌ | én gang ↔ måden, det gøres på | فَإِذَا نُفِخَ فِي الصُّورِ [نَفْخَةٌ] وَاحِدَةٌ | Når der blæses i hornet med ét eneste pust. | Q69:13 | ضَرْبَةٌ er ét slag. جِلْسَةٌ er måden at sidde på.
+
+@lesson s11 | Den, der gør, og det, der bliver gjort | اسْمُ الْفَاعِلِ وَاسْمُ الْمَفْعُولِ
+@maal Du kan danne begge af ethvert verbum og høre forskel på مُرْسِلٌ og مُرْسَلٌ.
+@matn اسْمُ الْفَاعِلِ اسْمٌ مَصُوغٌ لِلدَّلَالَةِ عَلَى مَا فَعَلَ الْفِعْلَ، وَهُوَ مِنَ الثُّلَاثِيِّ عَلَى صُورَةِ "فَاعِلٍ"، وَمِنْ غَيْرِ الثُّلَاثِيِّ عَلَى صُورَةِ مُضَارِعِهِ بِإِبْدَالِ حَرْفِ الْمُضَارَعَةِ مِيمًا مَضْمُومَةً وَكَسْرِ مَا قَبْلَ الْآخِرِ. | Ism al-fāʿil er et navneord, der angiver den, der gjorde handlingen. Af tre bogstaver er det fāʿil. Ellers er det som nutid, men med mīm og ḍamma i stedet for forbogstavet og kasra før det sidste. | nahw:1/323
+@matn اسْمُ الْمَفْعُولِ اسْمٌ مَصُوغٌ لِلدَّلَالَةِ عَلَى مَا وَقَعَ عَلَيْهِ فِعْلُ الْفَاعِلِ، وَهُوَ مِنَ الثُّلَاثِيِّ عَلَى صُورَةِ "مَفْعُولٍ"، وَمِنْ غَيْرِ الثُّلَاثِيِّ عَلَى صُورَةِ اسْمِ الْفَاعِلِ مَعَ فَتْحِ مَا قَبْلَ الْآخِرِ. | Ism al-mafʿūl angiver det, handlingen gik ud over. Af tre bogstaver er det mafʿūl. Ellers er det som ism al-fāʿil, men med fatḥa før det sidste. | nahw:1/328
+@p Af de lange verber er det altså én vokal, der skiller de to: مُعَلِّمٌ er læreren, مُعَلَّمٌ er den, der bliver undervist.
+@tab Verbum ; Den, der gør ; Det, der bliver gjort / كَتَبَ ; كَاتِبٌ ; مَكْتُوبٌ / أَرْسَلَ ; مُرْسِلٌ ; مُرْسَلٌ / اسْتَعْمَلَ ; مُسْتَعْمِلٌ ; مُسْتَعْمَلٌ / قَالَ ; قَائِلٌ ; مَقُولٌ / دَعَا ; دَاعٍ ; مَدْعُوٌّ
+@p Er midterbogstavet svagt, bliver det hamza: قَائِلٌ، بَائِعٌ. Er det sidste svagt, falder det ved tanwīn og kommer igen med alif-lām: دَاعٍ – الدَّاعِي.
+@ex إِنَّا كُنَّا [مُرْسِلِينَ] | Vi har altid sendt (sendebud). | Q44:5 | Kasra: den, der sender.
+@ex إِنَّكَ لَمِنَ [الْمُرْسَلِينَ] | Du er i sandhed en af de udsendte. | Q36:3 | Fatḥa: de, der er sendt. Én vokal skiller de to vers.
+? mc | Hvad er ism al-fāʿil? | اخْتَلَفَ | *مُخْتَلِفٌ ; مُخْتَلَفٌ ; خَالِفٌ ; مُخَالِفٌ | يَخْتَلِفُ: forbogstavet bliver مُـ, og der er kasra før det sidste. مُخَالِفٌ er af form III. | -
+? mc | Hvad er ism al-mafʿūl? | قَالَ | *مَقُولٌ ; قَائِلٌ ; مُقَالٌ ; مَقْوُولٌ | مَقْوُولٌ: ḍamma flytter til qāf, og det ene wāw falder. | -
+? tap | Tryk på ism al-mafʿūl | فِي لَوْحٍ [مَحْفُوظٍ] | مَفْعُولٌ af حَفِظَ. Det er naʿt til لَوْحٍ. | Q85:22 | … på en velbevaret tavle.
+? mc | مُخْتَارٌ: hvem er det? | مُخْتَارٌ | *Både den, der vælger, og den, der er valgt ; Kun den, der vælger ; Kun den, der er valgt ; Selve valget | مُخْتَيِرٌ og مُخْتَيَرٌ bliver begge til alif. Sammenhængen afgør det. | mift
+? mc | Hvad er rigtigt med alif-lām? | دَاعٍ | *الدَّاعِي ; الدَّاعٍ ; الدَّاعُ ; الدَّاعُو | Yāʾ faldt kun på grund af tanwīn. (I Koranen skrives ordet nogle steder uden yāʾ: {{Q2:186|أُجِيبُ دَعْوَةَ الدَّاعِ}}.) | -
+#kort s-fail | فَاعِلٌ · مُفْعِلٌ | den, der gør det | [اسْمُ الْفَاعِلِ] اسْمٌ مَصُوغٌ لِلدَّلَالَةِ عَلَى مَا فَعَلَ الْفِعْلَ | Ism al-fāʿil er et navneord, der angiver den, der gjorde handlingen. | nahw:1/323 | Lange verber: مُـ og kasra før det sidste.
+#kort s-maful | مَفْعُولٌ · مُفْعَلٌ | det, der bliver gjort | [اسْمُ الْمَفْعُولِ] اسْمٌ مَصُوغٌ لِلدَّلَالَةِ عَلَى مَا وَقَعَ عَلَيْهِ فِعْلُ الْفَاعِلِ | Ism al-mafʿūl er et navneord, der angiver det, handlingen gik ud over. | nahw:1/328 | Lange verber: مُـ og fatḥa før det sidste.
+
+@lesson s12 | Meget, altid og mest | الْمُبَالَغَةُ وَالصِّفَةُ الْمُشَبَّهَةُ وَالتَّفْضِيلُ
+@maal Du kan høre forskel på غَافِرٌ og غَفَّارٌ og sammenligne to ting.
+@matn يُحَوَّلُ اسْمُ الْفَاعِلِ عِنْدَ قَصْدِ الْمُبَالَغَةِ إِلَى فَعَّالٍ، أَوْ مِفْعَالٍ، أَوْ فَعُولٍ، أَوْ فَعِيلٍ، أَوْ فَعِلٍ | Vil man forstærke, laver man ism al-fāʿil om til faʿʿāl, mifʿāl, faʿūl, faʿīl eller faʿil. | nahw:2/255
+@matn اسْمُ التَّفْضِيلِ: اسْمٌ مَصُوغٌ عَلَى وَزْنِ "أَفْعَلَ" لِلدَّلَالَةِ عَلَى أَنَّ شَيْئَيْنِ اشْتَرَكَا فِي صِفَةٍ، وَزَادَ أَحَدُهُمَا عَلَى الْآخَرِ فِيهَا. | Ism at-tafḍīl er et navneord på vægten afʿal. Det viser, at to ting deler en egenskab, og at den ene har mere af den. | nahw:2/277
+@p غَافِرٌ er den, der tilgiver. غَفَّارٌ og غَفُورٌ siger mere, men ikke det samme. al-Ghazālī skelner sådan, når han forklarer Allahs navne:
+@matn فَالْفَعَّالُ يُنْبِئُ عَنْ كَثْرَةِ الْفِعْلِ، وَالْفَعُولُ يُنْبِئُ عَنْ جَوْدَتِهِ وَكَمَالِهِ وَشُمُولِهِ | Faʿʿāl fortæller, at handlingen sker mange gange. Faʿūl fortæller, at den er god, fuldendt og omfatter alt. | maqs:1/105
+@p De fem mønstre laves næsten kun af verber med tre bogstaver.
+@p الصِّفَةُ الْمُشَبَّهَةُ er en egenskab, der sidder fast og ikke er en enkelt handling: كَرِيمٌ، شُجَاعٌ، حَسَنٌ. Farver og kropstræk er أَفْعَلُ i hankøn og فَعْلَاءُ i hunkøn: أَحْمَرُ – حَمْرَاءُ.
+@tab Brug ; Form ; Eksempel / Mere end ; أَفْعَلُ مِنْ ; هُوَ [أَكْبَرُ] مِنِّي / Den største ; الْأَفْعَلُ – الْفُعْلَى ; [الْكُبْرَى] / Den største af ; أَفْعَلُ + muḍāf ilayh ; [أَكْبَرُ] النَّاسِ
+@p Har ordet allerede vægten أَفْعَلُ, som farverne, siger man أَشَدُّ og en masdar i naṣb: أَشَدُّ حُمْرَةً, «mere rød».
+@ex وَالْفِتْنَةُ [أَشَدُّ] مِنَ الْقَتْلِ | Fitna er værre end drab. | Q2:191 | أَفْعَلُ مِنْ. Vægten er أَشْدَدُ; de to dāl er smeltet sammen.
+@ex لَلَّهُ [أَرْحَمُ] بِعِبَادِهِ مِنْ هَذِهِ بِوَلَدِهَا | Allah er i sandhed mere barmhjertig mod sine tjenere, end hun er mod sit barn. | M2754 | Profeten ﷺ sagde det om en mor, der fandt sit barn blandt krigsfangerne.
+? tap | Tryk på de to tafḍīl | إِنَّ [أَكْرَمَكُمْ] عِنْدَ اللَّهِ [أَتْقَاكُمْ] | Begge er muḍāf til كُمْ. أَتْقَى ender på alif, så rafʿ er tænkt. | Q49:13 | Den ædleste af jer hos Allah er den mest gudfrygtige.
+? mc | Hvad er hunkøn af الْأَكْبَرُ? | الْأَكْبَرُ | *الْكُبْرَى ; الْكَبِيرَةُ ; الْأَكْبَرَةُ ; الْكُبَرَاءُ | الْأَفْعَلُ – الْفُعْلَى: الصُّغْرَى، الْحُسْنَى، الدُّنْيَا. | -
+? mc | Hvorfor er der ingen tanwīn? | اللَّهُ [أَكْبَرُ] | *Det er diptot: en egenskab på vægten أَفْعَلُ ; Det er bestemt ; Det er muḍāf ; Det er et verbum | To grunde: egenskab og verbets vægt. | -
+? mc | Hvad siger صَبَّارٌ mere end صَابِرٌ? | لِكُلِّ [صَبَّارٍ] شَكُورٍ | *At han er tålmodig igen og igen ; At han er mere tålmodig end en anden ; At han lader som om ; At han bliver gjort tålmodig | فَعَّالٌ er mubālagha. شَكُورٌ er også mubālagha: فَعُولٌ. | Q14:5
+? mc | Hvordan siger man «rødere end»? | هَذَا … مِنْ ذَاكَ | *أَشَدُّ حُمْرَةً ; أَحْمَرُ ; حَمْرَاءُ ; الْأَحْمَرُ | أَحْمَرُ er optaget: det betyder »rød«. | -
+#kort s-mubalagha | فَعَّالٌ، فَعُولٌ، فَعِيلٌ، مِفْعَالٌ، فَعِلٌ | de fem former, der forstærker | يُحَوَّلُ اسْمُ الْفَاعِلِ عِنْدَ قَصْدِ [الْمُبَالَغَةِ] إِلَى فَعَّالٍ، أَوْ مِفْعَالٍ | Vil man forstærke, laver man ism al-fāʿil om til faʿʿāl, mifʿāl … | nahw:2/255 | غَفَّارٌ، شَكُورٌ، عَلِيمٌ.
+#kort s-tafdil | أَفْعَلُ مِنْ | mere … end | وَالْفِتْنَةُ [أَشَدُّ مِنَ] الْقَتْلِ | Fitna er værre end drab. | Q2:191 | Hunkøn er فُعْلَى. Farver: أَشَدُّ حُمْرَةً.
+
+@lesson s13 | Sted, tid og redskab | اسْمَا الزَّمَانِ وَالْمَكَانِ وَاسْمُ الْآلَةِ
+@maal Du kan skelne مَـ (sted) fra مِـ (redskab) og sætte den rigtige vokal i midten.
+@matn اسْمَا الزَّمَانِ وَالْمَكَانِ: اسْمَانِ مَصُوغَانِ مِنَ الْمَصْدَرِ لِلدَّلَالَةِ عَلَى زَمَانِ الْفِعْلِ أَوْ مَكَانِهِ. | Navneordene for tid og sted dannes af masdar og angiver, hvornår eller hvor handlingen sker. | nahw:2/287
+@matn لِاسْمِ الْآلَةِ ثَلَاثَةُ أَوْزَانٍ سَمَاعِيَّةٍ، وَهِيَ: مِفْعَالٌ وَمِفْعَلٌ وَمِفْعَلَةٌ. | Navneordet for redskab har tre vægte, som man kender ved at høre dem: mifʿāl, mifʿal og mifʿala. | nahw:2/291
+@p Vokalen i midten følger nutid. Har nutid fatḥa eller ḍamma, er det مَفْعَلٌ: يَكْتُبُ – مَكْتَبٌ. Har nutid kasra, eller begynder roden med wāw, er det مَفْعِلٌ: يَجْلِسُ – مَجْلِسٌ, وَعَدَ – مَوْعِدٌ.
+@p Nogle kendte ord bryder reglen og får kasra, selv om nutid har ḍamma: مَسْجِدٌ، مَشْرِقٌ، مَغْرِبٌ. De skal læres.
+@p Af de lange verber er stedet det samme ord som ism al-mafʿūl: صَلَّى – مُصَلًّى, اسْتَشْفَى – مُسْتَشْفًى.
+@tab Forstavelse ; Betydning ; Eksempel / مَـ ; sted eller tid ; [مَطْبَخٌ]، [مَوْعِدٌ] / مِـ ; redskab ; [مِفْتَاحٌ]، [مِكْنَسَةٌ] / مُـ ; den, der gør det ; [مُعَلِّمٌ]
+@ex وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ [مُصَلًّى] | Gør Ibrāhīms standsted til et bedested. | Q2:125 | مَقَامٌ er stedet, hvor man står (ق و م). مُصَلًّى er af form II.
+@ex إِنَّ [مَوْعِدَهُمُ] الصُّبْحُ أَلَيْسَ الصُّبْحُ بِقَرِيبٍ | Deres fastsatte tid er morgenen. Er morgenen ikke nær? | Q11:81 | Samme form, men her er det tiden.
+? mc | Hvad er rigtigt? | جَلَسَ – يَجْلِسُ | *مَجْلِسٌ ; مَجْلَسٌ ; مِجْلَسٌ ; مِجْلَاسٌ | Kasra i nutid giver kasra i stedet. | -
+? mc | Hvad er rigtigt? | دَخَلَ – يَدْخُلُ | *مَدْخَلٌ ; مَدْخِلٌ ; مِدْخَلٌ ; مِدْخَالٌ | Ḍamma i nutid giver fatḥa i stedet. | -
+? mc | Hvad må مِصْعَدٌ være? | صَعِدَ – مِصْعَدٌ | *Et redskab til at komme op: en elevator ; Stedet, man går op ; En, der går op ; Det at gå op | مِـ er redskab. | -
+? tap | Tryk på det ord, der angiver tidspunktet for noget | سَلَامٌ هِيَ حَتَّى [مَطْلَعِ] الْفَجْرِ | طَلَعَ – يَطْلُعُ giver مَطْلَعٌ: det tidspunkt, daggry bryder frem. | Q97:5 | Fred er den, indtil daggry bryder frem.
+? mc | Hvilket ord bryder reglen? | - | *مَسْجِدٌ ; مَكْتَبٌ ; مَلْعَبٌ ; مَجْلِسٌ | سَجَدَ – يَسْجُدُ skulle give مَسْجَدٌ. | -
+#kort s-makan | مَفْعَلٌ · مَفْعِلٌ | sted eller tid for handlingen | وَاتَّخِذُوا مِنْ [مَقَامِ] إِبْرَاهِيمَ مُصَلًّى | Gør Ibrāhīms standsted til et bedested. | Q2:125 | Kasra, når nutid har kasra eller roden begynder med wāw.
+#kort s-ala | مِفْعَالٌ، مِفْعَلٌ، مِفْعَلَةٌ | redskab | لِاسْمِ الْآلَةِ ثَلَاثَةُ أَوْزَانٍ سَمَاعِيَّةٍ، وَهِيَ: [مِفْعَالٌ وَمِفْعَلٌ وَمِفْعَلَةٌ] | Navneordet for redskab har tre vægte. | nahw:2/291 | مِفْتَاحٌ، مِبْرَدٌ، مِكْنَسَةٌ.
+
+@lesson s14 | Når den, der gør det, ikke nævnes | الْمَبْنِيُّ لِلْمَجْهُولِ
+@maal Du kan sætte ethvert verbum i passiv, også de svage.
+@matn فَإِنْ كَانَ الْفِعْلُ مَاضِيًا ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ، وَإِنْ كَانَ مُضَارِعًا ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ. | Er verbet datid, får det første bogstav ḍamma og det næstsidste kasra. Er det nutid, får det første ḍamma og det næstsidste fatḥa. | ajr
+@p Resten er lydregler. En lang vokal efter ḍamma bliver til wāw: قَاتَلَ – قُوتِلَ. De hule verber får yāʾ i datid: قَالَ – قِيلَ. I lange verber smitter ḍamma af på næste vokal: اسْتُخْرِجَ، تُعُلِّمَ.
+@tab Aktiv ; Datid passiv ; Nutid passiv / كَتَبَ ; كُتِبَ ; يُكْتَبُ / قَالَ ; قِيلَ ; يُقَالُ / دَعَا ; دُعِيَ ; يُدْعَى / قَاتَلَ ; قُوتِلَ ; يُقَاتَلُ / اسْتَخْرَجَ ; اسْتُخْرِجَ ; يُسْتَخْرَجُ
+@p Arabisk bruger passiv, når den, der gør det, er kendt, ukendt eller ligegyldig, eller når man vil lade ham være unævnt af høflighed eller frygt. Skal han nævnes, bruger man som regel aktiv i stedet.
+@ex وَ[غِيضَ] الْمَاءُ وَ[قُضِيَ] الْأَمْرُ | Vandet blev suget væk, og sagen blev afgjort. | Q11:44 | غِيضَ er hult (غ ي ض), قُضِيَ er svagt til sidst (ق ض ي).
+? tap | Tryk på de to passive verber | [يُعْرَفُ] الْمُجْرِمُونَ بِسِيمَاهُمْ [فَيُؤْخَذُ] بِالنَّوَاصِي وَالْأَقْدَامِ | Ḍamma først og fatḥa før det sidste. | Q55:41 | Forbryderne kendes på deres mærker, og de gribes i pandelokker og fødder.
+? mc | Hvad er passiv? | بَاعَ | *بِيعَ ; بُيِعَ ; بَيَّعَ ; يَبِيعُ | بُيِعَ er for tungt: kasra flytter ned på bāʾ. | -
+? mc | Hvad er det aktive verbum? | قُوتِلَ | *قَاتَلَ ; قَتَلَ ; قَتَّلَ ; اقْتَتَلَ | Wāw er alif fra form III efter ḍamma. | -
+? mc | Hvad er passiv? | يَسْتَعْمِلُ | *يُسْتَعْمَلُ ; يُسْتَعْمِلُ ; يَسْتَعْمَلُ ; اسْتُعْمِلَ | Nutid: ḍamma først, fatḥa før det sidste. | -
+? mc | Hvorfor er wāw tilbage i det andet verbum? | لَمْ يَلِدْ وَلَمْ [يُولَدْ] | *Lām har fatḥa; wāw falder kun foran kasra ; Verbet er form IV ; Der er jazm ; Wāw er et pronomen | يَوْلِدُ bliver til يَلِدُ, men يُوْلَدُ beholder wāw. | Q112:3
+#kort s-majhul | فُعِلَ – يُفْعَلُ | passiv i datid og nutid | فَإِنْ كَانَ الْفِعْلُ مَاضِيًا [ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ] | Er verbet datid, får det første bogstav ḍamma og det næstsidste kasra. | ajr | Hult: قِيلَ – يُقَالُ. Svagt til sidst: دُعِيَ – يُدْعَى.
+
+@lesson s15 | Wāw, der forsvinder | الْمِثَالُ
+@maal Du kan finde roden i ord som صِفَةٌ, يَعِدُ og مِيعَادٌ.
+@matn الْمِثَالُ: هُوَ مَا حَلَّتْ بِفَائِهِ وَاوٌ أَوْ يَاءٌ، نَحْوُ: وَعَدَ وَيَسَرَ. | Mithāl er det, der har wāw eller yāʾ som første rodbogstav, fx: waʿada og yasara. | mift
+@matn تُحْذَفُ فَاءُ الْمِثَالِ الْمُجَرَّدِ فِي الْمُضَارِعِ وَالْأَمْرِ، إِذَا كَانَ وَاوِيًّا مَكْسُورَ الْعَيْنِ فِي الْمُضَارِعِ. | Mithāl uden tilføjelser mister sit første rodbogstav i nutid og befaling, når det er wāw, og nutid har kasra i midten. | nahw:2/62
+@p وَعَدَ – يَعِدُ – عِدْ. Masdar kan også miste sit wāw og får så ةٌ til sidst: عِدَةٌ. Derfor er صِفَةٌ af و ص ف, صِلَةٌ af و ص ل og ثِقَةٌ af و ث ق.
+@p Nogle har fatḥa og mister alligevel wāw: يَضَعُ، يَقَعُ، يَهَبُ. Den oprindelige vokal er kasra; fatḥa skyldes halsbogstavet. Er fatḥa derimod ægte, bliver wāw stående: وَجِلَ – يَوْجَلُ.
+@p Uden vokal og efter kasra bliver wāw til yāʾ: أَوْجَبَ – إِيجَابٌ, وَعَدَ – مِيعَادٌ. I form VIII smelter det sammen med tāʾ: اتَّصَلَ.
+@ex الشَّيْطَانُ [يَعِدُكُمُ] الْفَقْرَ … وَاللَّهُ [يَعِدُكُمْ] مَغْفِرَةً مِنْهُ وَفَضْلًا | Shayṭān lover jer fattigdom … og Allah lover jer tilgivelse fra Sig og overflod. | Q2:268 | يَوْعِدُ uden wāw. Vægten er يَعِلُ.
+@ex قَالُوا لَا [تَوْجَلْ] إِنَّا نُبَشِّرُكَ بِغُلَامٍ عَلِيمٍ | De sagde: «Vær ikke bange. Vi bringer dig glædeligt budskab om en dreng med viden.» | Q15:53 | Fatḥa på jīm er ægte, så wāw bliver stående.
+? mc | Hvad er roden? | صِلَةُ الرَّحِمِ | *و ص ل ; ص ل ل ; ص ل و ; ص ي ل | صِلَةٌ er وَصْلٌ, hvor wāw er byttet ud med ةٌ til sidst. | -
+? mc | Hvad er befalingen? | وَقَفَ | *قِفْ ; اِوْقِفْ ; وَقِّفْ ; أَوْقِفْ | يَقِفُ uden forbogstav og med sukūn. Der er ikke brug for hamza. | -
+? mc | Hvad er vægten? | يَعِدُ | *يَعِلُ ; يَفِلُ ; يَفْعِلُ ; يَفِعُ | Første rodbogstav er faldet, så fāʾ mangler i vægten. | -
+? mc | Hvad har roden i de to ord til fælles? | إِيمَاءٌ، مِيرَاثٌ | *Den begynder med wāw ; Den begynder med yāʾ ; Den er hul ; Den begynder med hamza | و م أ og و ر ث. Wāw uden vokal efter kasra bliver til yāʾ. | -
+? tap | Tryk på de to verber, der har mistet wāw | [يَرِثُنِي] [وَيَرِثُ] مِنْ آلِ يَعْقُوبَ | وَرِثَ – يَرِثُ. Wāw foran det andet er «og», ikke roden. | Q19:6 | (En efterfølger,) der skal arve mig og arve fra Yaʿqūbs slægt.
+#kort s-mithal | وَعَدَ – يَعِدُ – عِدْ – عِدَةٌ | mithāl: wāw forrest falder i nutid og befaling | [الْمِثَالُ]: هُوَ مَا حَلَّتْ بِفَائِهِ وَاوٌ أَوْ يَاءٌ | Mithāl er det, der har wāw eller yāʾ som første rodbogstav. | mift | صِفَةٌ، صِلَةٌ، ثِقَةٌ: ةٌ står i stedet for wāw.
+
+@lesson s16 | Hule verber | الْأَجْوَفُ
+@maal Du kan forklare hvert bogstav i قَالَ, قُلْتُ og قُلْ.
+@matn الْأَجْوَفُ: هُوَ مَا كَانَ عَيْنُهُ حَرْفَ عِلَّةٍ، كَقَالَ وَبَاعَ | Ajwaf er det, hvis midterste rodbogstav er svagt, som qāla og bāʿa. | mift
+@matn إِذَا أُسْنِدَ الْمَاضِي الْأَجْوَفُ إِلَى ضَمِيرِ رَفْعٍ مُتَحَرِّكٍ، حُرِّكَتْ فَاؤُهُ بِالضَّمِّ إِنْ كَانَ مِنْ بَابِ نَصَرَ، وَبِالْكَسْرِ إِنْ كَانَ مِنْ بَابِ ضَرَبَ، أَوْ فَرِحَ. | Får datid af ajwaf et pronomen med vokal i rafʿ, får første bogstav ḍamma, hvis verbet går som naṣara, og kasra, hvis det går som ḍaraba eller fariḥa. | nahw:2/64
+@p To regler forklarer det hele. Et svagt bogstav med vokal efter fatḥa bliver til alif: قَوَلَ – قَالَ. Og to bogstaver uden vokal kan ikke følge efter hinanden, så det svage falder: قُلْتُ، لَمْ يَقُلْ، قُلْ.
+@tab Form ; ق و ل ; ب ي ع ; ن و م / Han, datid ; قَالَ ; بَاعَ ; نَامَ / Jeg, datid ; قُلْتُ ; بِعْتُ ; نِمْتُ / Nutid ; يَقُولُ ; يَبِيعُ ; يَنَامُ / Jazm ; لَمْ يَقُلْ ; لَمْ يَبِعْ ; لَمْ يَنَمْ / Befaling ; قُلْ ; بِعْ ; نَمْ
+@p Får det sidste bogstav sin vokal tilbage, kommer det svage igen: قُلْ, men قُولَا og قُولُوا.
+@ex [قُلْ] هُوَ اللَّهُ أَحَدٌ | Sig: Han er Allah, Den Ene. | Q112:1 | Lām har sukūn, så wāw må væk.
+@ex وَلَمْ [يَكُنْ] لَهُ كُفُوًا أَحَدٌ | Og ingen er Hans lige. | Q112:4 | يَكُونُ i jazm. Samme regel som i قُلْ.
+? mc | Hvad er «jeg frygtede»? | خَافَ – يَخَافُ | *خِفْتُ ; خُفْتُ ; خَافْتُ ; خَفْتُ | خَافَ går som فَرِحَ (egentlig خَوِفَ), så kasra. | -
+? mc | Hvad er rigtigt? | لَمْ … الْمَرِيضَ | *يَزُرِ ; يَزُورُ ; يَزِرِ ; يَزُورِ | Rāʾ får sukūn, og wāw falder. Kasra til sidst er kun til at læse videre med. | -
+? tap | Tryk på det verbum, der har mistet sit midterste bogstav | فَلَا [تَقُلْ] لَهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا | تَقُولُ efter et forbud. تَنْهَرْ er stærkt: ن ه ر. | Q17:23 | Sig ikke «uff» til dem, og skæld dem ikke ud.
+? mc | Hvorfor er wāw tilbage? | قُولُوا | *Lām har fået ḍamma ; Det er nutid ; Wāw er pronomenet ; Qāf har ḍamma | Der er ikke længere to bogstaver uden vokal i træk. | -
+? mc | Hvad er roden? | نَمْ مُبَكِّرًا | *ن و م ; ن م م ; ن م و ; ن ي م | Masdaren نَوْمٌ viser wāw. | -
+#kort s-ajwaf | قَالَ – قُلْتُ – يَقُولُ – قُلْ | ajwaf: svagt bogstav i midten | [الْأَجْوَفُ]: هُوَ مَا كَانَ عَيْنُهُ حَرْفَ عِلَّةٍ، كَقَالَ وَبَاعَ | Ajwaf er det, hvis midterste rodbogstav er svagt. | mift | Det svage falder, når det sidste bogstav får sukūn.
+
+@lesson s17 | Svag til sidst | النَّاقِصُ وَاللَّفِيفُ
+@maal Du kan vælge mellem رَمَوْا og نَسُوا og forklare verbet قِ på ét bogstav.
+@matn النَّاقِصُ: هُوَ مَا كَانَ لَامُهُ حَرْفَ عِلَّةٍ، وَاوًا كَانَ أَوْ يَاءً، كَدَعَا وَرَمَى. | Nāqiṣ er det, hvis sidste rodbogstav er svagt, om det er wāw eller yāʾ, som daʿā og ramā. | mift
+@matn اللَّفِيفُ: هُوَ كُلُّ كَلِمَةٍ اجْتَمَعَ فِيهِ حَرْفَا عِلَّةٍ. | Lafīf er ethvert ord, hvor to svage bogstaver mødes. | mift
+@tab Mønster ; Datid ; Nutid ; Befaling / Wāw ; دَعَا ; يَدْعُو ; ادْعُ / Yāʾ ; رَمَى ; يَرْمِي ; ارْمِ / Kasra i datid ; نَسِيَ ; يَنْسَى ; انْسَ / Halsbogstav ; سَعَى ; يَسْعَى ; اسْعَ
+@p Foran flertallets wāw falder det svage bogstav. Var det alif, bliver fatḥa stående og fortæller om den: رَمَى – رَمَوْا. Var det ikke alif, kommer der ḍamma: نَسِيَ – نَسُوا, يَرْمِي – يَرْمُونَ.
+@p I jazm og befaling falder det svage bogstav, og vokalen foran bliver: لَمْ يَدْعُ، لَمْ يَرْمِ، لَمْ يَنْسَ.
+@p وَقَى har både wāw først og yāʾ sidst. I befaling falder begge, og verbet er ét bogstav: قِ!
+@ex رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَ[قِنَا] عَذَابَ النَّارِ | Vor Herre, giv os godt i denne verden og godt i den næste, og beskyt os mod Ildens straf. | Q2:201 | قِ + نَا. Første objekt er نَا, andet er عَذَابَ.
+@ex [ادْعُ] إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ | Kald til din Herres vej med visdom og god formaning. | Q16:125 | يَدْعُو uden wāw. Ḍamma på ʿayn fortæller, hvad der stod.
+? mc | Hvad er rigtigt? «De kastede» | رَمَى | *رَمَوْا ; رَمُوا ; رَمَيُوا ; رَمِيُوا | Alif falder, og fatḥa bliver. | -
+? mc | Hvad er rigtigt? | … اللَّهَ فَنَسِيَهُمْ | *نَسُوا ; نَسَوْا ; نَسِيُوا ; نَسِوْا | Datid har kasra og yāʾ, ikke alif, så der kommer ḍamma. | Q9:67
+? mc | Hvad er rigtigt? | وَلَمْ … إِلَّا اللَّهَ | *يَخْشَ ; يَخْشَى ; يَخْشُ ; يَخْشِ | Jazm: alif falder, og fatḥa bliver. | Q9:18
+? tap | Tryk på det verbum, hvor et svagt bogstav er faldet | وَ[اعْفُ] عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا | يَعْفُو uden wāw. De to andre er stærke og har sukūn. | Q2:286 | Bær over med os, tilgiv os, og vær os nådig.
+? mc | Hvad er roden af befalingen قِ? | قِ نَفْسَكَ | *و ق ي ; ق ي ي ; ق و ي ; ق ق ي | يَقِي har mistet wāw, og befalingen mister også yāʾ. | -
+#kort s-naqis | دَعَا – يَدْعُو – ادْعُ | nāqiṣ: svagt bogstav til sidst | [النَّاقِصُ]: هُوَ مَا كَانَ لَامُهُ حَرْفَ عِلَّةٍ | Nāqiṣ er det, hvis sidste rodbogstav er svagt. | mift | رَمَوْا med fatḥa (der var alif), نَسُوا med ḍamma (der var ikke).
+#kort s-lafif | وَقَى – يَقِي – قِ | beskytte; verbet på ét bogstav | وَ[قِنَا] عَذَابَ النَّارِ | … og beskyt os mod Ildens straf. | Q2:201 | لَفِيفٌ: to svage bogstaver i samme rod.
+
+@lesson s18 | Fordobling og hamza | الْمُضَعَّفُ وَالْمَهْمُوزُ
+@maal Du ved, hvornår en shadda åbner sig, og hvornår en hamza falder.
+@matn الْمُضَاعَفُ مِنَ الثُّلَاثِيِّ: مَا كَانَ عَيْنُهُ وَلَامُهُ مِنْ جِنْسٍ وَاحِدٍ | Muḍāʿaf med tre bogstaver er det, hvis andet og tredje rodbogstav er ens. | mift
+@matn الْمَهْمُوزُ: مَا حَلَّتْ بِفَائِهِ أَوْ عَيْنِهِ أَوْ لَامِهِ هَمْزَةٌ. | Mahmūz er det, der har hamza som første, andet eller tredje rodbogstav. | mift
+@p مَدَّ er مَدَدَ. Får det sidste bogstav sukūn på grund af تُ eller نَ, må de to skilles: مَدَدْتُ، مَدَدْنَ. I jazm er begge måder rigtige: لَمْ يَمُدَّ og لَمْ يَمْدُدْ.
+@p Tre verber smider deres hamza i befaling: أَخَذَ – خُذْ, أَكَلَ – كُلْ, أَمَرَ – مُرْ. (Efter «og» kommer den tit igen i det sidste: {{Q20:132|وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ}}.) Og رَأَى mister den altid i nutid: يَرَى.
+@p Mødes to hamzaer, og den anden er uden vokal, bliver den til en lang vokal: أَأْمَنَ – آمَنَ, إِئْمَانٌ – إِيمَانٌ. Derfor hører begge til أ م ن.
+@ex مَنْ [يَرْتَدَّ] مِنْكُمْ عَنْ دِينِهِ | Den af jer, der vender om fra sin dīn … | Q5:54 | Form VIII af ر د د i jazm med shadda. Fatḥa er kun til at læse videre med.
+@ex وَمَنْ [يَرْتَدِدْ] مِنْكُمْ عَنْ دِينِهِ | Og den af jer, der vender om fra sin dīn … | Q2:217 | Samme verbum, også i jazm, men åbnet. Begge måder står i Koranen.
+? mc | Hvad er «jeg rakte ud»? | مَدَّ | *مَدَدْتُ ; مَدَّتُ ; مَدْتُ ; مُدِدْتُ | Dāl får sukūn foran تُ, og fordoblingen åbner sig. | -
+? mc | Hvad er befalingen? | أَكَلَ – يَأْكُلُ | *كُلْ ; أَكِّلْ ; كِلْ ; يَأْكُلْ | خُذْ، كُلْ، مُرْ: de tre, hvor hamza falder. | -
+? mc | Hvad er roden? | إِيمَانٌ | *أ م ن ; ي م ن ; م ي ن ; و م ن | إِئْمَانٌ på vægten إِفْعَالٌ. | -
+? mc | Hvad er nutid? | رَأَى | *يَرَى ; يَرْأَى ; يَرِي ; يَرَأُ | Efter mønstret skulle det hedde يَرْأَى, men hamza falder altid. al-Jurjānī kalder det mod reglen. | -
+? tap | Tryk på de to befalinger, der har mistet deres hamza | [خُذُوا] زِينَتَكُمْ عِنْدَ كُلِّ مَسْجِدٍ [وَكُلُوا] وَاشْرَبُوا وَلَا تُسْرِفُوا | أَخَذَ – خُذْ og أَكَلَ – كُلْ. وَاشْرَبُوا er stærkt og har hamzat al-waṣl. | Q7:31 | Tag jeres pynt på ved hvert bedested, og spis og drik, men ødsl ikke.
+#kort s-mudaaf | مَدَّ – مَدَدْتُ – يَمُدُّ | muḍāʿaf: de to sidste rodbogstaver er ens | [الْمُضَاعَفُ] مِنَ الثُّلَاثِيِّ: مَا كَانَ عَيْنُهُ وَلَامُهُ مِنْ جِنْسٍ وَاحِدٍ | Muḍāʿaf er det, hvis andet og tredje rodbogstav er ens. | mift | Shadda åbner sig foran تُ og نَ. I jazm er begge måder rigtige.
+#kort s-mahmuz | خُذْ، كُلْ، مُرْ | tag! spis! byd! | [الْمَهْمُوزُ]: مَا حَلَّتْ بِفَائِهِ أَوْ عَيْنِهِ أَوْ لَامِهِ هَمْزَةٌ | Mahmūz er det, der har hamza som et af rodbogstaverne. | mift | De tre verber, der smider hamza i befaling.
+
+@lesson s19 | Brudte flertal | جَمْعُ التَّكْسِيرِ
+@maal Du kan gætte flertallet ud fra ordets vægt og bruge det rigtigt i en sætning.
+@matn فَجَمْعُ التَّكْسِيرِ مَا دَلَّ عَلَى أَكْثَرَ مِنِ اثْنَيْنِ بِتَغَيُّرِ صُورَةِ مُفْرَدِهِ. | Brudt flertal er det, der angiver mere end to, ved at entallets form ændrer sig. | nahw:1/163
+@matn جَمْعُ الْقِلَّةِ يَصْدُقُ عَلَى ثَلَاثَةٍ إِلَى عَشَرَةٍ، وَقَدْ يُسْتَعْمَلُ فِي الْكَثْرَةِ أَحْيَانًا. | Det lille flertal gælder fra tre til ti, men bruges nogle gange også om mange. | nahw:2/317
+@p Flertallet skal læres sammen med ordet. Men ental på bestemte vægte har faste vaner:
+@tab Ental ; Flertal ; Eksempel / فَاعِلٌ, menneske ; فُعَّالٌ ; طَالِبٌ – طُلَّابٌ / فَاعِلٌ, menneske ; فَعَلَةٌ ; كَاتِبٌ – كَتَبَةٌ / فَعِيلٌ, egenskab ; فُعَلَاءُ ; كَرِيمٌ – كُرَمَاءُ / فَعِيلٌ, svag eller fordoblet ; أَفْعِلَاءُ ; غَنِيٌّ – أَغْنِيَاءُ / مَفْعِلٌ ; مَفَاعِلُ ; مَسْجِدٌ – مَسَاجِدُ / مِفْعَالٌ ; مَفَاعِيلُ ; مِفْتَاحٌ – مَفَاتِيحُ / فِعَالٌ ; فُعُلٌ ; كِتَابٌ – كُتُبٌ / فُعْلَةٌ ; فُعَلٌ ; أُمَّةٌ – أُمَمٌ
+@p De fire vægte for det lille flertal er أَفْعُلٌ، أَفْعَالٌ، أَفْعِلَةٌ og فِعْلَةٌ: أَشْهُرٌ، أَقْلَامٌ، أَدِلَّةٌ، فِتْيَةٌ.
+@p Flertal af ting behandles som hunkøn i ental: كُتُبٌ قَيِّمَةٌ, ikke قَيِّمُونَ. مَفَاعِلُ، مَفَاعِيلُ og فُعَلَاءُ er diptoter og får ikke tanwīn. (Undtagen ord med svag slutning som {{Q89:2|وَلَيَالٍ عَشْرٍ}}.)
+@ex فِيهَا كُتُبٌ [قَيِّمَةٌ] | I dem er der rette skrifter. | Q98:3 | Flertal af en ting, så naʿt er hunkøn i ental.
+@ex يَعْمَلُونَ لَهُ مَا يَشَاءُ مِنْ [مَحَارِيبَ وَتَمَاثِيلَ] | De lavede til ham, hvad han ville, af høje bygninger og figurer … | Q34:13 | مَفَاعِيلُ er diptot: fatḥa i stedet for kasra efter مِنْ.
+? mc | Hvad er flertal? | فَقِيهٌ | *فُقَهَاءُ ; فِقَاهٌ ; أَفْقِهَةٌ ; فُقُوهٌ | فَعِيلٌ om et menneskes egenskab giver فُعَلَاءُ, ligesom عُلَمَاءُ. | -
+? mc | Hvad er ental? | أَدِلَّةٌ | *دَلِيلٌ ; دَلَالَةٌ ; دَالٌّ ; دَلٌّ | أَفْعِلَةٌ er flertal af ord som دَلِيلٌ og طَعَامٌ. | -
+? mc | Hvad er rigtigt? | عِنْدِي كُتُبٌ … | *مُفِيدَةٌ ; مُفِيدُونَ ; مُفِيدٌ ; مُفِيدَيْنِ | Ting i flertal: hunkøn ental. | -
+? tap | Tryk på de to brudte flertal | أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَى [قُلُوبٍ] [أَقْفَالُهَا] | قَلْبٌ – قُلُوبٌ, قُفْلٌ – أَقْفَالٌ. هَا viser, at قُلُوبٌ regnes som hunkøn. | Q47:24 | Grunder de ikke over Koranen, eller er der låse på hjerterne?
+? mc | Hvorfor er der fatḥa efter مِنْ? | مِنْ [مَحَارِيبَ] وَتَمَاثِيلَ | *Det er diptot på vægten مَفَاعِيلُ ; Det er objekt ; Det er bestemt ; Det er mabnī | صِيغَةُ مُنْتَهَى الْجُمُوعِ er nok i sig selv til at gøre et ord til diptot. | Q34:13
+#kort s-taksir | جَمْعُ التَّكْسِيرِ | brudt flertal | [فَجَمْعُ التَّكْسِيرِ] مَا دَلَّ عَلَى أَكْثَرَ مِنِ اثْنَيْنِ بِتَغَيُّرِ صُورَةِ مُفْرَدِهِ | Brudt flertal er det, der angiver mere end to, ved at entallets form ændrer sig. | nahw:1/163 | Flertal af ting behandles som hunkøn i ental: كُتُبٌ قَيِّمَةٌ.
+#kort s-qilla | أَفْعُلٌ، أَفْعَالٌ، أَفْعِلَةٌ، فِعْلَةٌ | de fire vægte for 3–10 | [جَمْعُ الْقِلَّةِ] يَصْدُقُ عَلَى ثَلَاثَةٍ إِلَى عَشَرَةٍ | Det lille flertal gælder fra tre til ti. | nahw:2/317 | أَشْهُرٌ، أَقْلَامٌ، أَدِلَّةٌ، فِتْيَةٌ.
+
+@lesson s20 | Tilnavne og det lille | النَّسَبُ وَالتَّصْغِيرُ
+@maal Du kan forklare navne som al-Ḥanafī og an-Nabawī og genkende et kælenavn.
+@matn الْمَنْسُوبُ: مَا لَحِقَ آخِرَهُ يَاءٌ مُشَدَّدَةٌ مَكْسُورٌ مَا قَبْلَهَا لِلدَّلَالَةِ عَلَى نِسْبَتِهِ إِلَى الْمُجَرَّدِ مِنْهَا. | Et tilnavn er det, der har fået yāʾ med shadda til sidst og kasra foran, for at vise, at det hører til ordet uden den. | nahw:2/403
+@matn التَّصْغِيرُ: تَحْوِيلُ الِاسْمِ الْمُعْرَبِ إِلَى "فُعَيْلٍ" أَوْ "فُعَيْعِلٍ" لِلدَّلَالَةِ عَلَى صِغَرِ مَدْلُولِهِ، أَوْ قِلَّتِهِ، أَوْ حَقَارَتِهِ. | Formindskelse er at lave navneordet om til fuʿayl eller fuʿayʿil for at vise, at det er lille, lidt eller ringe. | nahw:2/376
+@p Tāʾ marbūṭa falder altid i et tilnavn: مَكَّةُ – مَكِّيٌّ. Er ordet på vægten فَعِيلَةٌ, falder yāʾ normalt også, og der kommer fatḥa: مَدِينَةٌ – مَدَنِيٌّ, Abū Ḥanīfa – حَنَفِيٌّ. Ender det på يٌّ efter to bogstaver, kommer der wāw: نَبِيٌّ – نَبَوِيٌّ.
+@p Formindskelse kan også være kærlig. بُنَيَّ er ابْنٌ gjort lille: «min lille dreng». Mange navne er dannet sådan: عُمَرُ – عُمَيْرٌ, حَسَنٌ – حُسَيْنٌ.
+@tab Ordet ; Tilnavnet / الْمَدِينَةُ ; الْمَدَنِيُّ / أَبُو حَنِيفَةَ ; الْحَنَفِيُّ / النَّبِيُّ ; النَّبَوِيُّ / عَلِيٌّ ; عَلَوِيٌّ
+@ex يَا [بُنَيَّ] لَا تُشْرِكْ بِاللَّهِ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ | Min lille søn, sæt ingen ved Allahs side. Shirk er i sandhed en vældig uret. | Q31:13 | Luqmān taler til sin søn. Formindskelsen er kærlighed.
+@ex يَا أَبَا [عُمَيْرٍ] مَا فَعَلَ [النُّغَيْرُ] | Abū ʿUmayr, hvad blev der af den lille fugl? | B6203 | Profeten ﷺ spøgte sådan med Anas' lillebror. نُغَرٌ er en lille fugl, og formindskelsen rimer på hans navn.
+? mc | Hvad er tilnavnet? | مَكَّةُ | *مَكِّيٌّ ; مَكَّتِيٌّ ; مَكَوِيٌّ ; مَكَّاوٍ | Tāʾ marbūṭa falder altid. | -
+? mc | Hvor kommer الْحَنَفِيُّ fra? | الْحَنَفِيُّ | *حَنِيفَةُ, hvor yāʾ og tāʾ falder ; حَنَفٌ med yāʾ ; حَنِيفٌ med yāʾ ; حَنَفَ som verbum | فَعِيلَةٌ – فَعَلِيٌّ, ligesom مَدِينَةٌ – مَدَنِيٌّ. | -
+? mc | Hvad er det lille af كِتَابٌ? | كِتَابٌ | *كُتَيِّبٌ ; كُتَيْبٌ ; كُتُبٌ ; كَتِيبٌ | Alif bliver til yāʾ og smelter sammen med formindskelsens yāʾ. كُتَيِّبٌ bruges i dag om en brochure. | -
+? tap | Tryk på det ord, der er gjort lille | يَا [بُنَيَّ] أَقِمِ الصَّلَاةَ وَأْمُرْ بِالْمَعْرُوفِ | ابْنٌ – بُنَيٌّ, og så «min». | Q31:17 | Min lille søn, forret bønnen, og påbyd det rette.
+? mc | Hvad er tilnavnet? | النَّبِيُّ | *النَّبَوِيُّ ; النَّبِيِّيُّ ; النَّبَئِيُّ ; النُّبُوِيُّ | الْمَسْجِدُ النَّبَوِيُّ. Første yāʾ falder, og den anden bliver til wāw. | -
+#kort s-nisba | مَدِينَةٌ – مَدَنِيٌّ | tilnavn med ـِيٌّ | [الْمَنْسُوبُ]: مَا لَحِقَ آخِرَهُ يَاءٌ مُشَدَّدَةٌ مَكْسُورٌ مَا قَبْلَهَا | Et tilnavn er det, der har fået yāʾ med shadda til sidst og kasra foran. | nahw:2/403 | مَكِّيٌّ، حَنَفِيٌّ، نَبَوِيٌّ.
+#kort s-tasghir | فُعَيْلٌ | gjort lille, eller sagt kærligt | يَا [بُنَيَّ] لَا تُشْرِكْ بِاللَّهِ | Min lille søn, sæt ingen ved Allahs side. | Q31:13 | عُمَيْرٌ، حُسَيْنٌ، كُتَيِّبٌ.

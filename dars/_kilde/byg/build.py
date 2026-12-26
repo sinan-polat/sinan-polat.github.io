@@ -1,0 +1,272 @@
+# Bygger appens datafiler ud af indholdet og stopper, hvis ét citat ikke findes i sin kilde.
+import sys,re,json,os,hashlib,collections
+sys.path.insert(0,'/home/claude/work')
+import verify; from verify import check,Err,INL,unbr,quran
+from corp import norm
+C='/home/claude/work/content/'; UD='/home/claude/sinan-polat.github.io/dars/data/'
+os.makedirs(UD,exist_ok=True)
+fejl=[]
+SURE="al-Fātiḥah,al-Baqarah,Āl ʿImrān,an-Nisāʾ,al-Māʾidah,al-Anʿām,al-Aʿrāf,al-Anfāl,at-Tawbah,Yūnus,Hūd,Yūsuf,ar-Raʿd,Ibrāhīm,al-Ḥijr,an-Naḥl,al-Isrāʾ,al-Kahf,Maryam,Ṭā-Hā,al-Anbiyāʾ,al-Ḥajj,al-Muʾminūn,an-Nūr,al-Furqān,ash-Shuʿarāʾ,an-Naml,al-Qaṣaṣ,al-ʿAnkabūt,ar-Rūm,Luqmān,as-Sajdah,al-Aḥzāb,Sabaʾ,Fāṭir,Yā-Sīn,aṣ-Ṣāffāt,Ṣād,az-Zumar,Ghāfir,Fuṣṣilat,ash-Shūrā,az-Zukhruf,ad-Dukhān,al-Jāthiyah,al-Aḥqāf,Muḥammad,al-Fatḥ,al-Ḥujurāt,Qāf,adh-Dhāriyāt,aṭ-Ṭūr,an-Najm,al-Qamar,ar-Raḥmān,al-Wāqiʿah,al-Ḥadīd,al-Mujādilah,al-Ḥashr,al-Mumtaḥanah,aṣ-Ṣaff,al-Jumuʿah,al-Munāfiqūn,at-Taghābun,aṭ-Ṭalāq,at-Taḥrīm,al-Mulk,al-Qalam,al-Ḥāqqah,al-Maʿārij,Nūḥ,al-Jinn,al-Muzzammil,al-Muddaththir,al-Qiyāmah,al-Insān,al-Mursalāt,an-Nabaʾ,an-Nāziʿāt,ʿAbasa,at-Takwīr,al-Infiṭār,al-Muṭaffifīn,al-Inshiqāq,al-Burūj,aṭ-Ṭāriq,al-Aʿlā,al-Ghāshiyah,al-Fajr,al-Balad,ash-Shams,al-Layl,aḍ-Ḍuḥā,ash-Sharḥ,at-Tīn,al-ʿAlaq,al-Qadr,al-Bayyinah,az-Zalzalah,al-ʿĀdiyāt,al-Qāriʿah,at-Takāthur,al-ʿAṣr,al-Humazah,al-Fīl,Quraysh,al-Māʿūn,al-Kawthar,al-Kāfirūn,an-Naṣr,al-Masad,al-Ikhlāṣ,al-Falaq,an-Nās".split(',')
+assert len(SURE)==114
+# nøgle: (titel, arabisk titel, forfatter, død hijrī, udgave, shamela-id)
+BOG={
+'ajr':('al-Ājurrūmiyya','متن الآجرومية','Ibn Ājurrūm','723','Dār aṣ-Ṣumayʿī, 1419/1998',11371),
+'qud':('Mukhtaṣar al-Qudūrī','مختصر القدوري','al-Qudūrī','428','red. Kāmil Muḥammad ʿUwayḍa, Dār al-Kutub al-ʿIlmiyya, 1418/1997',None),
+'lub':('al-Lubāb fī Sharḥ al-Kitāb','اللباب في شرح الكتاب','al-Maydānī','1298','red. Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd, al-Maktaba al-ʿIlmiyya',21496),
+'nur':('Nūr al-Īḍāḥ','نور الإيضاح','ash-Shurunbulālī','1069','red. Muḥammad Anīs Mahrāt, al-Maktaba al-ʿAṣriyya, 2005',12117),
+'mar':('Marāqī al-Falāḥ','مراقي الفلاح','ash-Shurunbulālī','1069','al-Maktaba al-ʿAṣriyya, 1425/2005',412),
+'jaw':('al-Jawhara an-Nayyira','الجوهرة النيرة','al-Ḥaddādī','800','al-Maṭbaʿa al-Khayriyya, 1322',21596),
+'tar':('at-Taʿrīfāt','التعريفات','ash-Sharīf al-Jurjānī','816','Dār al-Kutub al-ʿIlmiyya, 1403/1983',7312),
+'anis':('Anīs al-Fuqahāʾ','أنيس الفقهاء','Qāsim al-Qūnawī','978','red. Yaḥyā Ḥasan Murād, Dār al-Kutub al-ʿIlmiyya, 2004',10930),
+'hid':('al-Hidāya','الهداية في شرح بداية المبتدي','al-Marghīnānī','593','red. Ṭalāl Yūsuf, Dār Iḥyāʾ at-Turāth al-ʿArabī',11820),
+'say':('Ṣayd al-Khāṭir','صيد الخاطر','Ibn al-Jawzī','597','Dār al-Qalam, Damaskus',12028),
+'kal':('Kalīla wa-Dimna','كليلة ودمنة','Ibn al-Muqaffaʿ','142','al-Maṭbaʿa al-Amīriyya, Būlāq, 1355/1936',26537),
+'misb':('al-Miṣbāḥ al-Munīr','المصباح المنير','al-Fayyūmī','770','al-Maktaba al-ʿIlmiyya',12145),
+'mukh':('Mukhtār aṣ-Ṣiḥāḥ','مختار الصحاح','Muḥammad ibn Abī Bakr ar-Rāzī','666','red. Yūsuf ash-Shaykh Muḥammad, al-Maktaba al-ʿAṣriyya, 5. udg., 1420/1999',23193),
+'lis':('Lisān al-ʿArab','لسان العرب','Ibn Manẓūr','711','Dār Ṣādir, 3. udg., 1414',1687),
+'asas':('Asās al-Balāgha','أساس البلاغة','az-Zamakhsharī','538','Dār al-Kutub al-ʿIlmiyya, 1419/1998',21568),
+'bukh':('al-Bukhalāʾ','البخلاء','al-Jāḥiẓ','255','Dār wa-Maktabat al-Hilāl, 1419',10501),
+'adab':('al-Adab al-Mufrad','الأدب المفرد','al-Bukhārī','256','red. Muḥammad Fuʾād ʿAbd al-Bāqī, Dār al-Bashāʾir al-Islāmiyya, 3. udg., 1409/1989',12991),
+'talk':('Talkhīṣ al-Miftāḥ','تلخيص المفتاح','al-Qazwīnī','739','Maktabat al-Madīna, Karachi, 2. udg., 1437/2016',None),
+'idah':('al-Īḍāḥ','الإيضاح في علوم البلاغة','al-Qazwīnī','739','red. Bahīj Ghazzāwī, Dār Iḥyāʾ al-ʿUlūm, Beirut, 4. udg., 1419/1998',None),
+'asr':('Asrār al-Balāgha','أسرار البلاغة','ʿAbd al-Qāhir al-Jurjānī','471','Maṭbaʿat al-Madanī, Kairo, og Dār al-Madanī, Jidda',8187),
+'dal':('Dalāʾil al-Iʿjāz','دلائل الإعجاز','ʿAbd al-Qāhir al-Jurjānī','471','red. Yāsīn al-Ayyūbī, al-Maktaba al-ʿAṣriyya, 1. udg.',22664),
+'mift':('al-Miftāḥ fī aṣ-Ṣarf','المفتاح في الصرف','ʿAbd al-Qāhir al-Jurjānī','471','red. ʿAlī Tawfīq al-Ḥamad, Muʾassasat ar-Risāla, Beirut, 1407/1987',11562),
+'shaf':('ash-Shāfiya','الشافية','Ibn al-Ḥājib','646','red. Ḥasan Aḥmad al-ʿUthmān, al-Maktaba al-Makkiyya, 1415/1995',22391),
+'qatr':('Sharḥ Qaṭr an-Nadā','شرح قطر الندى','Ibn Hishām','761','red. Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd, Kairo, 11. udg., 1383',6970),
+'aqil':('Sharḥ Ibn ʿAqīl','شرح ابن عقيل','Ibn ʿAqīl','769','red. Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd, Dār at-Turāth, Kairo, 20. udg., 1400/1980',9904),
+'alf':('al-Alfiyya','ألفية ابن مالك','Ibn Mālik','672','Dār at-Taʿāwun',8522),
+'mugh':('Mughnī al-Labīb','مغني اللبيب','Ibn Hishām','761','red. Māzin al-Mubārak og Muḥammad ʿAlī Ḥamd Allāh, Dār al-Fikr, Damaskus, 6. udg., 1985',6972),
+'burh':('al-Burhān fī ʿUlūm al-Qurʾān','البرهان في علوم القرآن','az-Zarkashī','794','red. Muḥammad Abū al-Faḍl Ibrāhīm, Dār Iḥyāʾ al-Kutub al-ʿArabiyya, 1376/1957',11436),
+'itq':('al-Itqān','الإتقان في علوم القرآن','as-Suyūṭī','911','red. Muḥammad Abū al-Faḍl Ibrāhīm, al-Hayʾa al-Miṣriyya al-ʿĀmma li-l-Kitāb, 1394/1974',11728),
+'riy':('Riyāḍ aṣ-Ṣāliḥīn','رياض الصالحين','an-Nawawī','676','red. Shuʿayb al-Arnaʾūṭ, Muʾassasat ar-Risāla, Beirut, 3. udg., 1419/1998',12014),
+'adh':('al-Adhkār','الأذكار','an-Nawawī','676','al-Jaffān wa-l-Jābī og Dār Ibn Ḥazm, 1425/2004',10639),
+'uyun':('ʿUyūn al-Akhbār','عيون الأخبار','Ibn Qutayba','276','Dār al-Kutub al-ʿIlmiyya, Beirut, 1418',23790),
+'nahw':('an-Naḥw al-Wāḍiḥ','النحو الواضح','Muṣṭafā Amīn og ʿAlī al-Jārim','1368','ad-Dār al-Miṣriyya as-Suʿūdiyya',10018),
+'bad':('Badāʾiʿ aṣ-Ṣanāʾiʿ','بدائع الصنائع','al-Kāsānī','587','Dār al-Kutub al-ʿIlmiyya, 2. udg., 1406/1986',8183),
+'kash':('al-Kashshāf','الكشاف','az-Zamakhsharī','538','Dār al-Kitāb al-ʿArabī, 3. udg., 1407',23627),
+'maqs':('al-Maqṣad al-Asnā','المقصد الأسنى','al-Ghazālī','505','red. Bassām al-Jābī, al-Jaffān wa-l-Jābī, 1407/1987',6465),
+'sir':('as-Sīra an-Nabawiyya','السيرة النبوية','Ibn Hishām','213','red. as-Saqqā, al-Abyārī og Shalabī, Muṣṭafā al-Bābī al-Ḥalabī, 2. udg., 1375/1955',23833),
+'adhk':('al-Adhkiyāʾ','الأذكياء','Ibn al-Jawzī','597','Maktabat al-Ghazālī',6938),
+'bay':('al-Bayān wa-t-Tabyīn','البيان والتبيين','al-Jāḥiẓ','255','Dār wa-Maktabat al-Hilāl, 1423',10614),
+'jal':('Tafsīr al-Jalālayn','تفسير الجلالين','al-Maḥallī og as-Suyūṭī','864/911','Dār al-Ḥadīth, Kairo',12876),
+}
+HAD={'B':('Ṣaḥīḥ al-Bukhārī','صحيح البخاري','al-Bukhārī','256','https://sunnah.com/bukhari:'),'M':('Ṣaḥīḥ Muslim','صحيح مسلم','Muslim','261','https://sunnah.com/muslim:'),
+'D':('Sunan Abī Dāwūd','سنن أبي داود','Abū Dāwūd','275','https://sunnah.com/abudawud:'),'T':('Jāmiʿ at-Tirmidhī','جامع الترمذي','at-Tirmidhī','279','https://sunnah.com/tirmidhi:'),
+'N':('Sunan an-Nasāʾī','سنن النسائي','an-Nasāʾī','303','https://sunnah.com/nasai:'),'I':('Sunan Ibn Mājah','سنن ابن ماجه','Ibn Mājah','273','https://sunnah.com/ibnmajah:'),
+'A':('al-Adab al-Mufrad','الأدب المفرد','al-Bukhārī','256','https://sunnah.com/adab:')}
+brugt=set(); hadbrugt=set(); ANT=collections.Counter(); SETE=set()
+def chk(cid,ar,ref):
+    """-> opløst ref; samler fejl"""
+    if not ref or ref in('-','own'): return ref if ref=='own' else ''
+    try: r=check(cid,ar,ref)[1]
+    except Err as e: fejl.append(str(e)); return ref
+    n=(r,re.sub('[^\u0621-\u064a]','',ar))
+    if n not in SETE: SETE.add(n); ANT['Q' if r[0]=='Q' else 'H' if re.match('[A-Z]',r) else 'B']+=1
+    if re.match(r'^[BMDTNIA]\d',r): hadbrugt.add(r[0])
+    m=re.match(r'^([a-z]+)(:|$)',r)
+    if m:
+        brugt.add(m[1])
+        if m[1] not in BOG: fejl.append(f'{cid}: mangler oplysninger om {m[1]}')
+    return r
+def inl(cid,t):
+    """{{ref|arabisk}} kontrolleres og bliver til ⟦arabisk¦ref⟧"""
+    if not t: return ''
+    def f(m): return '⟦'+m[2]+'¦'+chk(cid+'/note',m[2],m[1])+'⟧'
+    return INL.sub(f,t)
+# --- Koranens morfologi: rod, form og hyppighed ud fra det markerede ord
+MORF=collections.defaultdict(list); LEMN=collections.Counter()
+for l in open('/home/claude/src/quran/morph.txt',encoding='utf-8'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)<4: continue
+    s,a,w,g=map(int,p[0].split(':')); MORF[(s,a)].append((w,g,p[1],p[2],p[3]))
+    m=re.search(r'LEM:([^|]+)',p[3]); r=re.search(r'ROOT:([^|]+)',p[3])
+    if m and r: LEMN[(m[1],r[1],p[2])]+=1
+def ordliste(s,a):
+    ws=collections.OrderedDict()
+    for w,g,t,pos,f in MORF[(s,a)]: ws.setdefault(w,[]).append((t,pos,f))
+    return ws
+def slaa_op(ex,ref):
+    """find målordet i verset -> (rod, antal, form)"""
+    m=re.match(r'^Q(\d+):(\d+)(?:-(\d+))?$',ref or '')
+    t=re.search(r'\[([^\]]+)\]',ex)
+    if not m or not t: return None
+    maal=norm(t[1]).split()
+    for v in range(int(m[2]),int(m[3] or m[2])+1):
+        ws=list(ordliste(int(m[1]),v).values()); ns=[norm(''.join(x[0] for x in w)) for w in ws]
+        for i in range(len(ws)):
+            for mo in maal:
+                a=re.sub('ا','',mo); b=re.sub('ا','',ns[i])
+                if a==b or mo==ns[i]:
+                    for tt,pos,f in ws[i]:
+                        r=re.search(r'ROOT:([^|]+)',f); lm=re.search(r'LEM:([^|]+)',f); vf=re.search(r'VF:(\d+)',f)
+                        if r: return ' '.join(r[1]),LEMN[(lm[1],r[1],pos)],int(vf[1]) if vf else 0,pos
+    return None
+FORB=set('بتثجحخسشصضطظعغفقكلمنهيئـ')
+def zwj(ex):
+    """sæt ZWJ på begge sider, når en markering deler et ord midt i en forbindelse"""
+    def deler(s,i):
+        a=re.sub('[\u064b-\u0652\u0670]','',s[:i].replace('[','').replace(']','')); b=re.sub('[\u064b-\u0652\u0670]','',s[i+1:].replace('[','').replace(']',''))
+        return a and b and a[-1] in FORB and re.match('[\u0621-\u064a]',b) and b[0]!='ء'
+    ud='';
+    for i,c in enumerate(ex):
+        if c in '[]' and deler(ex,i): ud+='\u200d'+c+'\u200d'
+        else: ud+=c
+    return ud
+kort={}
+def nyt_kort(f,saet,omr):
+    cid,ar,da,ex,exda,ref=f[:6]; note=f[6] if len(f)>6 else ''; rod=f[7] if len(f)>7 else ''
+    if cid in kort: fejl.append('dublet '+cid)
+    r=chk(cid,ex,ref); k={'a':ar,'d':da,'x':zwj(ex),'y':exda,'r':r,'n':inl(cid,note),'s':saet,'o':omr}
+    if '[' not in ex: fejl.append(cid+': uden markering')
+    u=slaa_op(ex,r)
+    if u and omr=='ord':
+        k['rod']=u[0]; k['q']=u[1]
+    elif rod: k['rod']=rod
+    kort[cid]=k; return cid
+def laes_kort(fil,omr):
+    saet=[]
+    for ln in open(C+fil,encoding='utf-8'):
+        ln=ln.rstrip('\n')
+        if not ln.strip() or ln.startswith('#'): continue
+        if ln.startswith('@set '): saet.append({'id':f'{omr}{len(saet)+1}','n':ln[5:].strip(),'o':omr,'k':[]}); continue
+        f=[x.strip() for x in ln.split(' | ')]
+        if len(f)<6: fejl.append('for få felter: '+ln[:70]); continue
+        saet[-1]['k'].append(nyt_kort(f,saet[-1]['id'],omr))
+    return saet
+def oid(l,q,a): return l+'.'+hashlib.sha1((q+'|'+a).encode()).hexdigest()[:4]
+KAS={'NOM':'مرفوع','ACC':'منصوب','GEN':'مجرور'}
+def irab_kontrol(cid,ref,linjer):
+    m=re.match(r'^Q(\d+):(\d+)',ref or '')
+    if not m: return
+    ws=list(ordliste(int(m[1]),int(m[2])).values())
+    for w,i in linjer:
+        nw=re.sub('ا','',norm(w))
+        for x in ws:
+            if re.sub('ا','',norm(''.join(t[0] for t in x)))==nw:
+                n=norm(i)
+                for tt,pos,f in x:
+                    c=re.search(r'\|(NOM|ACC|GEN)\b',f); md=re.search(r'MOOD:(\w+)',f)
+                    if c and pos=='N' and 'ضمير' not in n:
+                        want=KAS[c[1]]; har=[k for k in ('مرفوع','منصوب','مجرور') if k in n]
+                        if har and want not in har and not ('محل' in n): fejl.append(f'{cid}: iʿrāb af {w} siger {har}, korpus {want}')
+                    if md:
+                        want={'IND':'مرفوع','SUBJ':'منصوب','JUS':'مجزوم'}[md[1]]
+                        if want not in n: fejl.append(f'{cid}: iʿrāb af {w} mangler {want}')
+                break
+def opgave(L,sted,ln):
+    f=[x.strip() for x in ln[2:].split(' | ')]; k=f[0]
+    try:
+        if k=='mc':
+            _,q,a,o,fo,r=f; op=[x.strip() for x in o.split(' ; ')]; rig=[x[1:] for x in op if x.startswith('*')]
+            if len(rig)!=1: fejl.append(sted+': ikke præcis ét rigtigt svar')
+            op=[x.lstrip('*') for x in op]
+            if len(set(op))!=len(op): fejl.append(sted+': ens svar')
+            aa='' if a=='-' else a; kk=aa
+            if '…' in aa and '[' not in aa and re.search('[\u0621-\u064a]',rig[0]): kk=re.sub(r'ـ?…',rig[0],aa,count=1) if r.startswith('Q') else aa
+            rr=chk(sted,kk,r) if aa and r not in('-','ajr') else ('' if r=='-' else r)
+            if rr=='ajr': rr='ajr'; brugt.add('ajr')
+            L['o'].append({'id':oid(L['id'],q,a+rig[0]),'k':'mc','q':inl(sted,q),'a':zwj(aa),'o':[rig[0]]+[x for x in op if x!=rig[0]],'f':inl(sted,fo),'r':rr})
+        elif k=='tap':
+            _,q,a,fo,r,d=f
+            if '[' not in a: fejl.append(sted+': tap uden mål')
+            if re.search(r'\[[^\]]*\s[^\]]*\]',a): fejl.append(sted+': flere ord i én klamme')
+            L['o'].append({'id':oid(L['id'],q,a),'k':'tap','q':q,'a':a,'f':inl(sted,fo),'r':chk(sted,a,r),'d':d})
+        elif k=='ord':
+            _,d,a,fo,r=f; L['o'].append({'id':oid(L['id'],d,a),'k':'ord','q':d,'a':a,'f':inl(sted,fo),'r':chk(sted,a,r)})
+        else: fejl.append(sted+': ukendt opgave '+k)
+    except ValueError: fejl.append(sted+f': forkert antal felter ({len(f)}) i '+k+': '+ln[:70])
+def laes_lektioner(filer,spor):
+    ud=[]; L=None
+    for fil in filer:
+        if not os.path.exists(C+fil): continue
+        for nr,ln in enumerate(open(C+fil,encoding='utf-8'),1):
+            ln=ln.rstrip('\n'); sted=f'{fil}:{nr}'
+            if not ln.strip() or ln.startswith('//'): continue
+            if ln.startswith('@lesson '):
+                i,t,ar=[x.strip() for x in ln[8:].split(' | ')]; L={'id':i,'spor':spor,'t':t,'ar':ar,'maal':'','b':[],'o':[],'k':[]}; ud.append(L); continue
+            if ln.startswith('@maal '): L['maal']=ln[6:]; continue
+            if ln.startswith('@matn '):
+                a,d,r=[x.strip() for x in ln[6:].split(' | ')]; L['b'].append({'k':'matn','a':a,'d':d,'r':chk(sted,a,r)}); continue
+            if ln.startswith('@p '): L['b'].append({'k':'p','t':inl(sted,ln[3:])}); continue
+            if ln.startswith('@h '): L['b'].append({'k':'h','t':ln[3:]}); continue
+            if ln.startswith('@tab '):
+                rk=[[c.strip() for c in r.split(' ; ')] for r in ln[5:].split(' / ')]
+                if len({len(r) for r in rk})>1: fejl.append(sted+': ulige rækker i tabel')
+                L['b'].append({'k':'tab','h':rk[0],'r':[[zwj(c) for c in r] for r in rk[1:]]}); continue
+            if ln.startswith('@ex '):
+                f=[x.strip() for x in ln[4:].split(' | ')]
+                if len(f)<3: fejl.append(sted+': @ex'); continue
+                L['b'].append({'k':'ex','a':zwj(f[0]),'d':f[1],'r':chk(sted,f[0],f[2]),'n':inl(sted,f[3] if len(f)>3 else '')}); continue
+            if ln.startswith('@irab '):
+                a,r,d=[x.strip() for x in ln[6:].split(' | ')]; L['b'].append({'k':'irab','a':a,'d':d,'r':chk(sted,a,r),'l':[]}); continue
+            if ln.startswith('- '):
+                w,i=[x.strip() for x in ln[2:].split(' | ')]; L['b'][-1]['l'].append([w,i]); irab_kontrol(sted,L['b'][-1]['r'],[(w,i)]); continue
+            if ln.startswith('#kort '):
+                f=[x.strip() for x in ln[6:].split(' | ')]
+                if len(f)<6: fejl.append(sted+': kort'); continue
+                L['k'].append(nyt_kort(f,L['id'],spor)); continue
+            if ln.startswith('? '): opgave(L,sted,ln); continue
+            fejl.append(sted+': uforståelig linje '+ln[:60])
+    ids=[o['id'] for l in ud for o in l['o']]
+    for x,n in collections.Counter(ids).items():
+        if n>1: fejl.append('dobbelt opgave-id '+x)
+    return ud
+
+# --- læsestykker: @tekst id | titel | kilde ; @intro ; @s arabisk | dansk | ref  (eller: @s Q31:13 | dansk) ; * ord | betydning | note ; ? opgaver som i lektionerne
+import unicodedata
+RYD=lambda w: unicodedata.normalize('NFC',re.sub('[،.؛:!؟?«»()"]','',w))
+def laes_tekster(fil):
+    ud=[]; T=None; opg=[]
+    for nr,ln in enumerate(open(C+fil,encoding='utf-8'),1):
+        ln=ln.rstrip('\n'); sted=f'{fil}:{nr}'
+        if not ln.strip() or ln.startswith('//'): continue
+        if ln.startswith('@tekst '):
+            i,t,u=[x.strip() for x in ln[7:].split(' | ')]; T={'id':i,'spor':'laes','t':t,'u':u,'i':'','s':[],'o':[]}; ud.append(T); continue
+        if ln.startswith('@intro '): T['i']=inl(sted,ln[7:]); continue
+        if ln.startswith('@s '):
+            f=[x.strip() for x in ln[3:].split(' | ')]
+            m=re.fullmatch(r'Q(\d+):(\d+)',f[0])
+            if m: a=re.sub('[\u06d6-\u06ed\u0670]','',quran()[(int(m[1]),int(m[2]))]); a=re.sub(' +',' ',a).strip(); f=[a,f[1],f[0]]
+            if len(f)!=3: fejl.append(sted+': @s skal have tre felter'); continue
+            T['s'].append({'a':f[0],'d':f[1],'r':chk(sted,f[0],f[2]),'g':{}}); continue
+        if ln.startswith('* '):
+            f=[x.strip() for x in ln[2:].split(' | ')]; S=T['s'][-1]; w=[RYD(x) for x in S['a'].split(' ')]
+            k=[j for j,x in enumerate(w) if x==RYD(f[0]) and str(j) not in S['g']]
+            if not k: fejl.append(f'{sted}: ordet {f[0]} står ikke i sætningen'); continue
+            S['g'][str(k[0])]=[inl(sted,f[1]),inl(sted,f[2]) if len(f)>2 else '']; continue
+        if ln.startswith('? '): opg.append((T,sted,ln)); continue
+        fejl.append(sted+': uforståelig linje '+ln[:60])
+    for T,sted,ln in opg: opgave(T,sted,ln)
+    return ud
+saet=laes_kort('ord.txt','ord')+laes_kort('bro.txt','bro')+laes_kort('fiqh.txt','fiqh')+laes_kort('snak.txt','snak')
+lek=laes_lektioner(['nahw1.txt','nahw2.txt','nahw3.txt'],'nahw')+laes_lektioner(['sarf1.txt','sarf2.txt'],'sarf')+laes_lektioner(['bal1.txt','bal2.txt'],'balagha')
+laes=laes_tekster('laes.txt')
+DAN={'d','y','n','t','f','q','maal','u','i'}
+def anf(x,k=None):
+    """danske anførselstegn i dansk tekst: »sådan«; arabisk tekst røres ikke"""
+    if isinstance(x,dict): return {a:(b if a in('a','x','ar','r','rod','id','o','k','s') and isinstance(b,str) else anf(b,a)) for a,b in x.items()}
+    if isinstance(x,list): return [anf(y,k) for y in x]
+    if isinstance(x,str) and re.search('[a-zæøå]',x) and re.search('[«»]',x):
+        n=[0]
+        def f(m): n[0]+=1; return '»' if n[0]%2 else '«'      # første tegn åbner, næste lukker, uanset hvordan de er skrevet
+        y=re.sub('[«»]',f,x)
+        if n[0]%2: print('ULIGE ANTAL ANFØRSELSTEGN:',x[:120])
+        return y
+    return x
+def skriv(n,d):
+    d=anf(d)
+    s=json.dumps(d,ensure_ascii=False,separators=(',',':')); open(UD+n,'w',encoding='utf-8').write(s); print(n,len(s.encode())//1024,'KB')
+if verify.report:
+    print('--- vokaler, der afviger fra den vokaliserede udgave'); print('\n'.join(x for x in verify.report if not x.startswith(('f-','b-fain'))))
+if fejl: print('--- FEJL',len(fejl)); print('\n'.join(fejl[:60]))
+if fejl and '--gem' not in sys.argv: sys.exit(1)
+skriv('ord.json',{'saet':saet,'kort':kort})
+skriv('lektioner.json',lek)
+skriv('laes.json',laes)
+import corp
+BEM={'kash':'Az-Zamakhsharī var muʿtazilit i spørgsmål om tro. Her bruges bogen kun til at forklare sproget.'}
+def flerbind(k): return 1 if max([p[1] for p in corp.openiti(verify.BOOKS[k][0]).pages] or [0])>1 else 0
+skriv('kilder.json',{'sure':SURE,'bog':{k:[*BOG[k],flerbind(k),*([BEM[k]] if k in BEM else [])] for k in BOG if k in brugt},'had':{k:v for k,v in HAD.items() if k in hadbrugt},'antal':[ANT['Q'],ANT['H'],ANT['B']]})
+print('kontrollerede citater (hvert talt én gang)',dict(ANT)); import corp as _c, verify as _v; print('bøger uden sidetal:',[k for k in brugt if not _c.openiti(_v.BOOKS[k][0]).pages])
+print('kort',len(kort),'lektioner',len(lek),'opgaver',sum(len(l['o']) for l in lek),'uden rod i ord:',[c for c,k in kort.items() if k['o']=='ord' and 'rod' not in k][:12])

@@ -1,0 +1,28 @@
+// tegnene fra appens skrift: konturer af TrueType-punkter, pakket som tekst
+const TEGN = [...Array(92)].map((_, i) => String.fromCharCode(i + 35)).filter(t => !"\\`$\"'".includes(t)), NR = Object.fromEntries(TEGN.map((t, i) => [t, i])), N = TEGN.length;
+const laeser = s => { let i = 0; const n = () => NR[s[i++]], tal = () => { const a = n(); return a < 64 ? a : a < N - 1 ? 64 + (a - 64) * N + n() : (n() * N + n()) * N + n(); }; return { n, tal, skridt: () => { const z = tal(); return z & 1 ? -(z + 1) / 2 : z / 2; }, mere: () => i < s.length }; };
+const laeg = (p, tegn, dx, dy) => {
+  const l = laeser(tegn), midt = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let x = dx, y = dy, v = 1e9, h = -1e9;
+  while (l.mere()) {
+    const n = l.tal(), paa = [], k = [];
+    for (let i = 0; i < n; i += 6) { const v = l.n(); for (let j = 0; j < 6; j++) paa.push(v >> j & 1); }
+    for (let i = 0; i < n; i++) { k.push([x += l.skridt(), y += l.skridt(), paa[i]]); v = Math.min(v, x); h = Math.max(h, x); }
+    const f = k.findIndex(q => q[2]), start = f < 0 ? midt(k[n - 1], k[0]) : k[f]; let c = null;
+    p.moveTo(start[0], start[1]);
+    for (let j = f < 0 ? 0 : 1; j < n; j++) {
+      const q = k[(Math.max(f, 0) + j) % n];
+      if (q[2]) { c ? p.quadraticCurveTo(c[0], c[1], q[0], q[1]) : p.lineTo(q[0], q[1]); c = null; }
+      else { if (c) { const m = midt(c, q); p.quadraticCurveTo(c[0], c[1], m[0], m[1]); } c = q; }
+    }
+    if (c) p.quadraticCurveTo(c[0], c[1], start[0], start[1]);
+    p.closePath();
+  }
+  return [v, h];
+};
+// et ord: bredde, og en figur til bogstaver og en til vokaler, for sig selv og for målordet. 1000 enheder er skriftens størrelse
+const ordet = (s, ekstra) => {
+  const l = laeser(s), w = l.tal(), p = [0, 1, 2, 3].map(() => new Path2D()), har = [0, 0, 0, 0]; let x = 0, fra = 1e9, til = -1e9;
+  while (l.mere()) { const g = l.tal(), y0 = (x += l.skridt(), l.skridt()), f = g & 3, t = GLYF[g >> 2] ?? ekstra?.[g >> 2]; if (!t) continue; const [v, h] = laeg(p[f], t, x, y0); har[f] = 1; if (f === 2) { fra = Math.min(fra, v); til = Math.max(til, h); } }
+  return { w, p, har, maal: har[2] ? [fra, til] : null };
+};
+const saet = k => ({ ...k, w: k.w.map(s => ordet(s, k.g)), s: k.s.map(s => ordet(s, k.g)) });

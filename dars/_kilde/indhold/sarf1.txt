@@ -1,0 +1,134 @@
+@lesson s01 | Målestokken: fāʾ, ʿayn, lām | الْمِيزَانُ الصَّرْفِيُّ
+@maal Du kan veje ethvert ord og se, hvad der er rod, og hvad der er bygget på.
+@matn وَهُوَ أَنْ تُقَابِلَ حُرُوفَ الْكَلِمَةِ الثُّلَاثِيَّةِ: بِالْفَاءِ، وَالْعَيْنِ، وَاللَّامِ | (At veje) er at sætte ordets tre rodbogstaver op over for fāʾ, ʿayn og lām. | mift
+@p De fleste arabiske ord vokser ud af tre rodbogstaver. Sarf har en fast vægt til dem: فَعَلَ. Første rodbogstav svarer til ف, andet til ع og tredje til ل. Vokalerne og de tilføjede bogstaver kommer med uændret.
+@tab Ordet ; Roden ; Vægten / كِتَابٌ ; ك ت ب ; فِعَالٌ / مَكْتُوبٌ ; ك ت ب ; مَفْعُولٌ / اسْتَغْفَرَ ; غ ف ر ; اسْتَفْعَلَ / عَلَّمَ ; ع ل م ; فَعَّلَ
+@p Falder et rodbogstav ud, falder det også ud af vægten: قُلْ (ق و ل) vejer فُلْ, og عِدْ (و ع د) vejer عِلْ. Så kan man altid se, hvad der mangler.
+@p Vægten er ikke pynt. To ord på samme vægt har ofte beslægtet betydning: كَاتِبٌ، سَائِلٌ og ظَالِمٌ er alle «den, der gør».
+@ex نَاصِرٌ عَلَى وَزْنِ [فَاعِلٍ] | nāṣir har vægten fāʿil. | own | Sådan siger man det til sin sheikh: … عَلَى وَزْنِ …
+? mc | Hvad er vægten? | مَسْجِدٌ | *مَفْعِلٌ ; فَعْلِلٌ ; مَفْعَلٌ ; فَاعِلٌ | س ج د er roden, og مـ er tilføjet. Kasra på jīm bliver kasra på ʿayn. | -
+? mc | Hvad er vægten? | قُلْ | *فُلْ ; فُعْ ; عُلْ ; فُعْلُ | Wāw er andet rodbogstav og er faldet ud. Derfor mangler ʿayn i vægten. | -
+? mc | Hvilket ord har vægten تَفْعِيلٌ? | - | *تَعْلِيمٌ ; تَعَلُّمٌ ; عَلِيمٌ ; مُعَلِّمٌ | تَـ og ـيـ er tilføjet, og ع ل م står på rodens pladser. | -
+? mc | Hvad er vægten? | اجْتَمَعَ | *افْتَعَلَ ; انْفَعَلَ ; اسْتَفْعَلَ ; افْعَلَّ | Alif og tāʾ er tilføjet. Tāʾ står efter første rodbogstav. | -
+? mc | Hvad er roden? | مُسْتَقِيمٌ | *ق و م ; س ق م ; ق ي م ; س ت ق | Vægten er مُسْتَفْعِلٌ: مُـسْـتَـ er tilføjet. Wāw er blevet til yāʾ efter kasra. | -
+#kort s-mizan | الْمِيزَانُ الصَّرْفِيُّ | målestokken فَعَلَ | وَهُوَ أَنْ تُقَابِلَ حُرُوفَ الْكَلِمَةِ الثُّلَاثِيَّةِ: [بِالْفَاءِ، وَالْعَيْنِ، وَاللَّامِ] | Det er at sætte ordets tre rodbogstaver op over for fāʾ, ʿayn og lām. | mift | Tilføjede bogstaver følger med uændret. Falder et rodbogstav ud, falder det også ud af vægten.
+
+@lesson s02 | Rod og tilføjede bogstaver | الْمُجَرَّدُ وَالْمَزِيدُ
+@maal Du kan skrælle et ord ned til roden og slå det op i en klassisk ordbog.
+@matn وَالزَّائِدُ مَا سَقَطَ فِي بَعْضِ تَصَارِيفِ الْكَلِمَةِ … وَمَا ثَبَتَ فَهُوَ أَصْلِيٌّ. | Det tilføjede er det, der falder bort i nogle af ordets former … og det, der bliver, er rod. | mift
+@p Prøv det på قُعُودٌ: wāw er væk i قَعَدَ, så den er tilføjet. Et verbum med kun rodbogstaver er مُجَرَّدٌ (nøgent), et med flere er مَزِيدٌ (udvidet).
+@p Kun ti bogstaver bruges til at udvide med. De samles i huskeordet سَأَلْتُمُونِيهَا. Men de samme bogstaver kan også være rod: i سَأَلَ er س og hamza rod.
+@p Sådan finder du roden: tag pronominer og forstavelser af, fjern det, der hører til formen, og spørg så, om et svagt bogstav gemmer sig. Muḍāriʿ og masdar afslører det: قَالَ – يَقُولُ – قَوْلٌ.
+@ex وَ[اسْتَغْفِرُوا] اللَّهَ إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ | Og bed Allah om tilgivelse. Allah er tilgivende og barmhjertig. | Q2:199 | اسْتَـ og ـُوا er tilføjet; غ ف ر er roden. غَفُورٌ i samme vers bekræfter det.
+? mc | Hvilket bogstav er tilføjet? | قَاتَلَ | *Alif ; Qāf ; Tāʾ ; Lām | قَتَلَ har det ikke. Tāʾ er rod her, selv om den hører til de ti. | -
+? mc | Hvor slår du اسْتِخْرَاجٌ op? | اسْتِخْرَاجٌ | *خ ر ج ; س خ ر ; ت خ ر ; س ر ج | اسْتَـ og alif er tilføjet. | -
+? mc | Hvad afslører, at midterbogstavet i نَامَ er wāw? | نَامَ – يَنَامُ | *Masdaren نَوْمٌ ; Alif i datid ; Fatḥa på nūn ; Muḍāriʿ يَنَامُ | Både datid og nutid har alif. Først masdaren viser roden: ن و م. | -
+? mc | Hvad er roden? | مِيزَانٌ | *و ز ن ; م ي ز ; ز ي ن ; م ز ن | مِوْزَانٌ: wāw bliver til yāʾ efter kasra. Flertallet مَوَازِينُ viser den igen. | -
+? mc | Hvilket ord er مُجَرَّدٌ? | - | *ذَهَبَ ; أَرْسَلَ ; تَعَلَّمَ ; انْقَلَبَ | Kun ذَهَبَ har ikke andet end sine tre rodbogstaver. | -
+#kort s-zaid | سَأَلْتُمُونِيهَا | huskeord for de ti bogstaver, man udvider med | حُرُوفُ الزِّيَادَةِ يَجْمَعُهَا قَوْلُكَ: [سَأَلْتُمُونِيهَا] | De tilføjede bogstaver samles i ordet saʾaltumūnīhā. | own | De samme bogstaver kan også være rod. Prøv, om de falder bort i en anden form.
+#kort s-mujarrad | مُجَرَّدٌ ↔ مَزِيدٌ | nøgent ↔ udvidet verbum | وَالزَّائِدُ [مَا سَقَطَ فِي بَعْضِ تَصَارِيفِ الْكَلِمَةِ] … وَمَا ثَبَتَ فَهُوَ أَصْلِيٌّ | Det tilføjede er det, der falder bort i nogle af ordets former, og det, der bliver, er rod. | mift | ذَهَبَ er مُجَرَّدٌ, أَذْهَبَ er مَزِيدٌ.
+
+@lesson s03 | De seks døre | أَبْوَابُ الْفِعْلِ الثُّلَاثِيِّ
+@maal Du kan gætte vokalen i nutid og ved, hvornår du skal slå den op.
+@matn فَالثُّلَاثِيُّ ثَلَاثَةُ أَبْنِيَةٍ: فَعَلَ، وَفَعِلَ، وَفَعُلَ | Verbet med tre bogstaver har tre bygninger: faʿala, faʿila og faʿula. | mift
+@matn وَأَمَّا "فَعُلَ"، بِضَمِّ الْعَيْنِ، فَمُضَارِعُهُ بِالضَّمِّ لَا غَيْرُ | Er det faʿula med ḍamma på ʿayn, har nutid ḍamma og intet andet. | mift
+@tab Dør ; Eksempel ; Kendetegn / a – u ; نَصَرَ يَنْصُرُ ; skal læres / a – i ; ضَرَبَ يَضْرِبُ ; skal læres / a – a ; فَتَحَ يَفْتَحُ ; halsbogstav / i – a ; عَلِمَ يَعْلَمُ ; det normale efter i / u – u ; كَرُمَ يَكْرُمُ ; egenskaber / i – i ; حَسِبَ يَحْسِبُ ; ganske få
+@p Døren a–a kræver et halsbogstav (ء ه ع ح غ خ) som andet eller tredje rodbogstav: سَأَلَ، قَرَأَ، مَنَعَ. Men det omvendte gælder ikke: دَخَلَ يَدْخُلُ har halsbogstav og alligevel ḍamma.
+@p فَعِلَ bruges tit om det, der kommer over én: مَرِضَ، حَزِنَ، فَرِحَ. فَعُلَ er om det, man er: حَسُنَ، كَبُرَ, og det tager aldrig objekt.
+@ex يَوْمَئِذٍ [يَفْرَحُ] الْمُؤْمِنُونَ | Den dag skal de troende glæde sig. | Q30:4 | فَرِحَ – يَفْرَحُ: i – a.
+? mc | Hvilken nutid er rigtig? | كَرُمَ | *يَكْرُمُ ; يَكْرَمُ ; يَكْرِمُ ; يُكْرِمُ | فَعُلَ har altid ḍamma i nutid. يُكْرِمُ er form IV. | mift
+? mc | Hvorfor kan قَرَأَ have fatḥa i nutid? | قَرَأَ – يَقْرَأُ | *Tredje rodbogstav er et halsbogstav ; Første rodbogstav er qāf ; Det er form IV ; Fordi det tager objekt | Hamza er et af de seks: ء ه ع ح غ خ. | mift
+? mc | Hvad er den normale nutid til فَعِلَ? | شَرِبَ | *يَشْرَبُ ; يَشْرُبُ ; يَشْرِبُ ; يُشْرِبُ | Efter kasra i datid kommer fatḥa i nutid. Kun få verber som حَسِبَ kan have kasra. | mift
+? mc | Hvilket verbum er en egenskab og kan ikke tage objekt? | - | *حَسُنَ ; نَصَرَ ; عَلِمَ ; ضَرَبَ | فَعُلَ er لَازِمٌ: det bliver hos den, det handler om. | mift
+#kort s-abwab | فَعَلَ، فَعِلَ، فَعُلَ | de tre bygninger i datid | فَالثُّلَاثِيُّ ثَلَاثَةُ أَبْنِيَةٍ: [فَعَلَ، وَفَعِلَ، وَفَعُلَ] | Verbet med tre bogstaver har tre bygninger. | mift | Nutid: فَعُلَ altid u, فَعِلَ næsten altid a, فَعَلَ u eller i, og a ved halsbogstav.
+
+@lesson s04 | Form II: faʿʿala | فَعَّلَ
+@maal Du kan høre, hvornår shadda betyder «mange gange», og hvornår det betyder «få nogen til».
+@matn وَفَعَّلَ لِلتَّكْثِيرِ غَالِبًا، نَحْوُ: غَلَّقْتُ، وَقَطَّعْتُ | Faʿʿala er oftest til at vise mængde, fx: jeg lukkede (mange døre), jeg skar i mange stykker. | mift
+@matn وَلِلتَّعْدِيَةِ، نَحْوُ: فَرَّحْتُهُ | Og til at give verbet et objekt, fx: jeg gjorde ham glad. | mift
+@p Nutid har ḍamma på forbogstavet og kasra før sidste: يُفَعِّلُ. Masdar er تَفْعِيلٌ. Ender roden på et svagt bogstav, er den تَفْعِلَةٌ: زَكَّى – تَزْكِيَةٌ.
+@p قَتَلَ er at slå ihjel, قَتَّلَ at gøre det igen og igen. عَلِمَ er at vide, عَلَّمَ at få en anden til at vide: at undervise.
+@ex وَ[غَلَّقَتِ] الْأَبْوَابَ وَقَالَتْ هَيْتَ لَكَ | Og hun låste dørene og sagde: «Kom!» | Q12:23 | Ikke غَلَقَتْ: der var flere døre, og de blev låst grundigt.
+@ex الرَّحْمَنُ [عَلَّمَ] الْقُرْآنَ | Den Nåderige har lært (mennesket) Koranen. | Q55:1-2 | عَلَّمَ tager to objekter; det første er her udeladt.
+? mc | Hvad tilføjer shadda her? | وَ[غَلَّقَتِ] الْأَبْوَابَ | *At der var mange døre, eller at de blev lukket grundigt ; At hun selv blev lukket inde ; At det skete ved et uheld ; At to gjorde det sammen | التَّكْثِيرُ. al-Jurjānī bruger netop غَلَّقْتُ som eksempel. | Q12:23
+? mc | Hvad er masdar af كَبَّرَ? | كَبَّرَ | *تَكْبِيرٌ ; كِبَارٌ ; إِكْبَارٌ ; تَكَبُّرٌ | تَفْعِيلٌ. تَكَبُّرٌ er af form V og betyder hovmod. | -
+? mc | Hvad er masdar af زَكَّى? | زَكَّى | *تَزْكِيَةٌ ; تَزْكِيٌّ ; زَكَاءٌ ; إِزْكَاءٌ | Svag slutning giver تَفْعِلَةٌ. | -
+? mc | Hvad betyder فَرَّحَ? | فَرِحَ → فَرَّحَ | *at gøre glad ; at være meget glad ; at lade som om man er glad ; at glæde sig sammen | التَّعْدِيَةُ: verbet får et objekt. | -
+? mc | Hvad er nutid? | عَلَّمَ | *يُعَلِّمُ ; يَعْلَمُ ; يَعَلَّمُ ; يُعْلِمُ | Ḍamma på forbogstavet og kasra før sidste. | -
+#kort s-f2 | فَعَّلَ – يُفَعِّلُ – تَفْعِيلٌ | form II: mængde, eller få nogen til | [وَفَعَّلَ] لِلتَّكْثِيرِ غَالِبًا، نَحْوُ: غَلَّقْتُ، وَقَطَّعْتُ | Faʿʿala er oftest til at vise mængde. | mift | عَلِمَ vide → عَلَّمَ undervise. قَطَعَ skære → قَطَّعَ skære i stykker.
+
+@lesson s05 | Form IV: afʿala | أَفْعَلَ
+@maal Du kan skelne form IV fra form I og danne dens befaling uden fejl.
+@matn وَأَفْعَلَ لِلتَّعْدِيَةِ غَالِبًا. نَحْوُ: أَجْلَسْتُهُ. | Afʿala er oftest til at give verbet et objekt, fx: jeg fik ham til at sidde. | mift
+@p Nutid er يُفْعِلُ. Egentlig skulle den hedde يُؤَفْعِلُ, men hamza er faldet, fordi to hamza i «jeg»-formen var for tungt. Masdar er إِفْعَالٌ: أَسْلَمَ – إِسْلَامٌ.
+@p Befalingen får sin hamza igen, og den udtales altid: أَكْرِمْ، أَرْسِلْ. Det er en هَمْزَةُ قَطْعٍ, i modsætning til اُكْتُبْ, hvor den forsvinder i læsningen.
+@p Hule verber: أَقَامَ – يُقِيمُ – إِقَامَةٌ. Tāʾ til sidst står i stedet for det bogstav, der faldt ud.
+@ex نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ [وَأَنْزَلَ] التَّوْرَاةَ وَالْإِنْجِيلَ | Han sendte Bogen ned til dig med sandheden, bekræftende det, der var før den, og Han sendte Tawrāh og Injīl ned. | Q3:3 | Hvorfor II om Koranen og IV om de to andre? Az-Zamakhsharī svarer: {{kash:1/336|لِأَنَّ الْقُرْآنَ نَزَلَ مُنَجَّمًا، وَنَزَلَ الْكِتَابَانِ جُمْلَةً}}. Koranen kom i dele, de to bøger på én gang.
+? mc | Hvad er masdar? | أَرْسَلَ | *إِرْسَالٌ ; رِسَالٌ ; تَرْسِيلٌ ; مُرْسَلٌ | إِفْعَالٌ med hamza under alif. | -
+? mc | Hvad er masdar af أَقَامَ? | أَقَامَ الصَّلَاةَ | *إِقَامَةٌ ; إِقْوَامٌ ; قِيَامٌ ; تَقْوِيمٌ | Det midterste bogstav er faldet, og ةٌ er sat i stedet. | -
+? mc | Hvad er befalingen? | أَكْرَمَ | *أَكْرِمْ ; اُكْرُمْ ; اِكْرِمْ ; كَرِّمْ | Hamza er tilbage og udtales altid. | -
+? mc | Hvad er forskellen? | جَلَسَ – أَجْلَسَ | *sidde – få til at sidde ; sidde – sidde længe ; sidde – sidde sammen ; sidde – rejse sig | التَّعْدِيَةُ, matnens eget eksempel. | -
+? mc | Hvilket forbogstav har يُنْفِقُ, og hvad viser det? | يُنْفِقُ | *Ḍamma: form IV (eller II, III) ; Ḍamma: passiv ; Fatḥa: form I ; Ḍamma: flertal | Ḍamma på forbogstavet i aktiv nutid findes kun, når datid har fire bogstaver. Kasra på fāʾ viser, at det er aktivt. | -
+#kort s-f4 | أَفْعَلَ – يُفْعِلُ – إِفْعَالٌ | form IV: få til at gøre | [وَأَفْعَلَ] لِلتَّعْدِيَةِ غَالِبًا. نَحْوُ: أَجْلَسْتُهُ | Afʿala er oftest til at give verbet et objekt: jeg fik ham til at sidde. | mift | Befaling med hamza, der altid udtales: أَكْرِمْ. Hult: إِقَامَةٌ.
+
+@lesson s06 | Form III og VI: to parter | فَاعَلَ وَتَفَاعَلَ
+@maal Du kan høre, hvem der begynder, og hvem der gør det sammen.
+@matn وَتَفَاعَلَ لِمُشَارَكَةِ أَمْرَيْنِ فَصَاعِدًا فِي أَصْلِهِ صَرِيحًا، نَحْوُ: تَشَارَكَ | Tafāʿala er til, at to eller flere tydeligt er fælles om handlingen, fx: de var fælles om det. | mift
+@matn وَلِيَدُلَّ عَلَى أَنَّ الْفَاعِلَ أَظْهَرَ أَنَّ أَصْلَهُ حَاصِلٌ لَهُ، وَهُوَ مُنْتَفٍ، نَحْوُ: تَجَاهَلْتُ وَتَغَافَلْتُ | Og til at vise, at den, der gør det, lader, som om han har noget, han ikke har, fx: jeg lod uvidende, jeg lod, som om jeg ikke så det. | mift
+@p فَاعَلَ har én, der gør, og én, det går ud over: كَاتَبَ زَيْدٌ عَمْرًا, «Zayd skrev til ʿAmr» (og ʿAmr svarede). تَفَاعَلَ stiller dem lige: تَكَاتَبَ زَيْدٌ وَعَمْرٌو, «de skrev sammen».
+@p III: يُفَاعِلُ, masdar مُفَاعَلَةٌ eller فِعَالٌ (مُجَاهَدَةٌ، جِهَادٌ). VI: يَتَفَاعَلُ, masdar تَفَاعُلٌ. Læg mærke til fatḥa i nutid og ḍamma i masdar.
+@ex [وَتَعَاوَنُوا] عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ | Hjælp hinanden i fromhed og taqwā, og hjælp ikke hinanden i synd og fjendskab. | Q5:2 | Det andet تَعَاوَنُوا er تَتَعَاوَنُوا; det ene tāʾ er faldet for lethedens skyld.
+? mc | Hvad betyder تَجَاهَلَ? | تَجَاهَلَ | *lade som om man ikke ved det ; være meget uvidende ; gøre en anden uvidende ; blive uvidende sammen | Form VI kan vise noget, man kun foregiver. | mift
+? mc | Hvad er rigtigt? «De to skrev sammen» | … الرَّجُلَانِ | *تَكَاتَبَ ; كَاتَبَ ; اسْتَكْتَبَ ; كَتَّبَ | Begge er fāʿil på lige fod: form VI. | -
+? mc | Hvad er masdar? | جَاهَدَ | *جِهَادٌ og مُجَاهَدَةٌ ; تَجَاهُدٌ ; إِجْهَادٌ ; اجْتِهَادٌ | Form III har to masdar. اجْتِهَادٌ er form VIII. | -
+? mc | Hvad er nutid? | تَفَاهَمَ | *يَتَفَاهَمُ ; يَتَفَاهِمُ ; يُتَفَاهِمُ ; يُفَاهِمُ | Form V og VI har fatḥa hele vejen i nutid. | -
+? mc | Hvor er det andet tāʾ? | وَلَا [تَعَاوَنُوا] عَلَى الْإِثْمِ | *Det er faldet: تَتَعَاوَنُوا ; Det er smeltet ind i lām ; Verbet er datid ; Det er en befaling | Efter لَا er det nutid i jazm. To tāʾ i træk må gerne blive til ét. | Q5:2
+#kort s-f3 | فَاعَلَ – يُفَاعِلُ – مُفَاعَلَةٌ، فِعَالٌ | form III: gøre det mod eller med en anden | وَفَاعَلَ لِنِسْبَةِ أَصْلِهِ إِلَى أَحَدِ الْأَمْرَيْنِ مُتَعَلِّقًا بِالْآخَرِ [لِلْمُشَارَكَةِ] صَرِيحًا | Fāʿala knytter handlingen til den ene part i forhold til den anden, som deltager. | mift | قَاتَلَ، جَاهَدَ، شَاوَرَ.
+#kort s-f6 | تَفَاعَلَ – يَتَفَاعَلُ – تَفَاعُلٌ | form VI: gøre det sammen; lade som om | [وَتَفَاعَلَ] لِمُشَارَكَةِ أَمْرَيْنِ فَصَاعِدًا | Tafāʿala er til, at to eller flere er fælles om handlingen. | mift | تَعَاوَنَ hjælpe hinanden. تَجَاهَلَ lade uvidende.
+
+@lesson s07 | Form V og VII: det virker ind på én | تَفَعَّلَ وَانْفَعَلَ
+@maal Du kan forklare muṭāwaʿa og skelne de to former, der viser den.
+@matn وَتَفَعَّلَ لِمُطَاوَعَةِ "فَعَّلَ"، نَحْوُ: كَسَّرْتُهُ فَتَكَسَّرَ. وَلِلتَّكَلُّفِ، نَحْوُ: تَشَجَّعَ وَتَحَلَّمَ. | Tafaʿʿala svarer på faʿʿala, fx: jeg slog det i stykker, og det gik i stykker. Og til at anstrenge sig for noget, fx: at mande sig op og at øve sig i mildhed. | mift
+@matn وَانْفَعَلَ لَازِمٌ، مُطَاوِعُ "فَعَلَ"، نَحْوُ: كَسَرْتُهُ فَانْكَسَرَ | Infaʿala tager ikke objekt og svarer på faʿala, fx: jeg knækkede det, og det knækkede. | mift
+@p الْمُطَاوَعَةُ er, at noget tager imod virkningen: عَلَّمْتُهُ فَتَعَلَّمَ, «jeg lærte ham det, og han lærte det». Form V svarer på II, form VII svarer på I.
+@p Form V kan også være flid, der gentages: تَحَلَّمَ, øve sig i mildhed, til den bliver ens egen. Form VII bruges kun om det, man kan se og mærke. Derfor siger man ikke انْعَلَمَ.
+@ex فَلَوْلَا نَفَرَ مِنْ كُلِّ فِرْقَةٍ مِنْهُمْ طَائِفَةٌ [لِيَتَفَقَّهُوا] فِي الدِّينِ | Hvorfor drager ikke en gruppe fra hver afdeling ud for at tilegne sig forståelse i dīn? | Q9:122 | Form V: forståelse, der hentes lidt efter lidt og med besvær.
+@ex إِذَا السَّمَاءُ [انْفَطَرَتْ] | Når himlen revner. | Q82:1 | Form VII: den tager imod Allahs befaling og revner.
+? mc | Hvad svarer تَعَلَّمَ på? | عَلَّمْتُهُ فَتَعَلَّمَ | *عَلَّمَ ; عَلِمَ ; أَعْلَمَ ; اسْتَعْلَمَ | Form V er form II med تَـ foran. | -
+? mc | Hvad betyder تَشَجَّعَ? | تَشَجَّعَ | *mande sig op ; være modig af natur ; gøre en anden modig ; lade som om man er bange | التَّكَلُّفُ: at anstrenge sig for en egenskab. | mift
+? mc | Hvorfor findes انْعَلَمَ ikke? | انْعَلَمَ ✗ | *Form VII kræver noget, man kan se og mærke ; Roden er svag ; Der mangler et objekt ; Det hedder form IX | Den er for الْعِلَاجُ: fysisk påvirkning, som at brække og åbne. | -
+? mc | Hvad er masdar? | انْقَلَبَ | *انْقِلَابٌ ; قَلْبٌ ; تَقَلُّبٌ ; إِقْلَابٌ | Masdar af de lange former: kasra på tredje bogstav og alif før det sidste. | -
+? mc | Hvad er masdar? | تَفَكَّرَ | *تَفَكُّرٌ ; تَفْكِيرٌ ; تَفَاكُرٌ ; إِفْكَارٌ | Form V: تَفَعُّلٌ. تَفْكِيرٌ er af form II. | -
+#kort s-f5 | تَفَعَّلَ – يَتَفَعَّلُ – تَفَعُّلٌ | form V: tage imod form II; anstrenge sig for | [وَتَفَعَّلَ] لِمُطَاوَعَةِ "فَعَّلَ"، نَحْوُ: كَسَّرْتُهُ فَتَكَسَّرَ | Tafaʿʿala svarer på faʿʿala: jeg slog det i stykker, og det gik i stykker. | mift | عَلَّمَ → تَعَلَّمَ. Også flid: تَحَلَّمَ.
+#kort s-f7 | انْفَعَلَ – يَنْفَعِلُ – انْفِعَالٌ | form VII: tage imod form I; aldrig objekt | [وَانْفَعَلَ] لَازِمٌ، مُطَاوِعُ "فَعَلَ"، نَحْوُ: كَسَرْتُهُ فَانْكَسَرَ | Infaʿala tager ikke objekt og svarer på faʿala. | mift | Kun om noget, man kan se og mærke.
+
+@lesson s08 | Form VIII og dens skjulte tāʾ | افْتَعَلَ
+@maal Du kan genkende form VIII, også når tāʾ er blevet til ṭāʾ eller dāl.
+@matn اضْطَرَبَ وَازْدَجَرَ، فَوَزْنُهُمَا "افْتَعَلَ" بِالتَّاءِ لَا بِالطَّاءِ وَالدَّالِ | Iḍṭaraba og izdajara vejer iftaʿala med tāʾ og ikke med ṭāʾ og dāl. | mift
+@p Tāʾ står efter første rodbogstav: ج م ع – اجْتَمَعَ. Nutid er يَفْتَعِلُ, masdar افْتِعَالٌ. Betydningen er ofte at gøre noget for sig selv eller med flid: كَسَبَ tjene, اكْتَسَبَ erhverve sig.
+@tab Første rodbogstav ; Tāʾ bliver ; Eksempel / ص ض ط ظ ; ط ; [اصْطَبَرَ] (ص ب ر) / د ذ ز ; د ; [ازْدَادَ] (ز ي د) / و ; ت med shadda ; [اتَّقَى] (و ق ي)
+@p Grunden er udtalen: et tungt bogstav trækker tāʾ med sig. Når du leder efter roden, skal du gå den modsatte vej.
+@ex لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا [اكْتَسَبَتْ] | Den får løn for det (gode), den har gjort, og straf for det (onde), den har pådraget sig. | Q2:286 | Første gang form I, anden gang VIII. Az-Zamakhsharīs forklaring er, at {{kash:1/332|فِي الِاكْتِسَابِ اعْتِمَالٌ}}: der ligger iver i form VIII. Sjælen drages mod det onde og anstrenger sig for at få det.
+@ex وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ [وَاصْطَبِرْ] عَلَيْهَا | Pålæg din familie bønnen, og hold ud i den. | Q20:132 | صَبَرَ i form VIII: en udholdenhed, der kræver noget.
+? mc | Hvad er roden? | اتَّقَى | *و ق ي ; ت ق ي ; ق و ي ; ت و ق | Wāw er smeltet ind i tāʾ: اوْتَقَى. | -
+? mc | Hvad er roden? | اضْطُرَّ | *ض ر ر ; ض ط ر ; ط ر ر ; ض ط ط | ط er formens tāʾ efter ḍād. | Q2:173
+? mc | Hvad er vægten af ازْدَادَ? | ازْدَادَ | *افْتَعَلَ ; افْدَعَلَ ; انْفَعَلَ ; افْعَلَّ | Man vejer med det oprindelige tāʾ, siger matnen. | -
+? mc | Hvad er masdar? | اجْتَهَدَ | *اجْتِهَادٌ ; جِهَادٌ ; جُهْدٌ ; تَجَهُّدٌ | افْتِعَالٌ. | -
+? mc | Hvad er form VIII af ص ل ح? | ص ل ح | *اصْطَلَحَ ; اصْتَلَحَ ; ازْدَلَحَ ; اتَّلَحَ | Efter ṣād bliver tāʾ til ṭāʾ. Heraf اصْطِلَاحٌ, »fagudtryk«. | -
+#kort s-f8 | افْتَعَلَ – يَفْتَعِلُ – افْتِعَالٌ | form VIII: for sig selv, med flid | اضْطَرَبَ وَازْدَجَرَ، فَوَزْنُهُمَا ["افْتَعَلَ"] بِالتَّاءِ | Iḍṭaraba og izdajara vejer iftaʿala med tāʾ. | mift | Tāʾ bliver ṭāʾ efter ص ض ط ظ og dāl efter د ذ ز. Wāw smelter ind: اتَّقَى.
+
+@lesson s09 | Form X og IX | اسْتَفْعَلَ وَافْعَلَّ
+@maal Du kan læse form X på fire måder og vælge den, der passer.
+@matn وَاسْتَفْعَلَ لِلسُّؤَالِ غَالِبًا | Istafʿala er oftest til at bede om noget. | mift
+@matn وَافْعَلَّ وَافْعَالَّ لِلْأَلْوَانِ وَالْعُيُوبِ، نَحْوُ: ابْيَضَّ وَابْيَاضَّ | Ifʿalla og ifʿālla er til farver og skavanker, fx: blive hvid. | mift
+@p Form X beder om roden: غَفَرَ tilgive – اسْتَغْفَرَ bede om tilgivelse. Den kan også betyde at regne for: اسْتَحْسَنَ, anse for godt (deraf الِاسْتِحْسَانُ i ḥanafī uṣūl); at blive til: اسْتَحْجَرَ الطِّينُ, leret blev til sten; eller blot det samme som form I: قَرَّ og اسْتَقَرَّ.
+@p Nutid er يَسْتَفْعِلُ, masdar اسْتِفْعَالٌ. Hult: اسْتَقَامَ – اسْتِقَامَةٌ.
+@ex فَقُلْتُ [اسْتَغْفِرُوا] رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا | Jeg sagde: «Bed jeres Herre om tilgivelse. Han er altid tilgivende.» | Q71:10 | At bede om (X) og Den, der giver det (غَفَّارٌ), i samme vers.
+@ex يَوْمَ [تَبْيَضُّ] وُجُوهٌ وَتَسْوَدُّ وُجُوهٌ | Den dag, nogle ansigter bliver lyse, og nogle ansigter bliver mørke. | Q3:106 | Form IX to gange.
+? mc | Hvad gør اسْتَـ her? | اسْتَغْفَرَ | *Beder om det, roden siger ; Gør det sammen ; Gør det mange gange ; Lader som om | السُّؤَالُ eller الطَّلَبُ. | -
+? mc | Hvad betyder اسْتَحْسَنَ? | اسْتَحْسَنَهُ | *anse det for godt ; bede det om at være godt ; gøre det bedre ; blive god | Her er meningen »at finde det sådan«. Heraf الِاسْتِحْسَانُ. | -
+? mc | Hvad er masdar? | اسْتَقَامَ | *اسْتِقَامَةٌ ; اسْتِقْوَامٌ ; إِقَامَةٌ ; تَقْوِيمٌ | Det svage bogstav er faldet, og ةٌ er kommet i stedet. | -
+? mc | Hvilken form er تَسْوَدُّ? | وَ[تَسْوَدُّ] وُجُوهٌ | *IX ; II ; V ; VIII | اسْوَدَّ: farve, shadda på sidste bogstav. | Q3:106
+? mc | Hvad er roden? | يَسْتَطِيعُ | *ط و ع ; س ط ع ; ط ي ع ; س ت ط | اسْتَطَاعَ af طَوْعٌ, »villigt«. | -
+#kort s-f10 | اسْتَفْعَلَ – يَسْتَفْعِلُ – اسْتِفْعَالٌ | form X: bede om; anse for | [وَاسْتَفْعَلَ] لِلسُّؤَالِ غَالِبًا | Istafʿala er oftest til at bede om noget. | mift | اسْتَغْفَرَ bede om tilgivelse. اسْتَحْسَنَ anse for godt.
+#kort s-f9 | افْعَلَّ – يَفْعَلُّ – افْعِلَالٌ | form IX: farver og skavanker | [وَافْعَلَّ] وَافْعَالَّ لِلْأَلْوَانِ وَالْعُيُوبِ | Ifʿalla er til farver og skavanker. | mift | احْمَرَّ blive rød. اعْوَجَّ blive skæv.

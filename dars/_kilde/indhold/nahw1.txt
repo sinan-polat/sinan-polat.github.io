@@ -1,0 +1,176 @@
+@lesson n01 | Hvad er en sætning? | الْكَلَامُ
+@maal Du kan afgøre, hvornår noget er en hel sætning i nahw, og dele ethvert ord i tre slags.
+@matn الْكَلَامُ: هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ. وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى. | Kalām er det udtalte, der er sat sammen, giver mening og er sagt efter arabisk sprogbrug. Dets dele er tre: navneord, verbum og en partikel, der kommer med en betydning. | ajr
+@p Der er fire krav. لَفْظٌ: det skal udtales, så et nik tæller ikke. مُرَكَّبٌ: mindst to ord, også selv om det ene er skjult. مُفِيدٌ: man kan tie stille bagefter, uden at lytteren mangler noget. بِالْوَضْعِ: det skal være sagt på den måde, araberne bruger ordene.
+@p «Hvis Zayd kommer» (إِنْ جَاءَ زَيْدٌ) er tre ord, men ikke kalām, for lytteren venter stadig på resten. Omvendt er قُمْ kalām, for der gemmer sig et أَنْتَ i verbet.
+@p اسْمٌ har en betydning i sig selv uden at være bundet til en tid (كِتَابٌ، زَيْدٌ، هَذَا). فِعْلٌ har både betydning og tid (كَتَبَ). حَرْفٌ får først betydning sammen med andre ord (فِي، هَلْ، لَمْ).
+@ex [اللَّهُ الصَّمَدُ] | Allah er Den, alle søger til. | Q112:2 | To navneord er nok til en hel sætning. Dansk skal bruge «er»; det skal arabisk ikke.
+@ex [قُمْ] فَأَنْذِرْ | Rejs dig, og advar! | Q74:2 | قُمْ er alene en hel sætning: verbum + skjult أَنْتَ.
+? mc | Hvilken er kalām? | - | *قَامَ زَيْدٌ ; إِنْ قَامَ زَيْدٌ ; كِتَابُ زَيْدٍ ; بَابُ الْمَسْجِدِ الْكَبِيرِ | De tre andre er sat sammen af flere ord, men lytteren venter stadig. Det er مُرَكَّبٌ, men ikke مُفِيدٌ. | -
+? tap | Tryk på ḥarf | [إِنَّ] اللَّهَ مَعَ الصَّابِرِينَ | Kun إِنَّ er ḥarf. مَعَ ligner, men er et navneord (ẓarf): det kan få tanwīn, som i جَاءُوا مَعًا. | Q2:153 | Allah er med de tålmodige.
+? mc | Hvorfor er قُمْ en hel sætning, selv om det er ét ord? | قُمْ فَأَنْذِرْ | *Der er skjult et أَنْتَ i verbet ; Imperativ behøver ikke være kalām ; Fordi verset fortsætter ; Fordi verbet er kort | Fāʿil er et skjult pronomen: ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ أَنْتَ. Altså to ord: مُرَكَّبٌ. | Q74:2
+? tap | Tryk på verbet | [يَعْلَمُ] مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ | يَعْلَمُ har betydning og tid. بَيْنَ og خَلْفَ er navneord brugt som ẓarf. | Q2:255 | Han kender det, der er foran dem, og det, der er bag dem.
+? mc | Hvad betyder مُفِيدٌ i definitionen? | الْمُرَكَّبُ الْمُفِيدُ | *At man kan tie bagefter, uden at lytteren mangler noget ; At indholdet er nyttigt ; At indholdet er sandt ; At der er mindst tre ord | Også en løgn eller en ligegyldig oplysning er kalām. Det handler om, hvorvidt meningen er fuldendt. | ajr
+#kort n-kalam | الْكَلَامُ | hel sætning (i nahw) | [الْكَلَامُ]: هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ | Kalām er det udtalte, der er sat sammen, giver mening og er sagt efter arabisk sprogbrug. | ajr | Fire krav: لَفْظٌ، مُرَكَّبٌ، مُفِيدٌ، بِالْوَضْعِ.
+#kort n-aqsam | اسْمٌ، فِعْلٌ، حَرْفٌ | de tre ordklasser | وَأَقْسَامُهُ ثَلَاثَةٌ: [اسْمٌ، وَفِعْلٌ، وَحَرْفٌ] جَاءَ لِمَعْنًى | Dets dele er tre: navneord, verbum og en partikel med betydning. | ajr | Tillægsord, pronominer og فَوْقَ/عِنْدَ hører alle til ism.
+
+@lesson n02 | Kend ordet på dets tegn | عَلَامَاتُ الِاسْمِ وَالْفِعْلِ
+@maal Du kan bevise, at et ord er ism eller fiʿl, i stedet for at gætte.
+@matn فَالِاسْمُ يُعْرَفُ: بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ، وَحُرُوفِ الْخَفْضِ | Navneordet kendes på khafḍ, tanwīn, at alif-lām kan sættes foran, og på khafḍ-partiklerne. | ajr
+@matn وَالْفِعْلُ يُعْرَفُ بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتَاءِ التَّأْنِيثِ السَّاكِنَةِ. وَالْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ. | Verbet kendes på qad, sīn, sawfa og hunkønnets tāʾ uden vokal. Ḥarf er det, som hverken navneordets eller verbets kendetegn passer til. | ajr
+@p Ét tegn er nok. Du behøver ikke se tegnet i teksten: det er nok, at ordet kan tage det. سَاعَةٌ kan få tanwīn og er derfor ism.
+@p De ægte verbumstegn: قَدْ står ved datid og nutid, سَـ og سَوْفَ kun ved nutid, og تْ (قَالَتْ) kun ved datid. Bydeform kendes på, at den beder om noget og kan tage tilbagevendende yāʾ: قُومِي.
+@p Tegnene afslører også ord, der snyder. لَيْسَ ser ud som en partikel, men man siger لَيْسَتْ, så det er et verbum.
+@ex [سَ]يَعْلَمُونَ [غَدًا] مَنِ الْكَذَّابُ الْأَشِرُ | De skal i morgen få at vide, hvem der er den frække løgner. | Q54:26 | سَـ viser verbum, tanwīn i غَدًا og alif-lām i الْكَذَّابُ viser ism.
+@ex [قَالَتِ] الْأَعْرَابُ آمَنَّا | Beduinerne sagde: «Vi tror.» | Q49:14 | Tāʾ har egentlig sukūn. Kasraen er kun kommet for at kunne læse videre ind i alif-lām.
+? mc | Hvad beviser, at لَيْسَ er et verbum? | لَيْسَ | *Man siger لَيْسَتْ ; Den har tre bogstaver ; Den nægter ; Den kan få alif-lām | Tāʾ at-taʾnīth as-sākinah sidder kun på datidsverber. | ajr
+? tap | Tryk på alle navneord | [اللَّهُ] [نُورُ] [السَّمَاوَاتِ] وَ[الْأَرْضِ] | Alle fire kan bevises: alif-lām eller khafḍ. Kun وَ er ḥarf. | Q24:35 | Allah er himlenes og Jordens lys.
+? mc | Hvilket tegn viser her, at ordet er ism? | مَا أَنْزَلَ اللَّهُ عَلَى [بَشَرٍ] مِنْ شَيْءٍ | *Både tanwīn og khafḍ ; Kun alif-lām ; Tāʾ at-taʾnīth ; Sīn | بَشَرٍ har tanwīn og er majrūr efter عَلَى. | Q6:91
+? mc | Hvilket ord kan IKKE stå efter سَوْفَ? | سَوْفَ … | *كَتَبَ ; يَكْتُبُ ; تَعْلَمُونَ ; نُؤْتِيهِ | سَوْفَ flytter nutid ud i fremtiden og står derfor aldrig foran datid. | ajr
+? tap | Tryk på det, der er ḥarf | [هَلْ] أَتَاكَ حَدِيثُ الْغَاشِيَةِ | هَلْ kan hverken få alif-lām, tanwīn, قَدْ eller تْ. Så er det ḥarf. | Q88:1 | Er beretningen om den altoverskyggende nået dig?
+#kort n-alamat | الْخَفْضُ، التَّنْوِينُ، الْأَلِفُ وَاللَّامُ | navneordets tegn | فَالِاسْمُ يُعْرَفُ: [بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ] | Navneordet kendes på khafḍ, tanwīn og alif-lām. | ajr | Ét tegn er nok. Ordet skal blot kunne tage det.
+#kort n-tafil | قَدْ، سَـ، سَوْفَ، ـتْ | verbets tegn | وَالْفِعْلُ يُعْرَفُ [بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتَاءِ التَّأْنِيثِ السَّاكِنَةِ] | Verbet kendes på qad, sīn, sawfa og hunkønnets tāʾ. | ajr | قَدْ: begge tider. سَـ/سَوْفَ: kun nutid. ـتْ: kun datid.
+
+@lesson n03 | Iʿrāb: endelsen, der skifter | الْإِعْرَابُ
+@maal Du kan forklare, hvad iʿrāb er, og skelne mellem ord, der bøjes, og ord, der står fast.
+@matn الْإِعْرَابُ هُوَ تَغْيِيرُ أَوَاخِرِ الْكَلِمِ، لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا. | Iʿrāb er, at ordenes slutning skifter, fordi det, der virker ind på dem, skifter; enten hørbart eller tænkt. | ajr
+@matn وَأَقْسَامُهُ أَرْبَعَةٌ: رَفْعٌ، وَنَصْبٌ، وَخَفْضٌ، وَجَزْمٌ. فَلِلْأَسْمَاءِ مِنْ ذَلِكَ الرَّفْعُ، وَالنَّصْبُ، وَالْخَفْضُ، وَلَا جَزْمَ فِيهَا | Den har fire slags: rafʿ, naṣb, khafḍ og jazm. Navneord får de tre første; de får aldrig jazm. | ajr
+@p Et عَامِلٌ er det, der «trækker» i ordet: et verbum, en partikel eller ordets plads først i sætningen. Skifter ʿāmil, skifter endelsen: جَاءَ زَيْدٌ، رَأَيْتُ زَيْدًا، مَرَرْتُ بِزَيْدٍ.
+@p لَفْظًا er det, du hører. تَقْدِيرًا er det, du kun tænker, fordi noget spærrer: i مُوسَى kan alif ikke bære en vokal, i الْقَاضِي er ḍamma og kasra for tunge på yāʾ, og i كِتَابِي har yāʾ taget pladsen med sin kasra.
+@p Nogle ord er مَبْنِيٌّ: de står fast, uanset hvad der trækker i dem. Det gælder alle ḥurūf, pronominer, هَذَا، الَّذِي، datid og imperativ. Dem siger man فِي مَحَلِّ رَفْعٍ om: «på en rafʿ-plads».
+@tab Slags ; Navneord ; Nutidsverbum / رَفْعٌ ; جَاءَ [زَيْدٌ] ; [يَكْتُبُ] / نَصْبٌ ; رَأَيْتُ [زَيْدًا] ; لَنْ [يَكْتُبَ] / خَفْضٌ ; مَرَرْتُ بِـ[زَيْدٍ] ; – / جَزْمٌ ; – ; لَمْ [يَكْتُبْ]
+@ex وَإِذْ قَالَ [مُوسَى] لِقَوْمِهِ | Og da Mūsā sagde til sit folk … | Q2:54 | مُوسَى er fāʿil. Ḍammaen er tænkt: مُقَدَّرَةٌ عَلَى الْأَلِفِ لِلتَّعَذُّرِ.
+@irab يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ | Q2:185 | Allah ønsker det lette for jer.
+- يُرِيدُ | فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ
+- اللَّهُ | فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ
+- بِكُمُ | الْبَاءُ حَرْفُ جَرٍّ، وَالْكَافُ وَالْمِيمُ ضَمِيرٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ
+- الْيُسْرَ | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ
+? mc | Hvorfor har الْقَاضِي ingen hørbar ḍamma her? | جَاءَ الْقَاضِي | *Ḍamma er for tung på yāʾ, så den tænkes ; Ordet er mabnī ; Det er manṣūb ; Det er majrūr | الثِّقَلُ: ḍamma og kasra tænkes, men fatḥa er let og høres: رَأَيْتُ الْقَاضِيَ. | ajr
+? tap | Tryk på de to ord, der er mabnī | قُلْ [هُوَ] اللَّهُ أَحَدٌ | قُلْ er også mabnī (imperativ), men هُوَ er det faste pronomen, spørgsmålet går på: det ser ens ud på alle pladser. | Q112:1 | Sig: Han er Allah, Den Ene.
+? mc | Hvilken slags iʿrāb får et navneord aldrig? | - | *جَزْمٌ ; رَفْعٌ ; نَصْبٌ ; خَفْضٌ | Khafḍ er kun for navneord, jazm kun for verber. | ajr
+? mc | Hvad er ʿāmil for ordet i klammen? | يُرِيدُ اللَّهُ بِكُمُ [الْيُسْرَ] | *يُرِيدُ ; بِـ ; اللَّهُ ; Der er ingen | Verbet giver sin fāʿil rafʿ og sit objekt naṣb. | Q2:185
+? mc | Hvad er iʿrāb af مُوسَى? | وَإِذْ قَالَ [مُوسَى] لِقَوْمِهِ | *Fāʿil, marfūʿ med tænkt ḍamma ; Objekt, manṣūb med tænkt fatḥa ; Mabnī ; Majrūr med tænkt kasra | At man ikke kan høre den, gør ikke ordet mabnī. Endelsen er der, men alif kan ikke bære den. | Q2:54
+#kort n-irab | الْإِعْرَابُ | at ordets slutning skifter efter ʿāmil | [الْإِعْرَابُ] هُوَ تَغْيِيرُ أَوَاخِرِ الْكَلِمِ، لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا | Iʿrāb er, at ordenes slutning skifter, fordi det, der virker ind på dem, skifter. | ajr | Modsat: بِنَاءٌ, at slutningen står fast.
+#kort n-taqdir | لَفْظًا أَوْ تَقْدِيرًا | hørbart eller tænkt | لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا [لَفْظًا أَوْ تَقْدِيرًا] | … fordi det, der virker ind på dem, skifter; hørbart eller tænkt. | ajr | Tænkt i مُوسَى (umuligt), الْقَاضِي (tungt) og كِتَابِي (pladsen er taget).
+
+@lesson n04 | Rafʿ og dens fire tegn | عَلَامَاتُ الرَّفْعِ
+@maal Du kan se på et ord i rafʿ og sige, hvilket tegn det bærer.
+@matn لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ. | Rafʿ har fire tegn: ḍamma, wāw, alif og nūn. | ajr
+@p Ḍamma er hovedreglen. Den bruges i fire slags ord: ental (زَيْدٌ), brudt flertal (رِجَالٌ), hunkønsflertal på ـَات (مُسْلِمَاتٌ) og nutidsverber uden noget hægtet på (يَكْتُبُ).
+@matn وَأَمَّا الْوَاوُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي مَوْضِعَيْنِ: فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ وَفِي الْأَسْمَاءِ الْخَمْسَةِ، وَهِيَ: أَبُوكَ وَأَخُوكَ وَحَمُوكَ وَفُوكَ وَذُو مَالٍ. | Wāw er tegn på rafʿ to steder: i det sunde hankønsflertal og i de fem navneord: abūka, akhūka, ḥamūka, fūka og dhū māl. | ajr
+@p Alif er tegnet i total: رَجُلَانِ. Og ثُبُوتُ النُّونِ, at nūn bliver stående, er tegnet i de fem verber: يَفْعَلَانِ، تَفْعَلَانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ.
+@p De fem navneord kræver, at de er ental, er muḍāf, og at det ikke er til «min». Derfor: هَذَا أَبُوكَ, men هَذَا أَبٌ og هَذَا أَبِي.
+@tab Ordtype ; Tegn på rafʿ ; Eksempel / Ental, brudt flertal, ـَات ; الضَّمَّةُ ; جَاءَ [الرَّجُلُ] / Hankønsflertal ; الْوَاوُ ; أَفْلَحَ [الْمُؤْمِنُونَ] / De fem navneord ; الْوَاوُ ; قَالَ [أَبُوهُمْ] / Total ; الْأَلِفُ ; قَالَ [رَجُلَانِ] / De fem verber ; ثُبُوتُ النُّونِ ; [يُؤْمِنُونَ]
+@ex قَدْ أَفْلَحَ [الْمُؤْمِنُونَ] | De troende har opnået sejr. | Q23:1 | فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ.
+@ex قَالَ [رَجُلَانِ] مِنَ الَّذِينَ يَخَافُونَ | To mænd blandt dem, der frygtede, sagde … | Q5:23 | Alif for rafʿ i total. يَخَافُونَ har rafʿ med nūn.
+? mc | Hvad er tegnet på rafʿ? | وَلَمَّا فَصَلَتِ الْعِيرُ قَالَ [أَبُوهُمْ] | *Wāw, fordi det er et af de fem navneord ; Ḍamma på bāʾ ; Wāw, fordi det er flertal ; Nūn | أَبُو er ental og muḍāf til هُمْ. Wāw er ikke flertal her. | Q12:94
+? mc | Hvad er tegnet på rafʿ? | الَّذِينَ [يُؤْمِنُونَ] بِالْغَيْبِ | *At nūn er bevaret ; Wāw ; Ḍamma på nūn ; Fatḥa på nūn | Wāw er her fāʿil og ikke et tegn. Tegnet er ثُبُوتُ النُّونِ. | Q2:3
+? tap | Tryk på ordet, der har alif som tegn på rafʿ | وَدَخَلَ مَعَهُ السِّجْنَ [فَتَيَانِ] | Total: فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْأَلِفُ. السِّجْنَ er manṣūb. | Q12:36 | Og to unge mænd kom i fængsel sammen med ham.
+? mc | Hvad er rigtigt? «Din bror kom» | … جَاءَ | *أَخُوكَ ; أَخَاكَ ; أَخِيكَ ; أَخُكَ | Fāʿil skal have rafʿ, og de fem navneord får den med wāw. | ajr
+? mc | Hvorfor er ordet i klammen ikke bøjet med wāw? | إِنَّ هَذَا [أَخِي] | *Det er muḍāf til yāʾ («min») ; Det er flertal ; Det er manṣūb ; Det er mabnī | Er det muḍāf til yāʾ al-mutakallim, tænkes alle tre vokaler. | Q38:23
+#kort n-raf | الضَّمَّةُ، الْوَاوُ، الْأَلِفُ، النُّونُ | de fire tegn på rafʿ | لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: [الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ] | Rafʿ har fire tegn: ḍamma, wāw, alif og nūn. | ajr | Wāw: ـُونَ-flertal og de fem navneord. Alif: total. Nūn: de fem verber.
+#kort n-khamsa | الْأَسْمَاءُ الْخَمْسَةُ | de fem navneord | وَهِيَ: [أَبُوكَ وَأَخُوكَ وَحَمُوكَ وَفُوكَ وَذُو مَالٍ] | Det er: din far, din bror, din svoger, din mund og en, der ejer penge. | ajr | Rafʿ med wāw, naṣb med alif, khafḍ med yāʾ: أَبُو، أَبَا، أَبِي. Kun som muḍāf og ikke til «min».
+#kort n-afalkhamsa | الْأَفْعَالُ الْخَمْسَةُ | de fem verber | وَالْأَفْعَالُ الْخَمْسَةُ، وَهِيَ: [يَفْعَلَانِ، وَتَفْعَلَانِ، وَيَفْعَلُونَ، وَتَفْعَلُونَ، وَتَفْعَلِينَ] | De fem verber er: yafʿalāni, tafʿalāni, yafʿalūna, tafʿalūna og tafʿalīna. | ajr | Rafʿ: nūn bliver. Naṣb og jazm: nūn falder.
+
+@lesson n05 | Naṣb og dens fem tegn | عَلَامَاتُ النَّصْبِ
+@maal Du kan give et objekt den rigtige endelse, også når det er flertal, total eller et af de fem navneord.
+@matn وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ: الْفَتْحَةُ، وَالْأَلِفُ، وَالْكَسْرَةُ، وَالْيَاءُ، وَحَذْفُ النُّونِ. | Naṣb har fem tegn: fatḥa, alif, kasra, yāʾ og bortfald af nūn. | ajr
+@p Fatḥa er hovedreglen: ental, brudt flertal og nutidsverber efter أَنْ, لَنْ osv.
+@matn وَأَمَّا الْكَسْرَةُ: فَتَكُونُ عَلَامَةً لِلنَّصْبِ فِي جَمْعِ الْمُؤَنَّثِ السَّالِمِ. | Kasra er tegn på naṣb i det sunde hunkønsflertal. | ajr
+@p Det er her, flest læser forkert: خَلَقَ اللَّهُ السَّمَاوَاتِ. Ordet er objekt og manṣūb, men tegnet er kasra. ـَات får aldrig fatḥa.
+@p Yāʾ er tegnet i total (رَجُلَيْنِ) og hankønsflertal (مُسْلِمِينَ). Kend forskel på vokalerne: total har fatḥa før yāʾ og kasra på nūn, flertal har det omvendt. Alif er tegnet i de fem navneord: أَبَاكَ. I de fem verber falder nūn: لَنْ تَفْعَلُوا.
+@tab Ordtype ; Tegn på naṣb ; Eksempel / Ental, brudt flertal ; الْفَتْحَةُ ; رَأَيْتُ [الرِّجَالَ] / Flertal på ـَات ; الْكَسْرَةُ ; خَلَقَ [السَّمَاوَاتِ] / Total og ـِينَ ; الْيَاءُ ; يُحِبُّ [الْمُحْسِنِينَ] / De fem navneord ; الْأَلِفُ ; وَجَدُوا [أَبَاهُمْ] / De fem verber ; حَذْفُ النُّونِ ; أَنْ [تَصُومُوا]
+@ex خَلَقَ اللَّهُ [السَّمَاوَاتِ] وَالْأَرْضَ بِالْحَقِّ | Allah skabte himlene og Jorden i sandhed. | Q29:44 | الْأَرْضَ afslører det: ordet før er også manṣūb, men med kasra.
+@ex وَأَنْ [تَصُومُوا] خَيْرٌ لَكُمْ | At I faster, er bedst for jer. | Q2:184 | Nūn er faldet efter أَنْ. Alif til sidst udtales ikke.
+? mc | Hvad er iʿrāb af ordet i klammen? | إِنَّ [الْحَسَنَاتِ] يُذْهِبْنَ السَّيِّئَاتِ | *Ism inna, manṣūb med kasra ; Majrūr med kasra ; Mubtadaʾ, marfūʿ ; Mabnī med kasra | إِنَّ giver naṣb, og flertal på ـَات får naṣb med kasra. | Q11:114
+? mc | Hvad er rigtigt? «Jeg så din bror» | رَأَيْتُ … | *أَخَاكَ ; أَخُوكَ ; أَخِيكَ ; أَخَكَ | De fem navneord har alif i naṣb: matnens eget eksempel er رَأَيْتُ أَبَاكَ وَأَخَاكَ. | ajr
+? tap | Tryk på ordet, der har yāʾ som tegn på naṣb | وَاللَّهُ يُحِبُّ [الْمُحْسِنِينَ] | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ. | Q3:134 | Allah elsker dem, der handler smukt.
+? mc | Total eller flertal? | وَاضْرِبْ لَهُمْ مَثَلًا [رَجُلَيْنِ] | *Total: fatḥa før yāʾ, kasra på nūn ; Flertal: kasra før yāʾ ; Total: ḍamma på nūn ; Ental med tanwīn | رَجُلَيْنِ er to. مُسْلِمِينَ er mange. Kun vokalerne skiller dem ad. | Q18:32
+? mc | Hvad er tegnet på naṣb? | لَنْ [تَنَالُوا] الْبِرَّ حَتَّى تُنْفِقُوا | *Bortfald af nūn ; Alif ; Fatḥa på lām ; Wāw | Et af de fem verber efter لَنْ. Wāw er fāʿil. | Q3:92
+#kort n-nasb | الْفَتْحَةُ، الْأَلِفُ، الْكَسْرَةُ، الْيَاءُ، حَذْفُ النُّونِ | de fem tegn på naṣb | وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ: [الْفَتْحَةُ، وَالْأَلِفُ، وَالْكَسْرَةُ، وَالْيَاءُ، وَحَذْفُ النُّونِ] | Naṣb har fem tegn: fatḥa, alif, kasra, yāʾ og bortfald af nūn. | ajr | Alif: de fem navneord. Kasra: ـَات. Yāʾ: total og ـِينَ. Bortfald: de fem verber.
+#kort n-kasranasb | يُنْصَبُ بِالْكَسْرَةِ | får naṣb med kasra: flertal på ـَات | جَمْعُ الْمُؤَنَّثِ السَّالِمُ [يُنْصَبُ بِالْكَسْرَةِ] | Det sunde hunkønsflertal får naṣb med kasra. | ajr | خَلَقَ اللَّهُ السَّمَاوَاتِ: objekt, men kasra.
+
+@lesson n06 | Khafḍ og ordene uden tanwīn | عَلَامَاتُ الْخَفْضِ
+@maal Du kan genkende et diptot og forklare, hvorfor det har fatḥa efter en præposition.
+@matn فَأَمَّا الْكَسْرَةُ: فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الِاسْمِ الْمُفْرَدِ الْمُنْصَرِفِ، وَجَمْعِ التَّكْسِيرِ الْمُنْصَرِفِ، وَفِي جَمْعِ الْمُؤَنَّثِ السَّالِمِ. | Kasra er tegn på khafḍ tre steder: i det bøjelige ental, i det bøjelige brudte flertal og i det sunde hunkønsflertal. | ajr
+@matn وَأَمَّا الْفَتْحَةُ: فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي الِاسْمِ الَّذِي لَا يَنْصَرِفُ. | Fatḥa er tegn på khafḍ i det navneord, der ikke bøjes fuldt. | ajr
+@p Khafḍ (hos de fleste i dag جَرٌّ) har altså tre tegn: kasra, yāʾ og fatḥa. Yāʾ står i total, ـِينَ-flertal og de fem navneord: إِلَى أَبِيكَ.
+@p مَا لَا يَنْصَرِفُ er ord, der hverken får tanwīn eller kasra. De mest brugte: fremmede egennavne (إِبْرَاهِيمَ), hunkønsnavne (مَكَّةَ، فَاطِمَةَ), navne på mønster af et verbum (أَحْمَدَ), أَفْعَلُ om egenskab (أَكْبَرَ), ord på ـَاءُ og ـَى (صَحْرَاءَ، بُشْرَى) og flertal på مَفَاعِلَ og مَفَاعِيلَ (مَسَاجِدَ، مَصَابِيحَ).
+@p Får ordet alif-lām, eller er det muḍāf, vender kasraen tilbage: فِي مَسَاجِدَ كَثِيرَةٍ, men فِي الْمَسَاجِدِ.
+@ex وَأَوْحَيْنَا إِلَى [إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ] | Og Vi åbenbarede for Ibrāhīm, Ismāʿīl og Isḥāq. | Q4:163 | Majrūr efter إِلَى, men med fatḥa: egennavn og ikke-arabisk.
+@ex وَأَنْتُمْ عَاكِفُونَ فِي [الْمَسَاجِدِ] | … mens I er i iʿtikāf i moskeerne. | Q2:187 | Med alif-lām kommer kasra igen.
+? mc | Hvorfor fatḥa efter بِـ? | وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا [بِمَصَابِيحَ] | *Flertal på مَفَاعِيل er diptot ; Det er objekt ; بِـ giver naṣb ; Det er mabnī | مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ. | Q67:5
+? mc | Hvad er rigtigt? «i store moskeer» | صَلَّيْتُ فِي … كَبِيرَةٍ | *مَسَاجِدَ ; مَسَاجِدِ ; مَسَاجِدٍ ; مَسَاجِدُ | Uden alif-lām og uden muḍāf ilayh er det diptot: fatḥa og ingen tanwīn. | -
+? tap | Tryk på diptotet | لَقَدْ كَانَ لَكُمْ أُسْوَةٌ حَسَنَةٌ فِي [إِبْرَاهِيمَ] | Alle andre navneord i sætningen har tanwīn. إِبْرَاهِيمَ har fatḥa efter فِي. | - | Der er et smukt forbillede for jer i Ibrāhīm.
+? mc | Hvad er tegnet på khafḍ? | ارْجِعُوا إِلَى [أَبِيكُمْ] | *Yāʾ ; Kasra på bāʾ ; Kasra på kāf ; Fatḥa | De fem navneord får khafḍ med yāʾ. | Q12:81
+? mc | Hvad er rigtigt? «med noget, der er bedre end det» | فَحَيُّوا بِـ… مِنْهَا | *أَحْسَنَ ; أَحْسَنِ ; أَحْسَنٍ ; أَحْسَنُ | أَفْعَلُ er diptot. Verset lyder: {{Q4:86|فَحَيُّوا بِأَحْسَنَ مِنْهَا}}. | Q4:86
+#kort n-diptot | مَا لَا يَنْصَرِفُ | diptot: ord uden tanwīn og kasra | وَأَمَّا الْفَتْحَةُ: فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي [الِاسْمِ الَّذِي لَا يَنْصَرِفُ] | Fatḥa er tegn på khafḍ i det navneord, der ikke bøjes fuldt. | ajr | Fx إِبْرَاهِيمُ، مَكَّةُ، أَكْبَرُ، مَسَاجِدُ. Med alif-lām eller som muḍāf får de kasra igen.
+
+@lesson n07 | Jazm og dens to tegn | عَلَامَاتُ الْجَزْمِ
+@maal Du kan sætte ethvert nutidsverbum i jazm, også de svage.
+@matn وَلِلْجَزْمِ عَلَامَتَانِ: السُّكُونُ، وَالْحَذْفُ. | Jazm har to tegn: sukūn og bortfald. | ajr
+@matn فَأَمَّا السُّكُونُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الصَّحِيحِ الْآخِرِ. وَأَمَّا الْحَذْفُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الْمُعْتَلِّ الْآخِرِ، وَفِي الْأَفْعَالِ الْخَمْسَةِ | Sukūn er tegn på jazm i nutidsverbet, der ender på en stærk konsonant. Bortfald er tegn på jazm i nutidsverbet, der ender på et svagt bogstav, og i de fem verber. | ajr
+@p Tre spor: لَمْ يَكْتُبْ får sukūn. لَمْ يَرَ, لَمْ يَدْعُ og لَمْ يَرْمِ mister det svage bogstav, men beholder vokalen foran som et spor. لَمْ يَكْتُبُوا mister nūn.
+@p Hule verber gør noget ekstra: يَقُولُ bliver لَمْ يَقُلْ. Wāw er ikke faldet som tegn på jazm, men fordi to sukūn ikke kan mødes. Tegnet er stadig sukūn.
+@tab Verbum ; Med لَمْ ; Tegn / يَكْتُبُ ; لَمْ [يَكْتُبْ] ; السُّكُونُ / يَخْشَى ; لَمْ [يَخْشَ] ; حَذْفُ الْأَلِفِ / يَدْعُو ; لَمْ [يَدْعُ] ; حَذْفُ الْوَاوِ / يَهْدِي ; لَمْ [يَهْدِ] ; حَذْفُ الْيَاءِ / يَفْعَلُونَ ; لَمْ [يَفْعَلُوا] ; حَذْفُ النُّونِ
+@ex أَلَمْ [تَرَ] كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ | Har du ikke set, hvordan din Herre gjorde med elefantens folk? | Q105:1 | تَرَى har mistet alif. Fatḥaen på rāʾ er sporet.
+@ex لَمْ [يَلِدْ] وَلَمْ [يُولَدْ] | Han har ikke avlet og er ikke avlet. | Q112:3 | Begge har sukūn. I يَلِدُ er wāw faldet af en helt anden grund: det er et mithāl-verbum.
+? mc | Hvad er tegnet på jazm? | وَمَنْ [يَتَّقِ] اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا | *Bortfald af yāʾ ; Sukūn ; Kasra ; Bortfald af nūn | يَتَّقِي er mistet sit yāʾ efter betingelsens مَنْ. يَجْعَلْ har sukūn som svar. | Q65:2
+? mc | Sæt i jazm: يَدْعُو | لَمْ … | *يَدْعُ ; يَدْعُو ; يَدْعَ ; يَدْعُوا | Wāw falder, og ḍammaen bliver som spor. | -
+? tap | Tryk på de to verber i jazm | فَإِنْ لَمْ [تَفْعَلُوا] وَلَنْ تَفْعَلُوا فَ[اتَّقُوا] النَّارَ | تَفْعَلُوا efter لَمْ er majzūm; efter لَنْ er samme form manṣūb. اتَّقُوا er imperativ, som matnen kalder majzūm. | Q2:24 | Gør I det ikke, og det kommer I ikke til, så frygt Ilden.
+? mc | Hvorfor er wāw væk i يَقُلْ? | لَمْ يَقُلْ | *To sukūn må ikke mødes ; Wāw er tegnet på jazm ; Det er et af de fem verber ; Lām er svag | قْ+لْ: først kom sukūn på lām, så måtte wāw vige. Tegnet på jazm er sukūn. | -
+? mc | Hvad er rigtigt? «Glem ikke!» | لَا … | *تَنْسَ ; تَنْسَى ; تَنْسُ ; تَنْسَيْ | لَا النَّاهِيَةُ giver jazm: alif falder. | -
+#kort n-jazm | السُّكُونُ وَالْحَذْفُ | de to tegn på jazm | وَلِلْجَزْمِ عَلَامَتَانِ: [السُّكُونُ، وَالْحَذْفُ] | Jazm har to tegn: sukūn og bortfald. | ajr | لَمْ يَكْتُبْ · لَمْ يَرَ · لَمْ يَكْتُبُوا.
+
+@lesson n08 | Overblik: vokaler eller bogstaver | الْمُعْرَبَاتُ
+@maal Du har hele systemet på ét kort og kan slå ethvert ord op i det.
+@matn الْمُعْرَبَاتُ قِسْمَانِ: قِسْمٌ يُعْرَبُ بِالْحَرَكَاتِ، وَقِسْمٌ يُعْرَبُ بِالْحُرُوفِ. | De bøjede ord er to slags: en, der bøjes med vokaler, og en, der bøjes med bogstaver. | ajr
+@matn وَخَرَجَ عَنْ ذَلِكَ ثَلَاثَةُ أَشْيَاءَ: جَمْعُ الْمُؤَنَّثِ السَّالِمُ يُنْصَبُ بِالْكَسْرَةِ، وَالِاسْمُ الَّذِي لَا يَنْصَرِفُ يُخْفَضُ بِالْفَتْحَةِ، وَالْفِعْلُ الْمُضَارِعُ الْمُعْتَلُّ الْآخِرِ يُجْزَمُ بِحَذْفِ آخِرِهِ. | Tre ting falder uden for reglen: hunkønsflertal får naṣb med kasra, diptotet får khafḍ med fatḥa, og nutidsverbet med svag slutning får jazm ved at miste sit sidste bogstav. | ajr
+@p Lær tabellen udenad. Når du kan den, kan du finde enhver endelse i en tekst uden vokaler ved at spørge: hvilken type ord er det, og hvilken plads står det på?
+@tab Ordtype ; Rafʿ ; Naṣb ; Khafḍ / Ental, brudt flertal ; ـُ ; ـَ ; ـِ / Flertal på ـَات ; ـُ ; ـِ ; ـِ / Diptot ; ـُ ; ـَ ; ـَ / Total ; ـَانِ ; ـَيْنِ ; ـَيْنِ / Hankønsflertal ; ـُونَ ; ـِينَ ; ـِينَ / De fem navneord ; ـُو ; ـَا ; ـِي
+@tab Nutidsverbum ; Rafʿ ; Naṣb ; Jazm / Stærk slutning ; يَكْتُبُ ; يَكْتُبَ ; يَكْتُبْ / Svag slutning ; يَدْعُو ; يَدْعُوَ ; يَدْعُ / De fem verber ; يَكْتُبُونَ ; يَكْتُبُوا ; يَكْتُبُوا
+? mc | Hvilket ord bøjes med bogstaver? | - | *الْمُسْلِمَانِ ; الْمُسْلِمَاتُ ; الرِّجَالُ ; الْمَسَاجِدُ | Total bøjes med alif og yāʾ. De tre andre bøjes med vokaler. | ajr
+? mc | Hvilken kasra er tegn på naṣb? | - | *رَأَيْتُ الْمُعَلِّمَاتِ ; مَرَرْتُ بِالْمُعَلِّمَاتِ ; فِي الْبَيْتِ ; كِتَابُ الطَّالِبِ | Kun den første er objekt. De andre er majrūr. | ajr
+? mc | Hvad er rigtigt? «Jeg hilste på de to mænd» | سَلَّمْتُ عَلَى … | *الرَّجُلَيْنِ ; الرَّجُلَانِ ; الرَّجُلِينَ ; الرَّجُلُونَ | Total får yāʾ i khafḍ med fatḥa foran. | -
+? mc | Hvilken form er både naṣb og jazm? | - | *يَكْتُبُوا ; يَكْتُبُ ; يَكْتُبُونَ ; يَكْتُبْ | De fem verber mister nūn i begge. Kun ordet foran (لَنْ eller لَمْ) viser hvilken. | ajr
+? tap | Tryk på ordene, der bøjes med bogstaver | إِنَّ [الْمُتَّقِينَ] فِي جَنَّاتٍ وَنَهَرٍ | الْمُتَّقِينَ: naṣb med yāʾ. جَنَّاتٍ og نَهَرٍ: khafḍ med kasra. | Q54:54 | De gudfrygtige er i haver og ved floder.
+#kort n-murabat | يُعْرَبُ بِالْحُرُوفِ | bøjes med bogstaver i stedet for vokaler | الْمُعْرَبَاتُ قِسْمَانِ: قِسْمٌ يُعْرَبُ بِالْحَرَكَاتِ، وَقِسْمٌ [يُعْرَبُ بِالْحُرُوفِ] | De bøjede ord er to slags: en, der bøjes med vokaler, og en, der bøjes med bogstaver. | ajr | Fire typer: total, ـُونَ-flertal, de fem navneord og de fem verber.
+
+@lesson n09 | De tre verber | الْأَفْعَالُ
+@maal Du kan genkende datid, nutid og imperativ og sige, hvad der styrer deres slutning.
+@matn الْأَفْعَالُ ثَلَاثَةٌ: مَاضٍ، وَمُضَارِعٌ، وَأَمْرٌ، نَحْوُ: ضَرَبَ، وَيَضْرِبُ، وَاضْرِبْ. فَالْمَاضِي: مَفْتُوحُ الْآخِرِ أَبَدًا. وَالْأَمْرُ: مَجْزُومٌ أَبَدًا. | Verberne er tre: datid, nutid og imperativ, fx ḍaraba, yaḍribu og iḍrib. Datid ender altid på fatḥa, og imperativ er altid majzūm. | ajr
+@matn وَالْمُضَارِعُ: مَا كَانَ فِي أَوَّلِهِ إِحْدَى الزَّوَائِدِ الْأَرْبَعِ الَّتِي يَجْمَعُهَا قَوْلُكَ: "أَنَيْتُ" وَهُوَ مَرْفُوعٌ أَبَدًا، حَتَّى يَدْخُلَ عَلَيْهِ نَاصِبٌ أَوْ جَازِمٌ. | Nutid er det, der begynder med et af de fire tilføjede bogstaver i ordet anaytu. Det er altid marfūʿ, indtil noget, der giver naṣb eller jazm, kommer foran. | ajr
+@p De fire er hamza, nūn, yāʾ og tāʾ: أَكْتُبُ، نَكْتُبُ، يَكْتُبُ، تَكْتُبُ. Kun nutid bøjes. Derfor hedder det مُضَارِعٌ, «det, der ligner»: det ligner navneordet i at skifte endelse.
+@p I كَتَبْتُ og كَتَبُوا hører man ingen fatḥa. Forfatteren regner den for tænkt. Mange senere bøger siger i stedet «mabnī med sukūn» og «mabnī med ḍamma». Begge måder at sige det på er kendte, så brug din sheikhs.
+@p At kalde imperativ majzūm er kūfernes ord. Baṣrerne siger: مَبْنِيٌّ عَلَى مَا يُجْزَمُ بِهِ مُضَارِعُهُ. Resultatet er det samme: اُكْتُبْ، اُدْعُ، اِرْمِ، اُكْتُبُوا.
+@ex [اقْرَأْ] بِاسْمِ رَبِّكَ الَّذِي [خَلَقَ] | Læs i din Herres navn, Han, der skabte. | Q96:1 | Imperativ med sukūn og datid med fatḥa.
+@ex [ادْعُ] إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ | Kald til din Herres vej med visdom. | Q16:125 | Imperativ af دَعَا: wāw er faldet, ligesom i لَمْ يَدْعُ.
+? mc | Hvorfor er نَصَرَ ikke nutid, selv om det begynder med nūn? | نَصَرَ | *Nūn hører til roden og er ikke tilføjet ; Nūn har fatḥa ; Det mangler tanwīn ; Det er passiv | Bogstavet skal være زَائِدٌ. I نَصَرَ er ن første rodbogstav; nutid er نَنْصُرُ for «vi». | ajr
+? tap | Tryk på nutidsverbet | وَاللَّهُ [يَعْلَمُ] وَأَنْتُمْ لَا [تَعْلَمُونَ] | Begge er marfūʿ: det ene med ḍamma, det andet med nūn. لَا er her blot nægtelse og ændrer intet. | Q2:216 | Allah ved, og I ved ikke.
+? mc | Hvad er iʿrāb af ordet i klammen? | وَاللَّهُ [يَعْلَمُ] وَأَنْتُمْ لَا تَعْلَمُونَ | *Nutid, marfūʿ, fordi intet nāṣib eller jāzim står foran ; Nutid, marfūʿ på grund af wāw ; Datid, mabnī ; Nutid, marfūʿ, fordi Allah er marfūʿ | مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ. | Q2:216
+? mc | Lav imperativ af يَرْمِي («kast!») | - | *اِرْمِ ; اِرْمِي ; اُرْمُ ; رَمِ | Tag formen efter لَمْ (يَرْمِ), fjern yāʾ foran, og sæt hamzat al-waṣl med kasra. | -
+? mc | Hvilket bogstav er IKKE et af «anaytu»? | يَجْمَعُهَا قَوْلُكَ: أَنَيْتُ | *س ; ن ; ي ; ت | سَـ kan stå foran nutid, men hører ikke til selve formen. | ajr
+#kort n-anaytu | أَنَيْتُ | huskeord for nutids fire forbogstaver | الزَّوَائِدِ الْأَرْبَعِ الَّتِي يَجْمَعُهَا قَوْلُكَ: ["أَنَيْتُ"] | … de fire tilføjede bogstaver, som ordet anaytu samler. | ajr | أَكْتُبُ، نَكْتُبُ، يَكْتُبُ، تَكْتُبُ.
+
+@lesson n10 | Det, der giver naṣb til verbet | نَوَاصِبُ الْمُضَارِعِ
+@maal Du kan genkende de ti nawāṣib og vælge den rigtige i dine egne sætninger.
+@matn فَالنَّوَاصِبُ عَشَرَةٌ، وَهِيَ: أَنْ، وَلَنْ، وَإِذَنْ، وَكَيْ، وَلَامُ كَيْ، وَلَامُ الْجُحُودِ، وَحَتَّى، وَالْجَوَابُ بِالْفَاءِ وَالْوَاوِ، وَأَوْ. | Nawāṣib er ti: an, lan, idhan, kay, lām kay, lām al-juḥūd, ḥattā, svaret med fāʾ og wāw, og aw. | ajr
+@p De fire første virker selv. أَنْ gør verbet til en masdar: أَنْ تَصُومُوا = صِيَامُكُمْ. لَنْ nægter fremtiden. كَيْ angiver formål. إِذَنْ er et svar: «så …».
+@p De andre virker efter baṣrernes forklaring ved et skjult أَنْ. لَامُ كَيْ («for at»): جِئْتُ لِأَتَعَلَّمَ. لَامُ الْجُحُودِ kommer efter مَا كَانَ eller لَمْ يَكُنْ og gør nægtelsen stærkere. حَتَّى er «indtil» eller «for at».
+@p Fāʾ as-sababiyyah skal svare på en nægtelse eller et ønske (bøn, forbud, spørgsmål, håb): «gør det ikke, så du …». أَوْ giver naṣb, når det betyder «medmindre» eller «indtil».
+@ex وَمَا كَانَ اللَّهُ [لِيُعَذِّبَهُمْ] وَأَنْتَ فِيهِمْ | Allah ville aldrig straffe dem, mens du er blandt dem. | Q8:33 | لَامُ الْجُحُودِ: se efter مَا كَانَ foran.
+@ex وَلَا تَطْغَوْا فِيهِ [فَيَحِلَّ] عَلَيْكُمْ غَضَبِي | Gå ikke over grænsen med det, så Min vrede rammer jer. | Q20:81 | Forbud + fāʾ + følge = naṣb.
+@irab لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ | Q3:92 | I når ikke fromheden, før I giver af det, I elsker.
+- لَنْ | حَرْفُ نَفْيٍ وَنَصْبٍ وَاسْتِقْبَالٍ
+- تَنَالُوا | فِعْلٌ مُضَارِعٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ، وَالْوَاوُ فَاعِلٌ
+- الْبِرَّ | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ
+- حَتَّى | حَرْفُ غَايَةٍ وَجَرٍّ
+- تُنْفِقُوا | فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ بَعْدَ حَتَّى، وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ
+- تُحِبُّونَ | فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ
+? mc | Hvilken lām er det? | لَمْ يَكُنِ اللَّهُ [لِيَغْفِرَ] لَهُمْ | *لَامُ الْجُحُودِ ; لَامُ كَيْ ; لَامُ الْأَمْرِ ; لَامُ التَّوْكِيدِ | Den kommer efter en nægtet كَانَ. | Q4:137
+? mc | Hvilken lām er det? | إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا [لِيَغْفِرَ] لَكَ اللَّهُ | *لَامُ كَيْ ; لَامُ الْجُحُودِ ; لَامُ الْأَمْرِ ; لَامُ الْقَسَمِ | Den angiver formålet med åbningen, og der er ingen nægtet كَانَ foran. | Q48:1-2
+? tap | Tryk på det verbum, der er manṣūb | كَيْ [نُسَبِّحَكَ] كَثِيرًا | كَيْ: «for at». كَثِيرًا er ṣifah til en udeladt masdar: تَسْبِيحًا كَثِيرًا. | Q20:33 | … så vi kan lovprise Dig meget.
+? mc | Hvad er rigtigt? «Jeg vil lære arabisk» | أُرِيدُ أَنْ … الْعَرَبِيَّةَ | *أَتَعَلَّمَ ; أَتَعَلَّمُ ; أَتَعَلَّمْ ; تَعَلَّمْتُ | أَنْ giver naṣb med fatḥa. | -
+? mc | Hvorfor er يَأْكُلَ manṣūb? | لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ | *Wāw betyder «samtidig med, at» efter et forbud ; Wāw er almindeligt «og» ; لَا virker også på det andet verbum ; Der mangler لَنْ | Bøgernes kendte eksempel: drik ikke mælk SAMMEN MED fisken. Med jazm (تَشْرَبِ) forbydes begge dele hver for sig. | -
+#kort n-nawasib | أَنْ، لَنْ، إِذَنْ، كَيْ | de fire, der selv giver naṣb | فَالنَّوَاصِبُ عَشَرَةٌ، وَهِيَ: [أَنْ، وَلَنْ، وَإِذَنْ، وَكَيْ]، وَلَامُ كَيْ، وَلَامُ الْجُحُودِ | Nawāṣib er ti: an, lan, idhan, kay, lām kay, lām al-juḥūd … | ajr | Resten virker ved et skjult أَنْ: لَامُ كَيْ، لَامُ الْجُحُودِ، حَتَّى، فَـ، وَ، أَوْ.
+#kort n-juhud | لَامُ الْجُحُودِ | den lām, der forstærker en nægtet كَانَ | وَمَا كَانَ اللَّهُ [لِيُضِيعَ] إِيمَانَكُمْ | Allah ville aldrig lade jeres īmān gå til spilde. | Q2:143 | Kendes på مَا كَانَ eller لَمْ يَكُنْ foran. Verbet er manṣūb.
