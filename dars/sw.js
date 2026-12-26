@@ -1,5 +1,5 @@
 // Dars Yawmi virker uden net: alt indhold hentes én gang og ligger på telefonen.
-const V = 'dars-11b63d74'
+const V = 'dars-116dfc77'
 const FILER = ["./", "app.css", "data/drill.json", "data/kilder.json", "data/laes.json", "data/lektioner.json", "data/ord.json", "data/sarf.json", "fonts/dars-ens.woff2", "fonts/dars-guld.woff2", "fonts/dars-lys.woff2", "fonts/dars-moerk.woff2", "fonts/dars-uden.woff2", "ikon/180.png", "ikon/192.png", "ikon/512.png", "ikon/maske.png", "js/app.js", "js/data.js", "js/fsrs.js", "js/lager.js", "js/sarf.js", "js/traening.js", "js/ui.js", "manifest.webmanifest"]
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(FILER.map((f) => new Request(f, { cache: 'reload' }))))))
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('dars-') && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())))

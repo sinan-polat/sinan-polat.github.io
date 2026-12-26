@@ -45,14 +45,18 @@ const ARX = /[\u0600-\u06ff\u200d](?:[\u0600-\u06ff\u200d\s:…–!]*[\u0600-\u0
 /** WebKit forskyder en linje, der slutter på et vokaltegn; et usynligt tegn til sidst holder den på plads */
 export const Z = (t) => /[\u064b-\u0652\u0670]$/.test(t) ? t + '\u200c' : t
 /** dansk tekst, hvor arabiske stumper får den rigtige skrift; ⟦arabisk¦kilde⟧ bliver et klikbart citat */
+// korte arabiske led (fx كَتَبَ – يَكْتُبُ) deles ikke over to linjer
+const kortAr = (s) => s.replace(/[\u064b-\u0652\u0670]/g, '').length <= 27
 export function tx(s, paaKilde) {
   const ud = []
   for (const del of String(s || '').split(/(⟦[^⟧]*⟧)/)) {
     const m = /^⟦(.*)¦(.*)⟧$/.exec(del)
-    if (m) { ud.push(h(m[2] && m[2] !== 'own' && paaKilde ? 'button.ari' : 'span.ari', { lang: 'ar', dir: 'rtl', st: 'color:var(--omr,var(--tint))', onclick: m[2] && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2]) } : null }, Z(m[1]))); continue }
+    if (m) { ud.push(h((m[2] && m[2] !== 'own' && paaKilde ? 'button.ari' : 'span.ari') + (kortAr(m[1]) ? '.hel' : ''), { lang: 'ar', dir: 'rtl', st: 'color:var(--omr,var(--tint))', onclick: m[2] && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2]) } : null }, Z(m[1]))); continue }
     let i = 0
     for (const a of del.matchAll(ARX)) {
-      ud.push(del.slice(i, a.index), h('span.ari', { lang: 'ar', dir: 'rtl' }, Z(a[0]))); i = a.index + a[0].length
+      ud.push(del.slice(i, a.index)); i = a.index + a[0].length
+      // et kolon midt i leddet hører til den danske sætning, så læseretningen skifter dér
+      for (const d of a[0].split(/(: )/)) ud.push(d === ': ' ? d : h(kortAr(d) ? 'span.ari.hel' : 'span.ari', { lang: 'ar', dir: 'rtl' }, Z(d)))
     }
     ud.push(del.slice(i))
   }
