@@ -1,6 +1,6 @@
 // Dars Yawmi: de fire faner og det, der ligger under dem.
 import { $, h, ar, tx, arab, Z, ikon, side, Stak, ark, lukOeverste, fuld, flyt, fjeder, vent, tik, toast, segment, kontakt, bjaelke, ring, moenster, FARVER, rens, skelet, bland, vokal, laesOp, harStemme, RO } from './ui.js'
-import { L, M, gem, gemM, dagNr, iso, stribe, indstil, lektionKlar, sync, paaSync, syncTilstand, brugKode, visKode, kald, krog, GRAENSE, flag, erFlag } from './lager.js'
+import { L, M, gem, gemM, dagNr, iso, stribe, indstil, lektionKlar, sync, paaSync, syncTilstand, brugKode, visKode, medKode, arv, hentNyt, kald, krog, GRAENSE, flag, erFlag } from './lager.js'
 import { D, OMR, bog, indlaes, refNavn, kildeChip, kildeArk, kortIndhold, ordArk, lydKnap, flagKnap, status as ordStatus, hentFil, erKoran, maerker } from './data.js'
 import { dagensTraening, koer, status, plan, naesteNye } from './traening.js'
 import { husk } from './fsrs.js'
@@ -183,7 +183,7 @@ function mig() {
     h('h2', 'Til sheikhen'), h('div.liste', h('button.rk.ik', { onclick: () => pust(sheikhSide) }, h('span.bog', { st: '--omr:var(--snak)' }, ikon('flagf', 20)), h('span.bred', h('div', { st: 'font-weight:600' }, 'Min liste'), h('div.lille', { st: 'font-size:15px' }, fl.length ? `${fl.length} ting at spørge om` : 'Sæt flag på det, du er i tvivl om')), h('span.pil', ikon('frem', 19)))),
     h('h2', 'Daglig besked'), beskedKort(),
     h('h2', 'Udseende'), h('div.liste', h('div.rk', { st: 'display:grid;gap:10px;padding:14px 16px' }, h('div', { st: 'display:flex;justify-content:space-between;align-items:center' }, h('span', 'Arabisk tekst'), ar('الْعَرَبِيَّةُ', { s: 28 })), segment([[.88, 'Lille'], [1, 'Normal'], [1.14, 'Stor'], [1.3, 'Størst']], L.i.sk, (v) => { indstil({ sk: v }); udseende() }, 'Tekststørrelse')), kontakt(L.i.vok, (v) => { indstil({ vok: v }); udseende() }, h('span.bred', 'Farvede vokaler'))),
-    h('h2', 'Din fremgang'), h('div.liste', h('button.rk', { onclick: () => { tik(); sync(true) } }, h('span.bred', h('div', 'Kopi i skyen'), sy), h('span', { st: 'color:var(--tint)' }, ikon('igen', 22))), h('button.rk', { onclick: () => { tik(); kodeArk() } }, h('span.bred', 'Din kode og ny telefon'), h('span.pil', ikon('frem', 19)))),
+    h('h2', 'Din fremgang'), h('div.liste', h('button.rk', { onclick: () => { tik(); sync(true) } }, h('span.bred', h('div', 'Kopi i skyen'), sy), h('span', { st: 'color:var(--tint)' }, ikon('igen', 22))), h('button.rk', { onclick: () => { tik(); kodeArk() } }, h('span.bred', 'Din kode og andre enheder'), h('span.pil', ikon('frem', 19)))),
     h('h2', 'Om indholdet'), h('div.liste', h('button.rk', { onclick: () => pust(kilderSide) }, h('span.bred', 'Kilder'), h('span.v', String(Object.keys(D.kilder.bog).length + Object.keys(D.kilder.had).length + 1)), h('span.pil', ikon('frem', 19))), h('button.rk', { onclick: () => { tik(); omArk() } }, h('span.bred', 'Sådan er det kontrolleret'), h('span.pil', ikon('frem', 19)))), h('div', { st: 'height:20px' }))
   const af = paaSync((x) => { if (!s.isConnected && s.varVist) { af(); return } s.varVist = true; visSy(x) }); return s
 }
@@ -204,8 +204,8 @@ function omArk() {
   ark('Sådan er det kontrolleret', h('div.blok', { st: 'display:grid;gap:12px' }, [`${tal(q + hd + bg)} citater i ord, lektioner og læsestykker er slået op i kilden af et program: ${tal(q)} steder i Koranen, ${tal(hd)} i hadith og ${tal(bg)} i de lærdes bøger. Ordlyden skal stå på det vers, det nummer eller den side, der er angivet. Ellers kommer det ikke med.`, `${egne} sætninger er øvesætninger, mest fra hverdagen. De er skrevet til appen og mærket »Øvesætning«. Små eksempler i forklaringerne er også skrevet til appen.`, 'Bøgerne ligger uden vokaltegn. Dem har Claude sat på. Hvor der findes en udgave med vokaler, er de sammenlignet med den.', 'Danske betydninger, forklaringer og opgaver er også skrevet af Claude, og ingen lærd har læst dem igennem. Siger din sheikh noget andet, så følg ham, og sæt flag på stedet.'].map((t) => h('p', { st: 'font-size:17px;line-height:1.5' }, t))))
 }
 function kodeArk() {
-  const inp = h('input', { 'aria-label': 'Kode fra den gamle telefon', placeholder: 'XXXX-XXXX-XXXX-XXXX', autocapitalize: 'characters', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', st: 'width:100%;height:52px;border-radius:18px;background:var(--kort);padding:0 16px;font:600 18px ui-monospace,Menlo,monospace;text-align:center' }), fejl = h('p.fod', { st: 'color:var(--nej);min-height:26px', role: 'alert' })
-  const a = ark('Din kode', [h('p.under', { st: 'padding:0 4px 12px;font-size:16px;line-height:22px' }, 'Koden er nøglen til din fremgang. Gem den i dine noter. Skifter du telefon, skriver du den bare her.'), h('button.kort.tryk', { st: 'width:100%;text-align:center;font:700 21px ui-monospace,Menlo,monospace', onclick: async () => { tik(); try { await navigator.clipboard.writeText(visKode()); toast('Koden er kopieret') } catch { toast('Kunne ikke kopiere') } } }, visKode(), h('div.lille', { st: 'font-family:-apple-system,system-ui;font-weight:500;padding-top:6px' }, 'Tryk for at kopiere')), h('h2', { st: 'font-size:20px' }, 'Ny telefon'), inp, fejl, h('button.stor.tryk', { onclick: async (e) => { const b = e.currentTarget; tik(); b.disabled = true; fejl.textContent = ''; try { await brugKode(inp.value); toast('Din fremgang er hentet'); a.luk(); udseende(); opdater() } catch (x) { fejl.textContent = /fetch|load/i.test(x.message) ? 'Der er ingen forbindelse.' : x.message } b.disabled = false } }, 'Hent min fremgang')])
+  const inp = h('input', { 'aria-label': 'Kode fra din anden enhed', placeholder: 'XXXX-XXXX-XXXX-XXXX', autocapitalize: 'characters', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', st: 'width:100%;height:52px;border-radius:18px;background:var(--kort);padding:0 16px;font:600 18px ui-monospace,Menlo,monospace;text-align:center' }), fejl = h('p.fod', { st: 'color:var(--nej);min-height:26px', role: 'alert' })
+  const a = ark('Din kode', [h('p.under', { st: 'padding:0 4px 12px;font-size:16px;line-height:22px' }, 'Koden er nøglen til din fremgang. Gem den i dine noter. Skriv den på en ny telefon eller på computeren, så følges de ad.'), h('button.kort.tryk', { st: 'width:100%;text-align:center;font:700 21px ui-monospace,Menlo,monospace', onclick: async () => { tik(); try { await navigator.clipboard.writeText(visKode()); toast('Koden er kopieret') } catch { toast('Kunne ikke kopiere') } } }, visKode(), h('div.lille', { st: 'font-family:-apple-system,system-ui;font-weight:500;padding-top:6px' }, 'Tryk for at kopiere')), h('h2', { st: 'font-size:20px' }, 'Har du en kode i forvejen?'), inp, fejl, h('button.stor.tryk', { onclick: async (e) => { const b = e.currentTarget; tik(); b.disabled = true; fejl.textContent = ''; try { await brugKode(inp.value); adresse(); toast('Din fremgang er hentet'); a.luk(); udseende(); opdater() } catch (x) { fejl.textContent = /fetch|load/i.test(x.message) ? 'Der er ingen forbindelse.' : x.message } b.disabled = false } }, 'Hent min fremgang')])
 }
 // ---------- daglig besked
 krog.koe = () => { const t = dagNr(); return Array.from({ length: 14 }, (_, i) => { const id = dagensOrd(t + i), k = D.kort[id], n = Object.values(L.k).filter((x) => x[3] <= t + i).length; return { d: iso(t + i), t: `Dagens ord: ${k.a}`, b: `${k.d}. ${n > 5 ? `${Math.min(n, 99)} ord venter på at blive genopfrisket.` : 'Ti minutter er nok i dag.'}` } }) }
@@ -224,9 +224,16 @@ function beskedKort() {
   const mere = h('div', { hidden: !M.besked }, h('button.rk', { onclick: async () => { tik(); try { const k = D.kort[dagensOrd()], r = await kald({ op: 'proev', kode: M.kode, endpoint: M.besked, t: `Dagens ord: ${k.a}`, b: k.d }); toast(r.sendt ? 'Beskeden er på vej' : 'Telefonen tog ikke imod beskeden') } catch { toast('Der er ingen forbindelse') } } }, h('span.bred', { st: 'color:var(--tint)' }, 'Send en prøve')))
   return [h('div.liste', kontakt(!!M.besked, async (v) => { const ok = v ? await slaaTil() : await slaaFra(); if (ok !== false) { mere.hidden = !v; if (v) toast(`Beskeden kommer kl. ${L.i.tid}`) } return ok }, h('span.bred', 'Mind mig om det hver dag')), h('div.rk', h('span.bred', 'Tidspunkt'), tid), mere), h('p.fod', 'Du får dagens ord på låseskærmen. Har du allerede trænet, er der stille.')]
 }
+/** koden i adressen skal altid være den, der er i brug (kun i Safari, se index.html) */
+const adresse = () => { if (IOS && !INST) history.replaceState(null, '', '#k=' + M.kode) }
+async function medbragt(k) {
+  const hent = async () => { const ok = await arv(k); adresse(); udseende(); opdater(); if (ok) toast('Din fremgang er fulgt med') }
+  if (INST) return hent()
+  const a = ark('Har du brugt appen før?', [h('p.under', { st: 'padding:0 4px 18px;font-size:17px;line-height:24px' }, 'Linket har en fremgang med fra en anden browser. Er den din, fortsætter du, hvor du slap.'), h('div', { st: 'display:grid;gap:10px' }, h('button.stor.tryk', { onclick: () => { tik(); a.luk(); hent() } }, 'Ja, hent min fremgang'), h('button.stor.graa.tryk', { onclick: () => { tik(); a.luk() } }, 'Nej, begynd forfra'))])
+}
 function installer() {
   tik(); const trin = [['del', 'Åbn siden i Safari, og tryk på Del. På nyere iPhones ligger Del under de tre prikker.'], ['plus', 'Rul ned, og vælg »Føj til hjemmeskærm«.'], ['ja', 'Lad den åbne som webapp, og tryk »Tilføj«.']]
-  ark('Læg den på hjemmeskærmen', [h('div.liste', trin.map(([i, t], n) => h('div.rk.ik', { st: 'min-height:74px' }, h('span.bog', { st: '--omr:var(--tint)' }, ikon(i, 22)), h('span.bred', { st: 'white-space:normal;line-height:22px' }, t)))), h('p.fod', { st: 'padding:12px 6px' }, 'Åbn den bagefter fra ikonet. Så kan du også slå den daglige besked til.')])
+  ark('Læg den på hjemmeskærmen', [h('div.liste', trin.map(([i, t], n) => h('div.rk.ik', { st: 'min-height:74px' }, h('span.bog', { st: '--omr:var(--tint)' }, ikon(i, 22)), h('span.bred', { st: 'white-space:normal;line-height:22px' }, t)))), h('p.fod', { st: 'padding:12px 6px' }, 'Åbn den bagefter fra ikonet, og slå den daglige besked til under Mig. Din fremgang følger med. Gør den ikke det, henter du den med koden under Mig.')])
 }
 
 // ---------- start
@@ -235,9 +242,15 @@ try { await indlaes() } catch (e) { app.append(h('div.tom', { st: 'position:abso
 vis(0); stakke[0].rod.classList.add('til'); document.documentElement.classList.add('klar')
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!lukOeverste() && !document.querySelector('.fuld')) tilbage() } })
 document.addEventListener('touchstart', () => { }, { passive: true }); document.addEventListener('gesturestart', (e) => e.preventDefault())
-let sidsteDag = dagNr(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dagNr() !== sidsteDag) { sidsteDag = dagNr(); opdater() } navigator.clearAppBadge?.().catch(() => { }) } })
-sync(); if (M.besked && Notification?.permission === 'granted') slaaTil().catch(() => { })
+let sidsteDag = dagNr(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dagNr() !== sidsteDag) { sidsteDag = dagNr(); opdater() } navigator.clearAppBadge?.().catch(() => { }); friske() } })
+const rolig = () => !document.querySelector('.fuld,.ark') && stakke[nu].s.length < 2, friske = () => hentNyt().then((ny) => { if (ny) { udseende(); if (rolig()) opdater() } })
+if (medKode()) medbragt(medKode()); else sync().then(friske)
+ if (M.besked && Notification?.permission === 'granted') slaaTil().catch(() => { })
+// en ny udgave hentes i baggrunden og tages i brug, når appen lægges væk eller åbnes igen, aldrig midt i en lektion
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  const reg = await navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => null); let skift = false
-  if (reg) { const klar = () => reg.waiting && document.visibilityState === 'hidden' && !document.querySelector('.fuld') && reg.waiting.postMessage('skift'); document.addEventListener('visibilitychange', klar); setInterval(() => reg.update().catch(() => { }), 36e5); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!skift && document.visibilityState === 'hidden') { skift = true; location.reload() } }) }
+  const haft = !!navigator.serviceWorker.controller, reg = await navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => null); let skift = false
+  if (reg) {
+    document.addEventListener('visibilitychange', () => { if (reg.waiting && rolig()) reg.waiting.postMessage('skift') }); setInterval(() => reg.update().catch(() => { }), 36e5)
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (haft && !skift && rolig()) { skift = true; location.reload() } })
+  }
 }

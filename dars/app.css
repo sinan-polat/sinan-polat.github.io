@@ -37,6 +37,7 @@ input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none;-we
 svg{display:block;flex:none}
 .rund{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 :focus-visible{outline:3px solid var(--tint);outline-offset:3px;border-radius:12px}
+.ark:focus-visible{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* arabisk */

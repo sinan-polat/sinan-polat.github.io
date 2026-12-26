@@ -69,11 +69,12 @@ export async function kald(o) {
 const lyt = new Set(); export const paaSync = (f) => { lyt.add(f); return () => lyt.delete(f) }
 export const syncTilstand = { igang: false, sidst: M.sidst || 0, fejl: '' }
 const sig = () => { for (const f of lyt) try { f(syncTilstand) } catch { } }
+const tom_ = () => !Object.keys(L.k).length && !Object.keys(L.l).length
 let ur = 0; export const krog = { koe: () => [] }
 function planlaeg() { clearTimeout(ur); ur = setTimeout(() => sync(), 4000) }
 export async function sync(tving) {
   if (syncTilstand.igang || (!tving && !M.beskidt && M.rev)) return
-  if (!Object.keys(L.k).length && !Object.keys(L.l).length && !tving) return
+  if (tom_() && !M.arvet && !tving) return
   if (navigator.onLine === false) { syncTilstand.fejl = 'Ingen forbindelse'; sig(); return }
   syncTilstand.igang = true; syncTilstand.fejl = ''; sig(); clearTimeout(ur)
   try {
@@ -95,6 +96,16 @@ export async function brugKode(k) {
   const r = await kald({ op: 'hent', kode: k })
   if (!r.rev) throw new Error('Der er ikke gemt noget under den kode.')
   flet(L, r.data); M.kode = k; M.rev = r.rev; gemM(); gem()
+}
+/** Koden, der fulgte med i adressen, hvis der endnu ikke er øvet noget her (se index.html) */
+export const medKode = () => window.medKode && window.medKode !== M.kode && tom_() ? window.medKode : ''
+/** Tag koden til sig. Selve fremgangen flettes ind ved næste gemning, også hvis der først kommer net senere. */
+export async function arv(k) { M.kode = k; M.rev = 0; M.beskidt = M.arvet = 1; gemM(); await sync(true); return !tom_() }
+/** Bruges koden på flere enheder, hentes det nyeste, når appen åbnes */
+let hentet = 0
+export async function hentNyt() {
+  if (!M.rev || M.beskidt || syncTilstand.igang || navigator.onLine === false || Date.now() - hentet < 12e4) return false
+  try { hentet = Date.now(); const r = await kald({ op: 'hent', kode: M.kode }); if (!(r.rev > M.rev) || M.beskidt || syncTilstand.igang) return false; flet(L, r.data); M.rev = r.rev; gem(false); syncTilstand.sidst = M.sidst = Date.now(); gemM(); sig(); return true } catch { return false }
 }
 export const visKode = () => M.kode.replace(/(.{4})(?=.)/g, '$1-')
 addEventListener('online', () => sync()); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && M.beskidt) sync() })
