@@ -1,0 +1,132 @@
+// Uddybninger til nahw n01–n11: samme læringsmål forklaret fra en anden side, og sværere opgaver
+@dyb n01
+@a Stil dig i lytterens sted. Nogen siger »mandens bog« og går. Du står tilbage og tænker: hvad med den? Siger han »mandens bog er ny«, kan I begge gå videre. Den ro hos lytteren er det, مُفِيدٌ handler om. Det er ikke antallet af ord, der afgør det, men om der er blevet sagt noget om noget.
+@a De tre slags ord kan du skille ad med ét spørgsmål. Kan du tænke på det, ordet peger på, uden en tid (»bog«, »retfærdighed«, »denne«), er det ism. Ligger der et »hvornår« i det, er det fiʿl. Venter det på et andet ord, før det siger noget (»i«, »ikke«, »hvis«), er det ḥarf.
+@t Læs ordene, og stop. Mangler lytteren en oplysning for at forstå budskabet? Så er det ikke kalām.
+@t Find de to dele: det, der tales om, og det, der bliver sagt om det.
+@t Tag så ordene ét ad gangen: betydning uden tid, betydning med tid, eller først betydning sammen med andre.
+@v وَاللَّهُ غَفُورٌ رَحِيمٌ | Allah er tilgivende, barmhjertig. | Q2:218 | وَ er ḥarf. اللَّهُ er Den, der tales om, og غَفُورٌ er det, der bliver sagt om Ham. Efter de to ord er budskabet helt. رَحِيمٌ lægger mere til, men sætningen stod allerede.
+@f At tro, at en sætning skal have et verbum. På dansk mangler der noget i »Allah tilgivende«. På arabisk er اللَّهُ غَفُورٌ en hel sætning.
+?2 mc | Hvilken er IKKE kalām? | - | *لَمَّا قَامَ زَيْدٌ ; نَامَ الطِّفْلُ :: Der er et verbum og en, der gør det. Lytteren mangler ikke noget. ; زَيْدٌ قَائِمٌ :: Der bliver sagt noget om Zayd: at han står. Det er nok. ; اجْلِسْ :: Den, der skal sidde, er skjult i verbet: أَنْتَ. | »Da Zayd rejste sig …« Lytteren venter på, hvad der så skete. لَمَّا åbner noget, der skal lukkes. | -
+?2 tap | Tryk på de to partikler | [هَلْ] جَزَاءُ الْإِحْسَانِ [إِلَّا] الْإِحْسَانُ | هَلْ spørger, og إِلَّا undtager. Ingen af dem peger på en ting eller en handling. De tre andre ord er navneord. | Q55:60 | Er lønnen for det gode andet end det gode?
+?3 mc | Hvorfor er de to første ord alene ikke en sætning? | [كُلُّ نَفْسٍ] ذَائِقَةُ الْمَوْتِ | *De nævner kun, hvem der tales om; der er ikke sagt noget om dem endnu ; Der mangler et verbum :: Der er heller ikke noget verbum i hele verset, og det er alligevel en sætning. ; En sætning skal have mindst tre ord :: اللَّهُ الصَّمَدُ er en hel sætning med to ord. ; نَفْسٍ er ubestemt :: Et ubestemt ord kan godt stå i en hel sætning. | Først med ذَائِقَةُ får lytteren at vide, hvad der gælder for hver sjæl: den skal smage døden. | Q3:185
+
+@dyb n02
+@a Tænk på tegnene som nøgler, du prøver i en lås. Sæt الـ foran ordet. Passer det, er det et navneord. Sæt قَدْ foran. Passer det, er det et verbum. Passer ingen af nøglerne, står du med en partikel. Prøven kan du altid lave selv, også når teksten ikke viser noget tegn.
+@a Det er ikke tilfældigt, hvilken nøgle der passer hvor. قَدْ og سَوْفَ siger noget om tid, og tid findes kun i verbet. الـ gør en ting bestemt, og kun noget, man kan nævne, kan blive bestemt. Tegnet passer til det, ordet er.
+@t Se på ordets ende: tanwīn viser et navneord, og det gør kasra efter en præposition også.
+@t Se på begyndelsen: الـ viser et navneord. سَـ, سَوْفَ og قَدْ viser et verbum.
+@t Ser du intet, så prøv selv: kan ordet få الـ, تْ eller en præposition foran sig?
+@v قَدْ أَفْلَحَ مَنْ زَكَّاهَا | Den har held, som renser den. | Q91:9 | قَدْ viser, at أَفْلَحَ er et verbum. زَكَّى er det også, for du kan sige قَدْ زَكَّاهَا. مَنْ ser ud som en partikel, men en præposition kan stå foran: لِمَنْ. Derfor er det et navneord.
+@f At kalde alle korte ord for partikler. مَنْ، هُوَ og هَذَا er korte, men de er navneord. Man siger لِمَنْ، لَهُ og لِهَذَا.
+?2 mc | Hvilket af de små ord er et navneord? | - | *مَنْ ; هَلْ :: Den får hverken الـ eller tanwīn, og ingen præposition kan stå foran den. ; لَمْ :: Den står kun foran et verbum og tager selv intet tegn. ; ثُمَّ :: Den binder to led sammen, men tager selv intet tegn. | لِمَنْ، بِمَنْ: en præposition kan stå foran, og det er et tegn på ism. | -
+?2 tap | Tryk på de fire navneord | [سَلَامٌ] [قَوْلًا] مِنْ [رَبٍّ] [رَحِيمٍ] | Alle fire har tanwīn. مِنْ er partiklen, og den har givet رَبٍّ kasra. | Q36:58 | »Fred!« – et ord fra en barmhjertig Herre.
+?3 mc | Hvad beviser, at عَسَى er et verbum? | [عَسَى] أَنْ يَكُونُوا خَيْرًا مِنْهُمْ | *Man kan sige عَسَتْ ; Der står أَنْ bagefter :: أَنْ kan også stå efter et navneord: وَعْدٌ أَنْ … ; Det står først :: Navneord og partikler kan også stå først. ; Det kan få سَوْفَ foran :: سَوْفَ står kun ved nutid, og عَسَى findes kun i datidens form. | تَاءُ التَّأْنِيثِ السَّاكِنَةُ kan kun sidde på et verbum. Det er samme bevis som ved لَيْسَ. | Q49:11
+
+@dyb n03
+@a Tænk på en skuespiller, der skifter kostume efter rollen. I den ene scene er manden den, der handler, i den næste er han den, det går ud over. Navneordet gør det samme: الرَّجُلُ handler, الرَّجُلَ bliver ramt, og الرَّجُلِ får noget knyttet til sig. Endelsen er kostumet, og ʿāmil er instruktøren, der deler rollerne ud.
+@a På dansk er det rækkefølgen, der viser rollen: »manden så drengen«. På arabisk er det endelsen. Derfor kan ordene bytte plads, uden at meningen går tabt: رَأَى الْوَلَدَ الرَّجُلُ betyder stadig, at manden så drengen.
+@t Find det, der styrer ordet: et verbum, en partikel, eller at ordet står forrest i sætningen.
+@t Spørg, om ordet kan skifte. Pronominer, هَذَا، الَّذِي, datid og partikler står fast.
+@t Kan det skifte, så find endelsen. Hører du ingen, så se, om ordet ender på ـَى eller ـِي. Så er endelsen tænkt.
+@v إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ | Blandt Hans tjenere er det kun de vidende, der frygter Allah. | Q35:28 | To vokaler bærer meningen. اللَّهَ har fatḥa og er Den, der frygtes. الْعُلَمَاءُ har ḍamma og er dem, der frygter, selv om de står sidst. Byttede man om på vokalerne, havde man sagt noget helt andet.
+@f At sige, at مُوسَى eller الْقَاضِي »ikke har iʿrāb«. Den er der, men den er tænkt, og man siger hvorfor: لِلتَّعَذُّرِ ved alif og لِلثِّقَلِ ved yāʾ.
+?2 mc | Hvem satte hvem på prøve? | وَإِذِ ابْتَلَى [إِبْرَاهِيمَ رَبُّهُ] بِكَلِمَاتٍ | *Hans Herre satte Ibrāhīm på prøve ; Ibrāhīm satte sin Herre på prøve :: إِبْرَاهِيمَ har fatḥa og er den, det går ud over. رَبُّهُ har ḍamma. ; Man kan ikke se det på ordene :: Jo, endelserne viser det: ḍamma på den, der handler, fatḥa på den anden. | Objektet er rykket frem, men endelserne viser stadig, hvem der gør hvad. | Q2:124
+?2 mc | Hvorfor lyder الْفَتَى ens begge steder? | جَاءَ [الْفَتَى]، وَرَأَيْتُ [الْفَتَى] | *Alif til sidst kan ikke bære en vokal, så både ḍamma og fatḥa er tænkt ; Ordet er mabnī :: Et mabnī ord har ingen skiftende endelse. Her skifter den, du kan bare ikke høre det. ; Det er objekt begge steder :: Første gang er det ham, der kom. ; Ḍamma og fatḥa er for tunge :: Det er forklaringen ved yāʾ, som i الْقَاضِي, og der høres fatḥa endda. | Det hedder التَّعَذُّرُ: det er umuligt at sætte en vokal på alif. | -
+?3 tap | Tryk på fāʿil: det, der ikke gavner | يَوْمَ لَا يَنْفَعُ الظَّالِمِينَ [مَعْذِرَتُهُمْ] | Ḍammaen i مَعْذِرَتُهُمْ viser det. الظَّالِمِينَ står først, men yāʾ viser, at det er dem, det går ud over. | Q40:52 | Den dag, hvor deres undskyldning ikke gavner de uretfærdige.
+
+@dyb n04
+@a Rafʿ er en rolle og ikke en bestemt lyd. Rollen er den samme i الْمُؤْمِنُ، الْمُؤْمِنَانِ og الْمُؤْمِنُونَ: den, der gør det. Men ordene er bygget forskelligt. Ental har plads til en ḍamma på sidste bogstav. Total og flertal har allerede fået ـَانِ og ـُونَ sat på, og så overtager alif og wāw arbejdet.
+@a Spørg derfor ikke »hvilket tegn skal der være?«, men »hvad er det for et slags ord?«. Når du ved det, giver tegnet sig selv.
+@t Bestem ordets slags: ental, total, flertal, et af de fem navneord eller et nutidsverbum.
+@t Ender et navneord på ـُونَ, er wāw tegnet. Ender det på ـَانِ, er alif tegnet. Nūn er det aldrig.
+@t Er det et nutidsverbum på ـُونَ، ـَانِ eller ـِينَ, er tegnet omvendt nūn: at den er blevet stående.
+@v إِذْ قَالُوا لَيُوسُفُ وَأَخُوهُ أَحَبُّ إِلَى أَبِينَا مِنَّا | Da de sagde: »Yūsuf og hans bror er vores far kærere end vi.« | Q12:8 | يُوسُفُ har ḍamma, for det er ental. أَخُوهُ har wāw, for det er et af de fem navneord og har fået ـهُ på. Begge er i rafʿ, men hver med sit tegn. أَبِينَا er i khafḍ efter إِلَى og har derfor yāʾ.
+@f At blande nūn i الْمُؤْمِنُونَ sammen med nūn i يُؤْمِنُونَ. I navneordet er wāw tegnet, og nūn står i stedet for tanwīn. I verbet er wāw dem, der gør det, og nūn er tegnet.
+?2 mc | Hvad er tegnet på rafʿ i de to ord? | وَ[الْمُؤْمِنُونَ] [يُؤْمِنُونَ] بِمَا أُنْزِلَ إِلَيْكَ | *Wāw i det første, nūn i det andet ; Wāw i begge :: I verbet er wāw dem, der gør det. Tegnet er, at nūn er blevet stående. ; Nūn i begge :: I navneordet falder nūn, når det bliver muḍāf: مُعَلِّمُو الْمَدْرَسَةِ. Den kan altså ikke være tegnet. ; Ḍamma i begge :: Ḍammaen står midt i ordet og ikke på slutningen. | Samme lyd til sidst, men to forskellige slags ord og derfor to forskellige tegn. | Q4:162
+?2 mc | Hvad er rigtigt? »De to lærere kom« | جَاءَ … | *الْمُعَلِّمَانِ ; الْمُعَلِّمَيْنِ :: Yāʾ er tegnet på naṣb og khafḍ i total. ; الْمُعَلِّمُونَ :: Det er tre eller flere. ; الْمُعَلِّمَانُ :: Nūn i total har altid kasra. | Fāʿil i rafʿ, og total viser det med alif. | -
+?3 mc | Hvorfor أَبُونَا og ikke أَبَانَا eller أَبِينَا? | وَ[أَبُونَا] شَيْخٌ كَبِيرٌ | *Det er mubtadaʾ og altså i rafʿ ; Fordi »vores« er flertal :: Pronomenet ændrer ikke tegnet. أَبَانَا og أَبِينَا findes også. ; Fordi ordet er muḍāf :: Det er betingelsen for at bøje det med bogstaver. Hvilket bogstav det bliver, afgør pladsen i sætningen. ; Fordi der står et wāw foran :: Det wāw betyder bare »og«. | De fem navneord har wāw i rafʿ, alif i naṣb og yāʾ i khafḍ. | Q28:23
+
+@dyb n05
+@a Se det som to lejre. I den ene deler naṣb tegn med khafḍ: total (ـَيْنِ), hankønsflertal (ـِينَ) og flertal på ـَات (kasra). De ord har kun to ansigter, ét til rafʿ og ét til resten. I den anden lejr har naṣb sit eget tegn: fatḥa i ental og brudt flertal og alif i أَبَاكَ.
+@a Derfor kan du ikke se på السَّمَاوَاتِ alene, om det er naṣb eller khafḍ. Se på det, der styrer ordet. I خَلَقَ السَّمَاوَاتِ er det objekt og altså naṣb. I رَبُّ السَّمَاوَاتِ hører det til رَبُّ og er khafḍ.
+@t Skal ordet være i naṣb? Se, om det er objekt, kommer efter إِنَّ, eller er et verbum efter أَنْ eller لَنْ.
+@t Bestem ordets slags, og giv det tegnet, der hører til.
+@t Er du i tvivl ved ـَاتِ eller ـِينَ, så se på et ord, der er bundet til det med وَ. Det afslører ofte rollen.
+@v إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ | De muslimske mænd og de muslimske kvinder, de troende mænd og de troende kvinder … | Q33:35 | Alle fire er i naṣb efter إِنَّ. Hankøn viser det med yāʾ og hunkøn med kasra. Samme rolle, to tegn.
+@f At læse السَّمَاوَاتَ med fatḥa, fordi man ved, at det er objekt. Rollen er rigtig, men flertal på ـَات får aldrig fatḥa.
+?2 mc | Hvilken plads har ordet i klammen? | إِنَّ الْحَسَنَاتِ يُذْهِبْنَ [السَّيِّئَاتِ] | *Naṣb: det er objekt for يُذْهِبْنَ ; Khafḍ, for der er kasra :: Kasra er tegnet på både naṣb og khafḍ i ord på ـَات. Spørg, hvad der styrer ordet. ; Khafḍ, for det hører til الْحَسَنَاتِ :: De to ord er skilt af et verbum og er ikke sat sammen. ; Naṣb, for det er ordet efter إِنَّ :: Det er الْحَسَنَاتِ, der er styret af إِنَّ. | De gode handlinger fjerner de dårlige. Det, der bliver fjernet, er objektet. | Q11:114
+?2 tap | Tryk på de to objekter | وَلَقَدْ آتَيْنَا [مُوسَى] [الْكِتَابَ] | آتَى tager to objekter: den, der får, og det, han får. I مُوسَى er fatḥaen tænkt. | Q2:87 | Og Vi gav Mūsā Bogen.
+?3 mc | Hvad er rigtigt? »Jeg hilste på dine to brødre og så din far« | سَلَّمْتُ عَلَى … وَرَأَيْتُ … | *أَخَوَيْكَ … أَبَاكَ ; أَخَوَاكَ … أَبَاكَ :: أَخَوَاكَ er rafʿ. Efter عَلَى skal total have yāʾ. ; أَخَوَيْكَ … أَبُوكَ :: أَبُوكَ er rafʿ. Her er det objekt. ; أَخِيكَ … أَبَاكَ :: أَخِيكَ er kun én bror. | Total har yāʾ i khafḍ, og أَب har alif i naṣb. Nūn i أَخَوَيْنِ falder, fordi ordet er muḍāf. | -
+
+@dyb n06
+@a Hvorfor mister nogle ord tanwīn? De gamle grammatikere forklarer det sådan: tanwīn og kasra er navneordets eget pynt, og verbet har ingen af delene. Når et navneord på to måder kommer til at ligne et verbum, mister det pynten. أَحْمَدُ er et navn, og det har et verbums mønster. إِبْرَاهِيمُ er et navn, og det er fremmed. En enkelt grund er ikke nok, medmindre den er meget stærk, som i مَسَاجِدُ og صَحْرَاءُ.
+@a Så snart ordet får الـ eller bliver muḍāf, er ligheden væk, for det kan et verbum aldrig. Derfor kommer kasraen tilbage: فِي الْمَسَاجِدِ.
+@t Står ordet i khafḍ? Se efter en præposition, eller om det hører til ordet foran.
+@t Har det الـ, eller er det muḍāf? Så får det kasra som alle andre.
+@t Ellers: er det et fremmed navn, et hunkønsnavn, en egenskab på أَفْعَلُ, et flertal som مَسَاجِدُ, eller ender det på ـَاءُ? Så får det fatḥa og ingen tanwīn.
+@v لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ | Vi har skabt mennesket i den smukkeste skikkelse. | Q95:4 | Alene ville أَحْسَنُ få fatḥa: بِأَحْسَنَ مِنْهَا. Her er det muḍāf til تَقْوِيمٍ, og så er kasraen tilbage: فِي أَحْسَنِ.
+@f At tro, at fatḥaen gør ordet til objekt. فِي مَسَاجِدَ er stadig khafḍ. Det er kun tegnet, der er skiftet.
+?2 mc | Hvorfor har ordet kasra, når أَفْعَلُ ellers er diptot? | أَلَيْسَ اللَّهُ [بِأَحْكَمِ] الْحَاكِمِينَ | *Det er muḍāf til الْحَاكِمِينَ ; Der står بِـ foran :: بِـ giver khafḍ, men et diptot alene ville vise det med fatḥa. ; Det er et navn :: Et navn på det mønster ville netop være diptot, som أَحْمَدَ. ; Det er selv bestemt med الـ :: Der er ikke الـ på أَحْكَمِ, men på ordet efter. | Muḍāf eller الـ: i begge tilfælde vender kasraen tilbage. | Q95:8
+?2 tap | Tryk på de tre diptoter | وَمَا أُنْزِلَ عَلَى الْمَلَكَيْنِ [بِبَابِلَ] [هَارُوتَ] [وَمَارُوتَ] | Alle tre er ikke-arabiske navne i khafḍ, og derfor har de fatḥa. الْمَلَكَيْنِ er også i khafḍ, men viser det med yāʾ, for det er total. | Q2:102 | … og det, der blev sendt ned til de to engle i Babel, Hārūt og Mārūt.
+?3 mc | Hvilken sætning er rigtig? | - | *صَلَّيْتُ فِي مَسَاجِدِ الْمَدِينَةِ ; صَلَّيْتُ فِي مَسَاجِدَ الْمَدِينَةِ :: Moskeerne hører til byen. Ordet er muḍāf og skal have kasra. ; صَلَّيْتُ فِي مَسَاجِدٍ كَبِيرَةٍ :: Uden الـ og uden at være muḍāf er ordet diptot: مَسَاجِدَ كَبِيرَةٍ. ; صَلَّيْتُ فِي الْمَسَاجِدَ :: Med الـ er kasraen tilbage: فِي الْمَسَاجِدِ. | Muḍāf: مَسَاجِدِ الْمَدِينَةِ, byens moskeer. | -
+
+@dyb n07
+@a Jazm betyder »at skære af«. Tænk på en saks, der skal klippe noget af verbets slutning. Er sidste bogstav stærkt, kan den kun klippe vokalen: يَكْتُبْ. Er sidste bogstav svagt, ryger hele bogstavet: يَدْعُ. Sidder der et nūn bagefter, er det nūn, der ryger: يَكْتُبُوا.
+@a Saksen klipper altid præcis ét sted. Mangler der to ting i et verbum, er den ene grund en anden. I لَمْ يَقُلْ er ḍammaen klippet af lām. At wāw også er væk, skyldes kun, at to bogstaver uden vokal ikke kan stå ved siden af hinanden.
+@t Tag verbet i rafʿ: يَرْمِي، يَكْتُبُونَ، يَقُولُ.
+@t Hvad står sidst? Nūn i de fem verber falder. Et svagt bogstav falder. Et stærkt får sukūn.
+@t Behold vokalen foran det svage bogstav: ـَ efter alif, ـُ efter wāw, ـِ efter yāʾ. Den viser, hvad der er faldet.
+@v وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا | Og gå ikke hovmodigt på jorden. | Q17:37 | Nutid i rafʿ er تَمْشِي. لَا er et forbud og giver jazm, så yāʾ falder. Kasraen under shīn er ikke tegnet. Den er sporet efter yāʾ.
+@f At kalde kasraen i تَمْشِ eller يَتَّقِ for tegnet på jazm. Tegnet er bortfaldet: حَذْفُ حَرْفِ الْعِلَّةِ.
+?2 mc | Hvad er tegnet på jazm? | وَلَا [تَقْفُ] مَا لَيْسَ لَكَ بِهِ عِلْمٌ | *Bortfald af wāw ; Ḍamma på fāʾ :: Ḍammaen er kun sporet efter det wāw, der er faldet. ; Sukūn :: Sidste bogstav, du kan høre, har ḍamma. Verbet er تَقْفُو, og det er wāw, der mangler. ; Der er ingen, for لَا nægter kun :: Her er لَا et forbud: »følg ikke«. | Verbet er قَفَا – يَقْفُو, »følge efter«. | Q17:36
+?2 tap | Tryk på de tre verber i jazm | لَمْ [يَلِدْ] وَلَمْ [يُولَدْ] وَلَمْ [يَكُنْ] لَهُ كُفُوًا أَحَدٌ | Alle tre har sukūn. I يَكُنْ er wāw væk, fordi to bogstaver uden vokal ikke kan mødes: يَكُونُ bliver يَكُنْ. | Q112:3-4 | Han har ikke født og er ikke født, og ingen er Hans lige.
+?3 mc | Hvad er rigtigt? »De (kvinderne) skrev ikke« | لَمْ … | *يَكْتُبْنَ ; يَكْتُبُوا :: Det er om mænd eller en blandet gruppe. ; يَكْتُبْ :: Det er om én mand. ; يَكْتُبَ :: Det er naṣb, ental. | نُونُ النِّسْوَةِ er dem, der gør det, og ikke et tegn. Den falder aldrig, og verbet er mabnī med sukūn. | -
+
+@dyb n08
+@a Hele tabellen kan koges ned til én tanke: arabisk viser helst rollen med en vokal og griber kun til bogstaver ved fire slags ord. Det er total, hankønsflertal, de fem navneord og de fem verber. Alt andet bøjes med vokaler.
+@a Blandt ordene med vokaler er der tre, der går deres egen vej. Flertal på ـَات får kasra i naṣb. Diptotet får fatḥa i khafḍ. Verbet med svag slutning mister sit sidste bogstav i jazm. Husker du de fire og de tre, har du det hele.
+@t Er ordet et navneord eller et nutidsverbum?
+@t Er det et af de fire slags, der bøjes med bogstaver? Så brug bogstaverne.
+@t Ellers er det vokaler. Tjek de tre undtagelser: ـَات, diptot og svag slutning.
+@v وَالْمُؤْمِنُونَ وَالْمُؤْمِنَاتُ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ | De troende mænd og de troende kvinder er hinandens beskyttere. | Q9:71 | الْمُؤْمِنُونَ har et bogstav: wāw. الْمُؤْمِنَاتُ، بَعْضُهُمْ og أَوْلِيَاءُ har ḍamma, og den sidste er diptot og har ingen tanwīn. بَعْضٍ har kasra, for det hører til ordet foran. Fem ord, fire rækker i tabellen.
+@f At lede efter endelsen på nūn. Vokalen på nūn i الْمُسْلِمُونَ og الْمُسْلِمَانِ ligger fast og siger intet om ordets plads.
+?2 tap | Tryk på de to ord, der bøjes med bogstaver | قَدْ أَفْلَحَ [الْمُؤْمِنُونَ] الَّذِينَ هُمْ فِي صَلَاتِهِمْ [خَاشِعُونَ] | Begge er hankønsflertal og har wāw. صَلَاتِهِمْ er ental med kasra, og الَّذِينَ er mabnī: det ligner kun et flertal i yāʾ. | Q23:1-2 | De troende har fået held, de, der er ydmyge i deres bøn.
+?2 mc | Hvor i tabellen hører ordet til? | وَمِنْ [آيَاتِهِ] اللَّيْلُ وَالنَّهَارُ | *Flertal på ـَات i khafḍ ; Flertal på ـَات i naṣb :: Tegnet er det samme, men her står مِنْ foran. ; Et diptot i khafḍ :: Så ville der være fatḥa. ; Et af de fem navneord :: De er أَب، أَخ، حَم، فُو og ذُو. | مِنْ giver khafḍ, og tegnet er kasra. | Q41:37
+?3 mc | Hvilken række er helt rigtig? Rafʿ, naṣb, khafḍ | - | *مُسْلِمُونَ، مُسْلِمِينَ، مُسْلِمِينَ ; مُسْلِمَاتٌ، مُسْلِمَاتًا، مُسْلِمَاتٍ :: Flertal på ـَات får aldrig fatḥa: مُسْلِمَاتٍ i naṣb. ; مَسَاجِدُ، مَسَاجِدَ، مَسَاجِدِ :: Diptotet får fatḥa i khafḍ, når det står uden الـ: مَسَاجِدَ. ; رَجُلَانِ، رَجُلَانِ، رَجُلَيْنِ :: Total har yāʾ både i naṣb og khafḍ. | Naṣb og khafḍ er ens i hankønsflertal. | -
+
+@dyb n09
+@a Datid er en færdig optagelse. Intet kan ændre den, og derfor ligger slutningen fast. Imperativ er en ordre, der er sendt af sted: kort og fast. Nutid er den eneste, der stadig er i gang, og derfor kan ordene foran gribe ind og ændre slutningen.
+@a Du kan selv se, hvorfor den hedder مُضَارِعٌ, »det, der ligner«. يَكْتُبُ og كَاتِبٌ har samme rytme: vokal, ingen vokal, vokal, vokal. Begge kan også få det bekræftende لَـ foran sig: إِنَّ زَيْدًا لَيَكْتُبُ og إِنَّ زَيْدًا لَكَاتِبٌ. Derfor fik verbet lov til at skifte endelse ligesom navneordet.
+@t Begynder verbet med أ، ن، ي eller ت? Tag bogstavet væk. Står der stadig en hel rod, er det nutid.
+@t Er det nutid, så se på ordet foran. Er der hverken nāṣib eller jāzim, står det i rafʿ.
+@t Er det en befaling til »du«? Sig verbet med لَمْ, og tag begyndelsen af: لَمْ تَدْعُ giver اُدْعُ.
+@v قُلْ إِنْ كُنْتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ | Sig: Hvis I elsker Allah, så følg mig; så elsker Allah jer. | Q3:31 | Alle tre slags er her. قُلْ og اتَّبِعُوا er imperativ. كُنْتُمْ er datid. تُحِبُّونَ er nutid i rafʿ, for nūn er blevet stående. يُحْبِبْكُمُ er nutid i jazm, fordi det svarer på befalingen.
+@f At tro, at et ن eller ت forrest altid gør verbet til nutid. نَصَرَ og تَرَكَ er datid. Bogstavet hører til roden.
+?2 tap | Tryk på de to imperativer | [اذْهَبَا] إِلَى فِرْعَوْنَ إِنَّهُ طَغَى [فَقُولَا] لَهُ قَوْلًا لَيِّنًا | Begge er rettet til to. Alif er de to, og nūn er faldet, ligesom i لَمْ تَذْهَبَا. طَغَى er datid. | Q20:43-44 | Gå begge til Firʿawn, for han er gået over grænsen, og tal mildt til ham.
+?2 mc | Lav imperativ af تَخْشَى (»frygt!«, til én mand) | - | *اِخْشَ ; اِخْشَى :: Det svage bogstav falder, ligesom i لَمْ تَخْشَ. ; اُخْشَ :: Begyndelsesbogstavet får kun ḍamma, når midterste rodbogstav har det i nutid. ; خَشِيَ :: Det er datid: han frygtede. | Som لَمْ تَخْشَ uden begyndelsen, og med en hjælpe-alif foran, fordi khāʾ ingen vokal har. | -
+?3 mc | Hvad er det markerede ord? | [تَنَزَّلُ] الْمَلَائِكَةُ وَالرُّوحُ فِيهَا | *Nutid, hvor den ene af to tāʾ er faldet ; Datid :: Datid har fast fatḥa til sidst: تَنَزَّلَ. Her er der ḍamma. ; Imperativ :: Den ville ende på sukūn: تَنَزَّلْ. ; Et navneord i rafʿ :: Navneordet hedder تَنَزُّلٌ, og det kan få tanwīn. | Den fulde form er تَتَنَزَّلُ. Ḍammaen til sidst afslører, at det er nutid i rafʿ. | Q97:4
+
+@dyb n10
+@a Når et verbum står i naṣb, er handlingen som regel ikke sket. Den bliver set frem imod: »jeg vil lære«, »for at Han tilgiver«, »indtil I giver«. Ønske, formål, grænse, følge og nægtet fremtid er alt sammen noget, der ligger foran. Det er det, de ti ord har til fælles.
+@a Hos baṣrerne er de fleste af dem i virkeligheden ét ord: أَنْ. لِـ og حَتَّى er præpositioner, og en præposition skal have et navneord efter sig. Derfor må der ligge et skjult أَنْ, der gør verbet til et navneord. جِئْتُ لِأَتَعَلَّمَ er »jeg kom for [at lære]«.
+@t Se på ordet lige foran. أَنْ، لَنْ، كَيْ og إِذَنْ giver selv naṣb.
+@t Er det لِـ, så kig bagud. Står der مَا كَانَ eller لَمْ يَكُنْ, er det لَامُ الْجُحُودِ. Er det et formål, er det لَامُ كَيْ.
+@t Er det فَـ, så se efter en nægtelse, et forbud eller et ønske foran. Er verbet følgen af det, står det i naṣb.
+@v فَرَجَعْنَاكَ إِلَى أُمِّكَ كَيْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ | Så bragte Vi dig tilbage til din mor, for at hun kunne glædes og ikke sørge. | Q20:40 | تَقَرَّ er i naṣb efter كَيْ. Det er تَحْزَنَ også, for det er bundet til det første med وَ. لَا er her en nægtelse og ikke et forbud, og den ændrer ikke endelsen.
+@f At læse لَا efter أَنْ eller كَيْ som et forbud. أُرِيدُ أَلَّا تَحْزَنَ er أَنْ + لَا, og verbet står stadig i naṣb.
+?2 mc | Hvorfor er nūn faldet? | لَا يُقْضَى عَلَيْهِمْ [فَيَمُوتُوا] | *Verbet er følgen af en nægtelse, og fāʾ giver det naṣb ; لَا giver jazm :: لَا nægter kun her. Se på يُقْضَى: det har beholdt sin alif og er i rafʿ. ; Verbet er datid :: Det begynder med et tilføjet yāʾ, så det er nutid. ; Nūn falder altid efter fāʾ :: Kun når fāʾ viser følgen af en nægtelse, et forbud eller et ønske. | فَاءُ السَّبَبِيَّةِ: der bliver ikke gjort en ende på dem, så de kunne dø. | Q35:36
+?2 mc | Hvilket ord mangler? | وَإِنَّا لَنْ نَدْخُلَهَا … يَخْرُجُوا مِنْهَا | *حَتَّى ; كَيْ :: »For at« passer ikke. De venter på, at noget sker først. ; إِذَنْ :: Den svarer på noget, en anden har sagt: »så …«. ; ثُمَّ :: Den binder kun sammen og giver ikke naṣb. | »Vi går ikke derind, før de går ud.« حَتَّى giver naṣb ved et skjult أَنْ. | Q5:22
+?3 mc | Hvad gør lām ved meningen? | وَمَا كَانَ اللَّهُ [لِيُضِيعَ] إِيمَانَكُمْ | *Den gør nægtelsen stærkere: det ville Allah aldrig gøre ; Den viser formålet: for at lade den gå tabt :: Kig bagud: der står مَا كَانَ. Så er det لَامُ الْجُحُودِ. ; Den er en opfordring: lad Ham gøre det :: Efter لَامُ الْأَمْرِ ville verbet stå i jazm. ; Den bekræfter: Han gør det virkelig :: Den lām har fatḥa: لَـ. | لَامُ الْجُحُودِ kommer efter مَا كَانَ og لَمْ يَكُنْ. | Q2:143
+
+@dyb n11
+@a En betingelse er en vippe. På den ene ende sidder betingelsen, på den anden svaret, og partiklen holder dem sammen i midten. Derfor får begge ender samme mærke: jazm. Kan svaret ikke bære mærket, fordi det er en navneordssætning, en befaling eller begynder med قَدْ eller سَوْفَ, sætter arabisk et فَـ ind. Det siger: her begynder svaret.
+@a De fire, der kun tager ét verbum, kan du huske på tiden. لَمْ flytter handlingen til fortiden og nægter den. لَمَّا gør det samme, men døren står på klem. لِـ og لَا vender den mod fremtiden som opfordring eller forbud.
+@t Tæl verberne, der hænger sammen efter partiklen. Er der ét, er det لَمْ، لَمَّا، لِـ eller لَا. Er der to, er det en betingelse.
+@t Find tegnet i hvert af dem: sukūn, et svagt bogstav, der er faldet, eller nūn, der er faldet.
+@t Står der فَـ i sætningen, så spørg, om det er dér, svaret begynder.
+@v فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ | Den, der gør så meget godt som et støvkorns vægt, skal se det. | Q99:7 | مَنْ er betingelsesordet. يَعْمَلْ er betingelsen og har sukūn. يَرَهُ er svaret: det er يَرَى uden alif. To verber i jazm med hver sit tegn.
+@f At blande de to slags لَا. لَا تَحْزَنُ betyder »du sørger ikke«, og لَا تَحْزَنْ betyder »sørg ikke«. Det er endelsen, der afgør det.
+?2 mc | Hvad er لَا her? | [لَا تَقْنَطُوا] مِنْ رَحْمَةِ اللَّهِ | *Et forbud: opgiv ikke håbet ; En nægtelse: I opgiver ikke håbet :: Så var nūn blevet stående: لَا تَقْنَطُونَ. ; En betingelse :: Der er kun ét verbum og intet svar. ; En nægtelse af fremtiden :: Det er لَنْ, der gør det. | لَا النَّاهِيَةُ giver jazm, og tegnet er, at nūn er faldet. | Q39:53
+?2 tap | Tryk på de tre verber i jazm | وَإِنْ [تُبْدُوا] مَا فِي أَنْفُسِكُمْ أَوْ [تُخْفُوهُ] [يُحَاسِبْكُمْ] بِهِ اللَّهُ | تُبْدُوا er betingelsen, تُخْفُوهُ er bundet til den med أَوْ, og يُحَاسِبْكُمْ er svaret. De to første har mistet nūn, det sidste har sukūn. | Q2:284 | Hvad enten I viser det, der er i jer selv, eller skjuler det, stiller Allah jer til regnskab for det.
+?3 mc | Hvorfor er der فَـ foran svaret? | إِنْ تُبْدُوا الصَّدَقَاتِ [فَنِعِمَّا] هِيَ | *Svaret begynder med نِعْمَ, et verbum uden nutid ; Svaret er en befaling :: نِعْمَ er ros: »hvor er det godt«. ; Svaret er nægtet med لَنْ :: Der er ingen nægtelse her. ; Fāʾ giver naṣb :: Det gør den kun, når verbet er følgen af en nægtelse eller et ønske. | Et verbum, der ikke kan bøjes i nutid, kan ikke bære jazm. Så viser فَـ, hvor svaret begynder. | Q2:271

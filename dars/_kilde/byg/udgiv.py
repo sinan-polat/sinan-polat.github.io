@@ -5,7 +5,7 @@ filer=[]
 for d,_,fs in os.walk(R):
     for f in fs:
         p=os.path.relpath(os.path.join(d,f),R)
-        if p.startswith(('start/','w/','_kilde/')) or p in('sw.js','fonts/OFL.txt','index.html'): continue
+        if p.startswith(('start/','w/','_kilde/','data/kilde/')) or p in('sw.js','fonts/OFL.txt','index.html'): continue
         filer.append(p)
 filer.sort(); h=hashlib.sha1()
 html=open(R+'index.html',encoding='utf-8').read()

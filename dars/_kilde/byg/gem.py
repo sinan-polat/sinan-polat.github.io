@@ -2,7 +2,7 @@
 import os,shutil,sys
 REPO='/home/claude/sinan-polat.github.io/dars/_kilde/'
 PAR=[('/home/claude/work/content/','indhold/'),('/home/claude/dars-src/','byg/'),('/home/claude/work/','kontrol/')]
-KONTROL={'verify.py','corp.py','hq.py','q.py','q2.py','pg.py','dl.py','unpack.py','findbooks.py','lemmas.py','ratio.py','sider.py','ids1.txt'}
+KONTROL={'verify.py','corp.py','hq.py','q.py','q2.py','pg.py','dl.py','unpack.py','findbooks.py','lemmas.py','ratio.py','sider.py','shamela.py','sidekort.py','kildesider.py','ids1.txt'}
 UDEN={'edge','__pycache__','glyffer.js','sample.js'}   # serverens program ligger i Supabase, de andre laves igen
 def tag(fra,til,kun=None):
     for d,ds,fs in os.walk(fra):

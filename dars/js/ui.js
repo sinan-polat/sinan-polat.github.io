@@ -33,7 +33,11 @@ const I = {
   ild: '<path d="M12.300 3.500c.4 3-3.900 5.300-5.200 8.700-1.500 4 1.100 8.300 5 8.300 3.800 0 6.300-3.300 5.300-7-.6-2.100-1.900-3-2.300-4.700-.9.700-1.300 1.500-1.300 2.700-1.600-1.800-.3-5.100-1.500-8Z" fill="currentColor" stroke="none"/>',
   oeje: '<path d="M3.200 12c2-3.700 5-5.700 8.800-5.700s6.800 2 8.800 5.700c-2 3.700-5 5.700-8.800 5.700S5.200 15.700 3.200 12Z"/><circle cx="12" cy="12" r="2.700"/>',
   ud: '<path d="M8 16 16.300 7.700M9.300 7.300h7.400v7.400"/>', ur: '<circle cx="12" cy="12" r="8.200"/><path d="M12 7.300V12l3 2"/>',
-  bogmaerke: '<path d="M7 4.500h10v15l-5-4-5 4v-15Z"/>', igen: '<path d="M18.700 12a6.700 6.700 0 1 1-2-4.800M17.300 3.700v3.800h-3.800"/>', plus: '<path d="M12 5.500v13M5.500 12h13" stroke-width="2.200"/>',
+  bogmaerke: '<path d="M7 4.500h10v15l-5-4-5 4v-15Z"/>', igen: '<path d="M18.700 12a6.700 6.700 0 1 1-2-4.800M17.300 3.700v3.800h-3.800"/>', stjerne: '<path d="M12 2.600l2.750 2.750h3.900v3.900L21.400 12l-2.750 2.750v3.900h-3.900L12 21.400l-2.750-2.750h-3.900v-3.900L2.600 12l2.750-2.750v-3.900h3.900Z" fill="currentColor" stroke="none"/>',
+  laas: '<rect x="6" y="10.800" width="12" height="8.700" rx="2.400" fill="currentColor"/><path d="M8.600 10.800V8a3.400 3.400 0 0 1 6.800 0v2.800"/>', laasop: '<rect x="6" y="10.800" width="12" height="8.700" rx="2.400" fill="currentColor"/><path d="M8.600 10.800V7.200a3.400 3.400 0 0 1 6.500-1.400"/>',
+  paere: '<path d="M9.300 17.300h5.400M10.200 20h3.600M12 3.800a5.900 5.900 0 0 0-3.600 10.600c.6.500.9 1.100.9 1.800v1.100h5.400v-1.100c0-.7.3-1.300.9-1.800A5.900 5.900 0 0 0 12 3.800Z"/>', pas: '<path d="M12 4.200 3.700 18.600h16.600L12 4.200ZM12 9.800v4"/><circle cx="12" cy="16.200" r=".6" fill="currentColor"/>',
+  ned: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500" stroke-width="2.200"/>', ord: '<path d="M4 7.500h5M11.500 7.500h8.500M4 12.500h8.500M15 12.500h5M4 17.500h6"/>', pokal: '<path d="M8 4.500h8v5.200a4 4 0 0 1-8 0V4.500ZM8 6H4.800c0 3 1.200 4.600 3.500 4.900M16 6h3.200c0 3-1.200 4.600-3.500 4.900M12 13.700v3.500M8.800 19.700h6.400M10 17.200h4"/>',
+  plus: '<path d="M12 5.500v13M5.500 12h13" stroke-width="2.200"/>',
 }
 export function ikon(n, s = 24) {
   const e = document.createElementNS(SVGNS, 'svg'); e.setAttribute('viewBox', '0 0 24 24'); e.setAttribute('width', s); e.setAttribute('height', s); e.setAttribute('aria-hidden', 'true')
@@ -53,7 +57,7 @@ export function tx(s, paaKilde) {
   for (const del of String(s || '').replace(/(^|[^\p{L}])((?:wa-|bi-|li-)?[Aa][dhnrlstzṣṭḍẓ]{1,2}-)(?=[\p{L}ʿʾ])/gu, '$1$2\u2060').split(/(⟦[^⟧]*⟧)/)) {
     const m = /^⟦(.*)¦(.*)⟧$/.exec(del)
     if (m) { // et span og ikke en knap, så lange citater kan brydes over flere linjer
-      const aabn = m[2] && m[2] !== 'own' && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2]) } : null
+      const aabn = m[2] && m[2] !== 'own' && paaKilde ? (e) => { e.stopPropagation(); paaKilde(m[2], m[1]) } : null
       ud.push(h('span.ari' + (kortAr(m[1]) ? '.hel' : ''), { lang: 'ar', dir: 'rtl', st: 'color:var(--omr,var(--tint))', role: aabn && 'button', tabindex: aabn && '0', onclick: aabn, onkeydown: aabn && ((e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aabn(e) } }) }, Z(m[1]))); continue
     }
     let i = 0

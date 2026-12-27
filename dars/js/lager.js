@@ -30,7 +30,7 @@ export const forhaandsvis = (id, g) => {
   const k = L.k[id], n = naeste(k && k[0] ? { S: k[0], D: k[1] } : null, g, k ? dagNr() - k[2] : 0)
   return g === 1 ? 0 : interval(n.S)
 }
-export function kender(id) { const t = dagNr(); L.k[id] = [90, 3, t, t + 90, 1, 0, nu()]; gem() }
+export function kender(id, d = 90) { const t = dagNr(); L.k[id] = [d, 3, t, t + d, 1, 0, nu()]; gem() }
 export function taelDag(rigtig, ny) {
   const d = (L.d[iso()] ||= [0, 0, 0, 0]); d[0]++; if (rigtig) d[1]++; if (ny) d[3]++
 }

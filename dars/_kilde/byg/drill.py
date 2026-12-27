@@ -42,6 +42,15 @@ def rodvar(r):
 sp=lambda r:' '.join(r.replace('أ','ء'))
 FORM=['','فَعَلَ','فَعَّلَ','فَاعَلَ','أَفْعَلَ','تَفَعَّلَ','تَفَاعَلَ','انْفَعَلَ','افْتَعَلَ','افْعَلَّ','اسْتَفْعَلَ']
 rod=[];form=[];brugt=collections.Counter()
+# læringsmål (l) og sværhed (v) for hver øvelse, så en fejl fører til den rigtige forklaring
+FORML={1:'s03',2:'s04',3:'s06',4:'s05',5:'s07',6:'s06',7:'s07',8:'s08',9:'s09',10:'s09'}
+def rodmaal(r,vf):
+    if r[1] in 'وي': return 's16',3
+    if r[2] in 'وي': return 's17',3
+    if r[0] in 'وي': return 's15',3
+    if r[1]==r[2] or 'أ' in r or 'ء' in r: return 's18',2
+    return (FORML[vf],2 if vf in (5,7,8,9,10) else 1) if vf>1 else ('s02',1)
+MAAL={'jar':('n30',1),'idafa':('n30',1),'fail':('n12',1),'naib':('n13',2),'nat':('n18',2),'atf':('n19',2),'maf':('n21',2),'inna':('n16',2)}
 for s,a,ws,m in random.sample(vers,len(vers)):
     for i,w in enumerate(m):
         h=hoved(w)
@@ -58,9 +67,9 @@ for s,a,ws,m in random.sample(vers,len(vers)):
             elif r[1]==r[2]: why.append('Andet og tredje rodbogstav er ens (muḍaʿʿaf) og smelter sammen.')
             elif 'أ' in r or 'ء' in r: why.append('Hamza er et rodbogstav, selv om den skifter sæde.')
             if vf>1: why.append(f'Form {["","I","II","III","IV","V","VI","VII","VIII","IX","X"][vf]} ({FORM[vf]}): de tilføjede bogstaver hører ikke til roden.')
-            rod.append(dict(a=vis(ws,i),s=sp(r),o=[sp(x) for x in v[:3]],f=' '.join(why),r=f'Q{s}:{a}'))
+            rod.append(dict(a=vis(ws,i),s=sp(r),o=[sp(x) for x in v[:3]],f=' '.join(why),r=f'Q{s}:{a}',l=rodmaal(r,vf)[0],v=rodmaal(r,vf)[1]))
         if pos=='V' and vf and brugt['f'+lem]<1 and (vf>1 or random.random()<.08) and sum(1 for x in form if x['s']==vf)<({1:22,2:44,3:24,4:46,5:28,6:18,7:12,8:38,9:4,10:34}.get(vf,0)):
-            brugt['f'+lem]+=1; form.append(dict(a=vis(ws,i),s=vf,rod=sp(r),r=f'Q{s}:{a}'))
+            brugt['f'+lem]+=1; form.append(dict(a=vis(ws,i),s=vf,rod=sp(r),r=f'Q{s}:{a}',l=FORML[vf],v=1 if vf in (1,2,3,4,6) else 2))
 V3='َُِ'; TAN={'ً':'ACC','ٌ':'NOM','ٍ':'GEN'}
 NAVN={'NOM':'marfūʿ','ACC':'manṣūb','GEN':'majrūr'}
 KANA={'كان','اصبح','ليس','ظل','امسي','بات','صار','زال','برح','فتي','انفك','دام','كاد','عسي','اضحي'}
@@ -114,10 +123,10 @@ for s,a,ws,m in random.sample(vers,len(vers)):
                 stam=w[:-1]; alif='' if stam.endswith(('ة','اء')) else 'ا'; op=[stam+'ٌ',stam+'ٍ',stam+'ً'+alif]; rig=w; ok=True; vist=stam
         if ok and ant['e'+kode]<44 and len(end)<270:
             ant['e'+kode]+=1; ant['v%d:%d'%(s,a)]+=1
-            end.append(dict(a=vis(ws,i,vist),s=rig,o=[x for x in op if x!=rig],f=f'{hvorfor}. Derfor er det {NAVN[k]}.',r=f'Q{s}:{a}',fa=vis(ws,i)))
+            end.append(dict(a=vis(ws,i,vist),s=rig,o=[x for x in op if x!=rig],f=f'{hvorfor}. Derfor er det {NAVN[k]}.',r=f'Q{s}:{a}',fa=vis(ws,i),l=MAAL[kode][0],v=MAAL[kode][1]))
         elif ant['g'+kode]<40 and len(gr)<270:
             ant['g'+kode]+=1; ant['v%d:%d'%(s,a)]+=1; f=[x for x in FORK[k] if x!=kode]; random.shuffle(f)
-            gr.append(dict(q=f'Hvorfor er ordet {NAVN[k]}?',a=vis(ws,i),s=AAR[kode],o=[AAR[x] for x in f[:3]],f=hvorfor+'.',r=f'Q{s}:{a}'))
+            gr.append(dict(q=f'Hvorfor er ordet {NAVN[k]}?',a=vis(ws,i),s=AAR[kode],o=[AAR[x] for x in f[:3]],f=hvorfor+'.',r=f'Q{s}:{a}',l=MAAL[kode][0],v=MAAL[kode][1]))
 # verbets endelse
 VG=collections.Counter()
 for s,a,ws,m in random.sample(vers,len(vers)):
@@ -135,7 +144,7 @@ for s,a,ws,m in random.sample(vers,len(vers)):
             elif md=='IND' and l=='لا': styr=('marfūʿ','لَا er her kun en nægtelse og ændrer ikke endelsen',st)
         if styr and VG[styr[1]]<12:
             VG[styr[1]]+=1; andre=[x for x in ['لَمْ giver jazm og nægter fortiden','لَنْ giver naṣb og nægter fremtiden','أَنْ giver naṣb og gør verbet til en masdar','Det er et forbud: لَا النَّاهِيَةُ giver jazm','لَا er her kun en nægtelse og ændrer ikke endelsen'] if x!=styr[1]]; random.shuffle(andre)
-            gr.append(dict(q=f'Hvorfor er verbet {styr[0]}?',a=vis(ws,i),s=styr[1],o=andre[:3],f='Se på ordet lige foran verbet.',r=f'Q{s}:{a}'))
+            gr.append(dict(q=f'Hvorfor er verbet {styr[0]}?',a=vis(ws,i),s=styr[1],o=andre[:3],f='Se på ordet lige foran verbet.',r=f'Q{s}:{a}',l={'لَمْ':'n11','لَنْ':'n10','أَنْ':'n10','Det':'n11'}.get(styr[1].split()[0],'n09'),v=1))
 # rodens tegn i farver og stikprøve
 for n,l in (('rod',rod),('form',form),('endelse',end),('grund',gr)): print(n,len(l))
 print({k:v for k,v in ant.items() if k[0]!='v'})

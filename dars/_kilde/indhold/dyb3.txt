@@ -1,0 +1,156 @@
+// Uddybninger til sarf s01–s13
+@dyb s01
+@a Tænk på en lineal, hvor der står tre bogstaver i stedet for tal. Du lægger ف ع ل hen over ordet, så de lander på de tre rodbogstaver, og skriver resten af, som det står. Læg den på مَدْرَسَةٌ. Roden د ر س bliver til ف ع ل, mīm og tāʾ bliver stående, og vægten er مَفْعَلَةٌ.
+@a Det smarte er, at vægten har sin egen betydning, uanset hvilken rod du sætter ind. Møder du et ord, du aldrig har set, på vægten مَفْعَلٌ, ved du allerede, at det er et sted eller en tid. Du kan halvdelen af ordet, før du slår det op.
+@t Find de tre rodbogstaver.
+@t Skriv ف، ع og ل på deres pladser, i samme rækkefølge.
+@t Skriv alt andet af: vokaler, shadda og tilføjede bogstaver.
+@v وَالْمُسْتَغْفِرِينَ بِالْأَسْحَارِ | … og dem, der beder om tilgivelse i de sidste nattetimer. | Q3:17 | الْمُسْتَغْفِرِينَ har roden غ ف ر og vejer الْمُسْتَفْعِلِينَ. الْأَسْحَارِ har roden س ح ر og vejer الْأَفْعَالِ, samme flertal som أَقْلَامٌ.
+@f At tælle et bogstav med shadda som ét. مَدَّ er مَدَدَ og vejer فَعَلَ. Der er to dāl i roden.
+?2 mc | Hvad er vægten? | مُتَعَلِّمٌ | *مُتَفَعِّلٌ ; مُفْتَعِلٌ :: Her står tāʾ foran roden og ikke inde i den. ; مُتَفَاعِلٌ :: Der er shadda på lām og ingen alif. ; مُفَعِّلٌ :: Det er vægten af مُعَلِّمٌ, uden tāʾ. | Roden er ع ل م. Mīm, tāʾ og shadda bliver skrevet af. | -
+?2 mc | Hvilke to ord har samme vægt? | - | *مَكْتُوبٌ og مَعْلُومٌ ; كِتَابٌ og عَلِيمٌ :: فِعَالٌ og فَعِيلٌ. ; عَالِمٌ og عَلَّامٌ :: فَاعِلٌ og فَعَّالٌ. ; مَسْجِدٌ og مَكْتَبٌ :: مَفْعِلٌ og مَفْعَلٌ. Vokalen i midten er ikke den samme. | Begge vejer مَفْعُولٌ: det, der er blevet gjort. | -
+?3 mc | Hvad er vægten af يَصِلُ? | وَصَلَ – يَصِلُ | *يَعِلُ ; يَفِلُ :: Roden er و ص ل. Det er det første bogstav, der er faldet, ikke det andet. ; يَفْعِلُ :: Så skulle der stå يَوْصِلُ. ; يَفِعُ :: Sidste rodbogstav, lām, står der endnu. | Wāw er faldet ud, og derfor falder fāʾ ud af vægten. | -
+
+@dyb s02
+@a Roden er frøet, og ordene er det, der er vokset op af det. Du finder den sjældent ved at stirre på ét ord. Hold flere fra samme familie op mod hinanden: مَكْتَبَةٌ، كِتَابٌ، كَاتِبٌ، كُتُبٌ. Det, der går igen i dem alle, er ك ت ب. Alt det, der skifter, er tilføjet.
+@a Det er også familien, der hjælper, når et svagt bogstav gemmer sig. بَاعَ kan ikke selv fortælle dig, hvad dens alif var før. Det kan بَيْعٌ og يَبِيعُ: det var et yāʾ.
+@t Tag det af, der bare er hægtet på: الـ, وَـ, بِـ, pronominer og endelser.
+@t Tag formens egne bogstaver af: مُـ, اسْتَـ, تَـ eller en alif i midten.
+@t Er der færre end tre tilbage, eller er der et langt ā, så find nutid, masdar eller flertal af samme ord.
+@v وَإِلَى اللَّهِ الْمَصِيرُ | Og hos Allah ender vejen. | Q24:42 | Tag الـ og mīm af الْمَصِيرُ. Tilbage er ص ي ر. Verbet bekræfter det: صَارَ – يَصِيرُ, »ende som, blive til«.
+@f At tro, at mīm forrest altid er tilføjet. I مَلِكٌ og مَنَعَ hører den til roden. Er der kun tre bogstaver i alt, er de som regel alle tre rod.
+?2 mc | Hvad er roden? | دُعَاءٌ | *د ع و ; د ع ء :: Hamza var et wāw. Efter et langt ā til sidst skifter det til hamza. Hør nutid: يَدْعُو. ; د ع ي :: Nutid er يَدْعُو og ikke يَدْعِي. ; و د ع :: Det er en anden rod: »lægge fra sig, tage afsked«. | يَدْعُو og دَعْوَةٌ viser begge wāw. | -
+?2 mc | Hvilket ord hører IKKE til roden ع ل م? | - | *عَمَلٌ ; اسْتِعْلَامٌ :: Tag اسْتِـ og alif af, og der er ع ل م tilbage: at søge oplysning. ; عَلَّامَةٌ :: Meget vidende. Shadda, alif og tāʾ er tilføjet. ; مَعْلُومٌ :: Kendt. Mīm og wāw er tilføjet. | عَمَلٌ har de samme bogstaver i en anden rækkefølge: ع م ل. Rækkefølgen er en del af roden. | -
+?3 mc | Hvad er roden? | إِنَّ اللَّهَ لَا يُخْلِفُ [الْمِيعَادَ] | *و ع د ; م ي ع :: Mīm er tilføjet, som i مِفْتَاحٌ. ; ع و د :: Det er »vende tilbage«, som i مَعَادٌ. ; ي ع د :: Yāʾ var et wāw. Kasraen foran har trukket det med sig. | مِيعَادٌ var مِوْعَادٌ, på vægten مِفْعَالٌ. وَعَدَ og وَعْدٌ viser wāw. | Q3:9
+
+@dyb s03
+@a Lær datid og nutid som et par, sådan som man lærer fornavn og efternavn sammen. Der er kun seks slags par, og tre af dem er hyppige: a – u, a – i og i – a. Har verbet kasra i datid, behøver du næsten aldrig at slå op. Nutid får fatḥa.
+@a Parret fortæller også noget om meningen. u – u er noget, man er: stor, smuk, ædel. i – a er ofte noget, der kommer over én: syg, glad, tørstig. a – u og a – i er for det meste noget, man gør.
+@t Hør den midterste vokal i datid.
+@t Er den kasra, så sæt fatḥa i nutid. Er den ḍamma, så sæt ḍamma.
+@t Er den fatḥa, så se efter et halsbogstav på anden eller tredje plads. Er der et, er fatḥa sandsynlig. Ellers slår du op.
+@v يَعْرِفُونَهُ كَمَا يَعْرِفُونَ أَبْنَاءَهُمْ | De kender ham, som de kender deres egne sønner. | Q2:146 | عَرَفَ har fatḥa i midten. ع er et halsbogstav, men det står først og tæller ikke. Så er nutid enten u eller i, og her er det i: يَعْرِفُ.
+@f At gætte på fatḥa, fordi første rodbogstav er et halsbogstav. Kun anden og tredje plads tæller.
+?2 mc | Hvilken nutid er rigtig? | سَمِعَ | *يَسْمَعُ ; يَسْمِعُ :: i – i findes kun i ganske få verber, som حَسِبَ. ; يَسْمُعُ :: i – u findes ikke. ; يُسْمِعُ :: Det er form IV: få til at høre. | i i datid giver fatḥa i nutid. | -
+?2 mc | Hvilket verbum kan ikke have fatḥa i nutid? | - | *كَتَبَ ; ذَهَبَ :: Det har هـ på anden plads: يَذْهَبُ. ; مَنَعَ :: Det har ع på tredje plads: يَمْنَعُ. ; فَتَحَ :: Det har ح på tredje plads: يَفْتَحُ. | a – a kræver et halsbogstav på anden eller tredje plads. كَتَبَ har ingen: يَكْتُبُ. | -
+?3 mc | رَجَعَ ender på ع, men nutid er يَرْجِعُ. Hvad viser det? | رَجَعَ – يَرْجِعُ | *Halsbogstavet gør a – a mulig, men ikke sikker ; At reglen er forkert :: Reglen siger, at a – a kræver et halsbogstav. Den lover ikke det omvendte. ; At ع ikke er et halsbogstav :: Det er et af de seks: ء ه ع ح غ خ. ; At verbet er form IV :: Så ville nutid begynde med ḍamma: يُرْجِعُ. | Du kan aldrig slutte den modsatte vej. Er du i tvivl, så slå op. | -
+
+@dyb s04
+@a Shadda er et hårdere tryk på den samme knap. Enten bliver handlingen gentaget eller grundigere: قَطَعَ er at skære, قَطَّعَ er at skære i stykker. Eller kraften bliver sendt videre til en anden: فَرِحَ er at være glad, فَرَّحَ er at gøre en anden glad. En god tommelfingerregel er at se på form I. Havde den ikke noget objekt, er form II som regel »få til at«.
+@a Der er en tredje brug, som er god at kende: at sige noget eller at regne en for noget. كَبَّرَ er at sige »Allahu akbar«, سَبَّحَ er at sige »subḥāna Allah«, og كَذَّبَ er at kalde en for løgner.
+@t Er midterste rodbogstav fordoblet, og begynder nutid med ḍamma? Så er det form II.
+@t Slå form I op, og se, om den tager objekt.
+@t Prøv betydningerne i rækkefølge: »få til at«, »mange gange«, »sige eller regne for«.
+@v وَقَطَّعْنَاهُمْ فِي الْأَرْضِ أُمَمًا | Og Vi spredte dem ud over jorden som folkeslag. | Q7:168 | قَطَعَ er at skære én gang. Med shadda bliver det til mange dele, og أُمَمًا, som er flertal, bekræfter det.
+@f At overhøre shadda. كَذَبَ er at lyve, كَذَّبَ er at kalde en anden for løgner. De to er hinandens modsætning.
+?2 mc | Hvad gjorde Thamūd? | [كَذَّبَتْ] ثَمُودُ بِطَغْوَاهَا | *De kaldte det løgn ; De løj :: Det er form I uden shadda: كَذَبَتْ. ; De blev løjet for :: Så skulle verbet være passiv: كُذِبَتْ. ; De løj for hinanden :: »Hinanden« er form VI: تَكَاذَبَتْ. | Form II: at regne en for løgner. De afviste deres sendebud. | Q91:11
+?2 tap | Tryk på de to verber i form II | الَّذِي خَلَقَ [فَسَوَّى] وَالَّذِي [قَدَّرَ] فَهَدَى | سَوَّى har shadda på wāw, og قَدَّرَ har det på dāl. خَلَقَ og هَدَى er form I. | Q87:2-3 | Ham, som skabte og formede, og som fastsatte mål og viste vej.
+?3 mc | Hvad betyder form II her? | فَلَمَّا [كَبَّرَ] الْإِمَامُ كَبَّرْنَا | *Sige »Allahu akbar« ; Blive stor :: Det er form I: كَبُرَ. ; Gøre imamen stor :: الْإِمَامُ har ḍamma. Det er ham, der gør det. ; Være hovmodig :: Det er form V: تَكَبَّرَ. | Form II kan betyde at sige bestemte ord: كَبَّرَ، سَبَّحَ، هَلَّلَ. | -
+
+@dyb s05
+@a Form IV sætter en, der skubber, ind i handlingen. جَلَسَ: han sidder. أَجْلَسَ: en anden får ham til at sidde. Hamza er den, der skubber. Derfor får verbet som regel ét objekt mere, end det havde før. Det, der ingen havde, får ét. Det, der havde ét, får to: أَرَيْتُهُ الْبَيْتَ, »jeg viste ham huset«.
+@a Form II, III og IV har alle ḍamma forrest i nutid. Det giver en hurtig prøve: hører du يُـ i et aktivt verbum, er det en af de tre. Er der shadda, er det II. Er der alif, er det III. Er der ingen af delene, er det IV.
+@t Hør nutidens første vokal. Ḍamma betyder II, III eller IV.
+@t Se efter shadda eller alif i midten. Er der ingen, er det form IV.
+@t Befalingen: tag nutid uden forbogstav, sæt أَ foran, og lad kasraen stå: يُكْرِمُ giver أَكْرِمْ.
+@v وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا | Og jorden kaster sine byrder ud. | Q99:2 | خَرَجَ er at gå ud og har intet objekt. أَخْرَجَ er at få noget ud, og nu er der et: أَثْقَالَهَا. Hamza bliver udtalt, selv om der står وَ foran.
+@f At springe hamza over i læsningen. I form IV høres den altid: وَأَخْرَجَ. I form I er den kun en hjælp og forsvinder: وَاخْرُجْ.
+?2 mc | Hvad mangler? »Han sender regnen ned«, form IV | … الْمَطَرَ | *يُنْزِلُ ; يُنَزِّلُ :: Shadda er form II. ; يَنْزِلُ :: Form I: den kommer selv ned, og så kan den ikke have objekt. ; يُنْزَلُ :: Passiv: den bliver sendt ned. Så skulle regnen have ḍamma. | Ḍamma forrest, ingen shadda, ingen alif, og kasra før det sidste. | -
+?2 mc | Hvorfor hedder det مُسْلِمٌ og ikke سَالِمٌ? | - | *Det er dannet af form IV: أَسْلَمَ, »overgive sig« ; Mīm hører til roden :: Rodens mīm står sidst: س ل م. ; Det er den, der er blevet gjort til noget :: Så ville der være fatḥa: مُسْلَمٌ. ; Det er dannet af form II: سَلَّمَ :: Så ville der være shadda: مُسَلِّمٌ. | سَالِمٌ kommer af form I, سَلِمَ, og betyder uskadt. | -
+?3 mc | Hvad siger verset? | وَأَنَّهُ هُوَ [أَضْحَكَ وَأَبْكَى] | *At det er Ham, der får folk til at le og til at græde ; At Han ler og græder :: Det ville være form I: ضَحِكَ وَبَكَى. ; At Han beder folk om at le og græde :: At bede om noget er form X. | Hamza flytter handlingen over på en anden. Objektet er udeladt, og så gælder det alle. | Q53:43
+
+@dyb s06
+@a Form III er et kast med en bold: jeg kaster, og du er den, jeg kaster til. Derfor har den et objekt: كَاتَبْتُهُ, »jeg skrev med ham«. Form VI er det samme spil set fra siden: I kaster til hinanden. Derfor står I begge på fāʿils plads: تَكَاتَبْنَا.
+@a Form VI har også en anden brug: at spille noget, man ikke er. تَمَارَضَ er at spille syg. Er der kun én, der gør det, er det som regel den betydning, du skal prøve.
+@t Er der alif lige efter første rodbogstav? Så er det III eller VI.
+@t Er der tāʾ foran, er det VI. Ellers er det III.
+@t VI med flere personer: »hinanden« eller »sammen«. VI med én: »lade som om«.
+@v وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا | Og Vi gjorde jer til folk og stammer, for at I skulle lære hinanden at kende. | Q49:13 | عَرَفَ er at kende. تَعَارَفَ går begge veje. Ét tāʾ er faldet, for den fulde form er لِتَتَعَارَفُوا, og nūn er faldet efter لَامُ كَيْ.
+@f At sige تَكَاتَبْتُهُ. Når form VI betyder »hinanden«, er begge parter allerede med. Vil du have et objekt på, så brug form III: كَاتَبْتُهُ.
+?2 mc | Hvad er forskellen? | سَبَقَ – سَابَقَ | *Komme først – løbe om kap med ; Komme først – komme først mange gange :: Gentagelse er form II. ; Komme først – få en anden til at komme først :: »Få til at« er form II eller IV. ; Der er ingen forskel :: Man kan godt løbe om kap uden at komme først. | Form III stiller en modpart op: سَابَقْتُهُ فَسَبَقَنِي, »jeg løb om kap med ham, og han kom først«. | -
+?2 tap | Tryk på verbet i form VI | وَفِي ذَلِكَ [فَلْيَتَنَافَسِ] الْمُتَنَافِسُونَ | Tāʾ foran og alif efter nūn: ن ف س i form VI, at kappes med hinanden. الْمُتَنَافِسُونَ er dem, der gør det. | Q83:26 | Og om det skal de kappes, de, der vil kappes.
+?3 mc | Hvad gjorde han? | [تَغَافَلَ] عَنْ زَلَّةِ أَخِيهِ | *Han lod, som om han ikke så sin brors fejltrin ; Han lagde ikke mærke til det :: Det er form I: غَفَلَ. ; Han og broren glemte det sammen :: Der er kun én, der gør det. عَنْ viser, hvad han overså. ; Han fik broren til at glemme det :: Det er form IV: أَغْفَلَ. | Én person i form VI: at spille noget. Her er det en god egenskab. | -
+
+@dyb s07
+@a Form VII er ekkoet af en handling. Jeg slår på klokken, og klokken klinger. Det ene verbum handler om den, der virker, det andet om den, der tager imod: كَسَرْتُ الْكُوبَ فَانْكَسَرَ, »jeg brød koppen, og den gik i stykker«. Kraften er nået frem, og derfor har form VII aldrig et objekt.
+@a Form V er ekkoet af form II, men her er der tit en indsats med. عَلَّمْتُهُ er min handling. تَعَلَّمَ er hans, og den tager tid. Derfor kan form V godt have et objekt: تَعَلَّمْتُ الْعَرَبِيَّةَ.
+@t Står der انْـ foran en hel rod? Så er det form VII.
+@t Står der تَـ foran og shadda i midten? Så er det form V.
+@t Find handlingen bag: كَسَرَ bag انْكَسَرَ, عَلَّمَ bag تَعَلَّمَ. Oversæt med »blive«, »gå« eller »sig«.
+@v فَأَوْحَيْنَا إِلَى مُوسَى أَنِ اضْرِبْ بِعَصَاكَ الْبَحْرَ فَانْفَلَقَ | Så åbenbarede Vi til Mūsā: »Slå på havet med din stav!« Og det kløvede sig. | Q26:63 | اضْرِبْ er slaget, og انْفَلَقَ er ekkoet. Havet gjorde det ikke af sig selv. Det tog imod.
+@f At tage ethvert انْـ for form VII. I انْتَصَرَ og انْتَظَرَ hører nūn til roden, og tāʾ viser form VIII.
+?2 mc | Hvilken form er انْتَصَرَ? | انْتَصَرَ | *VIII: roden er ن ص ر ; VII: der står انْـ forrest :: Nūn hører til roden. Tager du den væk, er der kun ص ر tilbage. ; X: der er tāʾ efter :: Form X begynder med اسْتَـ. ; V: der er tāʾ i :: I form V står tāʾ forrest, og der er shadda i midten. | Tāʾ står efter første rodbogstav: افْتَعَلَ. | -
+?2 mc | Hvad mangler? »Jeg vendte siden, og så vendte den sig« | قَلَبْتُ الصَّفْحَةَ فَـ… | *انْقَلَبَتْ ; قُلِّبَتْ :: Det er passiv: »den blev vendt igen og igen«. ; تَقَالَبَتْ :: Form VI kræver mindst to parter. ; أَقْلَبَتْ :: Form IV får noget andet til at ske. | Ekkoet af form I er form VII. | -
+?3 mc | Hvorfor form V her? | أَفَلَا [يَتَدَبَّرُونَ] الْقُرْآنَ | *Den viser noget, man arbejder sig ind i, lidt efter lidt ; Den viser, at flere gør det sammen :: Det er form VI. ; Den viser, at man lader som om :: Det er også form VI. ; Den viser, at noget kommer over én af sig selv :: Tværtimod. Den kræver en indsats, og der er et objekt: الْقُرْآنَ. | Roden د ب ر er »det bageste«. At grunde over noget er at følge det helt til ende. | Q4:82
+
+@dyb s08
+@a Form VIII gør handlingen til din egen. سَمِعَ er at høre, også når du ikke vil. اسْتَمَعَ er at lytte. كَسَبَ er at tjene, اكْتَسَبَ er at lægge kræfter i det. Tāʾ midt i ordet er din egen hånd, der rækker ud.
+@a At tāʾ nogle gange skifter form, er kun for tungens skyld. Prøv at sige اصْتَبَرَ hurtigt. Tungen er tung ved ṣād og skal være let ved tāʾ lige bagefter. Den orker det ikke og siger ṭāʾ. Bogstavet er stadig formens tāʾ, og derfor er vægten stadig افْتَعَلَ.
+@t Er der et ت, ط eller د lige efter første rodbogstav og en hjælpe-alif forrest? Så tænk på form VIII.
+@t Tag begge dele væk. De tre, der er tilbage, er roden.
+@t Er der shadda på tāʾ helt forrest, var første rodbogstav som regel et wāw: اتَّصَلَ er af و ص ل.
+@v وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا | Når Koranen bliver læst, så lyt til den, og vær stille. | Q7:204 | اسْتَمِعُوا er af س م ع. Sīn er rodens første bogstav, og tāʾ er formens. Der bliver ikke bedt om bare at høre, men om at lytte.
+@f At tage اسْتَمَعَ for form X. Form X er اسْتَـ foran en hel rod. Her er kun م ع tilbage, så sīn må høre til roden.
+?2 mc | Hvad er roden? | وَ[ادَّكَرَ] بَعْدَ أُمَّةٍ | *ذ ك ر ; د ك ر :: Dāl er rodens dhāl og formens tāʾ, smeltet sammen. ; و ك ر :: Et wāw forrest ville give tāʾ med shadda, som i اتَّصَلَ. ; ك ر ر :: Der er kun ét rāʾ. | Vejen er اذْتَكَرَ، اذْدَكَرَ، ادَّكَرَ: han kom i tanke om det. | Q12:45
+?2 tap | Tryk på verbet i form VIII | [اقْتَرَبَتِ] السَّاعَةُ وَانْشَقَّ الْقَمَرُ | Tāʾ står efter rodens første bogstav: ق ر ب. انْشَقَّ har nūn foran hele roden, ش ق ق, og er form VII. | Q54:1 | Timen er kommet nær, og månen har spaltet sig.
+?3 mc | Hvad er vægten af اضْطَرَبَ? | اضْطَرَبَ | *افْتَعَلَ ; افْطَعَلَ :: I vægten skriver man formens bogstav, som det er fra begyndelsen: tāʾ. ; انْفَعَلَ :: Der er ikke noget nūn. ; افْعَلَّ :: Sidste bogstav er ikke fordoblet. | Roden er ض ر ب. Ṭāʾ er formens tāʾ, der har rettet sig efter ḍād. | -
+
+@dyb s09
+@a Form X rækker ud efter det, roden siger. Vil du have tilgivelse, siger du اسْتَغْفَرَ. Vil du have hjælp, اسْتَعَانَ. Vil du have oplysning, اسْتَعْلَمَ. Sæt »bede om« eller »søge« foran rodens betydning, og du rammer rigtigt det meste af tiden.
+@a De andre betydninger ligger tæt på. At søge det gode i noget bliver til at anse det for godt: اسْتَحْسَنَ. Form IX er en lille familie for sig selv. Den bruges om farver og skavanker: احْمَرَّ, blive rød, og اعْوَجَّ, blive skæv.
+@t Er der اسْتَـ foran en hel rod? Så er det form X.
+@t Prøv »bede om« eller »søge«. Giver det mening, er du færdig.
+@t Ellers prøv »anse for« og derefter »blive til«.
+@v إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ | Dig alene tilbeder vi, og Dig alene beder vi om hjælp. | Q1:5 | نَسْتَعِينُ er af ع و ن, hjælp. نَسْتَـ gør det til at bede om den. Wāw har rettet sig efter kasraen og er blevet til yāʾ.
+@f At tvinge »bede om« ind overalt. اسْتَقَرَّ er bare at falde til ro og næsten det samme som قَرَّ.
+?2 mc | Hvad mener Hārūn? | إِنَّ الْقَوْمَ [اسْتَضْعَفُونِي] | *De regnede mig for svag ; De bad mig om svaghed :: »Bede om« giver ingen mening her. Prøv »anse for«. ; De gjorde mig svag :: Det er form IV: أَضْعَفُونِي. ; De blev svage :: Det er form I: ضَعُفُوا, og den kan ikke have »mig« som objekt. | Form X kan betyde at anse en for noget. | Q7:150
+?2 mc | Hvem er الْمُسْتَعَانُ? | وَاللَّهُ [الْمُسْتَعَانُ] | *Ham, man beder om hjælp ; Den, der beder om hjælp :: Det er الْمُسْتَعِينُ med ī. ; Den, der hjælper :: Det er الْمُعِينُ af form IV. ; Selve bønnen om hjælp :: Det er masdar: الِاسْتِعَانَةُ. | Ism al-mafʿūl af form X. Langt ā før det sidste svarer til fatḥa. | Q12:18
+?3 mc | Hvorfor er اسْتَلَمَ ikke form X? | اسْتَلَمَ الْحَجَرَ | *Efter اسْتَـ er der kun to bogstaver tilbage, så sīn hører til roden ; Fordi det ikke betyder »bede om« :: Form X kan også betyde andet. Det er bogstaverne, der afgør det. ; Fordi det tager objekt :: Det gør form X også: اسْتَغْفَرَ اللَّهَ. ; Fordi det begynder med en hjælpe-alif :: Det gør form X også. | Roden er س ل م, og vægten er افْتَعَلَ: form VIII. Han rørte ved Den Sorte Sten. | -
+
+@dyb s10
+@a Masdar er handlingen frosset til en ting. »At skrive« er noget, der sker. »Skrivning« er noget, du kan pege på. Derfor kan en masdar det samme som andre navneord: få الـ, stå efter en præposition eller være fāʿil. Handlingen er der endnu, men tiden er væk.
+@a De korte verber er som gamle slægtsnavne. Dem må du lære ét for ét. De lange følger en opskrift. Kan du de to regler, kan du danne masdar af næsten alle de udvidede former.
+@t Er verbet kort? Så lær masdar sammen med det: كَتَبَ – كِتَابَةٌ.
+@t Begynder det med en hjælpe-alif? Kasra på tredje bogstav og alif før det sidste: اسْتَخْرَجَ – اسْتِخْرَاجٌ.
+@t Begynder det med tāʾ? Ḍamma på næstsidste bogstav: تَعَاوَنَ – تَعَاوُنٌ.
+@v وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا | Og læs Koranen langsomt og tydeligt. | Q73:4 | رَتِّلْ er form II, og dens masdar er تَفْعِيلٌ. Her står den i naṣb efter sit eget verbum og understreger handlingen.
+@f At blande تَعْلِيمٌ og تَعَلُّمٌ sammen. Den første er undervisning, form II. Den anden er at lære, form V.
+?2 mc | Hvad er masdar? | شَارَكَ | *مُشَارَكَةٌ ; إِشْرَاكٌ :: Det er form IV: أَشْرَكَ. ; اشْتِرَاكٌ :: Det er form VIII: اشْتَرَكَ. ; تَشْرِيكٌ :: Det er form II: شَرَّكَ. | Form III: مُفَاعَلَةٌ. | -
+?2 mc | Hvad siger vægten om ordet? | خِيَاطَةٌ | *Det er et håndværk: syning ; Det er en sygdom :: Det er vægten فُعَالٌ, som i صُدَاعٌ. ; Det er sket én gang :: Det er فَعْلَةٌ, som i ضَرْبَةٌ. ; Det er en farve :: Det er فُعْلَةٌ, som i حُمْرَةٌ. | فِعَالَةٌ bruges om håndværk og hverv: زِرَاعَةٌ، تِجَارَةٌ، خِيَاطَةٌ. | -
+?3 mc | Hvad er det usædvanlige her? | وَتَبَتَّلْ إِلَيْهِ [تَبْتِيلًا] | *Verbet er form V, men masdar er af form II ; At masdar kommer efter verbet :: Det er helt almindeligt. Det forstærker handlingen. ; At masdar står i naṣb :: Det gør den altid, når den forstærker sit verbum. ; At der ikke er الـ på :: Det skal der heller ikke være her. | Man ventede تَبَتُّلًا. Az-Zamakhsharī forklarer, at betydningen skinner igennem: {{kash:4/639|لِأَنَّ مَعْنَى تَبَتَّلَ بَتَّلَ نَفْسَهُ}}, han løsrev sig selv. | Q73:8
+
+@dyb s11
+@a Se en, der skriver. Du kan pege på to ting: ham, der holder pennen (كَاتِبٌ), og det, der bliver til på papiret (مَكْتُوبٌ). De to ord er verbets to ender. Har verbet kun én ende, som جَلَسَ, er der normalt også kun det ene ord: جَالِسٌ.
+@a Til de lange verber er der én opskrift. Tag nutid, byt forbogstavet ud med مُـ, og sæt tanwīn på. Kasra før det sidste er den, der gør det. Fatḥa er det, der bliver gjort.
+@t Er verbet kort? Så er det فَاعِلٌ og مَفْعُولٌ.
+@t Er det langt? Fra nutid: يُعَلِّمُ giver مُعَلِّمٌ.
+@t Skift kasraen til fatḥa, og du har den anden ende: مُعَلَّمٌ.
+@v وَشَاهِدٍ وَمَشْهُودٍ | Og ved et vidne og det, der vidnes om. | Q85:3 | Begge er af شَهِدَ. شَاهِدٌ er den, der ser og vidner. مَشْهُودٌ er det, der bliver set og vidnet om. Ét verbum, to ender.
+@f At læse kasra og fatḥa ens i de lange. الْمُخْلِصُونَ er de oprigtige. الْمُخْلَصُونَ er dem, der er blevet udvalgt.
+?2 mc | Hvem er de? | إِلَّا عِبَادَكَ مِنْهُمُ [الْمُخْلَصِينَ] | *Dem, Allah har udvalgt ; Dem, der selv er oprigtige :: Det er الْمُخْلِصِينَ med kasra. Nogle af de kendte læsemåder har det netop sådan. ; Dem, der gør andre rene :: Fatḥa viser, at det er dem, der bliver gjort noget ved. | Fatḥa før det sidste bogstav: ism al-mafʿūl af أَخْلَصَ. | Q15:40
+?2 mc | Hvad er ism al-mafʿūl? | احْتَرَمَ | *مُحْتَرَمٌ ; مُحْتَرِمٌ :: Kasra: det er den, der viser respekt. ; مَحْرُومٌ :: Det er af form I, حَرَمَ: en, der har fået noget nægtet. ; مُحَرَّمٌ :: Det er af form II, حَرَّمَ: noget, der er forbudt. | يَحْتَرِمُ, مُـ i stedet for yāʾ og fatḥa før det sidste: den, der bliver respekteret. | -
+?3 mc | Hvad er ism al-mafʿūl af بَاعَ? | بَاعَ – يَبِيعُ | *مَبِيعٌ ; مَبُوعٌ :: Roden har yāʾ. Du hører det i يَبِيعُ. ; بَائِعٌ :: Det er den, der sælger. ; مَبَاعٌ :: Alif hører til i بَاعَ. I ism al-mafʿūl kommer rodens yāʾ frem. | Den fulde form var مَبْيُوعٌ. To svage bogstaver mødtes, og det ene faldt. | -
+
+@dyb s12
+@a Stil fire spørgsmål til den samme rod. Gjorde han det? صَابِرٌ. Gør han det igen og igen? صَبَّارٌ. Er han bare sådan? كَرِيمٌ. Gør han det mere end en anden? أَصْبَرُ مِنْ. Formen svarer på, hvor meget der er af det, og hvor fast det sidder.
+@a Det er derfor, Allahs navne så ofte står på de store mønstre. غَفَّارٌ og رَحِيمٌ siger ikke, at Han har tilgivet eller vist nåde én gang, men at det bliver ved.
+@t Er der shadda og alif (فَعَّالٌ) eller et langt ū eller ī (فَعُولٌ، فَعِيلٌ)? Så er der meget af det, eller det sidder fast.
+@t Er det أَفْعَلُ? Se efter مِنْ, الـ eller et ord i khafḍ bagefter. Så bliver der sammenlignet.
+@t Er der ingen af delene, og er det en farve eller et kropstræk, er det bare en egenskab: أَحْمَرُ.
+@v إِنَّ الْإِنْسَانَ لَظَلُومٌ كَفَّارٌ | Mennesket er i sandhed meget uretfærdigt og meget utaknemmeligt. | Q14:34 | To store mønstre: فَعُولٌ og فَعَّالٌ. ظَالِمٌ ville sige, at det har begået uret. ظَلُومٌ siger, at det gør det igen og igen.
+@f At sige هِيَ كُبْرَى مِنْهُ. Med مِنْ er formen ens for alle: هِيَ أَكْبَرُ مِنْهُ og هُمْ أَكْبَرُ مِنْهُ.
+?2 mc | Hvad er rigtigt? »Fāṭima er ældre end sin bror« | فَاطِمَةُ … مِنْ أَخِيهَا | *أَكْبَرُ ; كُبْرَى :: Med مِنْ er formen altid أَفْعَلُ, også om en kvinde. ; كَبِيرَةٌ :: Det betyder bare »stor«. Der bliver ikke sammenlignet. ; الْكُبْرَى :: Med الـ kan مِنْ ikke følge efter. | أَفْعَلُ مِنْ retter sig hverken efter køn eller tal. | -
+?2 tap | Tryk på det ord, der siger, at det sker igen og igen | وَإِنِّي [لَغَفَّارٌ] لِمَنْ تَابَ وَآمَنَ | فَعَّالٌ: Han tilgiver og bliver ved med at tilgive. | Q20:82 | Og Jeg tilgiver i sandhed den, der angrer og tror.
+?3 mc | Man kunne have sagt أَقْسَى. Hvad vinder verset ved أَشَدُّ قَسْوَةً? | فَهِيَ كَالْحِجَارَةِ أَوْ [أَشَدُّ] قَسْوَةً | *Det rammer selve hårdheden og gør den tydeligere og stærkere ; Intet, for أَقْسَى findes ikke :: Det findes og er helt almindeligt. ; Det gør sammenligningen svagere :: Tværtimod. ; Det er nødvendigt, fordi »hårdhed« er en farve eller et kropstræk :: Det er den ikke. | Az-Zamakhsharī stiller netop det spørgsmål og svarer, at det er {{kash:1/155|أَبْيَنُ وَأَدَلُّ عَلَى فَرْطِ الْقَسْوَةِ}}: tydeligere og et stærkere tegn på den yderste hårdhed. | Q2:74
+
+@dyb s13
+@a Mīm er skiltet på døren. Har det fatḥa, er du på vej ind til et sted eller en tid: مَطْبَخٌ. Har det kasra, er det et værktøj: مِفْتَاحٌ. Har det ḍamma, kommer ordet af et langt verbum: مُعَلِّمٌ. Læs skiltet først.
+@a At det samme ord kan være både sted og tid, er ikke mærkeligt. Et møde er jo begge dele: مَوْعِدٌ er stedet, hvor I mødes, og klokkeslættet. Sammenhængen afgør, hvad der er ment.
+@t Hør vokalen på mīm: fatḥa er sted eller tid, kasra er redskab, ḍamma er et langt verbum.
+@t Er det et sted, så sæt verbet i nutid. Kasra i nutid giver kasra i midten. Ellers er det fatḥa.
+@t Begynder roden med wāw, er det kasra: مَوْقِفٌ.
+@v وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا | Og solen løber mod sit hvilested. | Q36:38 | مُسْتَقَرٌّ er af form X, اسْتَقَرَّ, falde til ro. Mīm har ḍamma, fordi verbet er langt. Formen kan betyde både sted og tid, og verset er blevet forklaret på begge måder.
+@f At tro, at مَـ altid er et sted. I مَكْتُوبٌ viser wāw, at det er ism al-mafʿūl: det, der er skrevet.
+?2 mc | Hvad er rigtigt? | وَقَفَ – يَقِفُ | *مَوْقِفٌ ; مَوْقَفٌ :: Når roden begynder med wāw, er midten altid kasra. ; مَقِفٌ :: Wāw falder kun i nutid. Her kommer det tilbage. ; مِوْقَافٌ :: Kasra på mīm er redskab. | Stedet, hvor man står: مَفْعِلٌ. | -
+?2 mc | Hvad er en مِسْطَرَةٌ? | سَطْرٌ – مِسْطَرَةٌ | *En lineal ; Et sted, hvor man skriver linjer :: Så ville mīm have fatḥa. ; En, der tegner linjer :: Så ville mīm have ḍamma. ; En linje :: Det er سَطْرٌ. | مِفْعَلَةٌ er et af de tre mønstre for redskaber, og سَطْرٌ er en linje. | -
+?3 mc | Hvad er مِيقَاتًا her? | إِنَّ يَوْمَ الْفَصْلِ كَانَ [مِيقَاتًا] | *Et fastsat tidspunkt, af و ق ت ; Et redskab, for mīm har kasra :: Vægten er redskabets, مِفْعَالٌ, men ordet bruges fast om en aftalt tid eller et aftalt sted. ; Et sted, hvor pilgrimme går i iḥrām :: Det kan ordet også betyde, men her er det en dag: يَوْمَ الْفَصْلِ. ; Den, der fastsætter tiden :: Det ville være مُوَقِّتٌ. | Wāw er blevet til yāʾ efter kasraen: مِوْقَاتٌ, مِيقَاتٌ. | Q78:17

@@ -1,0 +1,35 @@
+// @niveau id | navn | hvad man kan bagefter
+// emne: id | område | navn | indhold (lektioner, sæt, tekster) | åbner efter | beskrivelse
+@niveau a | Semi-begynder | Kend ordet på dets tegn, giv det den rigtige endelse, og find roden.
+a1 | nahw | Ordet og dets tegn | n01 n02 n03 | - | Alt i nahw begynder med tre slags ord. Her lærer du at kende dem på deres tegn og se, hvad iʿrāb er.
+a2 | nahw | De fire tilstande | n04 n05 n06 n07 n08 | a1 | Rafʿ, naṣb, khafḍ og jazm. Hvert ord bærer sin tilstand med en vokal eller et bogstav, og du skal kunne se hvilken.
+a3 | sarf | Rod og vægt | s01 s02 s03 | - | Målestokken fāʾ, ʿayn, lām. Med den kan du skille roden fra det, der er bygget på, og slå ordet op.
+a4 | sarf | De første former | s04 s05 s06 | a3 | Form II, IV, III og VI. Ét ekstra bogstav ændrer, hvem der gør hvad ved hvem.
+a5 | ord | Koranens kerneord | ord1 ord4 | - | Verber og navneord, der går igen i Koranen. Hvert ord står i sit eget vers.
+a6 | bro | Tid og forløb | bro2 | - | Ord, der holder styr på rækkefølgen: da, mens, indtil, så snart.
+a7 | fiqh | Dommens ord | fiqh1 fiqh5 | - | De ord, enhver dom i fiqh er bygget af, fra farḍ og wājib til kapitlernes nøgleord.
+a8 | snak | Hilse og spørge | snak1 snak2 | - | Hils, tak, og stil dit spørgsmål til sheikhen på arabisk.
+a9 | laes | Læs med hjælp | r01 r02 | - | To korte tekster, hvor hvert ord kan foldes ud: Luqmāns råd og manden med hunden.
+@niveau b | Mellem | Læs en hel sætning, find hver del, og sig, hvorfor den står, som den gør.
+b1 | nahw | Verbets endelser | n09 n10 n11 | - | Hvad styrer slutningen på et verbum? Nawāṣib, jawāzim og betingelsens to verber.
+b2 | nahw | Ordene i rafʿ | n12 n13 n14 n15 n16 n17 | b1 | Den, der gør det, den, der er tale om, og det, der bliver sagt. Og så det, kāna, inna og ẓanna gør ved dem.
+b3 | nahw | Ord, der følger et andet | n18 n19 n20 | b2 | Naʿt, ʿaṭf, tawkīd og badal låner endelsen af ordet foran. Du skal kunne sige hvorfor.
+b4 | sarf | Form V til X | s07 s08 s09 | - | De former, hvor handlingen vender tilbage til den, der gør det, og form X, der beder om noget.
+b5 | sarf | Navneord af verber | s10 s11 s12 s13 | b4 | Masdar, den, der gør, det, der bliver gjort, og stedet, hvor det sker.
+b6 | balagha | Meningens lære | b01 b02 b03 b04 b05 b06 b07 | - | Al-maʿānī fra begyndelsen: hvorfor siges det sådan og ikke anderledes?
+b7 | ord | Koranens ordforråd | ord2 ord3 ord5 | - | De næste tres ord fra Koranen, mange af dem med svage rødder.
+b8 | bro | Begrundelse og betingelse | bro1 bro3 | - | Medmindre, for slet ikke at tale om, selv om. De små vendinger, der bærer en tankegang.
+b9 | fiqh | Sætninger, der bærer en dom | fiqh2 fiqh3 | - | Sådan siger de lærde »det gælder ikke«, »det er nok« og »efter vores skole«.
+b10 | snak | Ude i verden | snak3 snak4 snak5 snak6 | - | Bed om noget, tag imod en gæst, find vej, og køb ind.
+b11 | laes | Læs en hel tekst | r03 r04 r05 r06 | - | Hadith, fabel, fiqh og en historie om Abū Ḥanīfa.
+@niveau c | Avanceret | Læs de lærdes bøger, vej partiklerne, og se, hvad opbygningen gør ved meningen.
+c1 | nahw | Ordene i naṣb | n21 n22 n23 n24 n25 | - | Objektet, masdar, tid og sted, ḥāl og tamyīz. Seks grunde til én fatḥa.
+c2 | nahw | Undtagelse, kald og khafḍ | n26 n27 n28 n29 n30 | c1 | Resten af al-Ājurrūmiyya, til sidst basmalaen, hvor det hele mødes.
+c4 | sarf | De svage verber | s14 s15 s16 s17 s18 | - | Passiv, og verberne med wāw, yāʾ, hamza eller fordobling, hvor et bogstav falder eller skifter.
+c5 | sarf | Flertal og tilnavne | s19 s20 | c4 | Brudte flertal, nisba og det lille. Dem møder du på hver side i en klassisk bog.
+c6 | balagha | Billedet | b08 b09 b10 b11 b12 | - | Al-bayān: sammenligning, lån, overført betydning og det, der bliver sagt uden at blive sagt.
+c7 | balagha | Udsmykningen | b13 b14 b15 | c6 | Al-badīʿ: modsætning, klang og skift, og til sidst al-Fātiḥa læst med det hele.
+c8 | ord | Ṣayd al-Khāṭir | ord6 ord7 ord8 ord9 | - | Ordene, du møder hos Ibn al-Jawzī: tanken, viljen, hjertet og livets handel.
+c10 | fiqh | Argumentets ord | fiqh4 bro4 | - | Sådan bygger de lærde et bevis, og sådan fremhæver, udbryder og nægter de.
+c11 | snak | Mene og være uenig | snak7 snak8 | - | Sig din mening høfligt, vær enig og uenig, og spørg til den syge.
+c12 | laes | Læs de lærde | r07 r08 r09 r10 | - | Jaʿfar for kongen, Ibn al-Jawzī om tiden, al-Jāḥiẓ' gnier og ʿUmars brev til dommeren.

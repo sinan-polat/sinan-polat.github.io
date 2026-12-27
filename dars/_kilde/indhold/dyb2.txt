@@ -1,0 +1,109 @@
+// Uddybninger til nahw n12–n20
+@dyb n12
+@a Fāʿil er svaret på et spørgsmål, du stiller til verbet: hvem eller hvad? Den behøver ikke at være et menneske, og den behøver ikke at gøre noget med vilje. I مَاتَ الرَّجُلُ er manden fāʿil, selv om døden kom til ham. Fāʿil er den, verbet bliver sagt om.
+@a Et verbum har altid præcis én fāʿil. Har det allerede fået en, er der ikke plads til flere. I الرِّجَالُ جَاؤُوا sidder den som wāw på verbet, og الرِّجَالُ er blevet mubtadaʾ. I جَاءَ الرِّجَالُ kommer den bagefter, og så må verbet ikke have noget pronomen på.
+@t Find verbet, og spørg: hvem eller hvad?
+@t Se først på verbets slutning. Sidder der تُ، نَا، وا eller نَ, har du fundet fāʿil.
+@t Ellers gå frem, til du møder et ord i rafʿ. Spring objekter og præpositionsled over.
+@t Er der intet, er den skjult i verbet: هُوَ eller هِيَ.
+@v لَنْ يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا | Hverken deres kød eller deres blod når Allah. | Q22:37 | Hvad når frem? لُحُومُهَا, for det har ḍamma. اللَّهَ har fatḥa og er objekt, selv om det står først. Kødet er flertal, men verbet er i ental, fordi fāʿil kommer bagefter.
+@f At gøre det første navneord efter verbet til fāʿil uden at se på endelsen.
+?2 mc | Hvem kom til hvem? | وَلَقَدْ جَاءَ [آلَ فِرْعَوْنَ النُّذُرُ] | *Advarslerne kom til Firʿawns folk ; Firʿawns folk kom til advarslerne :: آلَ har fatḥa og er objekt. Det er النُّذُرُ, der har ḍamma. ; Firʿawn kom med advarslerne :: فِرْعَوْنَ hører til آلَ og er i khafḍ. Fatḥaen skyldes, at det er diptot. | Fāʿil står sidst, og endelsen afslører den. | Q54:41
+?2 tap | Tryk på fāʿil | وَإِذَا حَضَرَ الْقِسْمَةَ [أُولُو] الْقُرْبَى وَالْيَتَامَى | الْقِسْمَةَ har fatḥa og er objekt. أُولُو bøjes som et hankønsflertal og viser rafʿ med wāw. | Q4:8 | Og når slægtninge og forældreløse er til stede ved delingen …
+?3 mc | Hvorfor har السَّمَاءُ ḍamma her? | إِذَا [السَّمَاءُ] انْشَقَّتْ | *Den er fāʿil for et udeladt verbum, som det næste forklarer ; Den er fāʿil for انْشَقَّتْ, bare rykket frem :: Fāʿil må ikke stå før sit verbum. Fāʿil for انْشَقَّتْ er et skjult هِيَ. ; Den er ism til إِذَا :: إِذَا virker ikke som إِنَّ og styrer ikke ordets endelse. ; Den er objekt :: Så ville den have fatḥa. | إِذَا skal have et verbum efter sig. Derfor læser man det som إِذَا انْشَقَّتِ السَّمَاءُ. | Q84:1
+
+@dyb n13
+@a Tænk på en scene, hvor lyset over den, der handler, bliver slukket. Du ser kun det, der sker, og den, det sker for. De gamle kaldte det مَا لَمْ يُسَمَّ فَاعِلُهُ: »det, hvis handlende ikke bliver nævnt«. Han er udeladt med vilje. Derfor lyder det forkert på godt arabisk at sætte ham ind igen med et »af«, som vi gør på dansk: »huset blev bygget af Zayd«.
+@a Vokalerne er signalet. I datid er det ḍamma først og kasra næstsidst: كُتِبَ. I nutid er det ḍamma først og fatḥa næstsidst: يُكْتَبُ. Har du de to par i øret, hører du passiv med det samme.
+@t Har første bogstav ḍamma? Så kan det være passiv.
+@t Hør næstsidste bogstav: kasra i datid, fatḥa i nutid. Passer det, er det passiv.
+@t Find ordet i rafʿ. Det var objekt, før sætningen blev vendt.
+@v يَوْمَ تُبَدَّلُ الْأَرْضُ غَيْرَ الْأَرْضِ | Den dag, hvor jorden bliver skiftet ud med en anden jord. | Q14:48 | Aktivt: يُبَدِّلُ اللَّهُ الْأَرْضَ غَيْرَ الْأَرْضِ. Det første objekt rykker op og får ḍamma. Det andet, غَيْرَ, bliver, hvor det er, og beholder fatḥa.
+@f At tro, at ḍamma forrest er nok. يُكْرِمُ er aktiv, og يُكْرَمُ er passiv. Form II, III og IV har ḍamma i begge, og så er det næstsidste vokal, der afgør det.
+?2 mc | Aktiv eller passiv? | وَمَا [تُجْزَوْنَ] إِلَّا مَا كُنْتُمْ تَعْمَلُونَ | *Passiv: I får kun løn efter det, I gjorde ; Aktiv: I giver kun løn for det, I gjorde :: Aktiv ville være تَجْزُونَ med fatḥa på tāʾ. ; Imperativ: giv løn! :: Nūn er blevet stående, så det er nutid i rafʿ. | Ḍamma først og fatḥa på zāy. Wāw er nāʾib al-fāʿil. | Q37:39
+?2 mc | Gør passiv: يُعَلِّمُ الْأَبُ الِابْنَ الْقُرْآنَ | - | *يُعَلَّمُ الِابْنُ الْقُرْآنَ ; يُعَلِّمُ الِابْنُ الْقُرْآنَ :: Kasra på lām er aktiv. Så er det sønnen, der underviser. ; يُعَلَّمُ الِابْنَ الْقُرْآنَ :: En af dem skal op på fāʿils plads og have ḍamma. ; يُعَلَّمُ الِابْنُ الْقُرْآنُ :: Kun det ene objekt rykker op. Det andet bliver i naṣb. | Første objekt bliver nāʾib al-fāʿil, andet objekt står, som det gjorde. | -
+?3 tap | Tryk på de to nāʾib al-fāʿil | وَغِيضَ [الْمَاءُ] وَقُضِيَ [الْأَمْرُ] وَاسْتَوَتْ عَلَى الْجُودِيِّ | غِيضَ er passiv af et hult verbum, ligesom قِيلَ. اسْتَوَتْ er aktiv: arken lagde sig til ro, og fāʿil er et skjult هِيَ. | Q11:44 | Vandet blev trukket tilbage, og sagen blev afgjort, og den lagde sig til ro på al-Jūdī.
+
+@dyb n14
+@a Første halvdel af sætningen peger, anden halvdel fortæller. Siger jeg »Zayd«, vender du hovedet. Siger jeg »står op«, får du noget at vide. Det er lige netop, hvad ordet betyder: خَبَرٌ er en nyhed.
+@a Derfor skal det første helst være kendt, for man kan ikke pege på noget, lytteren ikke kan se for sig. Nyheden må til gengæld fylde, hvad den vil: et ord, et sted eller en hel sætning. Er det en hel sætning, skal der gå en snor tilbage til mubtadaʾ, så lytteren ved, hvem den handler om. Snoren er som regel et pronomen.
+@t Begynder sætningen med et navneord i rafʿ? Så er det den, der tales om: mubtadaʾ.
+@t Spørg: hvad får jeg at vide om den? Det, der gør sætningen hel, er khabar.
+@t Begynder sætningen med en præposition eller et stedord som عِنْدَ, så led længere fremme efter et ubestemt ord i rafʿ. Det er mubtadaʾ, der er rykket bagud.
+@v وَلِبَاسُ التَّقْوَى ذَلِكَ خَيْرٌ | Og gudsfrygtens klædning, den er bedre. | Q7:26 | لِبَاسُ er mubtadaʾ. Nyheden er en hel sætning: ذَلِكَ خَيْرٌ. Snoren tilbage er ikke et pronomen denne gang, men ذَلِكَ, der peger på klædningen.
+@f At tage et præpositionsled for mubtadaʾ, fordi det står først. فِي قُلُوبِهِمْ kan ikke være den, der tales om.
+?2 mc | Hvad er khabar til اللَّهُ? | [اللَّهُ] يَعْلَمُ مَا تَحْمِلُ كُلُّ أُنْثَى | *Hele sætningen fra يَعْلَمُ ; مَا تَحْمِلُ :: Det er objekt for يَعْلَمُ: det, Han ved. ; كُلُّ أُنْثَى :: Det er fāʿil for تَحْمِلُ. ; Der er ingen khabar :: Så ville lytteren stadig vente. | Khabar er et verbum med sin fāʿil. Snoren tilbage er det skjulte هُوَ i يَعْلَمُ. | Q13:8
+?2 tap | Tryk på mubtadaʾ | وَعَلَى أَبْصَارِهِمْ [غِشَاوَةٌ] | غِشَاوَةٌ er ubestemt, og derfor står khabar, عَلَى أَبْصَارِهِمْ, først. | Q2:7 | Og over deres øjne er der et slør.
+?3 mc | Hvor er snoren tilbage til mubtadaʾ? | الْكِتَابُ [غِلَافُهُ جَمِيلٌ] | *ـهُ i غِلَافُهُ ; Tanwīn i جَمِيلٌ :: Den viser kun, at ordet er ubestemt. ; الـ i الْكِتَابُ :: Det gør bogen bestemt, men det peger ikke tilbage på noget. ; Der er ingen :: Uden den ville du ikke vide, hvis omslag det er. | Bogen, dens omslag er smukt. Khabar er en hel sætning, og ـهُ binder den til bogen. | -
+
+@dyb n15
+@a كَانَ siger ikke noget nyt om Zayd. Den flytter en færdig sætning til en anden tid. زَيْدٌ قَائِمٌ er nu, كَانَ زَيْدٌ قَائِمًا er dengang. Derfor kaldes den نَاقِصٌ, »ufuldstændig«: siger du kun »Zayd var«, venter lytteren stadig. Khabar gør den hel.
+@a Se søstrene som filtre foran det samme billede. أَصْبَحَ lægger morgen over det, og بَاتَ lægger nat. صَارَ viser, at noget er blevet forandret, لَيْسَ streger det over, og مَا زَالَ lader det blive stående. Billedet er det samme, og endelserne skifter på samme måde hver gang.
+@t Tag كَانَ væk, og find mubtadaʾ og khabar i det, der er tilbage.
+@t Lad ism stå i rafʿ. Er der ikke noget ord, er det pronomenet på verbet: كُنْتُمْ، كَانُوا.
+@t Giv khabar naṣb med det tegn, ordets slags kræver: fatḥa, yāʾ eller kasra.
+@v وَلَا يَزَالُونَ مُخْتَلِفِينَ | Og de bliver ved med at være uenige. | Q11:118 | لَا يَزَالُ er nutid af مَا زَالَ. Wāw er ism. مُخْتَلِفِينَ er khabar i naṣb, og tegnet er yāʾ, fordi det er hankønsflertal.
+@f At give رَجُلٌ fatḥa i كَانَ فِي الدَّارِ رَجُلٌ, fordi det står sidst. Det er ism og har ḍamma. Khabar er فِي الدَّارِ.
+?2 tap | Tryk på ism kāna | وَكَانَ حَقًّا عَلَيْنَا [نَصْرُ] الْمُؤْمِنِينَ | حَقًّا har fatḥa og er khabar, der er rykket frem. نَصْرُ har ḍamma. | Q30:47 | Og det var en pligt for Os at hjælpe de troende.
+?2 mc | Sæt أَصْبَحَ foran: الْمُسْلِمَاتُ صَائِمَاتٌ | أَصْبَحَتِ الْمُسْلِمَاتُ … | *صَائِمَاتٍ ; صَائِمَاتٌ :: Khabar skal nu stå i naṣb. ; صَائِمَاتًا :: Flertal på ـَات får aldrig fatḥa. ; صَائِمِينَ :: Naṣb er rigtigt, men det er hankøn. | Khabar i naṣb, og på ـَات er tegnet kasra. | -
+?3 mc | Hvorfor står der ذُو og ikke ذَا? | وَإِنْ كَانَ [ذُو عُسْرَةٍ] فَنَظِرَةٌ إِلَى مَيْسَرَةٍ | *كَانَ betyder her »der findes« og nøjes med en fāʿil ; ذُو er mabnī :: Den er et af de fem navneord og skifter: ذُو، ذَا، ذِي. ; ذُو er khabar :: Så skulle den stå i naṣb: ذَا. ; Khabar er فَنَظِرَةٌ :: فَـ begynder svaret på betingelsen og hører ikke til كَانَ. | كَانَ التَّامَّةُ: når den betyder »findes« eller »sker«, er den et helt almindeligt verbum. »Er der en, der har det svært, så giv ham frist, til det bliver lettere.« | Q2:280
+
+@dyb n16
+@a الْعِلْمُ نَافِعٌ fortæller bare noget. إِنَّ الْعِلْمَ نَافِعٌ er sagt til en, der tøver: du har set tvivlen og sætter hånden i bordet. Søstrene gør hver sin ting ved sætningen. كَأَنَّ sammenligner, لَكِنَّ retter det, man lige har tænkt, لَيْتَ ønsker, og لَعَلَّ håber.
+@a إِنَّ og كَانَ er spejlbilleder. كَانَ lader det første være og ændrer det andet. إِنَّ ændrer det første og lader det andet være. Lær dem som et par, så forveksler du dem ikke.
+@t Tag إِنَّ væk, og find mubtadaʾ og khabar.
+@t Giv mubtadaʾ naṣb, også når den står længere fremme. Lad khabar stå i rafʿ.
+@t Er du i tvivl om إِنَّ eller أَنَّ, så prøv med »det, at …«. Passer det, er det أَنَّ.
+@v إِنَّ مَعَ الْعُسْرِ يُسْرًا | Med det svære følger en lettelse. | Q94:6 | مَعَ الْعُسْرِ er khabar og står først. يُسْرًا er ism inna og har fatḥa, selv om den kommer til sidst. Uden إِنَّ: مَعَ الْعُسْرِ يُسْرٌ.
+@f At sætte fatḥa på det første ord efter إِنَّ uden at se, hvad det er. Står der et præpositionsled, er ism længere fremme.
+?2 mc | Hvad mangler? | وَاعْلَمُوا … اللَّهَ مَعَ الْمُتَّقِينَ | *أَنَّ ; إِنَّ :: Den står, hvor en ny sætning begynder. Her er det hele objekt: »vid, at …«. ; أَنْ :: Den hører til et verbum og giver ikke اللَّهَ fatḥa. ; لَكِنَّ :: »Vid men« giver ingen mening. Der er intet at rette. | Hele sætningen er det, de skal vide, og kan byttes ud med en masdar. | Q2:194
+?2 tap | Tryk på ism inna | إِنَّ لِلْمُتَّقِينَ [مَفَازًا] | لِلْمُتَّقِينَ er khabar og står først, fordi مَفَازًا er ubestemt. | Q78:31 | De gudfrygtige har en sejr i vente.
+?3 mc | Hvorfor kasra på hamza, når det kommer efter يَعْلَمُ? | وَاللَّهُ يَعْلَمُ [إِنَّكَ لَرَسُولُهُ] | *لَـ foran khabar holder يَعْلَمُ ude, så en ny sætning begynder ; Efter يَعْلَمُ står der altid إِنَّ :: Uden لَـ ville der stå أَنَّكَ رَسُولُهُ. ; Det kommer efter en ed :: En ed ville være وَاللَّهِ med kasra. Her er der ḍamma. ; Det kommer efter قَالَ :: Verbet er يَعْلَمُ. | لَامُ الِابْتِدَاءِ står altid ved en ny sætnings begyndelse, og derfor må hamza få kasra. | Q63:1
+
+@dyb n17
+@a Nogle verber handler om en ting: »jeg så månen«. Andre handler om en hel tanke: »jeg troede, at Zayd var rejst«. Det, du havde i hovedet, var hverken »Zayd« eller »rejst«, men at han var rejst. Verbet har slugt en hel navneordssætning, og derfor bliver begge dele objekt.
+@a De gamle kaldte dem hjertets verber, أَفْعَالُ الْقُلُوبِ. Den anden gruppe er forvandlingens verber: noget bliver gjort til noget andet, som når ler bliver gjort til en krukke. جَعَلَ og اتَّخَذَ hører til her.
+@t Tag verbet og fāʿil væk. Kan resten stå alene som en sætning? Så er det ẓannas slægt.
+@t Giv begge dele naṣb, hver med sit eget tegn.
+@t Kan du kun se ét objekt, så kig på selve verbet. Det første kan være et pronomen: ظَنَنْتُهُ.
+@v إِذَا رَأَيْتَهُمْ حَسِبْتَهُمْ لُؤْلُؤًا مَنْثُورًا | Når du ser dem, tror du, at de er strøede perler. | Q76:19 | رَأَيْتَهُمْ er med øjet og har ét objekt. حَسِبْتَهُمْ er med hjertet og har to: هُمْ og لُؤْلُؤًا. Uden verbet: هُمْ لُؤْلُؤٌ. مَنْثُورًا beskriver perlerne.
+@f At tro, at to objekter altid er ẓanna. أَعْطَى og سَأَلَ har også to, men tager du dem væk, er der ingen sætning tilbage.
+?2 mc | Hvad er de to objekter? | وَلَا [تَحْسَبَنَّ] اللَّهَ غَافِلًا عَمَّا يَعْمَلُ الظَّالِمُونَ | *اللَّهَ og غَافِلًا ; اللَّهَ og الظَّالِمُونَ :: الظَّالِمُونَ har wāw og er fāʿil for يَعْمَلُ. ; غَافِلًا og عَمَّا :: عَمَّا er en præposition med مَا og hører til غَافِلًا. ; Kun اللَّهَ :: Så mangler selve tanken: hvad må du ikke tro? | Uden verbet: اللَّهُ غَافِلٌ. Det er den tanke, verset forbyder. | Q14:42
+?2 mc | Hvad er rigtigt? | وَجَدْتُ الطَّالِبَاتِ … | *مُجْتَهِدَاتٍ ; مُجْتَهِدَاتٌ :: Efter وَجَدَ skal begge dele i naṣb. ; مُجْتَهِدَاتًا :: Flertal på ـَات får aldrig fatḥa. ; مُجْتَهِدِينَ :: Naṣb er rigtigt, men det er hankøn. | Andet objekt i naṣb, og på ـَات er tegnet kasra. | -
+?3 mc | Hvorfor har أَيُّ ḍamma efter نَعْلَمَ? | ثُمَّ بَعَثْنَاهُمْ لِنَعْلَمَ [أَيُّ] الْحِزْبَيْنِ أَحْصَى | *Et spørgeord holder verbet ude, så sætningen bagved står, som den var ; Den er fāʿil for نَعْلَمَ :: Fāʿil er et skjult نَحْنُ. ; Den er mabnī :: Her er den bøjet. Du kan også møde أَيًّا og أَيٍّ. ; نَعْلَمَ er ikke et af hjertets verber :: Det er et af de vigtigste. | Det hedder تَعْلِيقٌ. أَيُّ er mubtadaʾ, og أَحْصَى er khabar. Verbet når ikke ind til dem. | Q18:12
+
+@dyb n18
+@a Et naʿt er en skygge. Den følger ordet foran i fire ting: endelse, bestemthed, køn og tal. Passer den ikke i dem alle, er det sjældent en skygge, men noget andet: et udsagn eller en tilstand.
+@a Bestemthed er den vigtigste af de fire, for den afgør, om du står med en halv sætning eller en hel. الْبَابُ الْكَبِيرُ er kun et navn på noget: »den store dør«. الْبَابُ كَبِيرٌ er en påstand: »døren er stor«.
+@t Er ordet foran bestemt? Så skal tillægsordet have الـ, også når ordet er bestemt på en anden måde: كِتَابِي الْجَدِيدُ.
+@t Er der to ord foran, så spørg, hvem det beskriver. Bogen eller eleven?
+@t Giv det endelsen fra netop det ord.
+@v وَأَمَّا الْجِدَارُ فَكَانَ لِغُلَامَيْنِ يَتِيمَيْنِ فِي الْمَدِينَةِ | Og muren tilhørte to forældreløse drenge i byen. | Q18:82 | يَتِيمَيْنِ følger غُلَامَيْنِ i alle fire ting: khafḍ med yāʾ, ubestemt, hankøn og total.
+@f At læse كِتَابُ الطَّالِبِ الْجَدِيدِ og كِتَابُ الطَّالِبِ الْجَدِيدُ ens. I den første er det eleven, der er ny. I den anden er det bogen.
+?2 mc | Hvem beskriver الْمَجِيدُ? | ذُو الْعَرْشِ [الْمَجِيدُ] | *Tronens Herre, for det har ḍamma ligesom ذُو ; Tronen :: Så skulle der stå الْمَجِيدِ med kasra. Sådan læser Ḥamza og al-Kisāʾī det, og så er det tronen, der er ophøjet. ; Dem begge :: En endelse kan kun følge ét af ordene. | Én vokal afgør, hvem ordet hører til. | Q85:15
+?2 mc | Hvad er rigtigt? »Min nye bil er hurtig« | سَيَّارَتِي … سَرِيعَةٌ | *الْجَدِيدَةُ ; جَدِيدَةٌ :: Så siger du »min bil er ny«, og سَرِيعَةٌ hænger i luften. ; الْجَدِيدُ :: سَيَّارَةٌ er hunkøn. ; الْجَدِيدَةِ :: Bilen er mubtadaʾ i rafʿ, selv om du ikke kan høre det foran »min«. | سَيَّارَتِي er bestemt, fordi den er muḍāf til »min«. Derfor skal tillægsordet have الـ. | -
+?3 mc | Hvorfor står der مُخْتَلِفًا og ikke مُخْتَلِفَةً? | فَأَخْرَجْنَا بِهِ ثَمَرَاتٍ [مُخْتَلِفًا] أَلْوَانُهَا | *Det handler om farverne og retter sit køn efter dem, men får sin endelse fra frugterne ; Det er ḥāl :: ثَمَرَاتٍ er ubestemt, så det, der følger, er naʿt. ; ثَمَرَاتٌ er hankøn :: Ental er ثَمَرَةٌ, og det er hunkøn. ; Det er andet objekt :: أَخْرَجَ tager kun ét objekt. | النَّعْتُ السَّبَبِيُّ: endelse og bestemthed følger ordet foran. Køn følger ordet bagefter, ligesom et verbum ville gøre: اخْتَلَفَ أَلْوَانُهَا. | Q35:27
+
+@dyb n19
+@a Et bindeord er en bro, og det, der kører over den, er endelsen. Den kommer fra det første led og lander på det andet. Derfor skal du finde det første led, før du kan sætte endelse på det andet. Og det er ikke altid det nærmeste ord.
+@a Broerne fører forskellige steder hen. وَ lægger to ting på samme bord uden at sige, hvad der kom først. فَـ siger »og så straks«, ثُمَّ siger »og senere«. أَوْ lader begge muligheder stå, أَمْ kræver et svar, og بَلْ tager det første tilbage.
+@t Find ordet efter bindeordet, og spørg: hvad bliver det lagt sammen med?
+@t Prøv det af: kan det andet ord stå på det førstes plads i sætningen, uden at meningen går i stykker?
+@t Giv det samme rolle som det ord. Tegnet kan være et andet: رَأَيْتُ زَيْدًا وَأَخَاكَ.
+@v أَنَّ اللَّهَ بَرِيءٌ مِنَ الْمُشْرِكِينَ وَرَسُولُهُ | … at Allah ikke har noget med afgudsdyrkerne at gøre, og det har Hans sendebud heller ikke. | Q9:3 | رَسُولُهُ har ḍamma. Det er altså ikke lagt sammen med الْمُشْرِكِينَ, selv om det står lige ved siden af. Med kasra ville man have sagt noget forfærdeligt. En kendt beretning knytter nahws begyndelse til netop den fejl.
+@f At binde til det nærmeste ord af gammel vane. Spørg altid først, hvad der giver mening.
+?2 mc | Hvad er الْمَلَائِكَةُ lagt sammen med? | شَهِدَ اللَّهُ أَنَّهُ لَا إِلَهَ إِلَّا هُوَ [وَالْمَلَائِكَةُ] وَأُولُو الْعِلْمِ | *اللَّهُ: også englene har bevidnet det ; هُوَ: ingen gud undtagen Ham og englene :: Det ville vende versets mening på hovedet. ; إِلَهَ :: Det har fatḥa, og englene har ḍamma. | Første led er fāʿil for شَهِدَ og står langt fra det andet. Meningen viser vejen. | Q3:18
+?2 mc | Hvad mangler? »Zayd kom, og længe efter kom ʿAmr« | جَاءَ زَيْدٌ … عَمْرٌو | *ثُمَّ ; وَ :: Den siger ikke, hvem der kom først. ; فَـ :: Så kom ʿAmr lige efter. ; أَوْ :: Så ved du ikke, hvem af dem der kom. | ثُمَّ er rækkefølge med afstand: التَّرَاخِي. | -
+?3 tap | Tryk på det ord, يَعْقُوبُ er bundet til | وَوَصَّى بِهَا [إِبْرَاهِيمُ] بَنِيهِ وَيَعْقُوبُ | Ḍammaen i يَعْقُوبُ viser det: også han pålagde sine sønner det. بَنِيهِ er objekt og har yāʾ. | Q2:132 | Og Ibrāhīm pålagde sine sønner det, og det gjorde Yaʿqūb også.
+
+@dyb n20
+@a Tawkīd lukker en dør. Siger du »emiren kom«, kan lytteren tænke: eller var det hans udsending? Med الْأَمِيرُ نَفْسُهُ er den tanke væk. Siger du »folket kom«, kan han tænke: vel ikke alle? كُلُّهُمْ lukker den dør. Ordet svarer på en tvivl, før den er sagt.
+@a Badal er at stille skarpt. Først nævner du noget bredt, og så rammer du det, du mente: »jeg spiste brødet, en tredjedel af det«. Det første gør lytteren klar, det andet er det, du ville sige.
+@t Er det نَفْس، عَيْن، كُلّ eller أَجْمَع med et pronomen, eller bliver ordet bare gentaget? Så er det tawkīd.
+@t Ellers tag det første ord væk. Kan det andet stå på dets plads, er det badal.
+@t Spørg, hvordan de to hænger sammen: det samme, en del af det, eller noget ved det.
+@v إِلَى صِرَاطِ الْعَزِيزِ الْحَمِيدِ اللَّهِ الَّذِي لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ | … til den Mægtiges, den Prisværdiges vej: Allah, Ham, som alt i himlene og på jorden tilhører. | Q14:1-2 | اللَّهِ har kasra, for det træder i stedet for الْعَزِيزِ. Det er den samme, nu nævnt ved navn: badal al-kull.
+@f At tro, at كُلّ altid er tawkīd. Det er den kun bagefter og med et pronomen: الْقَوْمُ كُلُّهُمْ. I كُلُّ الْقَوْمِ er den selv hovedordet.
+?2 mc | Hvad er كُلَّهَا? | وَعَلَّمَ آدَمَ الْأَسْمَاءَ [كُلَّهَا] | *Tawkīd til الْأَسْمَاءَ ; Andet objekt :: De to objekter er آدَمَ og الْأَسْمَاءَ. ; Badal :: كُلّ med et pronomen er et af de faste ord for tawkīd. ; Ḥāl :: Den fortæller ikke om en tilstand, men at ingen af navnene er udeladt. | Den får fatḥa fra الْأَسْمَاءَ og udelukker, at nogen af navnene manglede. | Q2:31
+?2 mc | Hvilken slags badal er det? | قَرَأْتُ الْكِتَابَ [نِصْفَهُ] | *Badal al-baʿḍ ; Badal al-kull :: Halvdelen er ikke det samme som hele bogen. ; Badal al-ishtimāl :: Det er, når det andet er noget ved det første, for eksempel bogens indhold eller nytte. ; Badal al-ghalaṭ :: Der er ikke sagt noget forkert, der skal rettes. | En del af det hele: halvdelen af bogen. | -
+?3 mc | Hvorfor har هَارُونَ fatḥa? | وَقَالَ مُوسَى لِأَخِيهِ [هَارُونَ] | *Det er badal af أَخِيهِ i khafḍ, og tegnet er fatḥa, fordi det er diptot ; Det er objekt :: Han siger noget til ham. لِـ har allerede givet أَخِيهِ khafḍ. ; Der bliver kaldt på ham :: Så ville det have ḍamma: يَا هَارُونُ. ; Det er ḥāl :: Et navn kan ikke være en tilstand. | Samme person, nu nævnt ved navn. Rollen er khafḍ, og kun tegnet er et andet. | Q7:142

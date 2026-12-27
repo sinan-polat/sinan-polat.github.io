@@ -154,11 +154,15 @@ def irab_kontrol(cid,ref,linjer):
                         want={'IND':'مرفوع','SUBJ':'منصوب','JUS':'مجزوم'}[md[1]]
                         if want not in n: fejl.append(f'{cid}: iʿrāb af {w} mangler {want}')
                 break
+KL=lambda q: q.replace('ordet i klammen','det markerede ord')
 def opgave(L,sted,ln):
-    f=[x.strip() for x in ln[2:].split(' | ')]; k=f[0]
+    sv=int(ln[1]) if ln[1] in '23' else 0; f=[x.strip() for x in ln[2+(1 if sv else 0):].split(' | ')]; k=f[0]; foer=len(L['o'])
     try:
         if k=='mc':
-            _,q,a,o,fo,r=f; op=[x.strip() for x in o.split(' ; ')]; rig=[x[1:] for x in op if x.startswith('*')]
+            _,q,a,o,fo,r=f; op=[x.strip() for x in o.split(' ; ')]; hv={}
+            for i,x in enumerate(op):
+                if ' :: ' in x: x,g=x.split(' :: ',1); op[i]=x.strip(); hv[x.strip().lstrip('*')]=inl(sted,g.strip())
+            rig=[x[1:] for x in op if x.startswith('*')]
             if len(rig)!=1: fejl.append(sted+': ikke præcis ét rigtigt svar')
             op=[x.lstrip('*') for x in op]
             if len(set(op))!=len(op): fejl.append(sted+': ens svar')
@@ -166,7 +170,7 @@ def opgave(L,sted,ln):
             if '…' in aa and '[' not in aa and re.search('[\u0621-\u064a]',rig[0]): kk=re.sub(r'ـ?…',rig[0],aa,count=1) if r.startswith('Q') else aa
             rr=chk(sted,kk,r) if aa and r not in('-','ajr') else ('' if r=='-' else r)
             if rr=='ajr': rr='ajr'; brugt.add('ajr')
-            L['o'].append({'id':oid(L['id'],q,a+rig[0]),'k':'mc','q':inl(sted,q),'a':zwj(aa),'o':[rig[0]]+[x for x in op if x!=rig[0]],'f':inl(sted,fo),'r':rr})
+            L['o'].append({'id':oid(L['id'],q,a+rig[0]),'k':'mc','q':KL(inl(sted,q)),'a':zwj(aa),'o':[rig[0]]+[x for x in op if x!=rig[0]],'f':inl(sted,fo),'r':rr,**({'w':hv} if hv else {})})
         elif k=='tap':
             _,q,a,fo,r,d=f
             if '[' not in a: fejl.append(sted+': tap uden mål')
@@ -175,6 +179,7 @@ def opgave(L,sted,ln):
         elif k=='ord':
             _,d,a,fo,r=f; L['o'].append({'id':oid(L['id'],d,a),'k':'ord','q':d,'a':a,'f':inl(sted,fo),'r':chk(sted,a,r)})
         else: fejl.append(sted+': ukendt opgave '+k)
+        if sv and len(L['o'])>foer: L['o'][-1]['s']=sv
     except ValueError: fejl.append(sted+f': forkert antal felter ({len(f)}) i '+k+': '+ln[:70])
 def laes_lektioner(filer,spor):
     ud=[]; L=None
@@ -206,7 +211,7 @@ def laes_lektioner(filer,spor):
                 f=[x.strip() for x in ln[6:].split(' | ')]
                 if len(f)<6: fejl.append(sted+': kort'); continue
                 L['k'].append(nyt_kort(f,L['id'],spor)); continue
-            if ln.startswith('? '): opgave(L,sted,ln); continue
+            if re.match(r'\?[23]? ',ln): opgave(L,sted,ln); continue
             fejl.append(sted+': uforståelig linje '+ln[:60])
     ids=[o['id'] for l in ud for o in l['o']]
     for x,n in collections.Counter(ids).items():
@@ -235,14 +240,91 @@ def laes_tekster(fil):
             k=[j for j,x in enumerate(w) if x==RYD(f[0]) and str(j) not in S['g']]
             if not k: fejl.append(f'{sted}: ordet {f[0]} står ikke i sætningen'); continue
             S['g'][str(k[0])]=[inl(sted,f[1]),inl(sted,f[2]) if len(f)>2 else '']; continue
-        if ln.startswith('? '): opg.append((T,sted,ln)); continue
+        if re.match(r'\?[23]? ',ln): opg.append((T,sted,ln)); continue
         fejl.append(sted+': uforståelig linje '+ln[:60])
     for T,sted,ln in opg: opgave(T,sted,ln)
     return ud
 saet=laes_kort('ord.txt','ord')+laes_kort('bro.txt','bro')+laes_kort('fiqh.txt','fiqh')+laes_kort('snak.txt','snak')
 lek=laes_lektioner(['nahw1.txt','nahw2.txt','nahw3.txt'],'nahw')+laes_lektioner(['sarf1.txt','sarf2.txt'],'sarf')+laes_lektioner(['bal1.txt','bal2.txt'],'balagha')
 laes=laes_tekster('laes.txt')
-DAN={'d','y','n','t','f','q','maal','u','i'}
+# --- uddybninger: @dyb id ; @a forklaret anderledes ; @t et skridt på vejen ; @v arabisk | dansk | kilde | gennemgang ; @f den typiske fejl ; ?2 og ?3 sværere opgaver
+def laes_dyb():
+    ud={}; vis={x['id']:x for x in [*lek,*laes]}; D=L=None
+    for fil in sorted(x for x in os.listdir(C) if x.startswith('dyb')):
+        for nr,ln in enumerate(open(C+fil,encoding='utf-8'),1):
+            ln=ln.rstrip('\n'); sted=f'{fil}:{nr}'
+            if not ln.strip() or ln.startswith('//'): continue
+            if ln.startswith('@dyb '):
+                i=ln[5:].strip(); L=vis.get(i)
+                if not L and i not in kort: fejl.append(sted+': ukendt id '+i)
+                if i in ud: fejl.append(sted+': dublet '+i)
+                D=ud[i]={'a':[],'t':[],'f':''}; continue
+            if ln.startswith('@a '): D['a'].append(inl(sted,ln[3:])); continue
+            if ln.startswith('@t '): D['t'].append(inl(sted,ln[3:])); continue
+            if ln.startswith('@f '): D['f']=inl(sted,ln[3:]); continue
+            if ln.startswith('@v '):
+                f=[x.strip() for x in ln[3:].split(' | ')]
+                if len(f)!=4: fejl.append(sted+': @v'); continue
+                D['v']={'a':zwj(f[0]),'d':f[1],'r':chk(sted,f[0],f[2]),'n':inl(sted,f[3])}; continue
+            if re.match(r'\?[23]? ',ln): opgave(L,sted,ln); continue
+            fejl.append(sted+': uforståelig linje '+ln[:60])
+    for l in [*lek,*laes]:
+        t=collections.Counter(o['id'] for o in l['o'])
+        for i,n in t.items():
+            if n>1: fejl.append('dobbelt opgave-id '+i)
+    return ud
+def laes_vej():
+    niv=[]; mod={}; alle={x['id'] for x in lek}; saetid={x['id'] for x in saet}; tid={x['id'] for x in laes}; brugte=collections.Counter()
+    for nr,ln in enumerate(open(C+'vej.txt',encoding='utf-8'),1):
+        ln=ln.strip()
+        if not ln or ln.startswith('//'): continue
+        if ln.startswith('@niveau '):
+            i,n,u=[x.strip() for x in ln[8:].split(' | ')]; niv.append({'id':i,'n':n,'u':u,'m':[]}); continue
+        i,o,n,ind,foer,u=[x.strip() for x in ln.split(' | ')]; m={'id':i,'niv':niv[-1]['id'],'spor':o,'n':n,'u':u,'foer':None if foer=='-' else foer,'lek':[],'saet':[],'laes':[]}
+        for x in ind.split():
+            brugte[x]+=1
+            if x in alle: m['lek'].append(x)
+            elif x in saetid: m['saet'].append(x)
+            elif x in tid: m['laes'].append(x)
+            else: fejl.append(f'vej.txt:{nr}: ukendt {x}')
+        if m['foer'] and m['foer'] not in mod: fejl.append(f'vej.txt:{nr}: ukendt forgænger {foer}')
+        mod[i]=m; niv[-1]['m'].append(i)
+    for x in alle|saetid|tid:
+        if brugte[x]!=1: fejl.append(f'vej.txt: {x} står {brugte[x]} gange')
+    return {'niveau':niv,'modul':mod}
+def laes_glos():
+    g={}
+    for fil in sorted(x for x in os.listdir(C) if x.startswith('glos')):
+        for nr,ln in enumerate(open(C+fil,encoding='utf-8'),1):
+            ln=ln.rstrip('\n')
+            if not ln.strip() or ln.startswith('//'): continue
+            f=ln.split(' = ')
+            if len(f)!=2: fejl.append(f'{fil}:{nr}: {ln[:60]}'); continue
+            k=f[0].strip() if '#' in f[0] else RYD(f[0].strip())
+            if k in g and g[k]!=f[1].strip(): fejl.append(f'{fil}:{nr}: {k} har to betydninger: {g[k]} / {f[1].strip()}')
+            g[k]=f[1].strip()
+    return g
+dyb=laes_dyb(); vej=laes_vej(); glos=laes_glos()
+# --- hver opgave fører tilbage til reglen i bogen: g = nummeret på lektionens matn-stykke, eller [henvisning, citat]
+REGEL={'n02.24a7':1,'n02.e160':1,'n03.7534':0,'n03.3203':1,'n04.dab5':1,'n05.ac17':0,'n08.2d0b':0,'n08.e71f':1,'n09.ec7c':1,'n09.3480':1,'n14.6ec7':1,'n20.8ba4':0,'n22.5773':1,'n25.41e7':0,'s03.540a':1,
+ 'n08.3c4c':['ajr:1/9','وَأَمَّا الْأَفْعَالُ الْخَمْسَةُ: فَتُرْفَعُ بِالنُّونِ وَتُنْصَبُ وَتُجْزَمُ بِحَذْفِهَا'],
+ 'n26.f380':['ajr:1/20','وَالْمُسْتَثْنَى بِغَيْرٍ … مَجْرُورٌ لَا غَيْرُ'],
+ 'n30.a92b':['ajr:1/23','وَالَّذِي يُقَدَّرُ بِمِنْ، نَحْوُ: "ثَوْبُ خَزٍّ" وَ"بَابُ سَاجٍ" وَ"خَاتَمُ حَدِيدٍ"']}
+def ordposer(t):
+    ar={re.sub('^(وال|بال|فال|لل|ال|و|ف|ب|ل)','',norm(w)) for w in re.findall('[\u0621-\u0652]+',t)}; da={w[:5] for w in re.findall('[a-zæøåāīūḥṣḍṭẓʿʾ]{5,}',t.lower())}
+    return {w for w in ar if len(w)>2}|da
+for l in lek:
+    m=[b for b in l['b'] if b['k']=='matn']; pos=[ordposer(b['a']+' '+b['d']) for b in m]
+    for o in l['o']:
+        if re.match('^[a-z]+$',o['r']) and o['r']!='own': o['r']=''
+        if o['id'] in REGEL:
+            g=REGEL.pop(o['id'])
+            if isinstance(g,list): g=[chk(o['id'],g[1],g[0]),g[1]]
+        else:
+            x=ordposer(' '.join([o['q'],o['a'],o['f'],*o.get('o',[])])); v=[sum(1/sum(w in q for q in pos) for w in p&x) for p in pos]; g=v.index(max(v))
+        o['g']=g
+for i in REGEL: fejl.append('REGEL: ukendt opgave '+i)
+DAN={'d','y','n','t','f','q','maal','u','i','a_'}
 def anf(x,k=None):
     """danske anførselstegn i dansk tekst: »sådan«; arabisk tekst røres ikke"""
     if isinstance(x,dict): return {a:(b if a in('a','x','ar','r','rod','id','o','k','s') and isinstance(b,str) else anf(b,a)) for a,b in x.items()}
@@ -264,6 +346,7 @@ if fejl and '--gem' not in sys.argv: sys.exit(1)
 skriv('ord.json',{'saet':saet,'kort':kort})
 skriv('lektioner.json',lek)
 skriv('laes.json',laes)
+skriv('dyb.json',dyb); skriv('vej.json',vej); skriv('glos.json',glos)
 import corp
 BEM={'kash':'Az-Zamakhsharī var muʿtazilit i spørgsmål om tro. Her bruges bogen kun til at forklare sproget.'}
 def flerbind(k): return 1 if max([p[1] for p in corp.openiti(verify.BOOKS[k][0]).pages] or [0])>1 else 0

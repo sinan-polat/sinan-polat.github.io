@@ -46,7 +46,7 @@
 - بِكُمُ | الْبَاءُ حَرْفُ جَرٍّ، وَالْكَافُ وَالْمِيمُ ضَمِيرٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ
 - الْيُسْرَ | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ
 ? mc | Hvorfor har الْقَاضِي ingen hørbar ḍamma her? | جَاءَ الْقَاضِي | *Ḍamma er for tung på yāʾ, så den tænkes ; Ordet er mabnī ; Det er manṣūb ; Det er majrūr | الثِّقَلُ: ḍamma og kasra tænkes, men fatḥa er let og høres: رَأَيْتُ الْقَاضِيَ. | ajr
-? tap | Tryk på de to ord, der er mabnī | قُلْ [هُوَ] اللَّهُ أَحَدٌ | قُلْ er også mabnī (imperativ), men هُوَ er det faste pronomen, spørgsmålet går på: det ser ens ud på alle pladser. | Q112:1 | Sig: Han er Allah, Den Ene.
+? tap | Tryk på de to ord, der er mabnī | [قُلْ] [هُوَ] اللَّهُ أَحَدٌ | قُلْ er imperativ, og هُوَ er et pronomen. Begge ser ens ud på alle pladser. اللَّهُ og أَحَدٌ er bøjet: de har ḍamma, fordi de står i rafʿ. | Q112:1 | Sig: Han er Allah, Den Ene.
 ? mc | Hvilken slags iʿrāb får et navneord aldrig? | - | *جَزْمٌ ; رَفْعٌ ; نَصْبٌ ; خَفْضٌ | Khafḍ er kun for navneord, jazm kun for verber. | ajr
 ? mc | Hvad er ʿāmil for ordet i klammen? | يُرِيدُ اللَّهُ بِكُمُ [الْيُسْرَ] | *يُرِيدُ ; بِـ ; اللَّهُ ; Der er ingen | Verbet giver sin fāʿil rafʿ og sit objekt naṣb. | Q2:185
 ? mc | Hvad er iʿrāb af مُوسَى? | وَإِذْ قَالَ [مُوسَى] لِقَوْمِهِ | *Fāʿil, marfūʿ med tænkt ḍamma ; Objekt, manṣūb med tænkt fatḥa ; Mabnī ; Majrūr med tænkt kasra | At man ikke kan høre den, gør ikke ordet mabnī. Endelsen er der, men alif kan ikke bære den. | Q2:54
@@ -133,7 +133,7 @@
 ? mc | Hvilken kasra er tegn på naṣb? | - | *رَأَيْتُ الْمُعَلِّمَاتِ ; مَرَرْتُ بِالْمُعَلِّمَاتِ ; فِي الْبَيْتِ ; كِتَابُ الطَّالِبِ | Kun den første er objekt. De andre er majrūr. | ajr
 ? mc | Hvad er rigtigt? «Jeg hilste på de to mænd» | سَلَّمْتُ عَلَى … | *الرَّجُلَيْنِ ; الرَّجُلَانِ ; الرَّجُلِينَ ; الرَّجُلُونَ | Total får yāʾ i khafḍ med fatḥa foran. | -
 ? mc | Hvilken form er både naṣb og jazm? | - | *يَكْتُبُوا ; يَكْتُبُ ; يَكْتُبُونَ ; يَكْتُبْ | De fem verber mister nūn i begge. Kun ordet foran (لَنْ eller لَمْ) viser hvilken. | ajr
-? tap | Tryk på ordene, der bøjes med bogstaver | إِنَّ [الْمُتَّقِينَ] فِي جَنَّاتٍ وَنَهَرٍ | الْمُتَّقِينَ: naṣb med yāʾ. جَنَّاتٍ og نَهَرٍ: khafḍ med kasra. | Q54:54 | De gudfrygtige er i haver og ved floder.
+? tap | Tryk på ordet, der bøjes med bogstaver | إِنَّ [الْمُتَّقِينَ] فِي جَنَّاتٍ وَنَهَرٍ | الْمُتَّقِينَ: naṣb med yāʾ. جَنَّاتٍ og نَهَرٍ: khafḍ med kasra. | Q54:54 | De gudfrygtige er i haver og ved floder.
 #kort n-murabat | يُعْرَبُ بِالْحُرُوفِ | bøjes med bogstaver i stedet for vokaler | الْمُعْرَبَاتُ قِسْمَانِ: قِسْمٌ يُعْرَبُ بِالْحَرَكَاتِ، وَقِسْمٌ [يُعْرَبُ بِالْحُرُوفِ] | De bøjede ord er to slags: en, der bøjes med vokaler, og en, der bøjes med bogstaver. | ajr | Fire typer: total, ـُونَ-flertal, de fem navneord og de fem verber.
 
 @lesson n09 | De tre verber | الْأَفْعَالُ
@@ -146,7 +146,7 @@
 @ex [اقْرَأْ] بِاسْمِ رَبِّكَ الَّذِي [خَلَقَ] | Læs i din Herres navn, Han, der skabte. | Q96:1 | Imperativ med sukūn og datid med fatḥa.
 @ex [ادْعُ] إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ | Kald til din Herres vej med visdom. | Q16:125 | Imperativ af دَعَا: wāw er faldet, ligesom i لَمْ يَدْعُ.
 ? mc | Hvorfor er نَصَرَ ikke nutid, selv om det begynder med nūn? | نَصَرَ | *Nūn hører til roden og er ikke tilføjet ; Nūn har fatḥa ; Det mangler tanwīn ; Det er passiv | Bogstavet skal være زَائِدٌ. I نَصَرَ er ن første rodbogstav; nutid er نَنْصُرُ for «vi». | ajr
-? tap | Tryk på nutidsverbet | وَاللَّهُ [يَعْلَمُ] وَأَنْتُمْ لَا [تَعْلَمُونَ] | Begge er marfūʿ: det ene med ḍamma, det andet med nūn. لَا er her blot nægtelse og ændrer intet. | Q2:216 | Allah ved, og I ved ikke.
+? tap | Tryk på de to nutidsverber | وَاللَّهُ [يَعْلَمُ] وَأَنْتُمْ لَا [تَعْلَمُونَ] | Begge er marfūʿ: det ene med ḍamma, det andet med nūn. لَا er her blot nægtelse og ændrer intet. | Q2:216 | Allah ved, og I ved ikke.
 ? mc | Hvad er iʿrāb af ordet i klammen? | وَاللَّهُ [يَعْلَمُ] وَأَنْتُمْ لَا تَعْلَمُونَ | *Nutid, marfūʿ, fordi intet nāṣib eller jāzim står foran ; Nutid, marfūʿ på grund af wāw ; Datid, mabnī ; Nutid, marfūʿ, fordi Allah er marfūʿ | مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ. | Q2:216
 ? mc | Lav imperativ af يَرْمِي («kast!») | - | *اِرْمِ ; اِرْمِي ; اُرْمُ ; رَمِ | Tag formen efter لَمْ (يَرْمِ), fjern yāʾ foran, og sæt hamzat al-waṣl med kasra. | -
 ? mc | Hvilket bogstav er IKKE et af «anaytu»? | يَجْمَعُهَا قَوْلُكَ: أَنَيْتُ | *س ; ن ; ي ; ت | سَـ kan stå foran nutid, men hører ikke til selve formen. | ajr
