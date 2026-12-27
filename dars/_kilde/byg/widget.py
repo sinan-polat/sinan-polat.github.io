@@ -60,7 +60,8 @@ def kilde(r):
     if m: return f'{HAD[m[1]]} {m[2]}'
     m=re.fullmatch(r'([a-z]+)(?::(\d+)/(\d+))?',r); x=Q['bog'][m[1]]
     return x[0]+((', '+(m[2]+'/' if len(x)>6 and x[6] else 's. ')+m[3]) if m[3] else '')
-liste={o:[i for i,k in O['kort'].items() if k['o']==o and egnet(k)] for o in ('ord','fiqh','snak','bro')}
+# ordkortene fra lektionerne h01, h02 … hører til lektionen og er ikke med i dagens ord. Samme regel står i dagensOrd i js/app.js
+liste={o:[i for i,k in O['kort'].items() if k['o']==o and not re.match(r'h\d',k['s']) and egnet(k)] for o in ('ord','fiqh','snak','bro')}
 kort={i:O['kort'][i] for l in liste.values() for i in l}
 sat={i:([saet(t,m) for t,m in ord_af(k['a'])],[saet(t,m) for t,m in ord_af(k['x'])]) for i,k in kort.items()}
 # tegnene i koden: dem, der bruges, de hyppigste først. Rækkefølgen ligger fast i glyffer.txt, så widgetten kan læse nye ord bagefter

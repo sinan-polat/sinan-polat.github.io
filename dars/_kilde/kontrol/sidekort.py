@@ -15,6 +15,8 @@ def refs():
             if isinstance(r,str) and r:
                 q=x.get('x') or x.get('a') or (' '.join(w for w,_ in x['l']) if x.get('k')=='irab' else '')
                 if q and isinstance(q,str): ud[r].append((q,hvor))
+            g=x.get('g')                       # en opgaves regel, når den har sit eget sted i bogen
+            if isinstance(g,list) and len(g)==2 and isinstance(g[0],str): ud[g[0]].append((g[1],hvor))
             for y in x.values(): gaa(y,hvor)
     for i,k in json.load(open(R+'ord.json',encoding='utf-8'))['kort'].items(): gaa({**k,'id':i},i)
     for f in ('lektioner','laes'): gaa(json.load(open(R+f+'.json',encoding='utf-8')),f)

@@ -46,7 +46,7 @@ if __name__=='__main__':
         ok=0
         for vol,pg,r,cit in sorted(l):
             i=next((k for k,p in enumerate(pages) if p==(vol,pg)),0)+1-nul
-            ids=findside(b,sid,vol,pg,i,flerbind)
+            ids=getattr(bk,'ids',{}).get((vol,pg)) or findside(b,sid,vol,pg,i,flerbind)
             if not ids: fejl.append(f'{r}: siden findes ikke (gæt {i})'); continue
             tekst={q:norm('\n'.join(t for _,t in shamela.side(sid,q)['p'])) for q in ids}
             naest=shamela.side(sid,ids[-1]+1); foer=shamela.side(sid,ids[0]-1) if ids[0]>1 else None

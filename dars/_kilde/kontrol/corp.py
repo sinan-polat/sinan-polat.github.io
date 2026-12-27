@@ -69,8 +69,24 @@ class Book:
         a=self.pos[max(0,i-k)];b=self.pos[min(len(self.pos)-1,j+k)]
         return re.sub(r'\s+',' ',self.raw[a:b])
 _b={}
+class ShamelaBog(Book):
+    """en bog (eller et stykke af den) læst side for side fra shamela.ws. Nøgle: shamela:<bog>:<første side-id>-<sidste>"""
+    def __init__(self,key):
+        import shamela
+        _,sid,om=key.split(':'); om=[tuple(map(int,x.split('-'))) for x in om.split(',')]; self.key=key;self.openiti=False;self.sid=int(sid);self.ids={}
+        c=os.path.join(CACHE,re.sub('[^A-Za-z0-9_]','_',key)+'.pkl')
+        if os.path.exists(c): self.raw,self.n,self.pos,self.pages,self.ids=pickle.load(open(c,'rb'));return
+        ud=[];ln=0;self.pages=[]
+        for p in [p for a,b in om for p in range(a,b+1)]:
+            x=shamela.side(self.sid,p)
+            if not x: continue
+            t='\n'.join(t for _,t in x['p'])+'\n'; num=int(re.search(r'\d+',x['num'].translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))[0]) if re.search(r'\d|[٠-٩]',x['num']) else 0
+            v=int(re.search(r'\d+',x['del_'])[0]) if re.search(r'\d',x['del_'] or '') else 1
+            ud.append(t);ln+=len(t);self.pages.append((ln-1,v,num));self.ids.setdefault((v,num),[]).append(p)
+        self.raw=''.join(ud);self.n,self.pos=norm_map(self.raw); pickle.dump((self.raw,self.n,self.pos,self.pages,self.ids),open(c,'wb'),protocol=4)
 def openiti(key):
     if key in _b: return _b[key]
+    if key.startswith('shamela:'): _b[key]=ShamelaBog(key); return _b[key]
     root=SRC+'/books'
     c=[d for d in os.listdir(root) if d.startswith(key) or key in d]
     if not c: raise KeyError(key)

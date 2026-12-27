@@ -118,7 +118,7 @@ export function fartmaaler() { const p = []; return { ind(v) { p.push([performan
 
 // ---------- sider
 export function side({ titel, dato, midt, hoejre, tilbage, omr, ekstra, udenStor }, ...ind) {
-  const h1 = h('h1', { tabindex: '-1' }, titel || ''), stor = udenStor ? null : h('div.titel', h('div', { st: 'min-width:0' }, dato ? h('div.dato', dato) : null, h1), ekstra || null)
+  const h1 = h('h1', { tabindex: '-1' }, titel || ''), stor = udenStor ? null : h('div.titel', h('div', { st: 'min-width:0' }, dato ? h('div.dato', { st: ekstra ? 'white-space:nowrap' : '' }, dato) : null, h1), ekstra || null)
   const rul = h('div.rul', h('div.ind', stor, ...ind))
   const hv = h('div.hoved', tilbage ? h('button.rundknap.tryk', { 'aria-label': 'Tilbage', onclick: () => { tik(); tilbage() } }, ikon('tilbage')) : h('span'), h('div.midt', midt ?? titel ?? ''), h('div.hoejre', hoejre || null))
   const e = h('div.side', { kl: tilbage ? 'med-hoved' : '', st: omr ? `--omr:var(--${omr})` : null }, rul, hv)

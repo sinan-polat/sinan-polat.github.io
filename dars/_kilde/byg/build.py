@@ -49,6 +49,7 @@ BOG={
 'sir':('as-Sīra an-Nabawiyya','السيرة النبوية','Ibn Hishām','213','red. as-Saqqā, al-Abyārī og Shalabī, Muṣṭafā al-Bābī al-Ḥalabī, 2. udg., 1375/1955',23833),
 'adhk':('al-Adhkiyāʾ','الأذكياء','Ibn al-Jawzī','597','Maktabat al-Ghazālī',6938),
 'bay':('al-Bayān wa-t-Tabyīn','البيان والتبيين','al-Jāḥiẓ','255','Dār wa-Maktabat al-Hilāl, 1423',10614),
+'shas':('Uṣūl ash-Shāshī','أصول الشاشي','Abū ʿAlī ash-Shāshī','344','Dār al-Kitāb al-ʿArabī, Beirut, 1402/1982',6302),
 'jal':('Tafsīr al-Jalālayn','تفسير الجلالين','al-Maḥallī og as-Suyūṭī','864/911','Dār al-Ḥadīth, Kairo',12876),
 }
 HAD={'B':('Ṣaḥīḥ al-Bukhārī','صحيح البخاري','al-Bukhārī','256','https://sunnah.com/bukhari:'),'M':('Ṣaḥīḥ Muslim','صحيح مسلم','Muslim','261','https://sunnah.com/muslim:'),
@@ -154,7 +155,7 @@ def irab_kontrol(cid,ref,linjer):
                         want={'IND':'مرفوع','SUBJ':'منصوب','JUS':'مجزوم'}[md[1]]
                         if want not in n: fejl.append(f'{cid}: iʿrāb af {w} mangler {want}')
                 break
-KL=lambda q: q.replace('ordet i klammen','det markerede ord')
+KL=lambda q: q.replace('ordet i klammen','det markerede ord').replace('sætningen i klammen','den markerede sætning')
 def opgave(L,sted,ln):
     sv=int(ln[1]) if ln[1] in '23' else 0; f=[x.strip() for x in ln[2+(1 if sv else 0):].split(' | ')]; k=f[0]; foer=len(L['o'])
     try:
@@ -245,7 +246,7 @@ def laes_tekster(fil):
     for T,sted,ln in opg: opgave(T,sted,ln)
     return ud
 saet=laes_kort('ord.txt','ord')+laes_kort('bro.txt','bro')+laes_kort('fiqh.txt','fiqh')+laes_kort('snak.txt','snak')
-lek=laes_lektioner(['nahw1.txt','nahw2.txt','nahw3.txt'],'nahw')+laes_lektioner(['sarf1.txt','sarf2.txt'],'sarf')+laes_lektioner(['bal1.txt','bal2.txt'],'balagha')
+lek=laes_lektioner(['nahw1.txt','nahw2.txt','nahw3.txt','nahw4.txt'],'nahw')+laes_lektioner(['sarf1.txt','sarf2.txt'],'sarf')+laes_lektioner(['bal1.txt','bal2.txt'],'balagha')+laes_lektioner(['hur.txt'],'fiqh')
 laes=laes_tekster('laes.txt')
 # --- uddybninger: @dyb id ; @a forklaret anderledes ; @t et skridt på vejen ; @v arabisk | dansk | kilde | gennemgang ; @f den typiske fejl ; ?2 og ?3 sværere opgaver
 def laes_dyb():
@@ -310,10 +311,26 @@ def laes_glos():
     return g
 dyb=laes_dyb(); vej=laes_vej(); glos=laes_glos()
 # --- hver opgave fører tilbage til reglen i bogen: g = nummeret på lektionens matn-stykke, eller [henvisning, citat]
-REGEL={'n02.24a7':1,'n02.e160':1,'n03.7534':0,'n03.3203':1,'n04.dab5':1,'n05.ac17':0,'n08.2d0b':0,'n08.e71f':1,'n09.ec7c':1,'n09.3480':1,'n14.6ec7':1,'n20.8ba4':0,'n22.5773':1,'n25.41e7':0,'s03.540a':1,
+REGEL={i:n for n,l in {
+ 0:'n03.7534 n03.b797 n05.ac17 n05.717e n08.2d0b n08.6d34 n08.07ca n09.1d6d n13.14f0 n13.e6f4 n20.8ba4 n24.ab15 n24.6a24 n24.80b1 n24.2660 n25.41e7 n28.86e1 n31.af4e n31.9673 n31.2cb4 n31.2dfa n33.49df n35.cd18 n35.1154 n35.b575 n36.fabc h03.d0dd s03.7dae s06.2db0 s09.2527 s10.893f s10.f4f3 s13.a6c9 s13.2bed s18.15d4',
+ 1:'n02.24a7 n02.e160 n03.3203 n04.dab5 n04.776b n04.db58 n04.073c n05.0a2e n05.751e n06.97e6 n06.0ee6 n06.e557 n06.f5fb n07.ef64 n07.d221 n07.77bc n08.e71f n09.ec7c n09.3480 n09.a84d n11.f46f n11.579d n11.53b8 n11.905e n11.b249 n12.067a n12.95b1 n12.c650 n12.93ad n12.1c64 n12.8a92 n12.7a38 n12.c8e7 n13.b1ed n14.6ec7 n14.fdc7 n19.e74d n19.26bc n20.acd4 n20.d7c7 n20.22eb n21.c40f n21.435c n21.de95 n21.4331 n21.eac9 n22.5773 n26.db6b n27.92e0 n29.096b n30.932b n30.c15c n30.d698 n30.3e3f n30.d037 n31.78ee n31.fc61 n32.c72e n32.9c86 n33.1f20 n34.649e n34.3e0d n35.0de8 n35.1c74 n35.a34a n36.65f7 n36.1edf h02.e9a1 h04.3a0b h05.e302 h05.d00f h05.4229 s03.540a s07.bf38 s07.8a08 s07.208e s07.73d7 s11.f106 s12.d7ea s12.b787 s12.fc37 s12.2dec s15.e858 s17.e305 s17.7c99 s18.07f0 s18.95b5 b03.18f8 b03.5341 b03.be47 b05.3a34 b05.7554 b05.4c1c b05.48a8 b05.921f b08.697a b08.b630 b08.a5e0 b08.2add b11.dc87 b11.cf4d b11.3623 b13.0a8b b13.dece b13.6a70 b13.f7f4 b13.1fbb b13.5ae5 b13.e428 b14.4f53',
+ 2:'n26.1546 n26.29fa n26.9a55 n28.408b n28.c583 n28.6f14 n28.d435 n28.6cb8 n32.57f0 n32.762b n32.5c83 h01.1dae h01.29cf h02.f3ad s12.99e7 s12.9627'}.items() for i in l.split()}
+REGEL.update({
+ 'n06.80f8':['ajr:1/7','وَأَمَّا الْيَاءُ: فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الْأَسْمَاءِ الْخَمْسَةِ، وَفِي التَّثْنِيَةِ، وَالْجَمْعِ'],
  'n08.3c4c':['ajr:1/9','وَأَمَّا الْأَفْعَالُ الْخَمْسَةُ: فَتُرْفَعُ بِالنُّونِ وَتُنْصَبُ وَتُجْزَمُ بِحَذْفِهَا'],
  'n26.f380':['ajr:1/20','وَالْمُسْتَثْنَى بِغَيْرٍ … مَجْرُورٌ لَا غَيْرُ'],
- 'n30.a92b':['ajr:1/23','وَالَّذِي يُقَدَّرُ بِمِنْ، نَحْوُ: "ثَوْبُ خَزٍّ" وَ"بَابُ سَاجٍ" وَ"خَاتَمُ حَدِيدٍ"']}
+ 'n27.5b5b':['ajr:1/21','فَإِنْ تَكَرَّرَتْ "لَا" جَازَ إِعْمَالُهَا وَإِلْغَاؤُهَا'],
+ 'n30.a92b':['ajr:1/23','وَالَّذِي يُقَدَّرُ بِمِنْ، نَحْوُ: "ثَوْبُ خَزٍّ" وَ"بَابُ سَاجٍ" وَ"خَاتَمُ حَدِيدٍ"'],
+ 'n34.c6d9':['aqil:4/55','أَحَدُهُمَا: أَنْ يَكُونَا دَالَّيْنِ عَلَى امْتِنَاعِ الشَّيْءِ لِوُجُودِ غَيْرِهِ'],
+ 'n34.e806':['qatr:1/125','وَيَجِبُ حَذْفُ الْخَبَرِ قَبْلَ جَوَابَيْ "لَوْلَا" وَالْقَسَمِ الصَّرِيحِ'],
+ 's03.1839':['shaf:1/23','أَوْ فُتِحَتْ إِنْ كَانَ الْعَيْنُ أَوِ اللَّامُ حَرْفَ حَلْقٍ غَيْرَ أَلِفٍ'],
+ 's03.138c':['shaf:1/23','أَوْ فُتِحَتْ إِنْ كَانَ الْعَيْنُ أَوِ اللَّامُ حَرْفَ حَلْقٍ غَيْرَ أَلِفٍ'],
+ 's03.5d90':['shaf:1/23','أَوْ فُتِحَتْ إِنْ كَانَ الْعَيْنُ أَوِ اللَّامُ حَرْفَ حَلْقٍ غَيْرَ أَلِفٍ'],
+ 's03.d2bc':['shaf:1/23','وَإِنْ كَانَ عَلَى فَعِلَ فُتِحَتْ عَيْنُهُ'],
+ 's03.872f':['shaf:1/23','وَإِنْ كَانَ عَلَى فَعِلَ فُتِحَتْ عَيْنُهُ'],
+ 's04.d9b9':['mift:1/49','وَلِلتَّعْدِيَةِ، نَحْوُ: فَرَّحْتُهُ، وَمِنْهُ: فَسَّقْتُهُ'],
+ 's06.2296':['mift:1/49','وَفَاعَلَ لِنِسْبَةِ أَصْلِهِ إِلَى أَحَدِ الْأَمْرَيْنِ مُتَعَلِّقًا بِالْآخَرِ لِلْمُشَارَكَةِ صَرِيحًا'],
+ 'h06.df56':['shas:1/233','لِأَنَّ الْفِعْلَ إِنَّمَا يَتَحَقَّقُ بِأَثَرِهِ وَأَثَرُهُ فِي الْمَحَلِّ']})
 def ordposer(t):
     ar={re.sub('^(وال|بال|فال|لل|ال|و|ف|ب|ل)','',norm(w)) for w in re.findall('[\u0621-\u0652]+',t)}; da={w[:5] for w in re.findall('[a-zæøåāīūḥṣḍṭẓʿʾ]{5,}',t.lower())}
     return {w for w in ar if len(w)>2}|da
@@ -357,7 +374,8 @@ skriv('lektioner.json',lek)
 skriv('laes.json',laes)
 skriv('dyb.json',dyb); skriv('vej.json',vej); skriv('glos.json',glos)
 import corp
-BEM={'kash':'Az-Zamakhsharī var muʿtazilit i spørgsmål om tro. Her bruges bogen kun til at forklare sproget.'}
+BEM={'kash':'Az-Zamakhsharī var muʿtazilit i spørgsmål om tro. Her bruges bogen kun til at forklare sproget.',
+ 'shas':'Udgaven angiver ash-Shāshī (død 344) som forfatter. Men bogen henviser selv til al-Qāḍī Abū Zayd (s. 108 og 373). Er det ad-Dabūsī (død 430), som navnet plejer at betyde, er bogen skrevet senere.'}
 def flerbind(k): return 1 if max([p[1] for p in corp.openiti(verify.BOOKS[k][0]).pages] or [0])>1 else 0
 skriv('kilder.json',{'sure':SURE,'bog':{k:[*BOG[k],flerbind(k),*([BEM[k]] if k in BEM else [])] for k in BOG if k in brugt},'had':{k:v for k,v in HAD.items() if k in hadbrugt},'antal':[ANT['Q'],ANT['H'],ANT['B']]})
 print('kontrollerede citater (hvert talt én gang)',dict(ANT)); import corp as _c, verify as _v; print('bøger uden sidetal:',[k for k in brugt if not _c.openiti(_v.BOOKS[k][0]).pages])

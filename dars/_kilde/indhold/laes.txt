@@ -72,7 +72,7 @@
 ? mc | Hvad betyder «en fugtig lever»? | فِي كُلِّ ذَاتِ كَبِدٍ رَطْبَةٍ أَجْرٌ | *Ethvert levende væsen ; Et sygt dyr ; Et dyr, der lige har drukket ; Et dyr, man må spise | Kināya: leveren tørrer ind, når livet er væk. | B6009
 ? mc | Hvorfor holdt han skoen med munden? | ثُمَّ أَمْسَكَهُ [بِفِيهِ] | *Han skulle bruge hænderne til at klatre op ; Han ville selv drikke igen ; Hans hænder var urene ; Skoen var for varm | Det siges ikke i teksten, men man forstår det. Det er إِيجَازٌ. | B6009
 
-@tekst r03 | Den fremmede i hvidt tøj | Ṣaḥīḥ Muslim 8, fortalt af ʿUmar
+@tekst r03 | Den fremmede i hvidt tøj | Ṣaḥīḥ Muslim 8, berettet af ʿUmar
 @intro Du kender indholdet. Læs den nu for sprogets skyld: beskrivelsen i begyndelsen er mesterlig, og svarene er fulde af أَنْ og naṣb.
 @s بَيْنَمَا نَحْنُ عِنْدَ رَسُولِ اللَّهِ … ذَاتَ يَوْمٍ إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ شَدِيدُ سَوَادِ الشَّعَرِ | Mens vi en dag sad hos Allahs sendebud ﷺ, trådte en mand frem for os. Hans tøj var skinnende hvidt og hans hår dybt sort. | M8
 * ذَاتَ | en (dag) | ذَاتَ يَوْمٍ: «en dag». Ẓarf, derfor naṣb.
@@ -354,3 +354,177 @@
 ? mc | Hvem skal have beviset? | [الْبَيِّنَةُ] عَلَى مَنِ ادَّعَى | *Den, der gør krav gældende ; Den, der nægter ; Dommeren ; Begge parter | عَلَى viser her en pligt: det påhviler ham. | uyun:1/133
 ? mc | Hvad beder ʿUmar om med قِسِ? | وَاعْرِفِ الْأَشْبَاهَ وَالْأَمْثَالَ ثُمَّ [قِسِ] الْأُمُورَ | *At bruge qiyās, når der ikke er en tekst ; At måle folks jord ; At vælge det letteste ; At vente på en ny åbenbaring | Befaling af et hult verbum: yāʾ er faldet. | uyun:1/133
 ? mc | Hvad skal dommeren gøre, hvis han tog fejl i går? | مُرَاجَعَةَ الْحَقِّ خَيْرٌ مِنَ التَّمَادِي فِي الْبَاطِلِ | *Vende tilbage til det rette ; Holde fast for sin værdigheds skyld ; Træde tilbage ; Skjule det | Tafḍīl: خَيْرٌ مِنْ, bedre end. | uyun:1/133
+
+@tekst r11 | Abū Bakrs første tale | Ibn Hishām, as-Sīra, 2/661, berettet af Anas ibn Mālik
+@intro Dagen efter bayʿa i Saqīfa sidder Abū Bakr på minbaren. ʿUmar taler først og siger: {{sir:2/661|وَإِنَّ اللَّهَ قَدْ جَمَعَ أَمْرَكُمْ عَلَى خَيْرِكُمْ}}, »Allah har samlet jer om den bedste af jer«. Så giver folk Abū Bakr den almene bayʿa, og han taler. Læg mærke til, at hver betingelse har sit svar, og at sætningerne står over for hinanden to og to.
+@s فَتَكَلَّمَ أَبُو بَكْرٍ، فَحَمِدَ اللَّهَ، وَأَثْنَى عَلَيْهِ بِالَّذِي هُوَ أَهْلُهُ، ثُمَّ قَالَ: أَمَّا بَعْدُ أَيُّهَا النَّاسُ، فَإِنِّي قَدْ وُلِّيتُ عَلَيْكُمْ وَلَسْتُ بِخَيْرِكُمْ | Så talte Abū Bakr. Han lovpriste Allah, priste Ham med det, der tilkommer Ham, og sagde: »Dernæst, I mennesker: jeg er blevet sat til at lede jer, og jeg er ikke den bedste af jer.« | sir:2/661
+* وَأَثْنَى | og priste | أَثْنَى عَلَى, form IV. Herfra kommer ثَنَاءٌ, lovprisning.
+* أَهْلُهُ | den, det tilkommer | هُوَ أَهْلُ كَذَا: han er det værdig.
+* وُلِّيتُ | jeg er blevet sat til at lede | Passiv, form II af و ل ي. Han siger ikke, at han har taget magten.
+* بِخَيْرِكُمْ | den bedste af jer | Bāʾ efter لَيْسَ gør nægtelsen stærkere. Det er et svar på ʿUmars ord, sagt af en, der ikke vil hæve sig over dem.
+@s فَإِنْ أَحْسَنْتُ فَأَعِينُونِي، وَإِنْ أَسَأْتُ فَقَوِّمُونِي | Gør jeg det godt, så hjælp mig, og gør jeg det dårligt, så ret mig. | sir:2/661
+* فَأَعِينُونِي | så hjælp mig | أَعَانَ, form IV af ع و ن. Fāʾ, fordi svaret er en befaling.
+* أَسَأْتُ | jeg gør det dårligt | أَسَاءَ, form IV af س و ء. Modsat أَحْسَنَ.
+* فَقَوِّمُونِي | så ret mig | قَوَّمَ, form II: gøre noget lige igen. Samme rod som مُسْتَقِيمٌ.
+@s الصِّدْقُ أَمَانَةٌ، وَالْكَذِبُ خِيَانَةٌ | Sandhed er noget, man har fået betroet, og løgn er at svigte det. | sir:2/661
+* أَمَانَةٌ | noget, man har fået betroet | To korte navneordssætninger over for hinanden: ṣidq mod kadhib og amāna mod khiyāna.
+* خِيَانَةٌ | svigt | خَانَ – يَخُونُ. Wāw er blevet til yāʾ efter kasra.
+@s وَالضَّعِيفُ فِيكُمْ قَوِيٌّ عِنْدِي حَتَّى أُرِيحَ عَلَيْهِ حَقَّهُ إِنْ شَاءَ اللَّهُ | Den svage iblandt jer er stærk hos mig, indtil jeg har givet ham hans ret tilbage, om Allah vil. | sir:2/661
+* أُرِيحَ | jeg giver tilbage | أَرَاحَ عَلَيْهِ حَقَّهُ: han gav ham hans ret tilbage. Samme verbum bruges om at drive dyrene hjem om aftenen.
+* حَقَّهُ | hans ret, det der er hans | حَقٌّ er både »ret« og »sandhed«.
+@s وَالْقَوِيُّ فِيكُمْ ضَعِيفٌ عِنْدِي حَتَّى آخُذَ الْحَقَّ مِنْهُ إِنْ شَاءَ اللَّهُ | Og den stærke iblandt jer er svag hos mig, indtil jeg har taget det fra ham, som han skylder, om Allah vil. | sir:2/661
+* ضَعِيفٌ | svag | Han vender sætningen før om. Muqābala: svag og stærk, give og tage.
+* آخُذَ | jeg tager | Naṣb efter حَتَّى. To hamza i træk er blevet til én lang alif.
+@s لَا يَدَعُ قَوْمٌ الْجِهَادَ فِي سَبِيلِ اللَّهِ إِلَّا ضَرَبَهُمُ اللَّهُ بِالذُّلِّ، وَلَا تَشِيعُ الْفَاحِشَةُ فِي قَوْمٍ قَطُّ إِلَّا عَمَّهُمُ اللَّهُ بِالْبَلَاءِ | Intet folk opgiver jihād på Allahs vej, uden at Allah rammer dem med ydmygelse, og aldrig breder skændighed sig i et folk, uden at Allah lader prøvelsen ramme dem alle. | sir:2/661
+* يَدَعُ | opgiver, lader ligge | وَدَعَ – يَدَعُ. Wāw forrest er faldet.
+* بِالذُّلِّ | ydmygelse | Modsat عِزٌّ.
+* تَشِيعُ | breder sig | شَاعَ – يَشِيعُ. Herfra شَائِعٌ, udbredt.
+* قَطُّ | nogensinde | Bruges efter en nægtelse. Står fast med ḍamma.
+* عَمَّهُمُ | lader det ramme dem alle | عَمَّ – يَعُمُّ. Herfra عَامٌّ, almen, som i uṣūl står over for خَاصٌّ.
+@s أَطِيعُونِي مَا أَطَعْتُ اللَّهَ وَرَسُولَهُ، فَإِذَا عَصَيْتُ اللَّهَ وَرَسُولَهُ فَلَا طَاعَةَ لِي عَلَيْكُمْ | Adlyd mig, så længe jeg adlyder Allah og Hans sendebud. Er jeg ulydig mod Allah og Hans sendebud, skylder I mig ingen lydighed. | sir:2/661
+* مَا | så længe | مَا gør verbet til en masdar og handler om tid: »i den tid, jeg adlyder«.
+* عَصَيْتُ | jeg er ulydig | عَصَى – يَعْصِي – مَعْصِيَةٌ.
+* طَاعَةَ | lydighed | Lā, der nægter alt: fatḥa uden tanwīn. Slet ingen lydighed.
+* عَلَيْكُمْ | som I skylder | عَلَى lægger pligten på dem, og لِي er den, der ville have krav på det.
+@s قُومُوا إِلَى صَلَاتِكُمْ يَرْحَمُكُمُ اللَّهُ | Rejs jer til jeres bøn. Må Allah være jer barmhjertig. | sir:2/661
+* يَرْحَمُكُمُ | må … være jer barmhjertig | Et ønske i form af et udsagn, ligesom يَرْحَمُكَ اللَّهُ til en, der nyser.
+? mc | Hvad gør مَا her? | أَطِيعُونِي [مَا] أَطَعْتُ اللَّهَ وَرَسُولَهُ | *Den sætter en grænse: så længe jeg adlyder ; Den udpeger noget: det, som jeg adlyder ; Den nægter: jeg adlød ikke ; Den spørger: hvad har jeg adlydt? | Pakket sammen: مُدَّةَ طَاعَتِي, »i min lydigheds tid«. Hele talen hviler på det lille ord. | sir:2/661
+? tap | Tryk på de to ord, der er hinandens modsætning | وَ[الضَّعِيفُ] فِيكُمْ [قَوِيٌّ] عِنْدِي حَتَّى أُرِيحَ عَلَيْهِ حَقَّهُ | I næste sætning bytter de plads: وَالْقَوِيُّ فِيكُمْ ضَعِيفٌ عِنْدِي. | sir:2/661 | Den svage iblandt jer er stærk hos mig, indtil jeg har givet ham hans ret tilbage.
+? mc | Hvorfor er der فَـ foran قَوِّمُونِي? | وَإِنْ أَسَأْتُ [فَقَوِّمُونِي] | *Svaret på betingelsen er en befaling ; Svaret på betingelsen er en navneordssætning ; Fāʾ giver grunden til, at han fejler ; Fāʾ binder de to betingelser sammen | En befaling kan ikke stå som et almindeligt svar i jazm. Derfor فَـ. | sir:2/661
+? mc | Hvad siger passiven? | فَإِنِّي قَدْ [وُلِّيتُ] عَلَيْكُمْ | *At opgaven er givet ham af andre ; At han selv har taget opgaven ; At han giver opgaven videre ; At han ikke vil have opgaven | وَلَّى er form II: sætte nogen til at lede. I passiv bliver han objektet, der står som fāʿil. | sir:2/661
+
+@tekst r12 | Ét bogstav, tre svar | al-Kāsānī, Badāʾiʿ aṣ-Ṣanāʾiʿ, 1/4
+@intro Hvor meget af hovedet skal man stryge i wuḍūʾ? Verset siger {{Q5:6|وَامْسَحُوا بِرُءُوسِكُمْ}}. Al-Kāsānī er ḥanafit. Han giver Mālik og ash-Shāfiʿī ordet først og svarer så selv: tre fingre. Ḥanafiterne har også overleveret to andre mål, pandehåret, som al-Qudūrī valgte, og en fjerdedel. De to andre imamers egne ord står i deres egne bøger.
+@s وَقَالَ مَالِكٌ: لَا يَجُوزُ حَتَّى يَمْسَحَ جَمِيعَ الرَّأْسِ، أَوْ أَكْثَرَهُ، وَقَالَ الشَّافِعِيُّ: إِذَا مَسَحَ مَا يُسَمَّى مَسْحًا يَجُوزُ، وَإِنْ كَانَ ثَلَاثَ شَعَرَاتٍ | Mālik sagde: »Det er ikke gyldigt, før han stryger over hele hovedet eller det meste af det.« Ash-Shāfiʿī sagde: »Når han stryger så meget, at det kan kaldes at stryge, er det gyldigt, også selv om det er tre hår.« | bad:1/4
+* يُسَمَّى | kaldes | Passiv af سَمَّى, som tager to objekter. Det ene er skjult i verbet, og مَسْحًا er det andet.
+* وَإِنْ | også selv om | Efter en hel sætning er وَإِنْ ikke »og hvis«, men »også selv om«.
+* شَعَرَاتٍ | hår | Ental شَعْرَةٌ, ét hår.
+@s وَجْهُ قَوْلِ مَالِكٍ أَنَّ اللَّهَ تَعَالَى ذَكَرَ الرَّأْسَ، وَالرَّأْسُ اسْمٌ لِلْجُمْلَةِ، فَيَقْتَضِي وُجُوبَ مَسْحِ جَمِيعِ الرَّأْسِ | Begrundelsen for Māliks ord er, at Allah, højt hævet er Han, nævnte hovedet, og »hoved« er navnet på det hele. Det medfører altså, at det er pligt at stryge over hele hovedet. | bad:1/4
+* وَجْهُ | begrundelsen for | Egentlig »ansigt«. وَجْهُ قَوْلِهِ åbner et argument.
+* لِلْجُمْلَةِ | på det hele | Her er جُمْلَةٌ »helhed«, ikke »sætning«.
+* فَيَقْتَضِي | altså medfører det | اقْتَضَى, form VIII af ق ض ي: kræve som følge. Et nøgleord i uṣūl.
+@s وَحَرْفُ الْبَاءِ لَا يَقْتَضِي التَّبْعِيضَ لُغَةً، بَلْ هُوَ حَرْفُ إِلْصَاقٍ، فَيَقْتَضِي إِلْصَاقَ الْفِعْلِ بِالْمَفْعُولِ | Bogstavet bāʾ medfører ikke i sproget, at det kun er en del. Det er tværtimod et bogstav, der hæfter, så det medfører, at handlingen hæftes på det, den går ud over. | bad:1/4
+* التَّبْعِيضَ | at det kun er en del | Masdar af form II, dannet af بَعْضٌ.
+* بَلْ | tværtimod | Det første bliver afvist, det andet sat i stedet.
+* إِلْصَاقٍ | at hæfte | Du kender ordet fra lektionen om bāʾ.
+@s وَالرَّأْسُ اسْمٌ لِكُلِّهِ، فَيَجِبُ مَسْحُ كُلِّهِ، إِلَّا أَنَّهُ إِذَا مَسَحَ الْأَكْثَرَ جَازَ لِقِيَامِ الْأَكْثَرِ مَقَامَ الْكُلِّ | Og »hoved« er navnet på det hele, så det er pligt at stryge over det hele. Men stryger han over det meste, er det gyldigt, fordi det meste træder i stedet for det hele. | bad:1/4
+* إِلَّا | men (dog) | إِلَّا أَنَّ indskrænker det, der lige er sagt.
+* لِقِيَامِ | fordi … træder | Masdar af قَامَ. Fold den ud: لِأَنَّ الْأَكْثَرَ يَقُومُ.
+* مَقَامَ | i stedet for | قَامَ مَقَامَهُ: han trådte i hans sted.
+@s وَجْهُ قَوْلِ الشَّافِعِيِّ أَنَّ الْأَمْرَ تَعَلَّقَ بِالْمَسْحِ بِالرَّأْسِ، وَالْمَسْحُ بِالشَّيْءِ لَا يَقْتَضِي اسْتِيعَابَهُ فِي الْعُرْفِ | Begrundelsen for ash-Shāfiʿīs ord er, at befalingen gælder at stryge ved hovedet, med bāʾ, og at stryge ved en ting medfører ikke i almindelig brug, at man dækker den helt. | bad:1/4
+* تَعَلَّقَ | er knyttet til | Samme verbum som i nahw, når et led »hænger på« et ord.
+* اسْتِيعَابَهُ | at dække den helt | Form X af و ع ب. Wāw er blevet til yāʾ efter kasra.
+* الْعُرْفِ | almindelig brug | Af عَرَفَ: det, folk kender.
+@s يُقَالُ: مَسَحْتُ يَدِي بِالْمِنْدِيلِ، وَإِنْ لَمْ يَمْسَحْ بِكُلِّهِ | Man siger: »Jeg tørrede min hånd i kluden«, også selv om man ikke brugte hele kluden. | bad:1/4
+* بِالْمِنْدِيلِ | i kluden | مِنْدِيلٌ, flertal مَنَادِيلُ.
+@s وَيُقَالُ: كَتَبْتُ بِالْقَلَمِ، وَضَرَبْتُ بِالسَّيْفِ، وَإِنْ لَمْ يَكْتُبْ بِكُلِّ الْقَلَمِ، وَلَمْ يَضْرِبْ بِكُلِّ السَّيْفِ، فَيَتَنَاوَلُ أَدْنَى مَا يَنْطَلِقُ عَلَيْهِ الِاسْمُ | Og man siger: »Jeg skrev med pennen« og »Jeg slog med sværdet«, også selv om man ikke skrev med hele pennen og ikke slog med hele sværdet. Det omfatter altså det mindste, navnet kan bruges om. | bad:1/4
+* فَيَتَنَاوَلُ | altså omfatter det | Du kender ordet fra lektionen om »eller«.
+* أَدْنَى | det mindste | Tafḍīl af د ن و, »nær«. Hunkøn: دُنْيَا.
+* يَنْطَلِقُ | kan bruges | Et navn »løber ud over« det, det dækker. Form VII af ط ل ق.
+@s وَلَنَا أَنَّ الْأَمْرَ بِالْمَسْحِ يَقْتَضِي آلَةً، إِذِ الْمَسْحُ لَا يَكُونُ إِلَّا بِآلَةٍ، وَآلَةُ الْمَسْحِ هِيَ أَصَابِعُ الْيَدِ عَادَةً | Vores begrundelse er, at befalingen om at stryge medfører et redskab, for man kan ikke stryge uden et redskab, og redskabet til at stryge er normalt håndens fingre. | bad:1/4
+* وَلَنَا | vores begrundelse er | »Os tilhører det, at …«. Sådan begynder ḥanafitiske bøger deres eget bevis.
+* آلَةً | et redskab | Den vinkel, de to andre ikke har: ikke hvor meget hoved, men hvor meget hånd.
+* إِذِ | for, eftersom | إِذْ giver her grunden. Kasra er kun for at læse videre.
+* عَادَةً | normalt | Af ع و د: det, der vender tilbage.
+@s وَثَلَاثُ أَصَابِعِ الْيَدِ أَكْثَرُ الْأَصَابِعِ، وَلِلْأَكْثَرِ حُكْمُ الْكُلِّ، فَصَارَ كَأَنَّهُ نَصَّ عَلَى الثَّلَاثِ | Tre af håndens fingre er de fleste af fingrene, og de fleste har samme dom som alle. Så det er, som om Han havde nævnt de tre med rene ord. | bad:1/4
+* وَلِلْأَكْثَرِ | og de fleste har | Khabar er rykket frem foran حُكْمُ. Samme regel, som Mālik brugte, men nu om fingrene.
+* نَصَّ | nævnt med rene ord | نَصَّ عَلَى. Herfra نَصٌّ: et ord, der siger det direkte.
+? mc | Hvad bygger ash-Shāfiʿīs begrundelse på her? | يُقَالُ: مَسَحْتُ يَدِي بِالْمِنْدِيلِ، وَإِنْ لَمْ يَمْسَحْ بِكُلِّهِ | *På, hvordan folk almindeligvis bruger ordene ; På, at bāʾ i ordbogen betyder »en del af« ; På, at håret ikke er en del af hovedet ; På, at det meste træder i stedet for det hele | فِي الْعُرْفِ, »i almindelig brug«. Tre eksempler fra hverdagen: kluden, pennen og sværdet. | bad:1/4
+? tap | Tryk på det ord, der åbner forfatterens eget bevis | [وَلَنَا] أَنَّ الْأَمْرَ بِالْمَسْحِ يَقْتَضِي آلَةً | Ser du det i en ḥanafitisk bog, ved du, at nu taler skolen selv. | bad:1/4 | Vores begrundelse er, at befalingen om at stryge medfører et redskab.
+? mc | Hvorfor er det meste nok for Mālik, når det hele er pligt? | إِذَا مَسَحَ الْأَكْثَرَ جَازَ [لِقِيَامِ الْأَكْثَرِ مَقَامَ الْكُلِّ] | *Det meste træder i stedet for det hele ; Resten af hovedet er ikke hoved ; Bāʾ betyder »det meste af« ; Folk siger det sådan i daglig tale | Læg mærke til, at al-Kāsānī bruger samme regel til sidst: لِلْأَكْثَرِ حُكْمُ الْكُلِّ. | bad:1/4
+? mc | Hvilket verbum bruger alle tre om det, en tekst medfører? | - | *اقْتَضَى ; نَصَّ ; تَنَاوَلَ ; قَامَ | فَيَقْتَضِي وُجُوبَ, لَا يَقْتَضِي اسْتِيعَابَهُ, يَقْتَضِي آلَةً. Kan du det verbum, kan du følge et bevis. | -
+
+@tekst r13 | Hvorfor hovedet står i brand | ʿAbd al-Qāhir al-Jurjānī, Dalāʾil al-Iʿjāz, s. 130–131
+@intro Zakariyyā siger: {{Q19:4|وَاشْتَعَلَ الرَّأْسُ شَيْبًا}}, »hovedet er blusset op i hvidt hår«. Alle roser billedet. ʿAbd al-Qāhir spørger, om det nu også er billedet, der gør det. Hans svar er opbygningen, النَّظْمُ: hvem der får rafʿ, og hvem der får naṣb. Her mødes nahw og balagha.
+@s وَمِنْ دَقِيقِ ذَلِكَ وَخَفِيِّهِ أَنَّكَ تَرَى النَّاسَ إِذَا ذَكَرُوا قَوْلَهُ تَعَالَى: وَاشْتَعَلَ الرَّأْسُ شَيْبًا | Til det fine og skjulte i dette hører, at du ser folk, når de nævner Hans ord, højt hævet er Han: »Og hovedet er blusset op i hvidt hår« … | dal:1/130
+* دَقِيقِ | det fine | Af دَقَّ, være fin. Som navneord er دَقِيقٌ også mel.
+* وَخَفِيِّهِ | og det skjulte i det | Modsat ظَاهِرٌ, som kommer om lidt.
+@s لَمْ يَزِيدُوا فِيهِ عَلَى ذِكْرِ الِاسْتِعَارَةِ، وَلَمْ يَنْسُبُوا الشَّرَفَ إِلَّا إِلَيْهَا، وَلَمْ يَرَوْا لِلْمَزِيَّةِ مُوجِبًا سِوَاهَا | … ikke sige andet om det end at nævne lånet. De giver kun lånet æren, og de ser ikke andet, der kan være grund til fortrinnet. | dal:1/130
+* يَزِيدُوا | siger mere end | زَادَ عَلَى. Jazm efter لَمْ: nūn er faldet.
+* الِاسْتِعَارَةِ | lånet | »Blusse op« er lånt fra ilden til det hvide hår.
+* يَنْسُبُوا | tilskriver | نَسَبَ إِلَى. Samme rod som i nisba.
+* لِلْمَزِيَّةِ | til fortrinnet | مَزِيَّةٌ, flertal مَزَايَا. Et af hans egne nøgleord.
+* مُوجِبًا | grund, noget der gør det nødvendigt | Ism al-fāʿil af أَوْجَبَ. Samme rod som وَاجِبٌ.
+@s هَكَذَا تَرَى الْأَمْرَ فِي ظَاهِرِ كَلَامِهِمْ؛ وَلَيْسَ الْأَمْرُ عَلَى ذَلِكَ | Sådan ser sagen ud i det, de ligefrem siger. Men sådan er det ikke. | dal:1/130
+* ظَاهِرِ | det ydre af | Det, der ligger lige for i deres ord.
+@s وَذَلِكَ أَنَّا نَعْلَمُ أَنَّ "اشْتَعَلَ" لِلشَّيْبِ فِي الْمَعْنَى، وَإِنْ كَانَ هُوَ لِلرَّأْسِ فِي اللَّفْظِ | For vi ved, at »blussede op« hører til det hvide hår i betydningen, også selv om det hører til hovedet i ordlyden. | dal:1/130
+* لِلشَّيْبِ | til det hvide hår | شَيْبٌ er både det hvide hår og det at blive gråhåret.
+* وَإِنْ | også selv om | Du mødte det hos al-Kāsānī.
+* اللَّفْظِ | ordlyden | Modsat الْمَعْنَى, betydningen.
+@s يُبَيِّنُ أَنَّ الشَّرَفَ كَانَ، لِأَنْ سُلِكَ فِيهِ هَذَا الْمَسْلَكُ، وَتُوُخِّيَ بِهِ هَذَا الْمَذْهَبُ، أَنْ تَدَعَ هَذَا الطَّرِيقَ فِيهِ | At æren kommer af, at det er denne vej, der er gået, og denne fremgangsmåde, der er valgt, bliver klart, når du lader vejen ligge, | dal:1/130
+* يُبَيِّنُ | gør klart | Find fāʿil: den kommer først til allersidst. Det er أَنْ تَدَعَ, en masdar pakket ud.
+* سُلِكَ | er blevet gået | Passiv. سَلَكَ طَرِيقًا: han gik ad en vej. الْمَسْلَكُ er stedet, man går.
+* وَتُوُخِّيَ | og er blevet valgt med omhu | Passiv af تَوَخَّى, form V: sigte efter noget med vilje.
+* تَدَعَ | lader ligge | Du mødte det hos Abū Bakr: لَا يَدَعُ قَوْمٌ.
+@s وَتَأْخُذَ اللَّفْظَ فَتُسْنِدَهُ إِلَى الشَّيْبِ صَرِيحًا فَتَقُولَ: اشْتَعَلَ شَيْبُ الرَّأْسِ، وَالشَّيْبُ فِي الرَّأْسِ، ثُمَّ تَنْظُرَ: هَلْ تَجِدُ ذَلِكَ الْحُسْنَ وَتِلْكَ الْفَخَامَةَ؟ | tager ordet, knytter det ligefrem til det hvide hår og siger: »Hovedets hvide hår blussede op« eller »det hvide hår i hovedet«, og så ser efter: finder du den skønhed og den storhed? | dal:1/130
+* فَتُسْنِدَهُ | og knytter det til | أَسْنَدَ إِلَى. I nahw er الْمُسْنَدُ det, der siges om noget.
+* صَرِيحًا | ligefrem | Modsat kināya, hvor man siger det uden at sige det.
+* الْفَخَامَةَ | storheden | فَخُمَ: være stor og prægtig. تَفْخِيمٌ i tajwīd er samme rod.
+@s فَإِنَّ السَّبَبَ أَنَّهُ يُفِيدُ، مَعَ لَمَعَانِ الشَّيْبِ فِي الرَّأْسِ، الَّذِي هُوَ أَصْلُ الْمَعْنَى: الشُّمُولَ | Grunden er, at det ud over det hvide hårs skær i hovedet, som er grundbetydningen, også siger, at det er overalt. | dal:1/130
+* لَمَعَانِ | skær, det at skinne | فَعَلَانٌ: vægten for uro og bevægelse.
+* الشُّمُولَ | at det er overalt | Objekt til يُفِيدُ. Han lader dig vente på det, til hele sætningen er sagt.
+@s حَتَّى لَمْ يَبْقَ مِنَ السَّوَادِ شَيْءٌ، أَوْ لَمْ يَبْقَ مِنْهُ إِلَّا مَا لَا يُعْتَدُّ بِهِ | … så der ikke er noget sort tilbage, eller kun så lidt, at det ikke er værd at regne med. | dal:1/130
+* يَبْقَ | er tilbage | يَبْقَى i jazm: alif er faldet, fatḥa er blevet.
+* يُعْتَدُّ | bliver regnet med | Passiv af اعْتَدَّ بِـ. Du har verbet som ordkort.
+@s وَوِزَانُ هَذَا أَنَّكَ تَقُولُ: اشْتَعَلَ الْبَيْتُ نَارًا، فَيَكُونُ الْمَعْنَى، أَنَّ النَّارَ قَدْ وَقَعَتْ فِيهِ وُقُوعَ الشُّمُولِ | Det svarer til, at du siger: »Huset stod i brand.« Så er betydningen, at ilden har grebet det overalt. | dal:1/131
+* وَوِزَانُ | modstykket til | Af وَزَنَ, veje: det, der vejer det samme.
+* نَارًا | i ild | Tamyīz, ligesom شَيْبًا. Egentlig er det ilden, der blusser op.
+* وُقُوعَ | på den måde, noget sker | Masdar, der beskriver måden.
+@s وَتَقُولُ: اشْتَعَلَتِ النَّارُ فِي الْبَيْتِ، فَلَا يُفِيدُ ذَلِكَ | Og du siger: »Ilden blussede op i huset«, og det siger det ikke. | dal:1/131
+* يُفِيدُ | siger, giver (en mening) | Form IV af ف ي د. Herfra مُفِيدٌ i al-Ājurrūmiyyas første linje.
+? mc | Hvad roser folk, og hvad roser ʿAbd al-Qāhir? | - | *Folk roser lånet, han roser opbygningen ; Folk roser opbygningen, han roser lånet ; Folk roser rimet, han roser lånet ; Folk roser ordvalget, han roser rimet | Lånet er der også i »hovedets hvide hår blussede op«. Men storheden er væk. Altså var det ikke lånet alene. | -
+? tap | Tryk på det ord, der i betydningen er det, der blusser op | وَاشْتَعَلَ الرَّأْسُ [شَيْبًا] | الرَّأْسُ er fāʿil i ordlyden. شَيْبًا er tamyīz, men i betydningen er det fāʿil. | Q19:4 | Og hovedet er blusset op i hvidt hår.
+? mc | Hvilken af dem siger, at hele huset brænder? | - | *اشْتَعَلَ الْبَيْتُ نَارًا ; اشْتَعَلَتِ النَّارُ فِي الْبَيْتِ ; اشْتَعَلَتْ نَارُ الْبَيْتِ ; فِي الْبَيْتِ نَارٌ مُشْتَعِلَةٌ | Når huset selv er fāʿil, er der ikke et hjørne tilbage. | -
+? mc | ʿAbd al-Qāhir nævner selv dette vers som det næste. Hvad siger det så? | وَفَجَّرْنَا الْأَرْضَ [عُيُونًا] | *At hele jorden blev til kilder ; At der sprang nogle kilder frem i jorden ; At kilderne løb ud over jorden ; At jorden havde kilder i forvejen | Samme opbygning: jorden er objekt i ordlyden, kilderne i betydningen. Med »Vi lod jordens kilder springe« var det kun nogle steder. | Q54:12
+
+@tekst r14 | Kaʿb siger sandheden | Ṣaḥīḥ al-Bukhārī 4418, berettet af Kaʿb ibn Mālik
+@intro Kaʿb blev hjemme fra Tabūk uden grund. Over firs mænd kom med undskyldninger. Kaʿb sagde sandheden. Profeten ﷺ forbød muslimerne at tale til ham og to andre, og sådan gik der halvtreds nætter. Her er elleve steder fra hans egen beretning, i den rækkefølge, de står. Hele hadithen er lang. Åbn kilden, når du har læst dette.
+@s فَلَمَّا بَلَغَنِي أَنَّهُ تَوَجَّهَ قَافِلًا حَضَرَنِي هَمِّي، وَطَفِقْتُ أَتَذَكَّرُ الْكَذِبَ وَأَقُولُ بِمَاذَا أَخْرُجُ مِنْ سَخَطِهِ غَدًا | Da jeg hørte, at han var på vej hjem, kom bekymringen over mig. Jeg gav mig til at tænke på løgne og sagde: »Hvordan slipper jeg fra hans vrede i morgen?« | B4418
+* قَافِلًا | på vej hjem | Ḥāl. قَفَلَ er at vende hjem fra en rejse. Herfra قَافِلَةٌ, karavane.
+* هَمِّي | min bekymring | هَمٌّ, flertal هُمُومٌ.
+* وَطَفِقْتُ | og jeg gav mig til | Du har det som ordkort. Verbet efter er dets khabar.
+* سَخَطِهِ | hans vrede | سَخَطٌ, modsat رِضًا.
+@s فَلَمَّا قِيلَ إِنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَدْ أَظَلَّ قَادِمًا زَاحَ عَنِّي الْبَاطِلُ، وَعَرَفْتُ أَنِّي لَنْ أَخْرُجَ مِنْهُ أَبَدًا بِشَيْءٍ فِيهِ كَذِبٌ، فَأَجْمَعْتُ صِدْقَهُ | Da der blev sagt, at Allahs sendebud ﷺ var lige ved at være fremme, forsvandt det falske fra mig. Jeg vidste, at jeg aldrig ville slippe fra det med noget, der var løgn i. Så besluttede jeg at sige ham sandheden. | B4418
+* أَظَلَّ | var lige ved at være der | Form IV af ظ ل ل: så nær, at hans skygge falder på en.
+* زَاحَ | forsvandt | زَاحَ – يَزِيحُ. Form IV, أَزَاحَ: fjerne.
+* كَذِبٌ | løgn | فِيهِ كَذِبٌ er en hel sætning og naʿt til شَيْءٍ, der er ubestemt.
+* فَأَجْمَعْتُ | så besluttede jeg | أَجْمَعَ: samle sig om noget. Herfra إِجْمَاعٌ, de lærdes enighed.
+@s فَلَمَّا سَلَّمْتُ عَلَيْهِ تَبَسَّمَ تَبَسُّمَ الْمُغْضَبِ، ثُمَّ قَالَ تَعَالَ | Da jeg hilste på ham, smilede han, som en vred mand smiler. Så sagde han: »Kom.« | B4418
+* تَبَسُّمَ | på den måde, man smiler | Masdar efter sit eget verbum. Den beskriver måden.
+* الْمُغْضَبِ | en, der er gjort vred | Ism al-mafʿūl af أَغْضَبَ, form IV.
+@s إِنِّي وَاللَّهِ لَوْ جَلَسْتُ عِنْدَ غَيْرِكَ مِنْ أَهْلِ الدُّنْيَا، لَرَأَيْتُ أَنْ سَأَخْرُجُ مِنْ سَخَطِهِ بِعُذْرٍ، وَلَقَدْ أُعْطِيتُ جَدَلًا | »Ved Allah, sad jeg hos nogen anden i denne verden, ville jeg mene, at jeg kunne slippe fra hans vrede med en undskyldning. Jeg har fået evnen til at tale for mig.« | B4418
+* لَوْ | hvis (men det gør jeg ikke) | Svaret begynder med lām: لَرَأَيْتُ.
+* سَأَخْرُجُ | jeg vil slippe | Rafʿ efter أَنْ! Det er أَنَّ, der er gjort let. Efter »at mene, vide« og foran سَـ giver den ikke naṣb.
+* جَدَلًا | evnen til at argumentere | Andet objekt. Det første er blevet til »jeg« i passiven.
+@s وَلَئِنْ حَدَّثْتُكَ حَدِيثَ صِدْقٍ تَجِدُ عَلَيَّ فِيهِ إِنِّي لَأَرْجُو فِيهِ عَفْوَ اللَّهِ، لَا وَاللَّهِ مَا كَانَ لِي مِنْ عُذْرٍ | »Og fortæller jeg dig noget sandt, som gør dig vred på mig, håber jeg med det på Allahs tilgivelse. Nej, ved Allah, jeg havde ingen undskyldning.« | B4418
+* وَلَئِنْ | og hvis | Lām varsler en ed. Derfor er svaret edens svar, إِنِّي لَأَرْجُو, og ikke jazm.
+* تَجِدُ | bliver vred på | وَجَدَ عَلَى er at blive vred på. Uden عَلَى er det at finde. Præpositionen skifter ordet ud.
+* عُذْرٍ | undskyldning | مِنْ efter nægtelsen gør den hel: slet ingen.
+@s فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَمَّا هَذَا فَقَدْ صَدَقَ، فَقُمْ حَتَّى يَقْضِيَ اللَّهُ فِيكَ | Så sagde Allahs sendebud ﷺ: »Hvad ham her angår, så har han talt sandt. Rejs dig, indtil Allah afgør din sag.« | B4418
+* فَقَدْ | så … virkelig | Fāʾ svarer på أَمَّا. »Ham her« siger, at de andre ikke gjorde.
+* يَقْضِيَ | afgør | Naṣb efter حَتَّى. Herfra قَاضٍ, dommer.
+@s فَاجْتَنَبَنَا النَّاسُ وَتَغَيَّرُوا لَنَا حَتَّى تَنَكَّرَتْ فِي نَفْسِي الْأَرْضُ، فَمَا هِيَ الَّتِي أَعْرِفُ، فَلَبِثْنَا عَلَى ذَلِكَ خَمْسِينَ لَيْلَةً | Folk undgik os og blev anderledes over for os, til selve jorden blev fremmed for mig. Det var ikke den, jeg kendte. Sådan var det i halvtreds nætter. | B4418
+* فَاجْتَنَبَنَا | så undgik … os | Form VIII af ج ن ب: lægge til siden. Fatḥa før نَا: »os« er objekt.
+* تَنَكَّرَتْ | blev fremmed | Form V af ن ك ر. Modsat أَعْرِفُ, som kommer lige efter.
+* لَيْلَةً | nætter | Tamyīz efter 50: ental i naṣb.
+@s فَبَيْنَا أَنَا جَالِسٌ عَلَى الْحَالِ الَّتِي ذَكَرَ اللَّهُ، قَدْ ضَاقَتْ عَلَيَّ نَفْسِي، وَضَاقَتْ عَلَيَّ الْأَرْضُ بِمَا رَحُبَتْ | Mens jeg sad i den tilstand, Allah har nævnt – mit eget sind var blevet trangt for mig, og jorden var blevet trang for mig, så vid den er – | B4418
+* فَبَيْنَا | mens | Det samme som بَيْنَمَا. Svaret kommer i næste sætning.
+* ذَكَرَ | har nævnt | Han tænker på {{Q9:118|ضَاقَتْ عَلَيْهِمُ الْأَرْضُ بِمَا رَحُبَتْ}}. Verset er åbenbaret om ham og de to andre.
+* رَحُبَتْ | er vid | مَا gør verbet til en masdar: بِرُحْبِهَا. Herfra مَرْحَبًا: »her er plads til dig«.
+@s سَمِعْتُ صَوْتَ صَارِخٍ أَوْفَى عَلَى جَبَلِ سَلْعٍ بِأَعْلَى صَوْتِهِ يَا كَعْبُ بْنَ مَالِكٍ، أَبْشِرْ قَالَ فَخَرَرْتُ سَاجِدًا | hørte jeg en råbe. Han var steget op på bjerget Salʿ og råbte så højt, han kunne: »Kaʿb ibn Mālik, glæd dig!« Så kastede jeg mig ned i sujūd. | B4418
+* صَارِخٍ | en, der råber | Ism al-fāʿil af صَرَخَ.
+* أَوْفَى | var steget op på | أَوْفَى عَلَى. Sætningen er naʿt til صَارِخٍ, »en, der …«.
+* كَعْبُ | Kaʿb | Et navn, der kaldes på, står fast med ḍamma. Foran بْنَ må det også have fatḥa.
+* أَبْشِرْ | glæd dig | Herfra بُشْرَى, godt nyt.
+* فَخَرَرْتُ | så kastede jeg mig ned | خَرَّ – يَخِرُّ. Foran ـتُ åbner shadda sig.
+@s قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهْوَ يَبْرُقُ وَجْهُهُ مِنَ السُّرُورِ أَبْشِرْ بِخَيْرِ يَوْمٍ مَرَّ عَلَيْكَ مُنْذُ وَلَدَتْكَ أُمُّكَ | Allahs sendebud ﷺ sagde, mens hans ansigt strålede af glæde: »Glæd dig over den bedste dag, du har haft, siden din mor fødte dig.« | B4418
+* وَهْوَ | mens han | Wāw er for ḥāl. Hāʾ må gerne miste sin ḍamma efter wāw.
+* يَبْرُقُ | strålede | Herfra بَرْقٌ, lyn.
+* مُنْذُ | siden | Her følger en hel sætning. Den er muḍāf ilayh.
+@s إِنَّ اللَّهَ إِنَّمَا نَجَّانِي بِالصِّدْقِ | »Allah har kun frelst mig ved sandheden.« | B4418
+* إِنَّمَا | kun | Det, den begrænser til, står til sidst.
+* نَجَّانِي | frelste mig | Form II af ن ج و. Alif er skrevet, fordi der kommer noget efter.
+? mc | Hvad betyder verbet, når det får عَلَى efter sig? | حَدِيثَ صِدْقٍ [تَجِدُ عَلَيَّ] فِيهِ | *Bliver vred på mig ; Finder hos mig ; Savner mig ; Opdager noget om mig | Masdar er مَوْجِدَةٌ. Fra وَجَدَ, »finde«, er masdar وُجُودٌ eller وِجْدَانٌ. | B4418
+? mc | Hvorfor har سَأَخْرُجُ rafʿ, når der står أَنْ foran? | لَرَأَيْتُ أَنْ [سَأَخْرُجُ] مِنْ سَخَطِهِ بِعُذْرٍ | *أَنْ er her أَنَّ, der er gjort let ; سَـ giver altid rafʿ til det næste ord ; Verbet er fāʿil til رَأَيْتُ ; Det er en skrivefejl | Samme sted i Koranen: {{Q73:20|عَلِمَ أَنْ سَيَكُونُ مِنْكُمْ مَرْضَى}}. | B4418
+? tap | Tryk på det ord, hvor مَا gør verbet til en masdar | وَضَاقَتْ عَلَيَّ الْأَرْضُ [بِمَا] رَحُبَتْ | »… med al sin vidde«. | B4418 | Og jorden blev trang for mig, så vid den er.
+? mc | Hvad begrænser إِنَّمَا til? | إِنَّ اللَّهَ إِنَّمَا نَجَّانِي بِالصِّدْقِ | *Til sandheden: det var den og intet andet ; Til Kaʿb: han og ingen anden ; Til Allah: Han og ingen anden ; Til frelsen: den og ingen straf | Det led, der står sidst, er det, der begrænses til. Hele beretningen er bygget op til det ord. | B4418

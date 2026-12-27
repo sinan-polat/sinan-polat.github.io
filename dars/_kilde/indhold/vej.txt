@@ -25,11 +25,14 @@ b11 | laes | Læs en hel tekst | r03 r04 r05 r06 | - | Hadith, fabel, fiqh og en
 @niveau c | Avanceret | Læs de lærdes bøger, vej partiklerne, og se, hvad opbygningen gør ved meningen.
 c1 | nahw | Ordene i naṣb | n21 n22 n23 n24 n25 | - | Objektet, masdar, tid og sted, ḥāl og tamyīz. Seks grunde til én fatḥa.
 c2 | nahw | Undtagelse, kald og khafḍ | n26 n27 n28 n29 n30 | c1 | Resten af al-Ājurrūmiyya, til sidst basmalaen, hvor det hele mødes.
+c3 | nahw | Sætninger inde i sætninger | n31 n32 n33 n34 n35 n36 | c2 | Efter al-Ājurrūmiyya kommer Ibn Hishām: hvornår en hel sætning står på ét ords plads, og hvilket ord et led hænger på.
 c4 | sarf | De svage verber | s14 s15 s16 s17 s18 | - | Passiv, og verberne med wāw, yāʾ, hamza eller fordobling, hvor et bogstav falder eller skifter.
 c5 | sarf | Flertal og tilnavne | s19 s20 | c4 | Brudte flertal, nisba og det lille. Dem møder du på hver side i en klassisk bog.
 c6 | balagha | Billedet | b08 b09 b10 b11 b12 | - | Al-bayān: sammenligning, lån, overført betydning og det, der bliver sagt uden at blive sagt.
 c7 | balagha | Udsmykningen | b13 b14 b15 | c6 | Al-badīʿ: modsætning, klang og skift, og til sidst al-Fātiḥa læst med det hele.
 c8 | ord | Ṣayd al-Khāṭir | ord6 ord7 ord8 ord9 | - | Ordene, du møder hos Ibn al-Jawzī: tanken, viljen, hjertet og livets handel.
+c9 | fiqh | Partiklerne i fiqh | h01 h02 h03 h04 h05 h06 | - | Wāw, fāʾ, »eller« og »til«. Se, hvordan ḥanafiterne henter en dom ud af ét lille ord.
 c10 | fiqh | Argumentets ord | fiqh4 bro4 | - | Sådan bygger de lærde et bevis, og sådan fremhæver, udbryder og nægter de.
 c11 | snak | Mene og være uenig | snak7 snak8 | - | Sig din mening høfligt, vær enig og uenig, og spørg til den syge.
 c12 | laes | Læs de lærde | r07 r08 r09 r10 | - | Jaʿfar for kongen, Ibn al-Jawzī om tiden, al-Jāḥiẓ' gnier og ʿUmars brev til dommeren.
+c13 | laes | Følg et bevis | r11 r12 r13 r14 | c12 | Abū Bakrs første tale, tre imamers bevis for ét bogstav, ʿAbd al-Qāhir om ét vers og Kaʿbs beretning.

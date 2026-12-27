@@ -6,7 +6,7 @@ BOOKS={ # nøgle -> (openiti-nøgle, tashkeela-nøgler til vokalkontrol)
  'ajr':('IbnAjrum.Ajrumiyya',[]),'qud':('Quduri',['الجوهرة_النيرة','العناية','فتح_القدير']),'lub':('LubabFiSharhKitab',['الجوهرة_النيرة','العناية','فتح_القدير','رد_المحتار','درر_الحكام_شرح']),
  'nur':('NurIdah.Shamela0012117',[]),'mar':('MaraqiFalah',['رد_المحتار','فتح_القدير']),'jaw':('JawharaNayyira',['الجوهرة_النيرة']),
  'tar':('Tacrifat',[]),'anis':('AnisFuqaha',[]),'hid':('HidayaFi',['العناية','فتح_القدير']),
- 'say':('SaydKhatir',[]),'qatr':('SharhQatrNada',[]),'aqil':('SharhCalaAlfiyya',[]),'alf':('0672IbnMalik.Alfiyya',[]),'mugh':('MughniLabib',[]),
+ 'say':('SaydKhatir',[]),'qatr':('SharhQatrNada',[]),'aqil':('SharhCalaAlfiyya',[]),'alf':('0672IbnMalik.Alfiyya',[]),'mugh':('shamela:6972:200-206,449-454,478-575,676-682',[]),'shas':('shamela:6302:1-165',[]),
  'shaf':('ShafiyaFiCilmTasrif.Shamela',[]),'shafj':('ShafiyaFiCilmTasrif.JK',[]),'mift':('MiftahFiSarf',[]),
  'talk':('TalkhisMiftah',[]),'idah':('IdahFi',[]),'asr':('AsrarBalagha',[]),'dal':('DalailIcjaz',[]),'jawb':('JawahirBalagha',[]),
  'burh':('BurhanFi',[]),'itq':('Itqan',[]),'misb':('MisbahMunir',[]),'mukh':('MukhtarSihah',[]),'lis':('LisanCarab',[]),'asas':('AsasBalagha',[]),

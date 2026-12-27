@@ -12,7 +12,7 @@ async def main():
         await c.route('**/functions/v1/**',lambda r: r.fulfill(status=200,content_type='application/json',headers={'access-control-allow-origin':'*'},body='{"rev":1}'))
         g=await c.new_page(); g.on('console',lambda m: m.type=='error' and '404' not in m.text and (fejl.append(m.text[:300]),print('konsol',m.text[:300]))); g.on('pageerror',lambda e: (fejl.append(str(e)),print('FEJL',str(e)[:400],(e.stack or '')[:900])))
         # lås alt op: niveauprøverne er bestået
-        await g.goto(U+'data/vej.json'); await g.evaluate("()=>{localStorage['dars.v1']=JSON.stringify({v:1,k:{},l:{'p:A':{t:1,s:90,n:1,ok:1,v:[],f:[],o:0},'p:B':{t:1,s:90,n:1,ok:1,v:[],f:[],o:0}},d:{},s:{},f:{}})}")
+        await g.goto(U+'data/vej.json'); await g.evaluate("()=>{localStorage['dars.v1']=JSON.stringify({v:1,k:{},l:{'p:A':{t:1,s:90,n:1,ok:1,v:[],f:[],o:0},'p:B':{t:1,s:90,n:1,ok:1,v:[],f:[],o:0},'p:C':{t:1,s:90,n:1,ok:1,v:[],f:[],o:0}},d:{},s:{},f:{}})}")
         await g.goto(U+''); await g.wait_for_timeout(1300)
         async def sk(t,v=750): await g.wait_for_timeout(v); await g.screenshot(path=f'/tmp/s/{M}_{t}.png')
         side=lambda: g.locator('.fane.til .side').last

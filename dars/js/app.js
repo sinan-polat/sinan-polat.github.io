@@ -39,7 +39,7 @@ const tilbage = () => stakke[nu].pop()
 const UGE = ['ord', 'fiqh', 'snak', 'bro', 'ord', 'fiqh', 'ord'], START = { ord: 51, fiqh: 40, snak: 49, bro: 24 }, sfd = (a, b) => b ? sfd(b, a % b) : a
 const egnet = (a) => a.length <= 26 && !/(^| )ج( |$)|[↔·+a-zA-Z]/.test(a)
 export function dagensOrd(n = dagNr()) {
-  const r = ((n % 7) + 7) % 7, o = UGE[r], l = Object.keys(D.kort).filter((i) => D.kort[i].o === o && egnet(D.kort[i].a)), m = l.length, tal = (u) => u.filter((x) => x === o).length
+  const r = ((n % 7) + 7) % 7, o = UGE[r], l = Object.keys(D.kort).filter((i) => D.kort[i].o === o && !/^h\d/.test(D.kort[i].s) && egnet(D.kort[i].a)), m = l.length, tal = (u) => u.filter((x) => x === o).length
   let trin = Math.round(m * .618); while (sfd(trin, m) > 1) trin++
   return l[(((n - r) / 7 * tal(UGE) + tal(UGE.slice(0, r))) * trin + START[o]) % m]
 }

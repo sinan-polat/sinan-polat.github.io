@@ -1,0 +1,144 @@
+// c3: Sætninger inde i sætninger. Bygger videre på al-Ājurrūmiyya med Ibn Hishāms Qaṭr an-Nadā og Mughnī al-Labīb og med Ibn ʿAqīl
+@lesson n31 | Masdar pakket ud | الْمَصْدَرُ الْمُؤَوَّلُ
+@maal Du kan pakke أَنْ, أَنَّ og مَا sammen til én masdar og give den dens plads i sætningen.
+@matn فَالِاسْمُ جِنْسٌ يَشْمَلُ الصَّرِيحَ كَـ"زَيْدٍ" فِي نَحْوِ "زَيْدٌ قَائِمٌ"، وَالْمُؤَوَّلَ فِي نَحْوِ "وَأَنْ تَصُومُوا" فِي قَوْلِهِ تَعَالَى: "وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ"، فَإِنَّهُ مُبْتَدَأٌ مُخْبَرٌ عَنْهُ بِـ"خَيْرٍ" | »Navneord« dækker både det ligefremme, som Zayd i »Zaydun qāʾimun«, og det omskrevne, som wa-an taṣūmū i Allahs ord: »Og at I faster, er bedre for jer.« Det er mubtadaʾ, og khayrun er det, der siges om det. | qatr:1/116
+@matn وَأَمَّا "مَا" الْمَصْدَرِيَّةُ فَهِيَ الَّتِي تُسْبَكُ مَعَ مَا بَعْدَهَا بِمَصْدَرٍ | Mā al-maṣdariyya er den, der smelter sammen med det, der kommer efter, til en masdar. | qatr:1/41
+@p Hvor der kan stå et navneord, kan der også stå en lille sætning, som du kan pakke sammen til en masdar. Det sker med أَنْ + verbum, أَنَّ + navneordssætning og مَا + verbum. Sig altid masdaren højt for dig selv: أَنْ تَصُومُوا er صِيَامُكُمْ.
+@p Masdaren får den plads, et navneord ville have haft. Du kan ikke høre endelsen, så man siger: الْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ رَفْعٍ, »på rafʿ-plads«.
+@tab Plads ; Eksempel ; Masdar / Mubtadaʾ ; [أَنْ تَصُومُوا] خَيْرٌ ; صِيَامُكُمْ / Fāʿil ; يَكْفِهِمْ [أَنَّا أَنْزَلْنَا] ; إِنْزَالُنَا / Objekt ; يُرِيدُ [أَنْ يُخَفِّفَ] ; التَّخْفِيفَ / Efter بِـ ; عَذَابٌ [بِمَا نَسُوا] ; نِسْيَانِهِمْ
+@p Ved أَنَّ finder du khabar, tager masdaren af den og sætter den på ism: بَلَغَنِي أَنَّ زَيْدًا مُسَافِرٌ er بَلَغَنِي سَفَرُ زَيْدٍ.
+@ex وَدُّوا [مَا عَنِتُّمْ] | De ønsker, at I lider nød. | Q3:118 | Pakket sammen: وَدُّوا عَنَتَكُمْ, objekt. Der er ikke noget pronomen, der peger tilbage på مَا, så det er ikke »det, som«.
+@ex ضَاقَتْ عَلَيْهِمُ الْأَرْضُ [بِمَا رَحُبَتْ] | Jorden blev trang for dem, så vid den er. | Q9:118 | بِرُحْبِهَا: »med al sin vidde«. Masdaren står efter بِـ og er majrūr.
+@irab وَأَنْ تَعْفُوا أَقْرَبُ لِلتَّقْوَى | Q2:237 | Og at I giver afkald, er nærmere taqwā.
+- وَأَنْ | الْوَاوُ لِلِاسْتِئْنَافِ، وَأَنْ حَرْفُ مَصْدَرٍ وَنَصْبٍ
+- تَعْفُوا | فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِأَنْ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ، وَالْوَاوُ فَاعِلٌ، وَالْمَصْدَرُ الْمُؤَوَّلُ (عَفْوُكُمْ) فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ
+- أَقْرَبُ | خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ
+- لِلتَّقْوَى | جَارٌّ وَمَجْرُورٌ مُتَعَلِّقٌ بِأَقْرَبُ
+? mc | Hvad er iʿrāb af أَنْ تَصُومُوا? | وَ[أَنْ تَصُومُوا] خَيْرٌ لَكُمْ | *Masdar på mubtadaʾs plads ; Masdar på objektets plads ; Khabar ; Fāʿil til خَيْرٌ | Pak det sammen: صِيَامُكُمْ خَيْرٌ لَكُمْ. خَيْرٌ er khabar. | Q2:184
+? mc | Pak det markerede sammen til én masdar. Hvad bliver det? | عَجِبْتُ مِنْ [أَنَّكَ مُسَافِرٌ] | *سَفَرِكَ ; سَفَرُكَ ; سَفَرَكَ ; مُسَافِرِكَ | Khabar er مُسَافِرٌ, og dens masdar er سَفَرٌ. Efter مِنْ er den majrūr. | -
+? mc | Hvad gør مَا her? | وَدُّوا [مَا] عَنِتُّمْ | *Den gør verbet til en masdar: jeres nød ; Den nægter: I lider ikke nød ; Den spørger: hvad lider I af? ; Den er en betingelse: hvad I end lider | وَدَّ skal have et objekt, og det er عَنَتَكُمْ. | Q3:118
+? tap | Tryk på det verbum, der sammen med أَنْ er fāʿil | أَلَمْ يَأْنِ لِلَّذِينَ آمَنُوا أَنْ [تَخْشَعَ] قُلُوبُهُمْ | »Er den ikke kommet, … ydmygheden i deres hjerter?« Det, der kommer, er خُشُوعُ قُلُوبِهِمْ. | Q57:16 | Er tiden ikke kommet for dem, der tror, til at deres hjerter bliver ydmyge?
+? mc | Hvad er det samme som det markerede? | ذَلِكَ [بِأَنَّهُمْ كَفَرُوا] بِاللَّهِ وَرَسُولِهِ | *بِكُفْرِهِمْ ; بِتَكْفِيرِهِمْ ; بِكَافِرِهِمْ ; بِكُفَّارِهِمْ | Tag masdaren af khabar, كَفَرُوا, og sæt ism på. تَكْفِيرٌ er form II og betyder noget andet. | Q9:80
+#kort n-muawwal | الْمَصْدَرُ الْمُؤَوَّلُ | en lille sætning på en masdars plads | [وَأَنْ تَصُومُوا] خَيْرٌ لَكُمْ | Og at I faster, er bedre for jer. | Q2:184 | Pakket sammen: صِيَامُكُمْ. Den har en plads i iʿrāb, selv om man ikke kan høre endelsen.
+
+@lesson n32 | Sætninger med en plads | الْجُمَلُ الَّتِي لَهَا مَحَلٌّ مِنَ الْإِعْرَابِ
+@maal Du kan se, hvornår en hel sætning står på et enkelt ords plads, og sige hvilken.
+@matn وَالْجُمْلَةُ عِبَارَةٌ عَنِ الْفِعْلِ وَفَاعِلِهِ كَـ"قَامَ زَيْدٌ"، وَالْمُبْتَدَأِ وَخَبَرِهِ كَـ"زَيْدٌ قَائِمٌ" | En jumla er et verbum og dets fāʿil, fx qāma Zaydun, eller en mubtadaʾ og dens khabar, fx Zaydun qāʾimun. | mugh:1/490
+@matn الْجُمَلُ الَّتِي لَهَا مَحَلٌّ مِنَ الْإِعْرَابِ، وَهِيَ أَيْضًا سَبْعٌ | De sætninger, der har en plads i iʿrāb. Også dem er der syv af. | mugh:1/536
+@matn يَقُولُ الْمُعْرِبُونَ عَلَى سَبِيلِ التَّقْرِيبِ: الْجُمَلُ بَعْدَ النَّكِرَاتِ صِفَاتٌ، وَبَعْدَ الْمَعَارِفِ أَحْوَالٌ | De, der laver iʿrāb, siger som en tilnærmelse: sætninger efter ubestemte ord er beskrivelser, og sætninger efter bestemte ord er ḥāl. | mugh:1/560
+@p Prøven er at bytte ud. Kan du sætte ét ord ind i stedet for sætningen, har den det ords plads. زَيْدٌ يَضْحَكُ er som زَيْدٌ ضَاحِكٌ, så يَضْحَكُ er khabar og står på rafʿ-plads.
+@tab Sætningen er ; Plads ; Eksempel / Khabar ; rafʿ eller naṣb ; وَاللَّهُ [يَعْلَمُ] / Ḥāl ; naṣb ; جَاءَ زَيْدٌ [يَضْحَكُ] / Objekt, især efter قَالَ ; naṣb ; قَالَ [إِنِّي عَبْدُ اللَّهِ] / Muḍāf ilayh ; jarr ; يَوْمَ [يَقُومُ النَّاسُ] / Svar med فَـ eller إِذَا ; jazm ; [فَهُوَ حَسْبُهُ] / Naʿt ; som ordet foran ; يَوْمًا [تُرْجَعُونَ فِيهِ] / Koblet på en af dem ; den samme ; زَيْدٌ قَامَ أَبُوهُ [وَقَعَدَ أَخُوهُ]
+@p Reglen om ubestemt og bestemt er god til at læse med, men Ibn Hishām kalder den selv en tilnærmelse. Ordet foran skal være helt ubestemt eller helt bestemt. Er det ubestemte ord allerede beskrevet, kan sætningen være begge dele.
+@ex حَتَّى تُنَزِّلَ عَلَيْنَا كِتَابًا [نَقْرَؤُهُ] | … før du sender en bog ned til os, som vi kan læse. | Q17:93 | كِتَابًا er ubestemt: sætningen er naʿt på naṣb-plads. Dansk skal have et »som«. Det skal arabisk ikke.
+@ex وَالسَّلَامُ عَلَيَّ يَوْمَ [وُلِدْتُ] | Og fred var over mig den dag, jeg blev født. | Q19:33 | En hel sætning som muḍāf ilayh. Byt ud: يَوْمَ وِلَادَتِي.
+@irab وَاتَّقُوا يَوْمًا تُرْجَعُونَ فِيهِ إِلَى اللَّهِ | Q2:281 | Og frygt en dag, hvor I bliver ført tilbage til Allah.
+- وَاتَّقُوا | الْوَاوُ حَرْفُ عَطْفٍ، وَاتَّقُوا فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى حَذْفِ النُّونِ، وَالْوَاوُ فَاعِلٌ
+- يَوْمًا | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ
+- تُرْجَعُونَ | فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ بِثُبُوتِ النُّونِ، وَالْوَاوُ نَائِبُ فَاعِلٍ، وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ نَعْتٌ لِـ"يَوْمًا"
+- فِيهِ | جَارٌّ وَمَجْرُورٌ، وَالْهَاءُ تَعُودُ عَلَى "يَوْمًا"
+- إِلَى اللَّهِ | جَارٌّ وَمَجْرُورٌ مُتَعَلِّقٌ بِـ"تُرْجَعُونَ"
+? mc | Hvilken plads har ordet i klammen? | وَجَاءُوا أَبَاهُمْ عِشَاءً [يَبْكُونَ] | *Naṣb: det er ḥāl ; Rafʿ: det er khabar ; Naṣb: det er objekt ; Ingen plads | De, der kom, er bestemte: »de kom grædende«. Byt ud: جَاءُوا بَاكِينَ. | Q12:16
+? mc | Hvad er sætningen efter قَالَ? | قَالَ [إِنِّي عَبْدُ اللَّهِ] | *Objekt på naṣb-plads ; Fāʿil på rafʿ-plads ; Ḥāl på naṣb-plads ; En sætning uden plads | Det, man siger, er objektet for at sige. I iʿrāb hedder det مَقُولُ الْقَوْلِ. | Q19:30
+? mc | Naʿt eller ḥāl? | لِمَ تَعِظُونَ قَوْمًا [اللَّهُ مُهْلِكُهُمْ] | *Naʿt, for قَوْمًا er ubestemt ; Ḥāl, for der mangler et wāw ; Ḥāl, for قَوْمًا har naṣb ; Khabar til قَوْمًا | »… et folk, som Allah vil udslette«. Det er Ibn Hishāms eget eksempel. | Q7:164
+? tap | Tryk på det verbum, hvis sætning er muḍāf ilayh | هَذَا يَوْمُ [يَنْفَعُ] الصَّادِقِينَ صِدْقُهُمْ | Verbet har selv rafʿ, og det kan du høre. Men hele sætningen står på jarr-plads efter يَوْمُ. | Q5:119 | Dette er den dag, hvor de sandfærdiges sandhed gavner dem.
+? mc | Hvorfor siger man, at sætningen i klammen står på jazm-plads? | وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ [فَهُوَ حَسْبُهُ] | *Den står, hvor et svar i jazm ellers ville stå ; فَـ giver jazm til det, der kommer efter ; هُوَ er et verbum i jazm ; مَنْ giver jazm til alt i sætningen | I إِنْ تَجْتَهِدْ تَنْجَحْ kan du høre jazm på svaret. En navneordssætning kan ikke vise det, men pladsen er den samme. | Q65:3
+#kort n-mahall | لَهُ مَحَلٌّ مِنَ الْإِعْرَابِ | har en plads i iʿrāb | الْجُمَلُ الَّتِي [لَهَا مَحَلٌّ مِنَ الْإِعْرَابِ]، وَهِيَ أَيْضًا سَبْعٌ | De sætninger, der har en plads i iʿrāb. Også dem er der syv af. | mugh:1/536 | فِي مَحَلِّ نَصْبٍ: på naṣb-plads. Prøv, om du kan bytte sætningen ud med ét ord.
+#kort n-badnakira | الْجُمَلُ بَعْدَ النَّكِرَاتِ صِفَاتٌ | sætninger efter ubestemte ord er beskrivelser | [الْجُمَلُ بَعْدَ النَّكِرَاتِ صِفَاتٌ]، وَبَعْدَ الْمَعَارِفِ أَحْوَالٌ | Sætninger efter ubestemte ord er beskrivelser, og efter bestemte er de ḥāl. | mugh:1/560 | Ibn Hishām kalder det selv en tilnærmelse. Ordet foran skal være helt ubestemt eller helt bestemt.
+
+@lesson n33 | Sætninger uden en plads | الْجُمَلُ الَّتِي لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ
+@maal Du kan kende de syv sætninger, der ikke kan byttes ud med ét ord, og finde den indskudte i et vers.
+@matn الْجُمَلُ الَّتِي لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ، وَهِيَ سَبْعٌ، وَبَدَأْنَا بِهَا لِأَنَّهَا لَمْ تَحُلَّ مَحَلَّ الْمُفْرَدِ، وَذَلِكَ هُوَ الْأَصْلُ فِي الْجُمَلِ | De sætninger, der ikke har nogen plads i iʿrāb, er syv. Vi begyndte med dem, fordi de ikke er trådt ind på et enkelt ords plads, og sådan er sætninger som udgangspunkt. | mugh:1/500
+@matn الْجُمْلَةُ الثَّانِيَةُ: الْمُعْتَرِضَةُ بَيْنَ شَيْئَيْنِ لِإِفَادَةِ الْكَلَامِ تَقْوِيَةً وَتَسْدِيدًا أَوْ تَحْسِينًا | Den anden er den, der er skudt ind mellem to ting for at gøre talen stærkere og mere træfsikker eller smukkere. | mugh:1/506
+@tab Sætning ; Eksempel / Den, der begynder, også midt i en tekst ; مِنْهُ ذِكْرًا [إِنَّا مَكَّنَّا لَهُ] / Den indskudte ; وَإِنَّهُ لَقَسَمٌ [لَوْ تَعْلَمُونَ] عَظِيمٌ / Den, der forklarer ; كَمَثَلِ آدَمَ [خَلَقَهُ مِنْ تُرَابٍ] / Svaret på en ed ; وَتَاللَّهِ [لَأَكِيدَنَّ أَصْنَامَكُمْ] / Svaret på لَوْ, لَوْلَا og لَمَّا ; [لَفَسَدَتَا] / Ṣila efter الَّذِي ; الَّذِي [خَلَقَ] / Koblet på en af dem ; قَامَ زَيْدٌ [وَلَمْ يَقُمْ عَمْرٌو]
+@p De har det til fælles, at du ikke kan sætte ét ord ind i stedet. De står på egne ben, eller de hører til noget, der ikke er et led.
+@p Pas på med الَّذِي. Ordet selv har en plads, men sætningen efter det har ikke. Ibn Hishām har hørt om en, der lærte sine elever, at de to deler én plads. Han retter ham: {{mugh:1/535|وَالْحَقُّ مَا قَدَّمْتُ لَكَ}}, »sandheden er det, jeg allerede har sagt dig«, og han viser det med أَيُّ, hvor endelsen kan høres på ordet selv.
+@ex وَإِنَّهُ لَقَسَمٌ [لَوْ تَعْلَمُونَ] عَظِيمٌ | Og det er i sandhed en ed – hvis I blot vidste – en vældig ed. | Q56:76 | Skudt ind mellem قَسَمٌ og dets naʿt عَظِيمٌ. Tag den ud, og sætningen er stadig hel. Men den standser dig lige før ordet »vældig«.
+@ex فَقَالُوا سَلَامًا [قَالَ سَلَامٌ] | De sagde: »Fred!« Han sagde: »Fred.« | Q51:25 | Sætningen svarer på et spørgsmål, du når at stille: hvad sagde han så? Derfor er der intet »og« foran. I balagha hedder det اسْتِئْنَافٌ بَيَانِيٌّ.
+@irab فَإِنْ لَمْ تَفْعَلُوا وَلَنْ تَفْعَلُوا فَاتَّقُوا النَّارَ | Q2:24 | Og gør I det ikke – og det vil I aldrig gøre – så frygt Ilden.
+- فَإِنْ | الْفَاءُ لِلِاسْتِئْنَافِ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ
+- لَمْ | حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ
+- تَفْعَلُوا | فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِلَمْ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ، وَالْوَاوُ فَاعِلٌ
+- وَلَنْ تَفْعَلُوا | الْوَاوُ اعْتِرَاضِيَّةٌ، وَالْفِعْلُ مَنْصُوبٌ بِلَنْ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ، وَالْجُمْلَةُ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا
+- فَاتَّقُوا | الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَاتَّقُوا فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى حَذْفِ النُّونِ، وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ
+- النَّارَ | مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ
+? tap | Tryk på de to ord, der er skudt ind | وَإِنَّهُ لَقَسَمٌ [لَوْ] [تَعْلَمُونَ] عَظِيمٌ | Uden dem står der: وَإِنَّهُ لَقَسَمٌ عَظِيمٌ. | Q56:76 | Og det er i sandhed en ed – hvis I blot vidste – en vældig ed.
+? mc | Hvad gør sætningen i klammen? | إِنَّ مَثَلَ عِيسَى عِنْدَ اللَّهِ كَمَثَلِ آدَمَ [خَلَقَهُ مِنْ تُرَابٍ] | *Den forklarer, hvori de to ligner hinanden ; Den er khabar til إِنَّ ; Den er naʿt til مَثَلِ ; Den er skudt ind mellem to led | Khabar er كَمَثَلِ آدَمَ. Sætningen bagefter folder ligheden ud: begge blev til uden for det sædvanlige, hvor man fødes af to forældre. | Q3:59
+? mc | Hvad har ingen plads? | جَاءَ الَّذِي قَامَ أَبُوهُ | *قَامَ أَبُوهُ, for det er ṣila ; الَّذِي, for ordet kan ikke bøjes ; Begge dele ; Ingen af delene | الَّذِي er fāʿil på rafʿ-plads. Ṣila fortæller, hvem det er. | mugh:1/534
+? mc | Hvad er sætningen i klammen svar på? | وَالْقُرْآنِ الْحَكِيمِ … [إِنَّكَ لَمِنَ الْمُرْسَلِينَ] | *En ed, og derfor har den ingen plads ; En ed, og derfor står den på jarr-plads ; Et spørgsmål, og derfor er den objekt ; En betingelse, og derfor står den på jazm-plads | Wāw er edens wāw. Den gør الْقُرْآنِ majrūr, men ikke svaret. | Q36:2-3
+? mc | Hvad gør den indskudte sætning ved meningen? | فَإِنْ لَمْ تَفْعَلُوا [وَلَنْ تَفْعَلُوا] فَاتَّقُوا النَّارَ | *Den lukker døren: det kan aldrig lade sig gøre ; Den stiller en betingelse mere ; Den giver svaret på betingelsen ; Den gør befalingen mildere | Udfordringen står åben med »hvis«, og før svaret kommer, er den afgjort. | Q2:24
+#kort n-mutarida | الْجُمْلَةُ الْمُعْتَرِضَةُ | indskudt sætning | وَإِنَّهُ لَقَسَمٌ [لَوْ تَعْلَمُونَ] عَظِيمٌ | Og det er i sandhed en ed – hvis I blot vidste – en vældig ed. | Q56:76 | Tag den ud, og sætningen er stadig hel. Den gør talen stærkere eller smukkere.
+#kort n-istinaf | الِاسْتِئْنَافُ | at begynde forfra (om en sætning) | وَيَخُصُّ الْبَيَانِيُّونَ [الِاسْتِئْنَافَ] بِمَا كَانَ جَوَابًا لِسُؤَالٍ مُقَدَّرٍ | De lærde i bayān bruger kun ordet istiʾnāf om det, der svarer på et underforstået spørgsmål. | mugh:1/500 | I nahw er det enhver sætning, der begynder forfra, også midt i en tekst.
+
+@lesson n34 | Hvis, når og var det ikke for | أَدَوَاتُ الشَّرْطِ غَيْرُ الْجَازِمَةِ
+@maal Du kan høre forskel på إِنْ, إِذَا, لَوْ, لَوْلَا og أَمَّا og finde deres svar.
+@matn وَالْأَصْلُ فِي "إِذَا" أَنْ يَكُونَ الشَّرْطُ فِيهَا مَقْطُوعًا بِوُقُوعِهِ، كَمَا تَقُولُ: إِذَا زَالَتِ الشَّمْسُ آتِيكَ | Udgangspunktet for idhā er, at det er sikkert, betingelsen sker, som når du siger: »Når solen har passeret middag, kommer jeg til dig.« | idah:1/88
+@matn وَ"لَوْ" لِلشَّرْطِ فِي الْمَاضِي مَعَ الْقَطْعِ بِانْتِفَاءِ الشَّرْطِ | Law bruges om en betingelse i fortiden, hvor det er sikkert, at den ikke var opfyldt. | talk:1/55
+@matn أَمَّا: حَرْفُ تَفْصِيلٍ، وَهِيَ قَائِمَةٌ مَقَامَ أَدَاةِ الشَّرْطِ وَفِعْلِ الشَّرْطِ | Ammā deler op, og den står i stedet for både betingelsens partikel og dens verbum. | aqil:4/52
+@p De giver ikke jazm, men de har et svar ligesom إِنْ. Forskellen ligger i, hvad taleren mener om det, der bliver sagt.
+@tab Ord ; Hvad taleren mener ; Svaret / إِنْ ; måske sker det ; jazm eller فَـ / إِذَا ; det sker, spørgsmålet er hvornår ; uden jazm / لَوْ ; det skete ikke ; tit med لَـ / لَوْلَا ; noget stod i vejen ; tit med لَـ / أَمَّا ; nu til det næste punkt ; altid med فَـ
+@p Efter لَوْلَا kommer et navneord i rafʿ. Det er mubtadaʾ, og khabar bliver altid udeladt: لَوْلَا أَنْتُمْ er »havde det ikke været for jer«. Et verbum efter لَوْلَا er noget andet: en opfordring.
+@ex لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ [لَفَسَدَتَا] | Havde der i dem været andre guder end Allah, var de begge gået til grunde. | Q21:22 | لَوْ regner baglæns: himlene og jorden er ikke gået til grunde, altså er der ingen andre.
+@ex [فَإِذَا] جَاءَتْهُمُ الْحَسَنَةُ قَالُوا لَنَا هَذِهِ وَ[إِنْ] تُصِبْهُمْ سَيِّئَةٌ يَطَّيَّرُوا بِمُوسَى | Når det gode kom til dem, sagde de: »Det tilkommer os.« Og ramte noget ondt dem, så de et dårligt varsel i Mūsā. | Q7:131 | Al-Qazwīnī: det gode står med إِذَا, fordi det med sikkerhed kommer, og det onde med إِنْ, fordi det er sjældent i forhold til det.
+@irab لَوْ أَنْزَلْنَا هَذَا الْقُرْآنَ عَلَى جَبَلٍ لَرَأَيْتَهُ خَاشِعًا | Q59:21 | Havde Vi sendt denne Koran ned over et bjerg, ville du have set det ydmygt.
+- لَوْ | حَرْفُ شَرْطٍ غَيْرُ جَازِمٍ
+- أَنْزَلْنَا | فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَ"نَا" فَاعِلٌ
+- هَذَا | اسْمُ إِشَارَةٍ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ
+- الْقُرْآنَ | بَدَلٌ مِنْ "هَذَا" مَنْصُوبٌ
+- عَلَى جَبَلٍ | جَارٌّ وَمَجْرُورٌ مُتَعَلِّقٌ بِـ"أَنْزَلْنَا"
+- لَرَأَيْتَهُ | اللَّامُ وَاقِعَةٌ فِي جَوَابِ "لَوْ"، وَرَأَيْتَ فِعْلٌ وَفَاعِلٌ، وَالْهَاءُ مَفْعُولٌ بِهِ، وَالْجُمْلَةُ لَا مَحَلَّ لَهَا
+- خَاشِعًا | حَالٌ مَنْصُوبٌ
+? mc | Er de gået til grunde? | [لَوْ] كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا | *Nej, og derfor er der heller ingen andre guder ; Ja, og derfor var der andre guder ; Det siger sætningen ikke noget om ; Ikke endnu, men det vil ske | لَوْ siger, at ingen af de to dele er tilfældet. Det er et helt bevis i én sætning. | Q21:22
+? mc | Hvorfor إِذَا om det gode og إِنْ om det onde? | فَإِذَا جَاءَتْهُمُ الْحَسَنَةُ قَالُوا لَنَا هَذِهِ وَإِنْ تُصِبْهُمْ سَيِّئَةٌ يَطَّيَّرُوا بِمُوسَى | *Det gode kommer med sikkerhed, det onde er sjældent ; Det onde kommer med sikkerhed, det gode er sjældent ; إِنْ bruges kun om det onde ; Der er ingen forskel på de to | Selv i to små ord ligger der en bebrejdelse: de levede i overflod og klagede over undtagelsen. | Q7:131
+? tap | Tryk på det ord, hvor svaret på لَوْلَا begynder | فَلَوْلَا فَضْلُ اللَّهِ عَلَيْكُمْ وَرَحْمَتُهُ [لَكُنْتُمْ] مِنَ الْخَاسِرِينَ | Lām viser, at svaret begynder. | Q2:64 | Var det ikke for Allahs gunst mod jer og Hans barmhjertighed, havde I hørt til taberne.
+? mc | Hvad mangler der? | فَأَمَّا الْيَتِيمَ … تَقْهَرْ | *فَلَا ; لَا ; وَلَا ; أَلَّا | Svaret på أَمَّا har altid فَـ. | Q93:9
+? mc | Hvor er khabar til أَنْتُمْ? | لَوْلَا [أَنْتُمْ] لَكُنَّا مُؤْمِنِينَ | *Den er udeladt, som altid efter لَوْلَا ; مُؤْمِنِينَ ; لَكُنَّا ; أَنْتُمْ er selv khabar | »Havde det ikke været for jer …« Ibn Hishām nævner netop dette vers som et sted, hvor khabar skal udelades. | Q34:31
+#kort n-maqtu | مَقْطُوعٌ بِهِ | sikkert, afgjort | وَالْأَصْلُ فِي "إِذَا" أَنْ يَكُونَ الشَّرْطُ فِيهَا [مَقْطُوعًا بِـ]وُقُوعِهِ | Udgangspunktet for idhā er, at det er sikkert, betingelsen sker. | idah:1/88 | Af قَطَعَ, at skære: der er skåret igennem. I uṣūl er دَلِيلٌ قَطْعِيٌّ et bevis, der ikke er til at komme uden om.
+
+@lesson n35 | Navneord, der virker som verber | إِعْمَالُ الْمَصْدَرِ وَاسْمِ الْفَاعِلِ
+@maal Du kan finde den, der gør det, og objektet, også når verbet er blevet til et navneord.
+@matn وَالْمَصْدَرُ كَـ"ضَرْبٍ" وَ"إِكْرَامٍ" إِنْ حَلَّ مَحَلَّهُ فِعْلٌ مَعَ "أَنْ" أَوْ مَعَ "مَا" … وَإِعْمَالُهُ مُضَافًا أَكْثَرُ، نَحْوُ: "وَلَوْلَا دَفْعُ اللَّهِ النَّاسَ" | Masdar, fx ḍarb og ikrām, virker som sit verbum, når et verbum med an eller mā kan stå i dens sted … Oftest er den muḍāf, fx: »Og var det ikke, fordi Allah værger folk …« | qatr:1/260
+@matn وَاسْمُ الْفَاعِلِ كَـ"ضَارِبٍ" وَ"مُكْرِمٍ"، فَإِنْ كَانَ بِأَلْ عَمِلَ مُطْلَقًا، أَوْ مُجَرَّدًا فَبِشَرْطَيْنِ: كَوْنُهُ حَالًا أَوِ اسْتِقْبَالًا، وَاعْتِمَادُهُ عَلَى نَفْيٍ أَوِ اسْتِفْهَامٍ أَوْ مُخْبَرٍ عَنْهُ | Ism al-fāʿil, fx ḍārib og mukrim: har det al-, virker det uden betingelser. Uden al- er der to: det handler om nu eller senere, og det læner sig op ad en nægtelse, et spørgsmål eller noget, det er sagt om. | qatr:1/269
+@p Fiqhbøger er fulde af masdarer: إِعْطَاءُ الزَّكَاةِ, مَسْحُ الرَّأْسِ. Når du læser, skal du kunne folde dem ud til et verbum igen: hvem gør det, og ved hvad?
+@p Det første ord efter masdaren har kasra, fordi det er muḍāf ilayh. Men i betydningen kan det være den, der gør det (دَفْعُ اللَّهِ), eller det, der bliver gjort noget ved (إِطْعَامُ عَشَرَةِ مَسَاكِينَ). Kommer der et ord i naṣb bagefter, er det objektet, og så er det første fāʿil.
+@tab Udtryk ; Foldet ud ; Kasra på / دَفْعُ [اللَّهِ] النَّاسَ ; يَدْفَعُ اللَّهُ ; fāʿil / إِطْعَامُ [عَشَرَةِ] مَسَاكِينَ ; يُطْعِمُ عَشَرَةً ; objekt
+@p Ism al-fāʿil med tanwīn virker som et nutidsverbum og giver naṣb: زَيْدٌ مُعَلِّمٌ الْغُلَامَ, han underviser drengen eller skal til det. Som muḍāf er det bare en betegnelse: مُعَلِّمُ الْغُلَامِ, drengens lærer.
+@ex أَوْ [إِطْعَامٌ] فِي يَوْمٍ ذِي مَسْغَبَةٍ [يَتِيمًا] ذَا مَقْرَبَةٍ | … eller at give mad på en dag med sult til en forældreløs i slægten. | Q90:14-15 | Masdar med tanwīn giver naṣb til يَتِيمًا. Der går et helt led imellem dem, så led efter det.
+@ex وَكَلْبُهُمْ [بَاسِطٌ ذِرَاعَيْهِ] بِالْوَصِيدِ | Og deres hund ligger med forbenene strakt frem ved indgangen. | Q18:18 | ذِرَاعَيْهِ er objekt i naṣb med yāʾ. Det er fortid, og alligevel virker ordet: Ibn Hishām siger, at scenen bliver fortalt, som om den sker nu.
+@irab وَلَوْلَا دَفْعُ اللَّهِ النَّاسَ بَعْضَهُمْ بِبَعْضٍ لَفَسَدَتِ الْأَرْضُ | Q2:251 | Og var det ikke, fordi Allah værger nogle mennesker mod andre, var jorden gået til grunde.
+- وَلَوْلَا | الْوَاوُ لِلِاسْتِئْنَافِ، وَلَوْلَا حَرْفُ امْتِنَاعٍ لِوُجُودٍ
+- دَفْعُ | مُبْتَدَأٌ مَرْفُوعٌ، وَالْخَبَرُ مَحْذُوفٌ وُجُوبًا
+- اللَّهِ | مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَهُوَ الْفَاعِلُ فِي الْمَعْنَى
+- النَّاسَ | مَفْعُولٌ بِهِ لِلْمَصْدَرِ مَنْصُوبٌ
+- بَعْضَهُمْ | بَدَلٌ مِنَ "النَّاسَ" مَنْصُوبٌ، وَالْهَاءُ مُضَافٌ إِلَيْهِ
+- بِبَعْضٍ | جَارٌّ وَمَجْرُورٌ مُتَعَلِّقٌ بِـ"دَفْعُ"
+- لَفَسَدَتِ | اللَّامُ وَاقِعَةٌ فِي جَوَابِ "لَوْلَا"، وَفَسَدَ فِعْلٌ مَاضٍ، وَالتَّاءُ لِلتَّأْنِيثِ
+- الْأَرْضُ | فَاعِلٌ مَرْفُوعٌ
+? mc | Hvem er det, der værger? | وَلَوْلَا دَفْعُ اللَّهِ النَّاسَ | *Allah, selv om ordet har kasra ; Folk, for ordet har fatḥa ; Det er ikke nævnt ; Folk, for det står sidst | Fold det ud: لَوْلَا أَنْ يَدْفَعَ اللَّهُ النَّاسَ. | Q2:251
+? mc | Hvad er عَشَرَةِ i betydningen? | فَكَفَّارَتُهُ إِطْعَامُ [عَشَرَةِ] مَسَاكِينَ | *Objekt: det er de ti, der får mad ; Fāʿil: det er de ti, der giver mad ; Tamyīz: ti af hvad ; Naʿt til إِطْعَامُ | Den, der skal give, er ikke nævnt: han er den, der brød sin ed. | Q5:89
+? tap | Tryk på objektet for جَاعِلٌ | إِنِّي جَاعِلٌ فِي الْأَرْضِ [خَلِيفَةً] | جَاعِلٌ har tanwīn og handler om det, der skal ske. Derfor virker det som et verbum. | Q2:30 | Jeg sætter en khalīfa på jorden.
+? mc | Hvad er rigtigt? »Zayd er ved at undervise drengen« | زَيْدٌ مُعَلِّمٌ … | *الْغُلَامَ ; الْغُلَامُ ; الْغُلَامِ ; غُلَامٌ | Tanwīn på مُعَلِّمٌ: ordet er ikke muḍāf, men virker som يُعَلِّمُ. | -
+? mc | Hvordan forklarer Ibn Hishām, at بَاسِطٌ virker, når det er fortid? | وَكَلْبُهُمْ [بَاسِطٌ] ذِرَاعَيْهِ بِالْوَصِيدِ | *Scenen bliver fortalt, som om den sker nu ; ذِرَاعَيْهِ er ikke et objekt ; بَاسِطٌ har et skjult alif-lām ; بَاسِطٌ er en masdar | حِكَايَةُ الْحَالِ. Al-Kisāʾī var uenig: han krævede slet ikke, at det skulle være nu eller senere. | Q18:18
+#kort n-imal | يَعْمَلُ عَمَلَ فِعْلِهِ | virker som sit verbum | بَابٌ [يَعْمَلُ عَمَلَ فِعْلِهِ] سَبْعَةٌ | Syv slags ord virker som deres verbum. | qatr:1/255 | Så kan et navneord have en fāʿil og et objekt. Masdar og ism al-fāʿil er de to, du møder mest.
+
+@lesson n36 | Hvad hører leddet til? | تَعَلُّقُ الْجَارِّ وَالْمَجْرُورِ
+@maal Du kan finde det ord, et præpositionsled hænger på, og høre, hvordan meningen skifter med det.
+@matn لَا بُدَّ مِنْ تَعَلُّقِهِمَا بِالْفِعْلِ، أَوْ مَا يُشْبِهُهُ، أَوْ مَا أُوِّلَ بِمَا يُشْبِهُهُ، أَوْ مَا يُشِيرُ إِلَى مَعْنَاهُ، فَإِنْ لَمْ يَكُنْ شَيْءٌ مِنْ هَذِهِ الْأَرْبَعَةِ مَوْجُودًا قُدِّرَ | Begge (tids- og stedsord og præpositionsled) skal hænge på verbet, noget, der ligner det, noget, der kan forstås som noget, der ligner det, eller noget, der peger på dets betydning. Er ingen af de fire der, tænker man sig en. | mugh:1/566
+@matn مَا يَجِبُ فِيهِ تَعَلُّقُهُمَا بِمَحْذُوفٍ، وَهُوَ ثَمَانِيَةٌ: أَحَدُهَا أَنْ يَقَعَا صِفَةً … الثَّانِي أَنْ يَقَعَا حَالًا | De steder, hvor de skal hænge på noget udeladt. Dem er der otte af. Det første er, når de er naʿt … det andet, når de er ḥāl … | mugh:1/581
+@p Et præpositionsled svarer altid på et spørgsmål til et andet ord: hvor, hvornår, med hvad, for hvem? Find det ord, der stiller spørgsmålet. I iʿrāb siger man, at leddet hænger på det: مُتَعَلِّقٌ بِهِ.
+@p Er leddet khabar, naʿt, ḥāl eller ṣila, hænger det på et ord, man ikke siger: كَائِنٌ, »værende«. زَيْدٌ فِي الدَّارِ er زَيْدٌ كَائِنٌ فِي الدَّارِ.
+@p Spørgsmålet kan afgøre en dom. I versets {{Q5:6|وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ}} ligger det lige for, at إِلَى hænger på اغْسِلُوا, »vask … til albuerne«. Ibn Hishām gengiver en anden forklaring: {{mugh:1/691|فَالصَّوَابُ تَعَلُّقُ "إِلَى" بِـ"أَسْقِطُوا" مَحْذُوفًا}}. Leddet hænger på et udeladt »lad resten være, ned til albuerne«, og så er albuerne med i det, der skal vaskes.
+@ex أَنْعَمْتَ [عَلَيْهِمْ] غَيْرِ الْمَغْضُوبِ [عَلَيْهِمْ] | … dem, Du har vist nåde, ikke dem, der er vrede over … | Q1:7 | Ibn Hishāms eget eksempel: det første hænger på et verbum, det andet på noget, der ligner et verbum, et ism al-mafʿūl.
+@ex فَخَرَجَ عَلَى قَوْمِهِ [فِي زِينَتِهِ] | Så gik han ud til sit folk i al sin pragt. | Q28:79 | Leddet er ḥāl og hænger på noget udeladt: كَائِنًا فِي زِينَتِهِ, »værende i sin pragt«.
+@irab وَهُوَ الَّذِي فِي السَّمَاءِ إِلَهٌ وَفِي الْأَرْضِ إِلَهٌ | Q43:84 | Han er den, der er Gud i himlen og Gud på jorden.
+- وَهُوَ | الْوَاوُ لِلِاسْتِئْنَافِ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ
+- الَّذِي | اسْمٌ مَوْصُولٌ فِي مَحَلِّ رَفْعٍ خَبَرٌ
+- فِي السَّمَاءِ | جَارٌّ وَمَجْرُورٌ مُتَعَلِّقٌ بِـ"إِلَهٌ" لِأَنَّهُ بِمَعْنَى مَعْبُودٍ
+- إِلَهٌ | خَبَرٌ لِمُبْتَدَأٍ مَحْذُوفٍ تَقْدِيرُهُ "هُوَ"، وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ
+- وَفِي الْأَرْضِ إِلَهٌ | الْوَاوُ حَرْفُ عَطْفٍ، وَإِعْرَابُهُ كَإِعْرَابِ مَا قَبْلَهُ
+? mc | Hvad hænger عَلَيْهِمْ på? | غَيْرِ الْمَغْضُوبِ [عَلَيْهِمْ] | *الْمَغْضُوبِ ; غَيْرِ ; أَنْعَمْتَ ; Et ord, der ikke er sagt | Vred på hvem? Et ism al-mafʿūl virker som sit verbum og kan bære et led. | Q1:7
+? mc | Hvad hænger لِلَّهِ på? | الْحَمْدُ [لِلَّهِ] | *Et udeladt ord, for leddet er khabar ; Et udeladt ord, for leddet er naʿt ; رَبِّ i resten af verset ; Ingenting | الْحَمْدُ كَائِنٌ لِلَّهِ: lovprisningen tilkommer Allah. | Q1:2
+? tap | Tryk på det ord, بِالْبَاطِلِ hænger på | وَلَا [تَأْكُلُوا] أَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ | Hvordan må I ikke fortære dem? Uretmæssigt. | Q2:188 | Og fortær ikke jeres ejendom imellem jer uretmæssigt.
+? mc | Hvad er فِي زِينَتِهِ her? | فَخَرَجَ عَلَى قَوْمِهِ [فِي زِينَتِهِ] | *Ḥāl: sådan så han ud, da han gik ud ; Naʿt: det beskriver hans folk ; Khabar: det er det, der siges ; Objekt: det var det, han gik ud med | Efter den bestemte »han« er leddet ḥāl, præcis som en sætning ville være det. | Q28:79
+? mc | Nogle læsere standser efter لَا رَيْبَ. Hvad hører فِيهِ så til? | ذَلِكَ الْكِتَابُ لَا رَيْبَ [فِيهِ] هُدًى لِلْمُتَّقِينَ | *Det næste: »i den er der vejledning« ; Det forrige: »ingen tvivl om den« ; لِلْمُتَّقِينَ: »for de gudfrygtige i den« ; Ingenting, for det står alene | Standser man først efter فِيهِ, som er det kendteste, er det »ingen tvivl om den«. Begge læsninger er gengivet hos az-Zamakhsharī. | Q2:2
+#kort n-taalluq | تَعَلَّقَ بِـ | hænge på, høre til | لَا بُدَّ مِنْ [تَعَلُّقِهِمَا بِالْفِعْلِ] أَوْ مَا يُشْبِهُهُ | De to skal hænge på verbet eller noget, der ligner det. | mugh:1/566 | مُتَعَلِّقٌ بِمَحْذُوفٍ: hænger på noget, der er udeladt. Det skriver man i iʿrāb, når leddet er khabar, naʿt, ḥāl eller ṣila.
+#kort n-mahdhuf | مَحْذُوفٌ | udeladt | مَا يَجِبُ فِيهِ تَعَلُّقُهُمَا [بِمَحْذُوفٍ] | De steder, hvor de skal hænge på noget udeladt. | mugh:1/581 | تَقْدِيرُهُ: »det skal tænkes som«. Efter det ord kommer det, der er udeladt.
