@@ -94,7 +94,7 @@ function nivKort(n) {
   const v = niveau(n), [a, b] = emneTal(n), ab = niveauAaben(n), ok = niveauBestaaet(n), F = n.toUpperCase(), r = resultat(F), foer = NIV[NIV.indexOf(n) - 1]
   const knap = !ab ? h('button.stor.hvid.tryk', { onclick: () => startProeve(foer.toUpperCase()) }, ikon('laasop', 20), 'Lås op med en prøve') : h('button.stor.hvid.tryk', { onclick: () => startProeve(F) }, ok ? 'Tag niveauprøven igen' : skalOeves(F) ? 'Øv det, du manglede' : 'Tag niveauprøven')
   return h('div.nivkort', { st: `--grund:${FARVER[NIVFARVE[n]][1]}` }, moenster(h('canvas'), NIVFARVE[n]),
-    h('div.nt', h('div', { st: 'flex:1;min-width:0' }, h('div.nn', v.n), h('div.nu', v.u)), h('div.nr', ab ? [ring(a / b, 66, 6.5, '#fff'), h('b.rund', `${a}/${b}`)] : [ring(0, 66, 6.5), ikon('laas', 27)])),
+    h('div.nt', h('div', { st: 'flex:1;min-width:0' }, h('div.nn', v.n), h('div.nu', v.u)), h('div.nr', ab ? [ring(a / b, 66, 6.5, '#fff'), h('b.rund', { st: `${a}/${b}`.length > 4 ? 'font-size:15px;letter-spacing:-.02em' : '' }, `${a}/${b}`)] : [ring(0, 66, 6.5), ikon('laas', 27)])),
     h('div.ns', !ab ? `Låst. Åbner, når du har bestået niveauprøven i ${niveau(foer).n}.` : ok ? `Bestået med ${r.s} %.` : skalOeves(F) ? `Sidste prøve gav ${r.s} %. Du skal bruge 80.` : `${a} af ${b} emner bestået. Niveauprøven åbner for ${n === 'c' ? 'mestertitlen' : niveau(NIV[NIV.indexOf(n) + 1]).n}.`), knap)
 }
 const emneRaekke = (id) => {
