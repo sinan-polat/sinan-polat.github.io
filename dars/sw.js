@@ -1,5 +1,5 @@
 // Dars Yawmi virker uden net: alt indhold hentes én gang og ligger på telefonen.
-const V = 'dars-76fafd9d'
+const V = 'dars-68e876f0'
 const FILER = ["./", "app.css", "data/drill.json", "data/dyb.json", "data/glos.json", "data/kilder.json", "data/laes.json", "data/lektioner.json", "data/ord.json", "data/sarf.json", "data/vej.json", "fonts/dars-ens.woff2", "fonts/dars-guld.woff2", "fonts/dars-lys.woff2", "fonts/dars-moerk.woff2", "fonts/dars-uden.woff2", "ikon/180.png", "ikon/192.png", "ikon/512.png", "ikon/maske.png", "iphone.webmanifest", "js/app.js", "js/data.js", "js/fsrs.js", "js/kilde.js", "js/lager.js", "js/sarf.js", "js/traening.js", "js/uddyb.js", "js/ui.js", "js/vej.js", "manifest.webmanifest"]
 // kildernes sider ligger for sig selv, så de ikke hentes igen ved hver ny udgave
 const KILDE = 'dars-kilde', erKilde = (u) => u.pathname.includes('/data/kilde/')

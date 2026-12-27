@@ -5,14 +5,13 @@ import { D, OMR, ordArk, kildeChip } from './data.js'
 import { kildeArk } from './kilde.js'
 import { mest } from './vej.js'
 
-const ryd = (w) => w.replace(/[\[\]\u200c\u200d،.؛:!؟?«»()"…–]/g, '').normalize('NFC')
-/** ordets betydning i netop denne sætning; id#nr går forud for den almindelige glose */
-export const glose = (w, id, nr) => D.glos?.[`${id}#${nr}`] || D.glos?.[ryd(w)]
-/** eksemplet ord for ord: arabisk øverst, dansk under */
+/** eksemplet ord for ord: arabisk øverst, dansk under. Gloserne står i samme rækkefølge som ordene */
 export function ordForOrd(k, id) {
-  if (!D.glos) return null
-  const ws = k.x.split(' ').map((w, i) => [w, glose(w, id, i)]).filter(([w]) => ryd(w)); if (ws.filter((x) => x[1]).length < ws.length * .8) return null
-  return h('div.ordfor', { 'aria-label': 'Ord for ord' }, ws.map(([w, g]) => h('div', { kl: w.includes('[') || w.includes(']') ? 'maal' : '' }, ar(w.replace(/[\[\]]/g, '')), h('span', g || '·'))))
+  const g = D.glos?.[id]; if (!g) return null; let n = 0, ind = false
+  return h('div.ordfor', { 'aria-label': 'Ord for ord' }, k.x.split(' ').map((w) => {
+    if (w.includes('[')) ind = true; const maal = ind; if (w.includes(']')) ind = false
+    return /[\u0621-\u064a]/.test(w) ? h('div', { kl: maal ? 'maal' : '' }, ar(w.replace(/[\[\]،.؛:!؟?«»()"…]/g, '')), h('span', tx(g[n++]))) : null
+  }))
 }
 const rod = (k) => (k.rod || '').replace(/ /g, '')
 const familie = (id) => { const r = rod(D.kort[id]); return r ? Object.keys(D.kort).filter((i) => i !== id && rod(D.kort[i]) === r).slice(0, 4) : [] }

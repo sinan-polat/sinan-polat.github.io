@@ -4,7 +4,7 @@ Appen ligger i `dars/` og kører på https://portfolio.sinanp.dk/dars/. Alt i `d
 
 ## Hvad ligger hvor
 
-- `indhold/`: teksterne. Ord og vendinger står i `ord.txt`, `bro.txt`, `fiqh.txt` og `snak.txt`. Lektionerne er `nahw*`, `sarf*` og `bal*`, læsestykkerne `laes.txt`. `vej.txt` er de tre niveauer og deres emner, `dyb*.txt` er den anden forklaring til hver lektion og de svære opgaver, og `glos*.txt` er eksemplerne ord for ord.
+- `indhold/`: teksterne. Ord og vendinger står i `ord.txt`, `bro.txt`, `fiqh.txt` og `snak.txt`. Lektionerne er `nahw*`, `sarf*` og `bal*`, læsestykkerne `laes.txt`. `vej.txt` er de tre niveauer og deres emner, `dyb*.txt` er den anden forklaring til hver lektion og de svære opgaver, og `glos*.txt` er eksemplerne ord for ord, præcis én glose til hvert ord.
 - `byg/`: programmerne, der laver appens filer, og prøverne i `byg/test/`.
 - `kontrol/`: programmerne, der slår hvert citat op i kilden.
 

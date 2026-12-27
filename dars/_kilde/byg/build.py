@@ -293,16 +293,20 @@ def laes_vej():
         if brugte[x]!=1: fejl.append(f'vej.txt: {x} står {brugte[x]} gange')
     return {'niveau':niv,'modul':mod}
 def laes_glos():
+    """kortenes eksempler ord for ord: id | glose ; glose … med præcis én glose til hvert ord"""
     g={}
     for fil in sorted(x for x in os.listdir(C) if x.startswith('glos')):
         for nr,ln in enumerate(open(C+fil,encoding='utf-8'),1):
-            ln=ln.rstrip('\n')
+            ln=ln.rstrip('\n'); sted=f'{fil}:{nr}'
             if not ln.strip() or ln.startswith('//'): continue
-            f=ln.split(' = ')
-            if len(f)!=2: fejl.append(f'{fil}:{nr}: {ln[:60]}'); continue
-            k=f[0].strip() if '#' in f[0] else RYD(f[0].strip())
-            if k in g and g[k]!=f[1].strip(): fejl.append(f'{fil}:{nr}: {k} har to betydninger: {g[k]} / {f[1].strip()}')
-            g[k]=f[1].strip()
+            i,x=ln.split(' | ',1); x=[y.strip() for y in x.split(' ; ')]
+            if i not in kort: fejl.append(sted+': ukendt kort '+i); continue
+            n=sum(1 for w in kort[i]['x'].split(' ') if re.search('[\u0621-\u064a]',w))
+            if n!=len(x) or '' in x: fejl.append(f'{sted}: {i} har {n} ord og {len(x)} gloser')
+            if i in g: fejl.append(sted+': dublet '+i)
+            g[i]=x
+    for i in kort:
+        if i not in g: fejl.append('glos: mangler '+i)
     return g
 dyb=laes_dyb(); vej=laes_vej(); glos=laes_glos()
 # --- hver opgave fører tilbage til reglen i bogen: g = nummeret på lektionens matn-stykke, eller [henvisning, citat]

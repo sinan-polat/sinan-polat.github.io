@@ -1,0 +1,99 @@
+s-attafiq | jeg er enig ; med dig ; i ; dette ; men ; jeg har ; en bemærkning
+s-uwafiq | ikke ; er jeg enig med dig ; i ; denne ; opfattelse
+s-burhan | sig ; kom med ; jeres bevis ; hvis ; I er ; sandfærdige
+s-yatawaqqaf | afhænger ; det ; af ; betydningen ; den mente
+s-qasadtu | undskyld ; er ikke ; dette ; det, som ; jeg mente
+s-ibara | med et udtryk ; et andet ; mubtadaʾ er ; bestemt ; i ; grunden
+s-nauud | lad os vende tilbage ; til ; vores emne
+n-kalam | kalām ; det er ; det udtalte ; det sammensatte ; det meningsfulde ; efter sprogbrugen
+n-aqsam | og dets dele er ; tre ; navneord ; og verbum ; og partikel ; der er kommet ; med en betydning
+n-alamat | så navneordet ; kendes ; på khafḍ ; og tanwīn ; og at der kommer ; alif ; og lām på
+n-tafil | og verbet ; kendes ; på qad ; og sīn ; og sawfa ; og tāʾ for ; hunkøn ; det uden vokal
+n-irab | iʿrāb ; det er ; ændringen af ; slutningerne på ; ordene ; på grund af forskellen i ; det styrende ; der kommer ind ; på dem
+n-taqdir | på grund af forskellen i ; det styrende ; der kommer ind ; på dem ; hørbart ; eller ; tænkt
+n-raf | rafʿ har ; fire ; tegn ; ḍamma ; og wāw ; og alif ; og nūn
+n-khamsa | og de er ; din far ; og din bror ; og din svoger ; og din mund ; og en, der har ; penge
+n-afalkhamsa | og verberne ; de fem ; og de er ; de to gør ; og I to gør ; og de gør ; og I gør ; og du (kvinde) gør
+n-nasb | og naṣb har ; fem ; tegn ; fatḥa ; og alif ; og kasra ; og yāʾ ; og bortfald af ; nūn
+n-kasranasb | flertallet af ; hunkøn ; det sunde ; får naṣb ; med kasra
+n-diptot | og hvad angår ; fatḥa ; så er den ; et tegn ; på khafḍ ; i ; navneordet ; som ; ikke ; bøjes fuldt
+n-jazm | og jazm har ; to tegn ; sukūn ; og bortfald
+n-murabat | de bøjede ord er ; to slags ; en slags ; der bøjes ; med vokalerne ; og en slags ; der bøjes ; med bogstaverne
+n-anaytu | de tilføjede ; fire ; som ; samles af ; dit ord ; anaytu
+n-nawasib | så nawāṣib er ; ti ; og de er ; an ; og lan ; og idhan ; og kay ; og lām ; kay ; og lām for ; nægtelsen
+n-juhud | og ikke ; er ; Allah ; en, der lader gå tabt ; jeres īmān
+n-jawazim | og jawāzim er ; otte ; og ti ; og de er ; lam ; lammā ; a-lam ; a-lammā ; og lām for ; befaling ; og bøn ; og lā ; i ; forbud ; og bøn
+n-jawabshart | og hvad ; I gør ; af ; godt ; ved det ; Allah
+n-fail | fāʿil ; det er ; navneordet ; i rafʿ ; som er nævnt ; før det ; dets verbum
+n-marfuat | ordene i rafʿ er ; syv ; og de er ; fāʿil ; og objektet ; som ; ikke ; er nævnt ; dets fāʿil
+n-naib | og det er ; navneordet ; i rafʿ ; som ; ikke ; er nævnt ; med det ; dets fāʿil
+n-majhul | og hvis ; er ; verbet ; datid ; får ḍamma ; dets første ; og får kasra ; det, som ; er før ; dets sidste
+n-mubtada | mubtadaʾ ; det er ; navneordet ; i rafʿ ; fri ; for ; det styrende ; det udtalte
+n-kana | så hvad angår ; kāna ; og dens søstre ; så sandelig, de ; giver rafʿ til ; ism ; og giver naṣb til ; khabar
+n-inna | og hvad angår ; inna ; og dens søstre ; så sandelig, de ; giver naṣb til ; ism ; og giver rafʿ til ; khabar
+n-zanna | og hvad angår ; ẓanantu ; og dens søstre ; så sandelig, de ; giver naṣb til ; mubtadaʾ ; og khabar ; som ; at de er ; to objekter ; for dem
+n-nat | naʿt er ; en følger ; af det beskrevne ; i ; dets rafʿ ; og dets naṣb ; og dets khafḍ ; og dets bestemthed ; og dets ubestemthed
+n-marifa | og det ubestemte er ; ethvert ; navneord ; fælles ; i ; sin slags ; ikke ; hører ; det til ; én ; frem for ; en anden
+n-atf | og partiklerne for ; ʿaṭf er ; ti ; og de er ; wāw ; og fāʾ ; og thumma ; og aw ; og am
+n-tawkid | og det sker ; med ord ; der er kendte ; og de er ; nafs ; og ʿayn ; og kull ; og ajmaʿ
+n-badal | erstatning af ; tingen ; med ; tingen ; og erstatning af ; en del ; af ; det hele ; og erstatning ved ; det omfattede ; og erstatning ved ; fejl
+n-mafulbih | og det er ; navneordet ; i naṣb ; som ; rammes ; af det ; verbet
+n-mutlaq | masdar ; det er ; navneordet ; i naṣb ; som ; kommer ; som det tredje ; i ; bøjningen af ; verbet
+n-zarf | ẓarf for ; tid ; det er ; navnet på ; tiden ; i naṣb ; ved at tænke sig ; fī
+n-hal | ḥāl ; det er ; navneordet ; i naṣb ; der forklarer ; det, som ; er uklart ; af ; tilstande
+n-tamyiz | tamyīz ; det er ; navneordet ; i naṣb ; der forklarer ; det, som ; er uklart ; af ; ting
+n-istithna | så det undtagne ; med illā ; får naṣb ; når ; er ; sætningen ; hel ; og bekræftende
+n-lajins | vid ; at ; lā ; giver naṣb til ; de ubestemte ; uden ; tanwīn ; når ; den står lige op ad ; det ubestemte
+n-munada | så hvad angår ; det enkelte ; egennavn ; og det ubestemte ; det mente ; så står de to fast ; på ; ḍamma ; fra ; uden ; tanwīn ; som ; o ; Zayd
+n-ajlih | og det er ; navneordet ; i naṣb ; som ; nævnes ; som forklaring ; på årsagen til ; at det sker ; verbet
+n-idafa | og hvad angår ; det, som ; får khafḍ ; ved iḍāfa ; så som ; dit ord ; drengen hos ; Zayd
+s-mizan | og det er ; at ; stilles op ; bogstaverne i ; ordet ; på tre ; over for fāʾ ; og ʿayn ; og lām
+s-zaid | bogstaverne for ; tilføjelse ; samles af ; dit ord ; saʾaltumūnīhā
+s-mujarrad | og det tilføjede er ; det, som ; falder bort ; i ; nogle af ; bøjningerne af ; ordet ; og det, som ; bliver ; så er det ; oprindeligt
+s-abwab | så det med tre er ; tre ; bygninger ; faʿala ; og faʿila ; og faʿula
+s-f2 | og faʿʿala er ; til mængde ; oftest ; som ; hun låsede ; og jeg skar i stykker
+s-f4 | og afʿala er ; til at give objekt ; oftest ; som ; jeg fik ham til at sidde
+s-f3 | og fāʿala er ; til at knytte ; dens grundbetydning ; til ; en af ; de to parter ; i forbindelse ; med den anden ; for fællesskabet ; udtrykkeligt
+s-f6 | og tafāʿala er ; til fællesskab mellem ; to parter ; og derover
+s-f5 | og tafaʿʿala er ; til svar på ; faʿʿala ; som ; jeg slog det i stykker ; og det gik i stykker
+s-f7 | og infaʿala er ; uden objekt ; svarende på ; faʿala ; som ; jeg knuste det ; og det blev knust
+s-f8 | iḍṭaraba ; og izdajara ; så deres vægt er ; iftaʿala ; med tāʾ
+s-f10 | og istafʿala er ; til at bede ; oftest
+s-f9 | og ifʿalla ; og ifʿālla er ; til farver ; og skavanker
+s-masdar | masdar er ; det, som ; viser ; hen til ; handlingen ; ikke ; andet
+s-marra | så når ; der bliver blæst ; i ; hornet ; et pust ; ét
+s-fail | navnet på ; den, der gør, er ; et navneord ; dannet ; for at vise ; hen til ; det, som ; gjorde ; handlingen
+s-maful | navnet på ; det, der gøres, er ; et navneord ; dannet ; for at vise ; hen til ; det, som ; falder ; på det ; handlingen fra ; den, der gør
+s-mubalagha | bliver omdannet ; navnet på ; den, der gør ; ved ; hensigten om ; forstærkning ; til ; faʿʿāl ; eller ; mifʿāl
+s-tafdil | og fitna er ; værre ; end ; drab
+s-makan | og tag ; af ; standstedet ; for Ibrāhīm ; et bedested
+s-ala | navnet på ; redskab har ; tre ; vægte ; fra hørelsen ; og de er ; mifʿāl ; og mifʿal ; og mifʿala
+s-majhul | og hvis ; er ; verbet ; datid ; får ḍamma ; dets første ; og får kasra ; det, som ; er før ; dets sidste
+s-mithal | mithāl ; det er ; det, som ; har ; i sit fāʾ ; wāw ; eller ; yāʾ
+s-ajwaf | ajwaf ; det er ; det, som ; har ; som ʿayn ; et bogstav ; der er svagt ; som qāla ; og bāʿa
+s-naqis | nāqiṣ ; det er ; det, som ; har ; som lām ; et bogstav ; der er svagt
+s-lafif | og beskyt os mod ; straffen i ; Ilden
+s-mudaaf | muḍāʿaf ; af ; det med tre er ; det, som ; har ; sit ʿayn ; og sit lām ; af ; slags ; den samme
+s-mahmuz | mahmūz er ; det, som ; har ; i sit fāʾ ; eller ; sit ʿayn ; eller ; sit lām ; hamza
+s-taksir | så flertallet ; det brudte er ; det, som ; viser ; hen til ; mere ; end ; to ; ved ændring af ; formen på ; dets ental
+s-qilla | flertallet af ; det lille antal ; gælder ; for ; tre ; til ; ti
+s-nisba | tilnavnet er ; det, som ; har fået på ; sin slutning ; yāʾ ; med shadda ; med kasra på ; det, som ; er før den
+s-tasghir | o ; min lille søn ; ikke ; sæt andre ; ved siden af Allah
+bl-balagha | og balagha ; i ; tale er ; at den passer ; til det, der kræves af ; situationen ; sammen med ; at den er klar
+bl-khabar | tale er ; enten ; khabar ; eller ; inshāʾ
+bl-adrub | og hvis ; han er ; benægtende ; er nødvendig ; bekræftelsen af det ; efter målet af ; benægtelsen
+bl-istifham | er det andre end ; Allah ; I påkalder
+bl-taqdim | kun Dig ; tilbeder vi ; og kun Dig ; beder vi om hjælp
+bl-qasr | kun ; frygter ; Allah ; blandt ; Hans tjenere ; de vidende
+bl-ijaz | og for jer er der ; i ; gengældelsen ; liv
+bl-tashbih | den troende er ; for den troende ; som bygningen ; styrker ; den ene del ; den anden
+bl-baligh | denne verden er ; fængslet for ; den troende ; og haven for ; den vantro
+bl-tamthil | lignelsen om ; dem, som ; fik pålagt ; Tawrāh ; derefter ; ikke ; bar den ; er som lignelsen om ; æslet ; der bærer ; bøger
+bl-istiara | og sænk ; for dem begge ; vingen ; af ydmyghed ; af ; barmhjertighed
+bl-mursal | sandelig, jeg ; ser mig selv ; presse ; vin
+bl-aqli | så ikke ; gav gevinst ; deres handel
+bl-kinaya | og den dag ; bider ; den uretfærdige ; i ; sine hænder
+bl-tibaq | så lad dem le ; lidt ; og lad dem græde ; meget
+bl-jinas | og jeg er kommet til dig ; fra ; Sabaʾ ; med en nyhed ; der er sikker
+bl-saj | udbred ; salām ; og giv ; mad ; og hold ; slægtsbåndene
+bl-iltifat | Ejer af ; dagen ; for dommen ; kun Dig ; tilbeder vi
