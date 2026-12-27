@@ -1,0 +1,121 @@
+// Uddybninger til nahw n21–n30
+@dyb n21
+@a Fāʿil svarer på »hvem gjorde det?«. Objektet svarer på »hvem eller hvad gik det ud over?«. Nogle verber lader slet ikke det spørgsmål stille: man kan ikke sove nogen. Andre kræver det: »jeg så …« hvem? Når du slår et verbum op, så lær med det samme, om det har brug for et objekt, og om det griber det direkte eller med en præposition.
+@a Objektet er det ord, der flytter sig mest. Det kan stå bagved, klemme sig ind foran fāʿil, rykke helt frem foran verbet eller krympe til et pronomen på verbets hale. Led derfor ikke efter det på en bestemt plads. Led efter naṣb.
+@t Find verbet og dets fāʿil først.
+@t Se på verbets hale: ـهُ، ـكَ، ـنِي og de andre er objekt.
+@t Ellers led efter et ord i naṣb, både efter verbet og foran det.
+@v فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ | Nogle kaldte I løgnere, og andre slår I ihjel. | Q2:87 | فَرِيقًا er objekt begge gange, og begge gange står det foran sit verbum. Naṣb afslører det. Dem, der gør det, er تُمْ i det ene verbum og wāw i det andet.
+@f At tro, at to pronominer på et verbum begge er objekter. I سَأَلْتُمُوهُ er تُمْ dem, der spurgte, og ـهُ ham, de spurgte.
+?2 mc | Hvem hjalp hvem? | نَصَرَنَا اللَّهُ | *Allah hjalp os ; Vi hjalp Allah :: Så skulle der stå نَصَرْنَا med sukūn på rāʾ, og اللَّهَ med fatḥa. ; Vi og Allah hjalp :: Der er ikke noget bindeord mellem dem. | Fatḥa foran نَا viser, at pronomenet er objekt, og ḍammaen viser, hvem der gjorde det. | -
+?2 tap | Tryk på de to objekter | يُؤْتِي [الْحِكْمَةَ] [مَنْ] يَشَاءُ | آتَى tager to: det, der gives, og den, der får det. مَنْ er mabnī, så dér må meningen vise dig rollen. | Q2:269 | Han giver visdommen til, hvem Han vil.
+?3 mc | Hvad er ـهَا i det lange ord? | [أَنُلْزِمُكُمُوهَا] وَأَنْتُمْ لَهَا كَارِهُونَ | *Andet objekt: »det« ; Første objekt :: Det er كُمْ: »jer«. ; Fāʿil :: Fāʿil er et skjult نَحْنُ, som nūn forrest viser. ; Muḍāf ilayh :: Det er pronomenet kun efter et navneord. Her sidder det på et verbum. | Ét ord med en hel sætning i: »Skal vi påtvinge jer det?« أَ + نُلْزِمُ + كُمُ + و + هَا. | Q11:28
+
+@dyb n22
+@a Når verbet bliver gentaget som navneord, siger du: jeg mener det. Masdaren er verbets eget ekko. Det, du hænger på den, fortæller, hvad ekkoet skal bruges til.
+@a Alene er det eftertryk. Med en beskrivelse er det måden. Med et tal er det antallet. Du behøver altså kun se på, hvad der kommer lige efter masdaren.
+@t Find et ord i naṣb med samme rod eller samme betydning som verbet.
+@t Se på det næste ord. Er der ikke noget? Eftertryk. Et naʿt eller et muḍāf ilayh? Måden. Et tal? Antal.
+@t Står der كُلَّ, بَعْضَ eller et tal foran, har det ord overtaget masdarens plads og dens naṣb.
+@v اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا | Ihukom Allah meget. | Q33:41 | ذِكْرًا har samme rod som اذْكُرُوا. كَثِيرًا er dens naʿt, og derfor er det ikke kun eftertryk. Det siger, hvordan: meget og ofte.
+@f At tage enhver masdar i naṣb for mafʿūl muṭlaq. I قُمْتُ إِجْلَالًا لَهُ har den en anden rod end verbet og siger »hvorfor«.
+?2 mc | Hvad gør masdaren? | إِذَا رُجَّتِ الْأَرْضُ [رَجًّا] | *Den forstærker: jorden bliver virkelig rystet ; Den tæller :: Så skulle der være et tal eller formen رَجَّةً. ; Den beskriver måden :: Der er ikke noget tillægsord efter den. ; Den siger hvorfor :: Den har verbets egen rod og giver ingen grund. | Masdaren står alene, og så er den eftertryk. | Q56:4
+?2 mc | Hvad er iʿrāb af ثَلَاثَ? | قَرَأْتُ السُّورَةَ [ثَلَاثَ] مَرَّاتٍ | *Den står på masdarens plads og siger hvor mange gange ; Andet objekt :: Suraen er objektet. Tallet siger, hvor tit det skete. ; Tamyīz :: Det, der bliver talt, er مَرَّاتٍ, og det er i khafḍ. ; Ḥāl :: Den siger ikke, hvordan nogen så ud imens. | نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ: tallet har overtaget både pladsen og naṣb. | -
+?3 mc | Hvad er forskellen? | جَلَسْتُ جَلْسَةً – جَلَسْتُ جِلْسَةَ الْعَالِمِ | *Den første tæller, den anden beskriver måden ; Den første beskriver, den anden tæller :: Det er omvendt: فَعْلَةٌ er én gang, فِعْلَةٌ er måden. ; Begge forstærker :: Så skulle det være den almindelige masdar: جُلُوسًا. ; Den første er ẓarf :: Den siger hverken hvornår eller hvor. | Én vokal gør forskellen: »jeg sad én gang« og »jeg sad på den lærdes måde«. | -
+
+@dyb n23
+@a Ẓarf betyder »beholder«. Tiden og stedet er den kasse, handlingen ligger i. Kan du lægge handlingen ned i ordet, er det ẓarf: »jeg fastede i dagen«. Handler sætningen om selve kassen, er det ikke: »dagen var lang«, »jeg elsker fredagen«.
+@a Det samme ord kan derfor være tre ting. يَوْمُ الْجُمُعَةِ مُبَارَكٌ er mubtadaʾ. أُحِبُّ يَوْمَ الْجُمُعَةِ er objekt. صُمْتُ يَوْمَ الْجُمُعَةِ er ẓarf. To af dem har fatḥa, men kun den ene er en beholder.
+@t Er det et ord for tid eller sted?
+@t Sæt »i«, »på« eller »ved« foran på dansk. Foregår handlingen i det?
+@t Står der en præposition foran på arabisk, er ordet majrūr og ikke ẓarf.
+@v سِيرُوا فِيهَا لَيَالِيَ وَأَيَّامًا آمِنِينَ | Rejs trygt i dem nætter og dage. | Q34:18 | لَيَالِيَ og أَيَّامًا er beholdere for rejsen: ẓarf. لَيَالِيَ har ingen tanwīn, for det er diptot. آمِنِينَ siger, hvordan de rejser, og er ḥāl.
+@f At kalde يَوْمَ for ẓarf, hver gang den har fatḥa. Spørg altid, om handlingen foregår i dagen eller går ud over den.
+?2 mc | Hvad er يَوْمَ her? | وَأَنْذِرْهُمْ [يَوْمَ] الْحَسْرَةِ | *Objekt: det er selve dagen, de skal advares om ; Ẓarf: de skal advares, når den dag kommer :: Så ville det være for sent at advare dem. ; Ḥāl :: Den siger ikke, hvordan nogen ser ud. ; Tamyīz :: Der er ikke noget uklart, den skal forklare. | »Advar dem mod fortrydelsens dag.« Dagen er det, advarslen handler om. | Q19:39
+?2 tap | Tryk på de to ẓarf for sted | يَعْلَمُ مَا [بَيْنَ] أَيْدِيهِمْ وَمَا [خَلْفَهُمْ] | بَيْنَ og خَلْفَ er i naṣb, og ordene efter dem er muḍāf ilayh. | Q2:255 | Han ved, hvad der er foran dem, og hvad der er bag dem.
+?3 mc | Hvorfor har بَعْدُ ḍamma, når der står مِنْ foran? | لِلَّهِ الْأَمْرُ مِنْ قَبْلُ وَمِنْ [بَعْدُ] | *Ordet efter er klippet af, men tænkt med, og så er den mabnī med ḍamma ; Den er mubtadaʾ :: Den står efter en præposition og kan ikke være den, der tales om. ; Den er diptot :: Så ville den have fatḥa. ; مِنْ virker ikke på ẓarf :: Jo: i مِنْ تَحْتِهَا er der kasra. | Før og efter hvad? Det er sejren og nederlaget, men de er ikke nævnt. Ḍammaen viser, at noget mangler. | Q30:4
+
+@dyb n24
+@a Tag et billede i det øjeblik, handlingen sker. Det, du ser på billedet, er ḥāl: han kom, og på billedet smiler han. Et naʿt er noget, du også kunne sige om ham i morgen. Derfor er ḥāl ubestemt. Den præsenterer ikke nogen, den viser en stilling.
+@a Af samme grund skal den, der er på billedet, være kendt. Er han ubestemt, vil lytteren først vide, hvem det er, og så bliver beskrivelsen et naʿt.
+@t Er sætningen hel, før ordet kommer?
+@t Spørg: hvordan så han ud imens? Svarer ordet på det, og er det ubestemt og i naṣb, er det ḥāl.
+@t Er det en hel sætning efter et bestemt ord, så prøv med »mens«. Passer det, er den også ḥāl.
+@v الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَى جُنُوبِهِمْ | De, der ihukommer Allah stående, siddende og liggende. | Q3:191 | Tre stillinger, tre ḥāl. De to første er ét ord i naṣb. Den tredje er et præpositionsled, og det kan også være ḥāl. Alle tre svarer på »hvordan?«.
+@f At rette ḥāl efter verbet i stedet for efter personen. جَاءَ الطُّلَّابُ مُسْرِعِينَ: verbet er ental, men eleverne er mange, og det er dem, ḥāl beskriver.
+?2 tap | Tryk på de to ḥāl | ارْجِعِي إِلَى رَبِّكِ [رَاضِيَةً] [مَرْضِيَّةً] | Begge beskriver sjælen, mens den vender tilbage, og derfor er de hunkøn. | Q89:28 | Vend tilbage til din Herre, tilfreds og afholdt.
+?2 mc | Hvad er وَهُمْ أُلُوفٌ? | خَرَجُوا مِنْ دِيَارِهِمْ [وَهُمْ أُلُوفٌ] | *Ḥāl som sætning: »mens de var i tusindvis« ; Naʿt til دِيَارِهِمْ :: Det er ikke husene, der er tusinder af mennesker, og ordet er bestemt. ; Ẓarf :: Den siger ikke, hvornår eller hvor. ; Objekt :: خَرَجَ har ikke noget objekt. | Wāw kan byttes ud med »mens«, og هُمْ binder sætningen til dem, der gik. | Q2:243
+?3 mc | Hvem red? | لَقِيتُ زَيْدًا [رَاكِبَيْنِ] | *Vi begge ; Kun Zayd :: Så ville der stå رَاكِبًا i ental. ; Kun jeg :: Så ville der også stå رَاكِبًا. | Ḥāl er i total, så den beskriver både fāʿil og objektet på én gang. | -
+
+@dyb n25
+@a Tamyīz er svaret på et »hvad?«, der hænger i luften. »Jeg købte et kilo …« af hvad? »Han er rigere end mig …« på hvad? Sætningen er færdig i nahw, men lytteren er ikke færdig. Tamyīz lukker hullet med ét ord.
+@a I sætninger uden tal gør den noget smukt. »Vandet i karret løb over« er en oplysning. »Karret løb over – af vand« er et billede: nu er det hele karret, der svømmer. Først kommer det store, så forklaringen.
+@t Er der et tal, et mål eller en sammenligning? Så led efter det, der bliver talt, målt eller sammenlignet.
+@t Er der ikke, så spørg efter verbet: med hensyn til hvad?
+@t Ved tal: 3–10 har flertal i khafḍ, 11–99 ental i naṣb, 100 og 1000 ental i khafḍ.
+@v وَفَجَّرْنَا الْأَرْضَ عُيُونًا | Og Vi lod jorden bryde frem i kilder. | Q54:12 | Man kunne sige »Vi lod jordens kilder bryde frem«. Men her er det jorden selv, der bryder op, som om den var blevet til lutter kilder. al-Jurjānī siger, at der på den måde {{dal:1/131|حَصَلَ بِذَلِكَ مِنْ مَعْنَى الشُّمُولِ}} opstår noget altomfattende i meningen.
+@f At bruge flertal fra elleve og op, fordi dansk gør det. Dansk siger »elleve stjerner«, arabisk »elleve stjerne«: أَحَدَ عَشَرَ كَوْكَبًا.
+?2 mc | Hvad er rigtigt? »tyve sider« | عِشْرُونَ … | *صَفْحَةً ; صَفَحَاتٍ :: Flertal i khafḍ hører til tallene 3–10. ; صَفْحَةٍ :: Ental i khafḍ hører til 100 og 1000. ; صَفَحَاتٍ كَثِيرَةٍ :: Et tillægsord ændrer ikke reglen for tallet. | 11–99: ental i naṣb. | -
+?2 tap | Tryk på tamyīz | وَمَنْ أَصْدَقُ مِنَ اللَّهِ [حَدِيثًا] | Efter en sammenligning: mere sandfærdig, men i hvad? I det, Han siger. | Q4:87 | Og hvis ord er mere sande end Allahs?
+?3 mc | Hvad mangler? »syv nætter og otte dage« | سَخَّرَهَا عَلَيْهِمْ … | *سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ ; سَبْعَةَ لَيَالٍ وَثَمَانِيَ أَيَّامٍ :: Tallene 3–10 har det modsatte køn af det, de tæller. لَيْلَةٌ er hunkøn og får سَبْعَ, يَوْمٌ er hankøn og får ثَمَانِيَةَ. ; سَبْعَ لَيْلَةً وَثَمَانِيَةَ يَوْمًا :: Ental i naṣb hører til 11–99. | Tallet går imod det talte i køn, og det talte står i flertal i khafḍ. | Q69:7
+
+@dyb n26
+@a En undtagelse er en udmeldelse af en gruppe. Først nævner du gruppen, og så siger du, hvem der går ud. Er gruppen nævnt, og er sætningen bekræftende, får han naṣb. Er gruppen slet ikke nævnt, er der ikke noget at melde sig ud af. Så er »ingen … undtagen« bare en måde at sige »kun« på, og ordet overtager den tomme plads i sætningen.
+@a Prøv at dække مَا og إِلَّا med to fingre. Giver resten en hel sætning, er endelsen den, du ville give uden dem. مَا جَاءَ إِلَّا زَيْدٌ er جَاءَ زَيْدٌ.
+@t Er gruppen nævnt? Hvis ikke: dæk nægtelsen og إِلَّا, og sæt endelsen efter det.
+@t Er gruppen nævnt uden nægtelse? Naṣb.
+@t Er gruppen nævnt med nægtelse? Samme endelse som gruppen, eller naṣb.
+@v لَا يَعْلَمُهَا إِلَّا هُوَ | Ingen kender dem undtagen Ham. | Q6:59 | Dæk لَا og إِلَّا: يَعْلَمُهَا هُوَ, »Han kender dem«. Gruppen er ikke nævnt, og derfor er هُوَ slet og ret fāʿil.
+@f At give naṣb, hver gang der står إِلَّا. I مَا جَاءَ إِلَّا زَيْدٌ er Zayd den, der kom.
+?2 mc | Hvad er iʿrāb? | مَا عَلَى الرَّسُولِ إِلَّا [الْبَلَاغُ] | *Mubtadaʾ, der er rykket bagud ; Mustathnā i naṣb :: Det har ḍamma, og der er ingen gruppe at undtage fra. ; Fāʿil :: Der er intet verbum i sætningen. ; Badal af الرَّسُولِ :: Så ville det have kasra. | Dæk مَا og إِلَّا: عَلَى الرَّسُولِ الْبَلَاغُ. Khabar står først. | Q5:99
+?2 mc | Hvad er rigtigt? »Eleverne kom undtagen to« | حَضَرَ الطُّلَّابُ إِلَّا … | *طَالِبَيْنِ ; طَالِبَانِ :: Sætningen er hel og bekræftende, og så er naṣb pligt. ; طَالِبًا :: Det er kun én. ; طَالِبَيْنَ :: Nūn i total har kasra. | Naṣb i total: yāʾ. | -
+?3 mc | Hvordan kan man undtage en formodning fra viden? | مَا لَهُمْ بِهِ مِنْ عِلْمٍ إِلَّا [اتِّبَاعَ] الظَّنِّ | *Det er en afbrudt undtagelse: إِلَّا betyder her »men« ; Formodning er en slags viden :: Verset siger netop det modsatte. ; إِلَّا betyder her »og« :: Så havde de både viden og formodning. ; Det er en fejl i rækkefølgen :: Rækkefølgen er helt almindelig. | الِاسْتِثْنَاءُ الْمُنْقَطِعُ: det, der undtages, hører ikke til gruppen. De har ingen viden om det, men følger en formodning. Derfor naṣb. | Q4:157
+
+@dyb n27
+@a Se لَا som en kost. لَا رَجُلٌ kan feje én mand ud. لَا رَجُلَ fejer hele slagsen ud, så der ikke er en eneste tilbage. Fatḥaen uden tanwīn er tegnet på, at der er fejet helt. Den sidder så tæt på ordet, at de to er blevet som ét.
+@a Trosbekendelsen er bygget på netop den kost. Først bliver hele slagsen fejet væk: der er ingen, der med rette kan tilbedes. Derefter bliver Én stående. Nægtelsen baner vej for bekræftelsen.
+@t Hvad kommer lige efter لَا? Et verbum eller et navneord?
+@t Er det et verbum: sukūn er et forbud, ḍamma er en nægtelse.
+@t Er det et ubestemt navneord med fatḥa uden tanwīn, er hele slagsen nægtet. Så er ordet ism, og khabar er ofte udeladt.
+@v قَالُوا لَا ضَيْرَ إِنَّا إِلَى رَبِّنَا مُنْقَلِبُونَ | De sagde: »Det skader ikke. Vi vender jo tilbage til vor Herre.« | Q26:50 | Troldmændene svarer Firʿawns trussel. ضَيْرَ er ism: slet ingen skade. Khabar er udeladt: عَلَيْنَا, »for os«. Den kan undværes, for alle ved, hvad der er ment.
+@f At sætte tanwīn på: لَا إِلَهًا. Ism lā har fatḥa uden tanwīn, når den er ét ord.
+?2 mc | Hvad er khabar? | لَا غَالِبَ [لَكُمُ الْيَوْمَ مِنَ النَّاسِ] | *لَكُمْ ; الْيَوْمَ :: Det siger hvornår og er ẓarf. ; غَالِبَ :: Det er ism: den, der nægtes. ; Den er udeladt :: Det er den ofte, men her står den der. | »Ingen kan besejre jer i dag.« Præpositionsleddet gør sætningen hel. | Q8:48
+?2 mc | Hvilken sætning udelukker, at der er to mænd i huset? | - | *لَا رَجُلَ فِي الدَّارِ ; لَا رَجُلٌ فِي الدَّارِ :: Den kan også betyde: ikke én mand, men to. ; لَيْسَ رَجُلٌ فِي الدَّارِ :: لَيْسَ kan ligesom den anden لَا nøjes med at nægte én. ; مَا فِي الدَّارِ إِلَّا رَجُلٌ :: Den siger, at der er en mand. | Fatḥa uden tanwīn: hele slagsen er væk. | -
+?3 mc | Hvorfor rafʿ og ikke fatḥa? | فَلَا [خَوْفٌ] عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ | *لَا er gentaget, og så er begge dele tilladt ; خَوْفٌ er bestemt :: Det har tanwīn og er altså ubestemt. ; لَا står ikke lige foran :: Det gør den. ; Det er et forbud :: Et forbud står foran et verbum og giver jazm. | al-Ājurrūmiyya: {{ajr:1/21|فَإِنْ تَكَرَّرَتْ "لَا" جَازَ إِعْمَالُهَا وَإِلْغَاؤُهَا}}. Når لَا bliver gentaget, må man både lade den virke og lade være. | Q2:38
+
+@dyb n28
+@a At kalde er at pege med stemmen. Peger du lige på én, er han så bestemt, at ordet stivner: ḍamma, og den rører sig ikke. Bliver den, du kalder på, først bestemt af et ord bagefter (»Allahs tjener«), eller mener du slet ikke en bestemt (»en mand, hvem som helst!«), står ordet i naṣb.
+@a Naṣb er egentlig det naturlige. Bag يَا ligger et usagt »jeg kalder på«: أُنَادِي عَبْدَ اللَّهِ. Den, der bliver kaldt på, er altså et objekt. Ḍammaen er undtagelsen for den, du har lige foran dig.
+@t Er det ét ord, og mener du en bestemt? Ḍamma uden tanwīn.
+@t Er ordet muḍāf, eller trækker det noget med sig? Naṣb.
+@t Er det en hvilken som helst? Naṣb med tanwīn.
+@t Har ordet الـ? Så sæt أَيُّهَا eller أَيَّتُهَا imellem.
+@v يَا صَاحِبَيِ السِّجْنِ | I to fængselsfæller! | Q12:39 | صَاحِبَيْ er muḍāf til السِّجْنِ og derfor i naṣb. Det er total, så tegnet er yāʾ, og nūn er faldet. Kasraen på yāʾ er kun til at læse videre med.
+@f At give يَا زَيْدُ tanwīn, fordi زَيْدٌ plejer at have det. Når der bliver kaldt på ham, falder den.
+?2 mc | Hvad er rigtigt? »I muslimske kvinder!« | يَا … | *أَيَّتُهَا الْمُسْلِمَاتُ ; الْمُسْلِمَاتُ :: يَا kan ikke stå lige foran الـ. ; أَيُّهَا الْمُسْلِمَاتُ :: أَيُّهَا er til mænd eller en blandet gruppe. ; أَيَّتُهَا الْمُسْلِمَاتِ :: Ordet efter أَيَّتُهَا følger den i rafʿ. | أَيَّتُهَا er selv den, der bliver kaldt på, og ordet efter beskriver den. | -
+?2 mc | Hvorfor fatḥa? | يَا [نِسَاءَ] النَّبِيِّ لَسْتُنَّ كَأَحَدٍ مِنَ النِّسَاءِ | *Det er muḍāf ; Det er diptot :: Det er det ikke. Alene har det tanwīn: نِسَاءٌ. ; Det er en, man ikke mener bestemt :: Så ville der være tanwīn. Her er det netop Profetens hustruer. ; Det er flertal :: Tallet afgør det ikke: يَا جِبَالُ har ḍamma. | Muḍāf får altid naṣb, når der bliver kaldt. | Q33:32
+?3 mc | Hvem kalder Ismāʿīl på? | قَالَ يَا [أَبَتِ] افْعَلْ مَا تُؤْمَرُ | *»Min far«: tāʾ står i stedet for »min« ; »Fædre«: tāʾ er flertal :: Flertal er آبَاءٌ. ; »En far«, hvem som helst :: Så ville det være يَا أَبًا. ; »Fader« som navn :: Så ville det have ḍamma. | يَا أَبِي bliver til يَا أَبَتِ: yāʾ er byttet ud med tāʾ, og det lyder ømmere. | Q37:102
+
+@dyb n29
+@a Der er to slags »hvorfor«. Den ene skubber bagfra: af frygt. Den anden trækker forfra: for at opnå. Mafʿūl min ajlih kan være begge. خَوْفًا skubber, og ابْتِغَاءَ trækker. Fælles for dem er, at det er noget i hjertet hos den samme person, der handler, og på samme tid.
+@a Passer det ikke, skal der لِـ til. جِئْتُكَ لِلْكِتَابِ: »jeg kom efter bogen«. En bog er ikke noget i hjertet, og derfor kan den ikke bare stå i naṣb.
+@t Er det en masdar i naṣb, og svarer den på »hvorfor?«? Så er det mafʿūl min ajlih.
+@t Står der wāw foran et ord i naṣb? Prøv med »og«. Kan de to ikke gøre det sammen, er det »sammen med«: mafʿūl maʿah.
+@t Er du i tvivl mellem de fem, så stil spørgsmålene i rækkefølge: hvad, hvor meget, hvornår eller hvor, hvorfor, sammen med hvad.
+@v يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا | De påkalder deres Herre af frygt og håb. | Q32:16 | To grunde, og de trækker hver sin vej. Begge er masdar, begge er i hjertet hos dem, der beder. Man kan også læse dem som ḥāl: »frygtende og håbende«.
+@f At blande den sammen med mafʿūl muṭlaq. خَافَ خَوْفًا gentager verbet. قَامَ خَوْفًا giver en grund, og roden er en anden.
+?2 mc | Hvad kan IKKE stå i naṣb som grund til at rejse? | سَافَرْتُ … | *الْمَالُ ; رَغْبَةٌ فِي الْعِلْمِ :: Et ønske er i hjertet, og det er en masdar: رَغْبَةً. ; خَوْفٌ مِنَ الْفِتْنَةِ :: Frygt er i hjertet: خَوْفًا. ; حُبٌّ لِلسَّفَرِ :: Kærlighed er i hjertet: حُبًّا. | Penge er en ting og ikke en masdar. Man siger سَافَرْتُ لِلْمَالِ. | -
+?2 tap | Tryk på det ord, der siger hvorfor | وَمَنْ يَفْعَلْ ذَلِكَ [ابْتِغَاءَ] مَرْضَاتِ اللَّهِ | En masdar for noget i hjertet. Den er muḍāf og har derfor ingen tanwīn. | Q4:114 | Og den, der gør det for at søge Allahs velbehag …
+?3 mc | Hvorfor har شُرَكَاءَكُمْ naṣb? | فَأَجْمِعُوا أَمْرَكُمْ [وَشُرَكَاءَكُمْ] | *Wāw er »sammen med«: læg jeres plan sammen med dem ; Det er lagt til أَمْرَكُمْ med »og« :: أَجْمَعَ siger man om en sag, man beslutter, ikke om folk, man samler. ; Det er ḥāl :: Det er bestemt, og ḥāl er ubestemt. ; Det er munādā :: Der bliver talt til dem, ikke kaldt på deres guder. | Ibn Hishām bruger verset som eksempel på mafʿūl maʿah i Sharḥ Qaṭr an-Nadā: {{qatr:1/232|فَأَجْمِعُوا أَمْرَكُمْ وَشُرَكَاءَكُمْ}}. | Q10:71
+
+@dyb n30
+@a Iḍāfa er to ord, der holder hinanden så fast i hånden, at intet kan komme imellem. Derfor mister det første alt, hvad det plejer at slutte med: tanwīn og nūn. Det har ikke længere en ende for sig selv. Enden sidder på det andet ord.
+@a Bestemtheden løber baglæns gennem hånden. Er det andet ord bestemt, bliver det første det også: بَابُ الْبَيْتِ er »døren til huset«. Er det andet ubestemt, bliver det første kun snævrere: بَابُ بَيْتٍ er »en husdør«. Derfor får det første ikke الـ.
+@t Står der to navneord lige efter hinanden, hvor det andet ikke beskriver det første, men ejer det eller er det, det er lavet af? Så er det iḍāfa.
+@t Det første får den endelse, dets plads kræver, uden tanwīn og nūn.
+@t Det andet får khafḍ. Er det selv muḍāf, begynder det forfra: بَابُ بَيْتِ الْمُعَلِّمِ.
+@v قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَهِ النَّاسِ | Sig: Jeg søger tilflugt hos menneskenes Herre, menneskenes Konge, menneskenes Gud. | Q114:1-3 | Alle tre grunde til khafḍ er her. رَبِّ står efter بِـ. النَّاسِ er muḍāf ilayh alle tre gange. مَلِكِ og إِلَهِ følger رَبِّ.
+@f At sætte et tillægsord ind mellem de to. »Elevens nye bog« er كِتَابُ الطَّالِبِ الْجَدِيدُ. Tillægsordet må vente, til hånden er sluppet.
+?2 mc | Hvad er rigtigt? »Zayds to bøger er nye« | … زَيْدٍ جَدِيدَانِ | *كِتَابَا ; كِتَابَانِ :: Nūn falder, når ordet er muḍāf. ; كِتَابَيْ :: Det er mubtadaʾ og skal i rafʿ: alif. ; الْكِتَابَانِ :: Det første ord i iḍāfa får ikke الـ og beholder ikke nūn. | Total i rafʿ uden nūn. | -
+?2 tap | Tryk på de to ord, der er muḍāf ilayh | مَالِكِ [يَوْمِ] [الدِّينِ] | يَوْمِ hører til مَالِكِ og er selv muḍāf til الدِّينِ. En kæde på tre led. | Q1:4 | Herskeren på dommens dag.
+?3 mc | Er huset bestemt eller ubestemt? | هَذَا [بَيْتُ مُعَلِّمٍ] | *Ubestemt: »en lærers hus« ; Bestemt, for det er muḍāf :: Det bliver kun bestemt, når ordet efter er bestemt: بَيْتُ الْمُعَلِّمِ. ; Bestemt, for der står هَذَا :: Huset er khabar. هَذَا peger på det, men gør ikke ordet bestemt. ; Bestemt, for det har ingen tanwīn :: Tanwīn falder i enhver iḍāfa. Se på det andet ord. | مُعَلِّمٍ har tanwīn, og ubestemtheden løber baglæns til بَيْتُ. | -

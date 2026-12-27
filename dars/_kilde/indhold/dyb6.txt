@@ -1,0 +1,85 @@
+// Uddybninger til sarf s14–s20
+@dyb s14
+@a Passiv er en melodi: u – i i datid og u – a i nutid. Den samme melodi bliver spillet på alle rødder. Kan en svag rod ikke synge tonen rent, bøjer den den til. قُوِلَ er tungt at sige, og så bliver det til قِيلَ.
+@a Der er kun to ting at holde øje med. Alif kan ikke stå efter ḍamma, så den bliver til wāw: قَاتَلَ – قُوتِلَ. Og i de lange verber får også næste bogstav ḍamma: اسْتُخْرِجَ, تُعُلِّمَ.
+@t Sæt ḍamma på det første bogstav.
+@t Datid: kasra før det sidste. Nutid: fatḥa før det sidste.
+@t Kan bogstavet ikke bære det, så ret det: alif efter ḍamma bliver wāw, og et hult verbum får ī i datid og ā i nutid.
+@v وَسِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَرًا | Og de, der frygtede deres Herre, bliver ført til Paradiset i skarer. | Q39:73 | Aktiv er سَاقَ – يَسُوقُ, »føre, drive«. Passiv skulle være سُوِقَ. Kasraen vandt, og wāw blev til yāʾ. الَّذِينَ er nāʾib al-fāʿil.
+@f At lave passiv af يَقُولُ om til يُقُولُ. Fatḥaen før det sidste bliver til et langt ā: يُقَالُ.
+?2 mc | Hvad er passiv? | عَاهَدَ | *عُوهِدَ ; عُهِدَ :: Det er passiv af form I: عَهِدَ. ; عُهِّدَ :: Shadda hører til form II. ; عَاهِدَ :: Der mangler ḍamma på første bogstav. | Alif kan ikke stå efter ḍamma og bliver til wāw. | -
+?2 mc | Hvem giver, og hvem får? | بَلْ أَحْيَاءٌ عِنْدَ رَبِّهِمْ [يُرْزَقُونَ] | *De får underhold: verbet er passivt ; De giver underhold: verbet er aktivt :: Aktiv er يَرْزُقُونَ med fatḥa på yāʾ. ; De beder om underhold :: At bede om noget er form X: يَسْتَرْزِقُونَ. | Ḍamma først og fatḥa før det sidste. Wāw er nāʾib al-fāʿil. | Q3:169
+?3 mc | Hvad er det aktive verbum bag أُوتِيَ? | فَأَمَّا مَنْ [أُوتِيَ] كِتَابَهُ بِيَمِينِهِ | *آتَى, »give« ; أَتَى, »komme« :: Passiv af den er أُتِيَ uden det lange ū. ; أَوَى, »søge ly« :: Dér er wāw et rodbogstav: أ و ي. | آتَى er form IV: أَأْتَى. Den anden hamza er blevet til en lang vokal, og efter ḍamma er det ū. | Q69:19
+
+@dyb s15
+@a Wāw er et blødt bogstav, og det bliver let klemt ud. I يَوْعِدُ står det mellem yāʾ og en kasra, og dér giver det op: يَعِدُ. Når det først er væk efter yāʾ, følger de andre personer med, så rækken bliver ens: أَعِدُ، نَعِدُ، تَعِدُ.
+@a Derfor er det kasraen, du skal lytte efter. Uden den bliver wāw, hvor det er: يَوْجَلُ. Har nutid fatḥa og alligevel intet wāw, som i يَضَعُ, lå der en kasra bag, som halsbogstavet har skiftet ud.
+@t Er der kun to rodbogstaver i nutid? Prøv wāw foran: يَجِدُ er af و ج د.
+@t Ender et kort navneord på ـَةٌ, og mangler der et bogstav? Prøv wāw foran: سَعَةٌ er af و س ع.
+@t Er der et langt ī lige efter mīm eller hamza? Prøv også wāw: مِيزَانٌ، إِيجَابٌ.
+@v أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى | Fandt Han dig ikke forældreløs og gav dig ly? | Q93:6 | يَجِدْ er af و ج د. To ting er sket, og de har hver sin grund: wāw er klemt ud mellem yāʾ og kasra, og sukūnen på dāl er tegnet på jazm efter لَمْ.
+@f At slå يَقِفُ op under qāf. Mangler der et bogstav i begyndelsen, så prøv wāw først.
+?2 mc | Hvad er roden? | لِيُنْفِقْ ذُو سَعَةٍ مِنْ [سَعَتِهِ] | *و س ع ; س ع ي :: Den giver سَعْيٌ, »anstrengelse«. ; س ع ع :: Der er ingen shadda på ʿayn. ; س و ع :: Den giver سَاعَةٌ. | وَسِعَ – يَسَعُ – سَعَةٌ: rigelighed. Tāʾ til sidst står i stedet for det wāw, der faldt. | Q65:7
+?2 mc | Hvilken masdar af وَثِقَ har mistet sit wāw? | وَثِقَ – يَثِقُ | *ثِقَةٌ ; وَثِيقَةٌ :: Her står wāw endnu. Det er et dokument, man kan stole på. ; مِيثَاقٌ :: Her er wāw blevet til yāʾ, men det er ikke faldet. ; تَوْثِيقٌ :: Det er masdar af form II, og wāw er der. | Som صِفَةٌ og صِلَةٌ: wāw falder, og tāʾ kommer til sidst. | -
+?3 mc | Hvorfor falder wāw i يَعِدُ, men ikke i يُوعِدُ? | وَعَدَ – أَوْعَدَ | *I form IV står der ḍamma foran, og så bliver wāw til et langt ū ; Fordi form IV har en anden rod :: Roden er den samme: و ع د. ; Fordi der ikke er kasra i form IV :: Det er der: يُوعِدُ. ; Fordi form IV er transitiv :: Det har ikke noget med lyden at gøre. | Wāw efter ḍamma har det godt. وَعَدَ er at love noget godt, أَوْعَدَ er oftest at true. | -
+
+@dyb s16
+@a Den midterste vokal er en elastik. Er der plads, strækker den sig: قَالَ, يَقُولُ, قُولُوا. Kommer der et bogstav uden vokal lige efter, klapper den sammen: قُلْ, قُلْتُ, يَقُلْنَ. Det er hele hemmeligheden.
+@a Vokalen på første bogstav er en huskeseddel. Ḍammaen i قُلْتُ siger: her var et wāw. Kasraen i بِعْتُ siger: her var et yāʾ. Kasraen i نِمْتُ siger noget tredje: datid havde kasra, نَوِمَ.
+@t Har sidste rodbogstav en vokal? Så bliver den lange vokal stående.
+@t Har det sukūn? Så falder den.
+@t Første bogstav i datid: ḍamma, når nutid har ū. Ellers kasra.
+@v وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ | Og vend Dig til os i nåde. Du er i sandhed Den, der altid vender Sig i nåde, Den Barmhjertige. | Q2:128 | تُبْ er af تَابَ – يَتُوبُ. Bāʾ har sukūn, og så er wāw klappet sammen. Ḍammaen på tāʾ husker det. Og التَّوَّابُ i samme vers viser det helt åbent.
+@f At sige قَالْتُ eller بَاعْتُ. To bogstaver uden vokal kan ikke mødes, og så skal det svage væk.
+?2 mc | Hvad er »de (kvinderne) sagde«? | قَالَ | *قُلْنَ ; قَالْنَ :: Alif og lām er begge uden vokal, og det går ikke. ; قِلْنَ :: Kasra hører til yāʾ-verber som بِعْنَ. ; قَالُوا :: Det er mænd eller en blandet gruppe. | Lām har sukūn foran نَ, så den lange vokal falder. | -
+?2 tap | Tryk på det hule verbum, der har mistet sin alif | يَا مُوسَى أَقْبِلْ وَلَا [تَخَفْ] إِنَّكَ مِنَ الْآمِنِينَ | خَافَ – يَخَافُ. Efter forbuddet har fāʾ sukūn, og alif falder. أَقْبِلْ er form IV af ق ب ل og helt stærkt. | Q28:31 | Mūsā! Kom nærmere, og frygt ikke. Du er i sikkerhed.
+?3 mc | Hvad er roden? | [وَأَطِعْنَ] اللَّهَ وَرَسُولَهُ | *ط و ع ; ط ع ن :: Nūn er kvinderne, der bliver talt til. Det hører ikke til roden. ; أ ط ع :: Hamza er tegnet på form IV. ; ط ع م :: Der er ikke noget mīm. | أَطَاعَ – يُطِيعُ. ʿAyn har sukūn foran نَ, og yāʾ er faldet. إِطَاعَةٌ og طَوْعًا viser wāw. | Q33:33
+
+@dyb s17
+@a Det sidste bogstav er det mest udsatte. Det står yderst, og alt, hvad der bliver hægtet på, skubber til det. Men når det falder, efterlader det et aftryk i vokalen foran. Læs aftrykket: ـَوْا siger »her lå en alif«, ـُوا siger »det gjorde der ikke«.
+@a Derfor er رَمَوْا og نَسُوا ikke to undtagelser, du skal huske. Det er to aftryk af to forskellige slutninger.
+@t Hvordan ender »han«-formen? På alif eller på ـِيَ?
+@t Hægt flertallets wāw på: alif giver ـَوْا, ـِيَ giver ـُوا.
+@t I jazm og befaling: tag det svage bogstav af, og lad vokalen foran stå.
+@v أُولَئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَى | De er dem, der købte vildfarelse for retledning. | Q2:16 | »Han købte« er اشْتَرَى med alif, og derfor er det اشْتَرَوْا med fatḥa. Ḍammaen på wāw er kun kommet for at kunne læse videre ind i alif-lām.
+@f At læse رَمَوْا som رَمُوا. Fatḥaen er ikke en skrivefejl. Den er det sidste spor af alif.
+?2 mc | Hvad er rigtigt? »De blev tilbage« | بَقِيَ | *بَقُوا ; بَقَوْا :: Fatḥa hører til verber på alif, som رَمَى. ; بَقِيُوا :: Yāʾ skal væk foran flertallets wāw. ; بَقَى :: Det er ental. | بَقِيَ ender på ـِيَ, ligesom نَسِيَ. | -
+?2 mc | Hvad siger man til én kvinde? »Kast!« | رَمَى – يَرْمِي | *اِرْمِي ; اِرْمِ :: Det siger man til en mand. ; اِرْمِينَ :: Nūn falder i befaling. ; اِرْمُوا :: Det siger man til flere. | Yāʾ er her pronomenet »du« om en kvinde. Rodens eget yāʾ er faldet. | -
+?3 mc | Hvad er det lange ord sat sammen af? | [وَقِهِمُ] السَّيِّئَاتِ | *وَ + قِ + هُمْ: og beskyt dem ; وَقَفَ + هُمْ: han standsede dem :: Så skulle der være et fāʾ. ; وَ + قَهَرَ: og han betvang :: Der er ikke noget rāʾ. ; Et navneord: deres beskyttelse :: Den hedder وِقَايَتُهُمْ. | وَقَى har mistet både det første og det sidste bogstav i befalingen. Kun qāf er tilbage. | Q40:9
+
+@dyb s18
+@a Shadda er to ens bogstaver, der deler plads: det første ligger stille, det andet har vokalen. Får det andet også sukūn, kan de ikke begge ligge stille. Så må de rejse sig og stå hver for sig: مَدَدْتُ.
+@a Hamza er hårdt arbejde for halsen, og to i træk er for meget. Så bliver den anden til en lang vokal i samme farve som den første: أَأْ bliver آ, أُأْ bliver أُو, og إِئْ bliver إِي. Derfor ligner آمَنَ، أُومِنُ og إِيمَانٌ ikke hinanden, selv om de er tre ord af samme rod.
+@t Fordoblet: har det sidste bogstav vokal, er der shadda. Har det sukūn fra et pronomen, bliver de skilt ad.
+@t I jazm og befaling er begge dele tilladt.
+@t Begynder ordet med آ, أُو eller إِي? Sæt en hamza ind på den lange vokals plads, når du leder efter roden.
+@v وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِنْ صَوْتِكَ | Gå med måde, og dæmp din stemme. | Q31:19 | اغْضُضْ er befaling af غَضَّ. Det sidste bogstav har sukūn, og de to er skilt ad. Man kan også sige غُضَّ. Begge er rigtigt arabisk.
+@f At tro, at أَحَبَّنَا og أَحْبَبْنَا er det samme. Den første er »han elskede os«, den anden »vi elskede«.
+?2 mc | Hvad er »vi elskede«? | أَحَبَّ | *أَحْبَبْنَا ; أَحَبَّنَا :: Shadda med fatḥa: her er نَا objekt. »Han elskede os.« ; حَبَّبْنَا :: Det er form II: at gøre elsket. ; أَحَبْنَا :: Det ene bāʾ er blevet væk. | نَا som fāʿil giver sukūn, og så skilles de to bāʾ. | -
+?2 mc | Hvad er roden? | آثَرَ – إِيثَارٌ | *أ ث ر ; ث ر ي :: Den giver ثَرَاءٌ, »rigdom«. ; و ث ر :: Det lange ī i إِيثَارٌ var en hamza og ikke et wāw. آثَرَ viser det. ; ث و ر :: Den giver ثَوْرَةٌ. | Form IV: أَأْثَرَ. At foretrække en anden frem for sig selv. | -
+?3 mc | Er verbet aktivt eller passivt? | لَا [تُضَارَّ] وَالِدَةٌ بِوَلَدِهَا | *Begge dele er mulige: shaddaen skjuler vokalen ; Kun aktivt :: Den vokal, der skulle vise det, er væk. ; Kun passivt :: Den vokal, der skulle vise det, er væk. ; Det er et navneord :: لَا er et forbud, og det står foran et verbum. | Enten تُضَارِرْ, »hun må ikke skade«, eller تُضَارَرْ, »hun må ikke blive skadet«. Az-Zamakhsharī: {{kash:1/280|يَحْتَمِلُ الْبِنَاءَ لِلْفَاعِلِ وَالْمَفْعُولِ}}, det kan være bygget til begge. | Q2:233
+
+@dyb s19
+@a Det sunde flertal hægter en vogn på: مُسْلِمٌ og så ـُونَ. Det brudte bygger vognen om. Man tager rodbogstaverne ud og hælder dem i en ny form. Derfor bliver det et helt nyt ord, og det bøjes som ental: med vokaler.
+@a Formerne er ikke tilfældige. Ord med fire bogstaver går i rytmen a – ā – i: مَسْجِدٌ – مَسَاجِدُ, دِرْهَمٌ – دَرَاهِمُ, جَدْوَلٌ – جَدَاوِلُ. Har du den i øret, kan du danne mange flertal, du aldrig har set.
+@t Har ordet fire bogstaver? Prøv a – ā – i.
+@t Er der en lang vokal før det sidste? Prøv a – ā – ī: مِفْتَاحٌ – مَفَاتِيحُ.
+@t Er det en egenskab hos et menneske på vægten فَعِيلٌ? Prøv فُعَلَاءُ. Ellers slår du op.
+@v وَتِلْكَ الْأَمْثَالُ نَضْرِبُهَا لِلنَّاسِ | Og de lignelser fremsætter Vi for menneskene. | Q29:43 | الْأَمْثَالُ er flertal af مَثَلٌ. Både تِلْكَ og ـهَا er hunkøn i ental, for flertal af ting bliver behandlet sådan.
+@f At tro, at الشَّيَاطِينُ er et hankønsflertal på ـِينَ. Nūn hører til roden, og ordet bøjes med vokaler på det sidste bogstav.
+?2 mc | Hvad er iʿrāb? | وَلَكِنَّ [الشَّيَاطِينَ] كَفَرُوا | *Ism lākinna, naṣb med fatḥa ; Ism lākinna, naṣb med yāʾ :: Det er ikke et hankønsflertal. Ental er شَيْطَانٌ, og nūn er med i ental. ; Mubtadaʾ i rafʿ :: لَكِنَّ giver det første ord naṣb. | Brudt flertal bøjes med vokaler. I rafʿ er det الشَّيَاطِينُ. | Q2:102
+?2 mc | Hvad er flertal? | مِصْبَاحٌ | *مَصَابِيحُ ; مَصَابِحُ :: Der er en lang vokal før det sidste i ental, så der er også en i flertal. ; أَصْبَاحٌ :: Det er flertal af صُبْحٌ. ; مُصْبِحُونَ :: Det er mennesker, der vågner op til morgen. | a – ā – ī, som مِفْتَاحٌ – مَفَاتِيحُ. | -
+?3 mc | Hvorfor kasra her, når مَفَاعِلُ er diptot? | تَتَجَافَى جُنُوبُهُمْ عَنِ [الْمَضَاجِعِ] | *Ordet har الـ, og så kommer kasraen tilbage ; عَنْ er stærkere end andre præpositioner :: Alle præpositioner giver det samme: khafḍ. ; Det er ikke et brudt flertal :: Det er det: ental er مَضْجَعٌ. ; Det er muḍāf :: Der er intet ord bagefter, det hører sammen med. | Uden الـ ville det være عَنْ مَضَاجِعَ. | Q32:16
+
+@dyb s20
+@a Et tilnavn svarer på »hvor hører du til?«. Det kan være en by (مَكِّيٌّ), en slægt (قُرَشِيٌّ), en lærer (حَنَفِيٌّ) eller et fag (نَحْوِيٌّ). Kan du læse tilnavne, bliver navnene i en isnād eller en fiqhbog til små livshistorier.
+@a For at få plads til ـِيٌّ må ordet slippe noget. Tāʾ marbūṭa ryger altid. Og fordi to yāʾ tæt på hinanden er tungt, ryger det første også tit: مَدِينَةٌ – مَدَنِيٌّ.
+@t Tag ـِيٌّ af. Er resten et ord, du kender?
+@t Hvis ikke, så prøv at sætte ـَةٌ på: مَكَّـ giver مَكَّةُ.
+@t Hvis ikke, så prøv vægten فَعِيلَةٌ: حَنَفـ giver حَنِيفَةُ.
+@t Det lille kender du på u – ay: فُعَيْلٌ.
+@v لِسَانُ الَّذِي يُلْحِدُونَ إِلَيْهِ أَعْجَمِيٌّ وَهَذَا لِسَانٌ عَرَبِيٌّ مُبِينٌ | Ham, de hentyder til, taler et fremmed sprog, og dette er et klart arabisk sprog. | Q16:103 | To tilnavne over for hinanden: أَعْجَمِيٌّ, den, der hører til det ikke-arabiske, og عَرَبِيٌّ. Et tilnavn kan også være beskrivelse, og så følger det sit ord: لِسَانٌ عَرَبِيٌّ.
+@f At tage ethvert ـِيٌّ for et tilnavn. عَلِيٌّ، قَوِيٌّ og غَنِيٌّ er på vægten فَعِيلٌ, og deres yāʾ er rod.
+?2 mc | Hvad er tilnavnet til قُرَيْشٌ? | قُرَيْشٌ | *قُرَشِيٌّ ; قُرَيْشَتِيٌّ :: Der er ikke noget tāʾ i ordet. ; قَارِشِيٌّ :: Ordet får ikke en ny lang vokal. ; قُرَيْشَوِيٌّ :: Wāw kommer kun, når ordet ender på en vokal eller et yāʾ, som i نَبَوِيٌّ. | Ligesom i فُعَيْلَةٌ slipper ordet sit yāʾ. | -
+?2 mc | Hvilket ord er IKKE et tilnavn? | - | *قَوِيٌّ ; كُوفِيٌّ :: En fra al-Kūfa. ; نَحْوِيٌّ :: En, der hører til nahw. ; شَافِعِيٌّ :: En, der følger ash-Shāfiʿī. | قَوِيٌّ er فَعِيلٌ af ق و ي: stærk. | -
+?3 mc | Hvad siger formindskelsen? | اسْتَيْقَظْتُ [قُبَيْلَ] الْفَجْرِ | *At det var lige før: tiden imellem er kort ; At daggry er noget lille :: Det er قَبْلَ, der er gjort lille, ikke daggry. ; At jeg taler kærligt :: Det kan formindskelse også betyde, men ikke om tid. ; At jeg ser ned på det :: Det giver ingen mening om et tidspunkt. | قَبْلَ er »før«, قُبَيْلَ er »lige før«. Det lille gør afstanden kort. | -

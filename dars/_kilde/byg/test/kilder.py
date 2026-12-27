@@ -1,5 +1,6 @@
 # Hvert eneste citat i appen skal kunne genfindes og markeres på den side, dets kilde åbner. Bruger appens egen kode.
 import asyncio,json
+import os; U=os.environ.get('DARS','http://127.0.0.1:8080/dars/')
 from playwright.async_api import async_playwright
 JS=r"""async()=>{
  const K=await import('./js/kilde.js'), {D}=await import('./js/data.js'), j=async(n)=>(await fetch('data/'+n)).json()
@@ -28,7 +29,7 @@ JS=r"""async()=>{
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); c=await b.new_context(); await c.route('**/functions/v1/**',lambda r: r.fulfill(status=200,content_type='application/json',body='{"rev":1}'))
-        g=await c.new_page(); await g.goto('http://127.0.0.1:8080/dars/'); await g.wait_for_timeout(1500); x=await g.evaluate(JS); print(x['par'],x['tal'],'fejl',len(x['fejl']))
+        g=await c.new_page(); await g.goto(U+''); await g.wait_for_timeout(1500); x=await g.evaluate(JS); print(x['par'],x['tal'],'fejl',len(x['fejl']))
         for f in x['fejl'][:40]: print(f)
         await b.close()
 asyncio.run(main())

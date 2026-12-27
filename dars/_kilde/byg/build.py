@@ -336,8 +336,13 @@ def anf(x,k=None):
         if n[0]%2: print('ULIGE ANTAL ANFØRSELSTEGN:',x[:120])
         return y
     return x
+def fast(x):
+    """vokalrækker som a – ā – i må ikke brydes over to linjer"""
+    if isinstance(x,dict): return {a:fast(b) for a,b in x.items()}
+    if isinstance(x,list): return [fast(y) for y in x]
+    return re.sub(r'(?<![^\s(»«])([aiuāīū]) – (?=[aiuāīū](?![a-zæøåāīū]))','\\1\u00a0–\u00a0',x) if isinstance(x,str) and ' – ' in x else x
 def skriv(n,d):
-    d=anf(d)
+    d=fast(anf(d))
     s=json.dumps(d,ensure_ascii=False,separators=(',',':')); open(UD+n,'w',encoding='utf-8').write(s); print(n,len(s.encode())//1024,'KB')
 if verify.report:
     print('--- vokaler, der afviger fra den vokaliserede udgave'); print('\n'.join(x for x in verify.report if not x.startswith(('f-','b-fain'))))

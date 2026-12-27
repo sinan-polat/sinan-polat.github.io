@@ -109,7 +109,7 @@
 
 @dyb n10
 @a Når et verbum står i naṣb, er handlingen som regel ikke sket. Den bliver set frem imod: »jeg vil lære«, »for at Han tilgiver«, »indtil I giver«. Ønske, formål, grænse, følge og nægtet fremtid er alt sammen noget, der ligger foran. Det er det, de ti ord har til fælles.
-@a Hos baṣrerne er de fleste af dem i virkeligheden ét ord: أَنْ. لِـ og حَتَّى er præpositioner, og en præposition skal have et navneord efter sig. Derfor må der ligge et skjult أَنْ, der gør verbet til et navneord. جِئْتُ لِأَتَعَلَّمَ er »jeg kom for [at lære]«.
+@a Hos baṣrerne er de fleste af dem i virkeligheden ét ord: أَنْ. لِـ og حَتَّى er præpositioner, og en præposition skal have et navneord efter sig. Derfor må der ligge et skjult أَنْ, der gør verbet til et navneord. جِئْتُ لِأَتَعَلَّمَ er »jeg kom for at lære«, og »at lære« er navneordet.
 @t Se på ordet lige foran. أَنْ، لَنْ، كَيْ og إِذَنْ giver selv naṣb.
 @t Er det لِـ, så kig bagud. Står der مَا كَانَ eller لَمْ يَكُنْ, er det لَامُ الْجُحُودِ. Er det et formål, er det لَامُ كَيْ.
 @t Er det فَـ, så se efter en nægtelse, et forbud eller et ønske foran. Er verbet følgen af det, står det i naṣb.
