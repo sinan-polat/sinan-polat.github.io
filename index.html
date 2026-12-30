@@ -2,14 +2,14 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<title>Sinan Polat – digitalt design og kommunikation</title>
-<meta name="description" content="Kampagner, nyhedsbreve, prototyper, hjemmesider og film. Se udvalgte projekter for blandt andre KOMBIT.">
+<title>Sinan Polat – UX, brugerresearch og digital udvikling</title>
+<meta name="description" content="Fra brugertest af Valg.dk til ProCADs tilbudsformular. Se, hvordan jeg undersøger brugerbehov, bygger prototyper og vurderer, om de løser opgaven.">
 <!-- faelles:head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Til arbejdsgivere: skal ikke findes på Google. Behold noindex. Den officielle side er sinanp.dk. -->
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Sinan Polat – digitalt design og kommunikation">
-<meta property="og:description" content="Kampagner, nyhedsbreve, prototyper, hjemmesider og film. Se udvalgte projekter for blandt andre KOMBIT.">
+<meta property="og:title" content="Sinan Polat – UX, brugerresearch og digital udvikling">
+<meta property="og:description" content="Fra brugertest af Valg.dk til ProCADs tilbudsformular. Se, hvordan jeg undersøger brugerbehov, bygger prototyper og vurderer, om de løser opgaven.">
 <meta property="og:image" content="https://portfolio.sinanp.dk/img/og-skive.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
@@ -23,7 +23,12 @@
 <script src="./site.js?v=28" defer></script>
 <!-- /faelles:head -->
 <link rel="alternate" hreflang="en" href="https://portfolio.sinanp.dk/en/">
-<script src="overgang.js"></script><link rel="stylesheet" href="./polat.css"><link rel="stylesheet" href="./verden.css?v=3"><script defer src="./indhold.js"></script><script defer src="./polat.js"></script><script defer src="./verden.js?v=2"></script><script type="module" src="./3d/skive.js?v=3"></script></head>
+<script src="overgang.js"></script><link rel="stylesheet" href="./polat.css"><link rel="stylesheet" href="./verden.css?v=3"><script defer src="./indhold.js"></script><script defer src="./polat.js"></script><script defer src="./verden.js?v=2"></script><script type="module" src="./3d/skive.js?v=3"></script>
+<link rel="stylesheet" href="./arbejde/proever.css">
+<script defer src="./arbejde/valgtal.js"></script>
+<script defer src="./arbejde/figur.js"></script>
+<script defer src="./arbejde/proever.js"></script>
+</head>
 <body>
 <!-- faelles:top -->
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -34,10 +39,10 @@
 </div></header>
 <!-- /faelles:top -->
 <main id="indhold">
-<section class="aabning"><div class="w hoved"><div class="titel"><p class="label">Digital kommunikation <i></i> UX/UI</p>
-<h1>Jeg gør komplekst stof <em>let at forstå</em><span class="dot"></span></h1></div>
-<div class="omtale"><p class="bio">Jeg hedder Sinan Polat. Hos KOMBIT laver jeg grafik, kampagner og nyhedsbreve til landets kommuner. Her kan du også se mit forslag til et mere overskueligt Valg.dk.</p>
-<div class="acts"><a class="btn" href="#projekter">Se mit arbejde <span aria-hidden="true">↓</span></a><a class="btn alt" href="./om/index.html">Om mig</a></div></div></div>
+<section class="aabning"><div class="w hoved"><div class="titel"><p class="label">Brugerresearch <i></i> UX/UI <i></i> Udvikling</p>
+<h1>Jeg finder ud af, hvor <em>brugere går i stå</em><span class="dot"></span></h1></div>
+<div class="omtale"><p class="bio">Jeg er Sinan Polat. I min prototype af Valg.dk brugte en deltager 21 klik og fik brug for hjælp. Jeg ændrede designet. De næste to løste opgaven selv.</p>
+<div class="acts"><a class="btn" href="#proever">Se brugertesten <span aria-hidden="true">↓</span></a><a class="btn alt" href="#projekter">Se projekter</a></div></div></div>
 <div class="skive" data-skive data-start="7.36" data-sti="./3d/skive/" data-navne="navne.webp?v=2" data-film="./img/p/hika-loop.mp4">
 <div class="flade"><picture><source media="(max-width:700px)" type="image/avif" srcset="./3d/skive/start-m.avif?v=2"><source media="(max-width:700px)" srcset="./3d/skive/start-m.webp?v=2"><source type="image/avif" srcset="./3d/skive/start.avif?v=2"><img src="./3d/skive/start.webp?v=2" width="2880" height="1296" alt="En orange drejeskive med mit arbejde i 3D. Forrest hænger et navneskilt med mit portræt, og ved siden af står Valg.dk på en bærbar" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
 <div class="skive-fod w">
@@ -56,25 +61,29 @@
 <nav class="steder" id="alle-steder" popover="auto" aria-labelledby="skive-titel">
   <div><h2 id="skive-titel">På drejeskiven</h2><button type="button" aria-label="Luk oversigt" popovertarget="alle-steder" popovertargetaction="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   <a href="./om/index.html" data-id="7" style="--c:#F0563A" data-t="Hvem er Sinan?">Om mig</a>
-  <a href="./cases/valg/index.html" data-id="0" style="--c:#6E889D" data-t="Bachelorprojekt">Valg.dk</a>
+  <a href="./cases/valg/index.html" data-id="0" style="--c:#6E889D" data-t="UX og brugertest">Valg.dk</a>
   <a href="./cases/folkemoedet/index.html" data-id="1" style="--c:#BED5E4" data-t="Kampagne for KOMBIT">Folkemødet 2026</a>
   <a href="./materialer/index.html#danmark" data-id="2" style="--c:#D9CFA9" data-t="Plakat, der rejser sig">Danmark i højden</a>
   <a href="./cases/hikayahuset/index.html" data-id="3" style="--c:#A9BC9F" data-t="Film og plakat">Hikayahuset</a>
-  <a href="./cases/procad/index.html" data-id="4" style="--c:#DDD7CB" data-t="Fra skitse til pris">ProCAD</a>
+  <a href="./cases/procad/index.html" data-id="4" style="--c:#DDD7CB" data-t="Fra skitse til tilbud">ProCAD</a>
   <a href="./materialer/index.html#kort" data-id="5" style="--c:#F6EEDF" data-t="Kortspil om AI">15 spørgsmål</a>
   <a href="./materialer/index.html#flis" data-id="6" style="--c:#3D568F" data-t="Plakater til FLIS">Find fejlen</a>
 </nav>
 </div></section>
 <div class="w">
+<section id="proever" aria-labelledby="proeve-titel">
+<div class="pv-top"><h2 id="proeve-titel">Sådan arbejder <em>jeg</em></h2></div>
+<p class="pv-fallback">Se projekterne nedenfor, eller gå direkte til <a class="link" href="./cases/valg/index.html">Valg.dk</a>.</p>
+</section>
 <section id="projekter" aria-label="Projekter"><div class="heading"><h2>Udvalgte <em>projekter</em></h2><a href="./cases/index.html">Alle projekter <span>→</span></a></div><div class="grid gallery">
-<a class="pj" id="valg" href="./cases/valg/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/valg-m.avif"><source media="(max-width:820px)" srcset="./img/s/valg-m.webp"><source type="image/avif" srcset="./img/s/valg-1400.avif 1400w, ./img/s/valg.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/valg-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Valg.dk</h2><span class="kind">UX/UI · Bachelorprojekt</span><p>Hvordan gik valget i min kommune? Jeg designede og testede en ny vej til svaret.</p></span></a>
-<a class="pj" id="folk" href="./cases/folkemoedet/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/kuber-m.avif"><source media="(max-width:820px)" srcset="./img/s/kuber-m.webp"><source type="image/avif" srcset="./img/s/kuber-1400.avif 1400w, ./img/s/kuber.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/kuber-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Folkemødet 2026</h2><span class="kind">Kampagne · KOMBIT</span><p>Seks direktører, seks spørgsmål. Gæsten vælger først et emne og møder så den, der kan svare.</p></span></a>
-<a class="pj bred" id="danmark" href="./materialer/index.html#danmark"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/dk-m.avif"><source media="(max-width:820px)" srcset="./img/s/dk-m.webp"><source type="image/avif" srcset="./img/s/dk-1400.avif 1400w, ./img/s/dk.avif 2400w" sizes="(max-width:820px) 100vw, 1300px"><img class="mv" src="./img/s/dk-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Danmark i højden</h2><span class="kind">Grafik · Videreudviklet</span><p>Landets 98 kommuner rejser sig fra plakaten. Jo flere borgere, jo højere.</p></span></a>
+<a class="pj" id="valg" href="./cases/valg/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/valg-m.avif"><source media="(max-width:820px)" srcset="./img/s/valg-m.webp"><source type="image/avif" srcset="./img/s/valg-1400.avif 1400w, ./img/s/valg.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/valg-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Valg.dk</h2><span class="kind">UX/UI · Bachelorprojekt</span><p>71 spørgeskemasvar, interviews og tre brugertest. Se, hvorfor det krævede to forskellige funktioner at sammenligne steder og valgår.</p></span></a>
+<a class="pj" id="procad" href="./cases/procad/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/procad-m.avif?v=4"><source media="(max-width:820px)" srcset="./img/s/procad-m.webp?v=4"><source type="image/avif" srcset="./img/s/procad-1400.avif?v=4 1400w, ./img/s/procad.avif?v=4 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/procad-1400.webp?v=4" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>ProCAD</h2><span class="kind">Brugerrejse · Kundeprojekt</span><p>Hvordan får en smed et tilbud uden at kende filformatet? Jeg delte formularen i to trin og lod kunden starte med et foto.</p></span></a>
+<a class="pj" id="folk" href="./cases/folkemoedet/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/kuber-m.avif"><source media="(max-width:820px)" srcset="./img/s/kuber-m.webp"><source type="image/avif" srcset="./img/s/kuber-1400.avif 1400w, ./img/s/kuber.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/kuber-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Folkemødet 2026</h2><span class="kind">Kampagne · KOMBIT</span><p>Hvordan finder man den rette af seks direktører? Jeg lod gæsten vælge emnet først og førte idéen ud i otte formater.</p></span></a>
 <a class="pj" id="hika" href="./cases/hikayahuset/index.html"><span class="st s-hika"><img class="hposter" src="./img/p/hika-plakat.webp" alt="" loading="lazy"><video muted playsinline preload="none" poster="./img/p/hika-10.5.webp" width="540" height="960" aria-hidden="true" tabindex="-1"><source src="./img/p/hika-loop.mp4" type="video/mp4"></video></span><span class="tx"><h2>Hikayahuset</h2><span class="kind">Film og plakat</span><p>I filmen stiger navnet op bag horisonten. Det samme øjeblik går igen på plakaten til åbningsfesten.</p></span></a>
-<a class="pj" id="procad" href="./cases/procad/index.html"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/procad-m.avif?v=4"><source media="(max-width:820px)" srcset="./img/s/procad-m.webp?v=4"><source type="image/avif" srcset="./img/s/procad-1400.avif?v=4 1400w, ./img/s/procad.avif?v=4 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/procad-1400.webp?v=4" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>ProCAD</h2><span class="kind">Kundeprojekt</span><p>Et foto af en håndskitse er nok til at bede om en pris. Jeg designede vejen fra tegning til tilbud.</p></span></a>
+<a class="pj bred" id="danmark" href="./materialer/index.html#danmark"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/dk-m.avif"><source media="(max-width:820px)" srcset="./img/s/dk-m.webp"><source type="image/avif" srcset="./img/s/dk-1400.avif 1400w, ./img/s/dk.avif 2400w" sizes="(max-width:820px) 100vw, 1300px"><img class="mv" src="./img/s/dk-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Danmark i højden</h2><span class="kind">Grafik · Videreudviklet</span><p>Landets 98 kommuner rejser sig fra plakaten. Jo flere borgere, jo højere.</p></span></a>
 <a class="pj" id="spoergsmaal" href="./materialer/index.html#kort"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/kort-m.avif"><source media="(max-width:820px)" srcset="./img/s/kort-m.webp"><source type="image/avif" srcset="./img/s/kort-1400.avif 1400w, ./img/s/kort.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/kort-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>15 spørgsmål</h2><span class="kind">Grafik · Videreudviklet</span><p>Mit forslag til, hvordan KOMBITs AI-politik på 12 sider kan blive til et kortspil.</p></span></a>
 <a class="pj" id="linjen" href="./materialer/index.html#dubu"><span class="st sc"><picture><source media="(max-width:820px)" type="image/avif" srcset="./img/s/dubu-m.avif"><source media="(max-width:820px)" srcset="./img/s/dubu-m.webp"><source type="image/avif" srcset="./img/s/dubu-1400.avif 1400w, ./img/s/dubu.avif 2400w" sizes="(max-width:820px) 100vw, 640px"><img class="mv" src="./img/s/dubu-1400.webp" width="2400" height="1500" alt="" loading="lazy" decoding="async"></picture></span><span class="tx"><h2>Linjen fortsætter</h2><span class="kind">Grafik · Videreudviklet</span><p>Stregen på et mødeprogram løber ud over papiret og bliver til snoren på navneskiltet.</p></span></a>
-</div><a class="btn alt all" href="./cases/index.html">Se alle projekter →</a></section><section class="more"><img src="./img/p/sinan-kombit.webp" width="1600" height="1200" loading="lazy" alt="Sinan på arbejde hos KOMBIT"><div><p class="label">Om mig</p><h2>Sinan <em>Polat</em></h2><p>Jeg er multimediedesigner og arbejder med kommunikation hos KOMBIT. Tidligere var jeg med til at flytte Uddannelsesforbundets medlemssite til en ny platform.</p><a class="link" href="./om/index.html">Mere om mig →</a></div></section>
+</div><a class="btn alt all" href="./cases/index.html">Se projekter efter fagområde →</a></section><section class="more"><img src="./img/p/sinan-kombit.webp" width="1600" height="1200" loading="lazy" alt="Sinan på arbejde hos KOMBIT"><div><p class="label">Om mig</p><h2>Sinan <em>Polat</em></h2><p>Jeg arbejder med kommunikation hos KOMBIT. Mit bachelorprojekt i digital konceptudvikling handler om Valg.dk. Jeg har interviewet brugere, tegnet løsningen i Figma og testet en fungerende prototype.</p><a class="link" href="./om/index.html">Mere om mig →</a></div></section>
 </div>
 </main>
 <!-- faelles:fod -->

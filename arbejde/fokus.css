@@ -1,0 +1,56 @@
+/* Projekter kan udvælges til en konkret rolle. */
+#filter{margin-bottom:20px}
+#filter button:hover{border-color:var(--ink)}
+.fokus-intro{display:grid;grid-template-columns:1fr auto;align-items:start;gap:14px 40px;padding:20px 0 34px;border-top:1px solid var(--line)}
+.fokus-intro p{max-width:65ch;color:var(--muted)}
+.fokus-intro a{display:inline-flex;align-items:center;min-height:44px}
+.fokus-actions{display:grid;grid-template-columns:auto auto;gap:6px;max-width:100%}
+.fokus-actions button{border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:40px;font-size:.95rem;min-height:44px;padding:6px 16px;font-weight:600}
+.fokus-actions button:hover{background:var(--soft)}
+.fokus-actions span,.fokus-actions input{grid-column:1/-1;color:var(--muted);font-size:.92rem;text-align:right}
+.fokus-actions input{min-width:0;width:100%;padding:10px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+.ark{display:none}
+@media screen and (min-width:821px){
+ .gallery.en-case .pj{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}
+ .gallery.en-case .pj .tx{padding-top:0}
+ .gallery.en-case .pj .tx:after{top:0}
+}
+@media(max-width:820px){
+ .fokus-intro{grid-template-columns:minmax(0,1fr);padding-block:16px 26px}
+ .fokus-actions{justify-self:start}
+ .fokus-actions span{text-align:left}
+ .fokus-actions button{font-size:.9rem;padding-inline:12px}
+ #filter{gap:6px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ :root,:root[data-theme=dark]{--ink:#121315;--muted:#323942;--bg:white;--line:#b7b7b7;--link:#9a3016}
+ html,body{background:white!important;color:var(--ink);font-size:10pt;line-height:1.35}
+ .top,.foot,.skip,main>.w>:not(.ark){display:none!important}
+ .w{max-width:none;padding:0}
+ .ark{display:flex;flex-direction:column;min-height:255mm;font-size:11pt}
+ .ark header,.ark footer{display:flex;align-items:center;justify-content:space-between;font-size:10pt;padding-block:10pt}
+ .ark header{border-bottom:1pt solid var(--ink);margin-bottom:20pt}
+ .ark header b{font:650 20pt var(--logo)}
+ .ark header b:after{content:'.';color:#df4c20}
+ .ark h1{font-size:38pt;line-height:1.05}
+ .ark>p{font-size:13pt;margin:9pt 0 17pt}
+ .ark>a{display:flex;gap:17pt;border-top:1px solid var(--line);padding:17pt 0;text-decoration:none;align-items:center;break-inside:avoid}
+ .ark>a img{width:31%;height:104pt;border-radius:6pt;object-fit:cover;flex:none}
+ .ark>a img[src$=".svg"],.ark>a img[src*="tgtg"]{object-fit:contain;background:#f4f4f2;print-color-adjust:exact}
+ .kort-ark:has(>a:nth-of-type(4))>a{padding-block:10pt}
+ .kort-ark:has(>a:nth-of-type(4))>a img{height:82pt;width:26%}
+ .kort-ark:has(>a:nth-of-type(4)) h2{font-size:18pt}
+ .kort-ark:has(>a:nth-of-type(4)) h1{font-size:32pt}
+ .ark h2{font-size:21pt;margin:4pt 0}
+ .ark small{font-weight:650;color:var(--link);font-size:9pt}
+ .ark footer{margin-top:auto;border-top:1px solid var(--ink)}
+ .mellem-ark,.langt-ark{font-size:9.6pt}
+ .mellem-ark h1,.langt-ark h1{font-size:29pt}
+ .mellem-ark>p,.langt-ark>p{font-size:11pt;margin-bottom:12pt}
+ .mellem-ark>a,.langt-ark>a{padding:8pt 0}
+ .mellem-ark>a img{width:20%;height:59pt}
+ .mellem-ark h2,.langt-ark h2{font-size:14pt;margin:1pt 0 2pt}
+ .langt-ark h2{font-size:12pt;display:inline;margin-right:6pt}
+ .langt-ark a p{display:inline}
+}

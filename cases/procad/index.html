@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="procad.css">
 <script defer src="../../indhold.js"></script><script defer src="../../polat.js"></script>
 <script type="module" src="visning.js"></script>
+<link rel="stylesheet" href="../../arbejde/cases.css">
 </head>
 <body>
 <!-- faelles:top -->
@@ -39,7 +40,7 @@
 <!-- /faelles:top -->
 <main id="indhold">
 <div class="w"><a class="back" href="../../cases/index.html">← Projekter</a>
-<div class="intro"><h1>ProCAD</h1><p class="lead">Hvordan får man en pris på et stålbeslag, hvis man kun har en skitse? Jeg designede ProCADs hjemmeside, så kunden kan begynde med et foto.</p><a class="link pro-genvej" href="#beslag">Prøv beslaget i 3D ↓</a><dl class="facts"><div><dt>Type</dt><dd>Kundeprojekt, web</dd></div><div><dt>Min rolle</dt><dd>Konkurrentanalyse, sitemap, wireframes og design</dd></div><div><dt>Kode</dt><dd>Astro, Tailwind og Three.js. Bygget med Claude</dd></div><div><dt>Status</dt><dd>Testversion. Ejeren leverer fotos og cases</dd></div></dl></div></div>
+<div class="intro"><h1>ProCAD</h1><p class="lead">Hvordan får man en pris på et stålbeslag, hvis man kun har en skitse? Jeg designede ProCADs hjemmeside, så kunden kan begynde med et foto.</p><div class="ar-links"><a class="link" href="#brugerrejse">Følg brugerrejsen</a><a class="link" href="#maaleplan">Se måleplanen</a><a class="link pro-genvej" href="#beslag">Prøv beslaget i 3D</a></div><dl class="facts"><div><dt>Type</dt><dd>Kundeprojekt, web</dd></div><div><dt>Min rolle</dt><dd>Konkurrentanalyse, sitemap, wireframes og design</dd></div><div><dt>Kode</dt><dd>Astro, Tailwind og Three.js. Bygget med Claude</dd></div><div><dt>Status</dt><dd>Testversion. Ejeren leverer fotos og cases</dd></div></dl></div></div>
 <div class="w">
   <div class="fig pro-forside">
     <img src="../../img/p/procad-forside.webp?v=4" width="2640" height="1840" fetchpriority="high" alt="ProCADs forside med overskriften CAD-tegninger til produktion og en model af et stålbeslag">
@@ -97,14 +98,28 @@
     </figure>
     <p class="cap pro-tips">Træk i beslaget for at dreje det. Brug skyderen til at bukke pladen.</p>
   </section>
-  <section class="say2"><h2>Et foto er nok</h2><div class="t">
+  <section class="say2" id="brugerrejse"><h2>Et foto er nok</h2><div class="t">
     <p>En smed med en håndskitse ved ikke altid, hvilket filformat laseren skal bruge. Derfor er det første trin i formularen at vise opgaven. Kunden kan tage et foto, skrive en beskrivelse eller indsætte et link.</p>
-    <p>Feltet »Ydelse« står som »Ikke afklaret« fra start. Først i næste trin beder jeg om kontaktoplysninger.</p>
+    <p>Feltet »Ydelse« står som »Ikke afklaret« fra start. Først i næste trin spørger formularen efter kontaktoplysninger. Telefonnummeret er kun et krav, hvis kunden ønsker at blive ringet op.</p><p><a class="link" href="../../index.html#rejse">Prøv tre veje gennem formularen</a></p>
   </div></section>
   <div class="fig pro-form">
     <img src="../../img/p/procad-formular.webp?v=4" width="1216" height="1384" loading="lazy" alt="Trin 1 af 2 på computer. Kunden kan trække filer ind, beskrive opgaven eller indsætte et link.">
     <img src="../../img/p/procad-formular-mobil.webp?v=4" width="780" height="1688" loading="lazy" alt="På mobilen kan kunden vælge Tag foto direkte i tilbudsformularen.">
   </div>
+
+  <section class="sec ar-measure" id="maaleplan" aria-labelledby="maal">
+    <h2 id="maal">Hvornår virker <em>formularen?</em></h2>
+    <div>
+      <p>En kort formular gør det let at tage kontakt. Til gengæld kan tegneren få flere mails, der kræver en ekstra samtale. Derfor ville jeg følge en forespørgsel hele vejen frem til det første tilbud.</p>
+      <ol class="ar-plan">
+        <li><h3>Kommer kunden i gang?</h3><p>Jeg ville give en smed en skitse på mobilen og bede om en pris. Kan kunden komme videre uden at få forklaret DXF og STEP?</p></li>
+        <li><h3>Kan tegneren give en pris?</h3><p>Tegneren markerer, om opgaven kan prissættes med det samme. Hvis der mangler noget, noterer vi hvad, fx mål, materiale eller antal.</p></li>
+        <li><h3>Hvad skal vi ændre?</h3><p>For hver 100 påbegyndte formularer ville jeg tælle, hvor mange opgaver tegneren kan prissætte med det samme. Jeg ville også måle tiden til første tilbud. Mangler målene ofte, ville jeg teste et eksempel ved filfeltet, før jeg gjorde flere felter obligatoriske.</p></li>
+      </ol>
+      <p class="testkilde">Forslag til måling i en kommende test. Der er endnu ingen driftsresultater fra ProCAD.</p>
+      <a class="btn" href="../../index.html#analyse">Prøv regneeksemplet</a>
+    </div>
+  </section>
 </div>
 <div class="w"><a class="next" href="../../bannere/lydo-h1/index.html"><span>Næste projekt</span><b>LYDØ H1</b></a></div>
 </main>
