@@ -1,0 +1,71 @@
+/* ProCADs skærmbilleder og beslag */
+.intro .pro-genvej{grid-column:1/7;justify-self:start;margin-top:-12px}
+.intro .facts{grid-row:2/4}
+.pro-forside,.pro-form{
+  display:grid;align-items:center;justify-content:center;gap:4%;
+  padding:clamp(20px,4vw,58px);background-color:#cdd3d6;
+  background-image:linear-gradient(112deg,#eef1ef99 0,transparent 58%,#525d7038),
+    linear-gradient(#2c3d4c12 1px,transparent 1px),linear-gradient(90deg,#2c3d4c12 1px,transparent 1px);
+  background-size:auto,42px 42px,42px 42px;background-position:center;
+}
+.pro-forside{grid-template-columns:74fr 26fr}
+.pro-form{grid-template-columns:58fr 32fr;gap:8%;background-color:#e0ded6;padding-inline:10%}
+.pro-forside img,.pro-form img{width:100%;border-radius:12px;box-shadow:0 24px 44px -16px #1320324d,0 6px 12px -6px #13171d33}
+.pro-forside img+img,.pro-form img+img{border:6px solid #131517;border-radius:clamp(17px,2.4vw,34px);background:white}
+.pro-form img:first-child{border-radius:20px}
+.pro-model{scroll-margin-top:12px}
+.pro-model>div{display:grid;grid-template-columns:1fr 1fr;gap:12px var(--gap);align-items:end;margin-bottom:26px}
+.pro-model h2{max-width:14ch;grid-column:1}
+.pro-model>div p:last-child{grid-row:1/3;grid-column:2;font-size:clamp(1.1rem,1.55vw,1.33rem)}
+/* Modellen har sit eget tegnepapir i begge temaer. */
+:root{--c-white:#fff;--c-ink:#131517;--c-orange:#ed6114}
+.m3d{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);align-items:center;gap:24px;
+  padding:clamp(20px,3vw,40px);color:var(--c-ink);border-radius:20px;background:#f7f8f9;
+  background-image:linear-gradient(#1824380d 1px,transparent 1px),linear-gradient(90deg,#1824380d 1px,transparent 1px);
+  background-size:32px 32px;background-position:center;color-scheme:light}
+.m3d__stage{position:relative;aspect-ratio:640/440;width:100%;max-width:720px;justify-self:center}
+.m3d__stage>*{position:absolute;inset:0;width:100%;height:100%}
+.m3d canvas{cursor:grab;touch-action:pan-y pinch-zoom}
+.m3d canvas:active{cursor:grabbing}
+.m3d__dims{pointer-events:none;overflow:visible}
+.m3d__dims text{font:500 17px/1 monospace;fill:var(--c-ink);stroke:#f7f8f9;stroke-width:6px;paint-order:stroke}
+.m3d:not(.is-ready) :is(.pro-styr,canvas),.m3d.is-ready .m3d__fallback,.m3d:not(.is-ready)+.pro-tips{display:none}
+.m3d figcaption{width:100%;max-width:392px;justify-self:center}
+.pro-spec{font:500 .92rem/1.3 monospace;letter-spacing:.04em}
+.pro-styr{margin-top:20px}
+.pro-valg{display:flex;padding:4px;background:white;border-radius:30px;border:1px solid #cbd0d4}
+.pro-valg button{flex:1 1 auto;font-size:.95rem;font-weight:600;min-height:44px;padding-inline:8px;white-space:nowrap;border-radius:24px}
+.pro-valg button[aria-pressed=true]{color:white;background:#15171c}
+.pro-valg button[aria-pressed=false]:hover{background:#e8ebee}
+.pro-vinkel{display:flex;justify-content:space-between;font-weight:650;margin-top:24px}
+.pro-vinkel output{font-variant-numeric:tabular-nums}
+.pro-styr input{accent-color:#c34a10;cursor:pointer}
+#fold-angle{width:100%;display:block;margin:0 0 16px;height:44px}
+.pro-maal{display:inline-flex;align-items:center;gap:10px;font-size:1rem;cursor:pointer;min-height:44px;margin-top:12px}
+.pro-maal input{width:19px;height:19px;margin:0}
+.m3d :focus-visible{outline-color:#a03e0e}
+@media(max-width:820px){
+  .intro .facts,.intro .pro-genvej{grid-area:auto/1/auto/-1}
+  .pro-model>div,.m3d{display:flex;flex-direction:column;align-items:stretch}
+  .pro-model h2{max-width:none}
+  .pro-model>div{margin-bottom:20px}
+  .m3d{gap:20px;padding:24px 12px 14px;border-radius:16px}
+  .m3d__stage{max-width:540px;align-self:center}
+  .m3d__dims text{font-size:21px}
+  .m3d figcaption{align-self:center}
+  .pro-styr{margin-top:14px}
+  .pro-spec{text-align:center}
+  .pro-vinkel,.pro-maal{margin-top:12px}
+  #fold-angle{margin-bottom:8px}
+  .pro-valg button{font-size:.875rem;padding-inline:5px}
+  .pro-form{grid-template-columns:61fr 34fr;gap:5%;padding-inline:5%}
+  .pro-forside img+img,.pro-form img+img{border-width:3px}
+}
+@media(max-width:540px){
+  .pro-forside{display:block;position:relative;padding:7% 0 17% 5%}
+  .pro-forside img:first-child{width:90%;border-radius:6px}
+  .pro-forside img+img{width:24%;position:absolute;right:4%;bottom:6%;border-radius:12px}
+  .pro-form{display:flex;flex-direction:column;gap:26px;padding:22px}
+  .pro-form img+img{width:78%;border-radius:22px;border-width:5px}
+}
+@media(max-width:365px){.pro-valg button{font-size:.8rem;padding-inline:3px}}
