@@ -51,7 +51,7 @@
     const change=choices(t('Vis designet','Show design'),[t('Før ændringen','Before the change'),t('Efter ændringen','After the change')],show);
     side.append(change,status,el('p','pv-note',t('Tre personer, samme opgave i Valg.dk. Tiderne gælder kun disse test.','Three people, one task in Valg.dk. Timings apply to these sessions only.')),el('div','',go('cases/valg/index.html#brugertest',t('Se testgrundlag og resultater','See the research and results · DA'))));
     const fig=el('figure','pv-screen');
-    const button=makeButton('<img width="2196" height="1563" loading="lazy" alt=""><span>'+zoom+'</span>','pv-zoom');
+    const button=makeButton('<img width="4140" height="3000" loading="lazy" alt=""><span>'+zoom+'</span>','pv-zoom');
     button.setAttribute('aria-haspopup','dialog');
     const caption=el('figcaption','');
     fig.append(button,caption);panel.append(side,fig);
@@ -69,7 +69,7 @@
     const big=$('img',photo);
     viewer.append(photo);dialog.append(tools,viewer);document.body.append(dialog);
 
-    let active=0;
+    const img=$('img',button);
     function setZoom(on,event){
       const bounds=photo.getBoundingClientRect();
       viewer.classList.toggle('is-zoomed',on);
@@ -88,21 +88,17 @@
     close.onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
 
-    // Udsnittet og den fulde skærm kommer fra samme version af prototypen.
     function showFull(){
-      const v=versions[active];
-      big.src=base+'img/p/'+v.img+'.webp?v=2';big.alt=v.alt;
+      big.src=img.src;big.alt=img.alt;
       setZoom(false);
     }
     button.onclick=()=>{showFull();dialog.showModal();};
     function show(i){
-      active=i;
       const v=versions[i];
       for(const group of [change,picker]){
         Array.from(group.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
       }
-      const img=$('img',button);
-      img.src=base+'img/p/'+v.img+'-udsnit.webp';img.alt=v.alt;
+      img.src=base+'img/p/'+v.img+'.webp?v=2';img.alt=v.alt;
       button.setAttribute('aria-label',t('Se hele skærmen','View full screen')+' · '+v.alt);
       caption.textContent=v.hint;
       status.innerHTML='<p>'+v.observation+'</p><ul>'+v.rows.map(([label,sec,clicks])=>

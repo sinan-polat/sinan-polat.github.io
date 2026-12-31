@@ -28,12 +28,12 @@
 .pv-research li:first-child{border-top:1px solid var(--line)}
 .pv-research b{text-align:right;font-variant-numeric:tabular-nums}
 .pv-side .pv-note,.pv-screen figcaption,.pv-note,.pv-table{font-size:.92rem;line-height:1.42;color:var(--muted)}
-.pv-zoom{display:block;position:relative;background:#adc1cf;width:100%;padding:5%;border-radius:20px;cursor:zoom-in}
-.pv-zoom img{width:100%;border-radius:8px;box-shadow:0 12px 24px -8px #132f4d45,0 1px 5px #132f4d25}
-.pv-zoom span{position:absolute;top:10px;right:10px;width:44px;height:44px;background:#152838;color:#fff;justify-content:center;border-radius:50%}
-.pv-zoom:hover span{background:#0b141f}
+.pv-zoom{display:block;position:relative;background:#adc1cf;width:100%;padding:3.5%;border-radius:20px;cursor:zoom-in}
+.pv-zoom img{width:100%;height:auto;object-fit:contain;box-shadow:0 12px 24px -8px #132f4d45,0 1px 5px #132f4d25}
+.pv-zoom span{position:absolute;top:calc(100% + 6px);right:0;width:38px;height:38px;background:var(--soft);color:var(--ink);justify-content:center;border-radius:50%}
+.pv-zoom:hover span{background:var(--ink);color:var(--bg)}
 .pv-zoom:active,.pv-photo button:active{transform:none}
-.pv-screen figcaption{margin-top:12px}
+.pv-screen figcaption{padding:14px 48px 0 0;min-height:44px}
 /* Hele skærmen (4140 × 3000) skal være synlig, indtil man zoomer. */
 .pv-detail{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:12px;max-width:96vw;max-height:96dvh;width:min(1680px,96vw,max(294px,calc((96dvh - 82px) * 1.38 + 26px)))}
 .pv-detail::backdrop{background:#050608db}
@@ -41,7 +41,8 @@
 .pv-tools>button{gap:7px;justify-content:center;min-width:44px;padding-inline:12px;border-radius:40px;font-size:1rem}
 .pv-tools>button:hover{background:var(--soft)}
 .pv-tools .pv-magnify{margin-left:auto}
-.pv-photo{overflow:auto;max-height:calc(96dvh - 82px);border-radius:8px;overscroll-behavior:contain}
+.pv-photo{border-radius:8px;overflow:hidden}
+.pv-photo.is-zoomed{overflow:auto;max-height:calc(96dvh - 82px);overscroll-behavior:contain}
 .pv-photo button{display:block;width:100%;cursor:zoom-in}
 .pv-photo button:focus-visible{outline-offset:-4px}
 .pv-photo img{width:100%}
@@ -161,7 +162,6 @@
   .pv-side div>h3+p{margin-top:12px}
   .pv-journey .pv-steps{justify-content:space-between}
   .pv-steps{padding-bottom:14px}
-  .pv-zoom span{top:5px;right:5px;width:clamp(28px,8vw,40px);height:clamp(28px,8vw,40px)}
 }
 @media(max-width:540px){
   .pv-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
