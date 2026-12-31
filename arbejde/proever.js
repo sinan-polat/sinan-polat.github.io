@@ -51,28 +51,63 @@
     const change=choices(t('Vis designet','Show design'),[t('Før ændringen','Before the change'),t('Efter ændringen','After the change')],show);
     side.append(change,status,el('p','pv-note',t('Tre personer, samme opgave i Valg.dk. Tiderne gælder kun disse test.','Three people, one task in Valg.dk. Timings apply to these sessions only.')),el('div','',go('cases/valg/index.html#brugertest',t('Se testgrundlag og resultater','See the research and results · DA'))));
     const fig=el('figure','pv-screen');
-    const button=makeButton('<img alt=""><span>'+zoom+'</span>','pv-zoom');
+    const button=makeButton('<img width="2196" height="1563" loading="lazy" alt=""><span>'+zoom+'</span>','pv-zoom');
+    button.setAttribute('aria-haspopup','dialog');
     const caption=el('figcaption','');
     fig.append(button,caption);panel.append(side,fig);
+
     const dialog=el('dialog','pv-detail');
-    dialog.setAttribute('aria-label',t('Valg.dk i stor størrelse','Valg.dk preview'));
+    dialog.setAttribute('aria-label',t('Sammenligning i Valg.dk','Valg.dk comparison'));
+    const tools=el('div','pv-tools');
+    const picker=choices(t('Vis designet','Show design'),versions.map(v=>v.name),show);
+    const magnify=makeButton('','pv-magnify');
     const close=makeButton(t('Luk','Close')+icon('m6 6 12 12M6 18 18 6'));
-    const viewer=el('div','pv-photo','<img alt="">');viewer.tabIndex=0;
-    dialog.append(close,viewer);document.body.append(dialog);
+    close.autofocus=true;
+    tools.append(picker,magnify,close);
+    const viewer=el('div','pv-photo');
+    const photo=makeButton('<img width="4140" height="3000" alt="">');
+    const big=$('img',photo);
+    viewer.append(photo);dialog.append(tools,viewer);document.body.append(dialog);
+
+    let active=0;
+    function setZoom(on,event){
+      const bounds=photo.getBoundingClientRect();
+      viewer.classList.toggle('is-zoomed',on);
+      const label=on?t('Vis hele billedet','Fit image'):t('Forstør','Zoom in');
+      magnify.innerHTML=icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M6.5 10h7'+(on?'':'M10 6.5v7'))+'<span>'+label+'</span>';
+      magnify.setAttribute('aria-label',label);
+      photo.setAttribute('aria-label',label+' · '+big.alt);
+      if(on&&event?.detail){
+        const x=(event.clientX-bounds.left)/bounds.width;
+        const y=(event.clientY-bounds.top)/bounds.height;
+        viewer.scrollTo(x*photo.offsetWidth-viewer.clientWidth/2,y*photo.offsetHeight-viewer.clientHeight/2);
+      }else viewer.scrollTo(0,0);
+    }
+    photo.onclick=e=>setZoom(!viewer.classList.contains('is-zoomed'),e);
+    magnify.onclick=()=>setZoom(!viewer.classList.contains('is-zoomed'));
     close.onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
-    button.onclick=()=>{
-      const img=$('img',button), big=$('img',viewer);
-      big.src=img.src;big.alt=img.alt;dialog.showModal();viewer.scrollTo(0,0);
-    };
+
+    // Udsnittet og den fulde skærm kommer fra samme version af prototypen.
+    function showFull(){
+      const v=versions[active];
+      big.src=base+'img/p/'+v.img+'.webp?v=2';big.alt=v.alt;
+      setZoom(false);
+    }
+    button.onclick=()=>{showFull();dialog.showModal();};
     function show(i){
+      active=i;
       const v=versions[i];
+      for(const group of [change,picker]){
+        Array.from(group.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      }
       const img=$('img',button);
-      img.src=base+'img/p/'+v.img+'.webp';img.alt=v.alt;
-      button.setAttribute('aria-label',t('Forstør','Enlarge')+' · '+v.alt);
+      img.src=base+'img/p/'+v.img+'-udsnit.webp';img.alt=v.alt;
+      button.setAttribute('aria-label',t('Se hele skærmen','View full screen')+' · '+v.alt);
       caption.textContent=v.hint;
       status.innerHTML='<p>'+v.observation+'</p><ul>'+v.rows.map(([label,sec,clicks])=>
         '<li><span>'+label+'</span><b>'+sec+t(' sek.',' s')+'</b><b>'+clicks+t(' klik',' clicks')+'</b></li>').join('')+'</ul>';
+      if(dialog.open)showFull();
     }
     show(0);
   }

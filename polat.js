@@ -165,6 +165,6 @@ if(pics.length){
  d.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
  d.onclick=e=>{if(e.target===d)d.close()}
  const demo=document.querySelector('[data-demo]')
- if(demo)demo.onclick=()=>{list=pics.filter(i=>/valg-(forside|sammenlign|storskaerm)\.webp/.test(i.src));open(0)}
+ if(demo)demo.onclick=()=>{list=pics.filter(i=>/valg-(foer|sammenlign|storskaerm)\.webp/.test(i.src));open(0)}
 }
 })()
